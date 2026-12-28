@@ -1,0 +1,12 @@
+# CausalGuard — observational policy-lift validation
+
+A product team may believe a treatment hurts outcomes because aggregate treated users differ from controls. This deterministic server-side engine measures crude association versus stratum-adjusted average treatment effect (ATE), checks positivity and covariate balance, and reports Simpson reversal only when all stratum signs agree with the adjusted result and disagree with crude sign.
+
+Bundled synthetic case: 200 units, two strata, low baseline patients/users disproportionately treated. Each stratum's difference is +10; crude difference -26; empirical-population standardized ATE +10. Refusal if any cell has <5 observations, estimated assignment probability outside [.05,.95], or within-stratum/adjusted absolute SMD >.1 (undefined SMD caused by unequal means with zero variance also refused). Sample variance and conditional-normal confidence interval are computed for fixed stratum composition and independent units; no confidence interval captures causal assumptions.
+
+Alternative DiD requires one unique row per unit, two pre-period values, one post-period, simultaneous intervention, at least five units per group, and paired changes. Gate: entire 95% normal interval for difference in pre-period changes must lie within a predeclared practical margin (default 1 unit). No pre-trend pass merely from a nonsignificant p-value. Estimate ATT under parallel trends/no anticipation; actual parallel trends not proved from a single difference. Bundled fixture has +4 estimated ATT.
+
+API `run({method:"ate"|"did",rows})`. ATE rows {id,treatment:0|1,stratum,x,outcome}; DiD rows {id,treatment:0|1,pre2,pre1,post}. Explicit source badge BUNDLED FIXTURE or USER-SUPPLIED OBSERVATIONS. No uploaded patient records or clinical recommendations. No actual policy rollout. 11 tests (`node --test tests/causalguard.test.mjs`) cover reversal, positivity, duplicate IDs, nonfinite inputs, balance, uncertainty, panel and pretrend refusal. Next: multi-dimensional balance, propensity model, sensitivity to unmeasured confounding, cluster-robust inference, richer panel pretrend analysis, preregistered effect/margins, independent externally sourced policy dataset. Do not claim causal identification beyond assumptions.
+
+## Platform storage (28 Dec 2026)
+The application uses the dedicated Supabase signed audit receipt bridge. Caller data are not persisted; only run identifiers and cryptographic digests.

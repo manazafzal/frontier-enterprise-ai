@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+verification/
