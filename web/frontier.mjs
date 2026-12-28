@@ -1,27 +1,283 @@
-import {products,core,ledger} from './catalog.mjs';
-import {proof} from './architecture.mjs';
-const $=s=>document.querySelector(s);const el=(t,c,txt)=>{const x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x};
-const id=new URLSearchParams(location.search).get('app'),app=[...products,ledger].find(p=>p[0]===id);
-const names={mode:'Data source mode',cve:'CVE identifier',drug:'Drug generic name',reaction:'Reported adverse reaction',start:'Period start',end:'Period end',asOf:'Evidence available as of',cik:'SEC company identifier (CIK)',unit:'Currency',query:'Question',validAt:'Policy effective date',knownAt:'What was known on',region:'Energy region',method:'Method'};
-const api=path=>'/api/frontier/v1/'+path;
-async function health(){try{let r=await fetch(api('health?edition=postgres-v1'),{cache:'no-store'});if(!r.ok)throw Error();let j=await r.json();$('#status').textContent='SERVER ONLINE · '+j.apps.length+' engines · database '+j.database+' · audit '+j.audit}catch{$('#status').textContent='BACKEND UNAVAILABLE · no results will be fabricated'}}health();
-if(!app){for(const [i,p] of products.entries()){let a=el('a','product');a.href='?app='+p[0];a.style.setProperty('--art','url(/'+p[5]+')');a.append(el('span','num',String(i+1).padStart(2,'0')+' / '+p[2]),el('h2','',p[1]),el('p','',p[3]),el('p','tech',p[6]));let l=el('div','launch');l.append(el('span','','Open application'),el('span','','↗'));a.append(l);$('#products').append(a)}for(const [i,p] of core.entries()){let row=el('article','core-row'),a=el('a');a.href=p[0]==='ledgertrace'?'?app=ledgertrace':'/run/?app='+p[0];let d=el('div');d.append(el('b','',p[1]),el('small','',p[2]));a.append(el('code','',String(i+9).padStart(2,'0')),d,el('span','','↗'));let explain=el('a','core-explain','How it works ↗');explain.href=p[0]==='ledgertrace'?'./technical/ledgertrace/':'/systems/'+p[0]+'/';row.append(a,explain);$('#core').append(row)}}else{
- $('#catalog').hidden=true;$('.intro').hidden=true;$('#workbench').hidden=false;let head=$('#app-head');head.style.setProperty('--app-art','url(/'+app[5]+')');head.append(el('p','eyebrow',app[2]+' / SERVER APPLICATION'),el('h1','',app[1]),el('p','lede',app[3]),el('p','muted',app[6]));document.title=app[1]+' | Manaz Afzal';const pr=proof[id];if(pr){const panel=el('section','architecture-panel');panel.append(el('p','eyebrow','SYSTEM DESIGN / '+pr.tests),el('h2','','How the engine works'));let flow=el('div','flow');pr.flow.forEach((x,i)=>{let n=el('div','flow-node');n.append(el('span','',String(i+1).padStart(2,'0')),el('b','',x));flow.append(n)});panel.append(flow);for(const [label,copy] of [['Verified evidence',pr.result],['Security and boundaries',pr.security],['Production next steps',pr.next]]){let a=el('article');a.append(el('h3','',label),el('p','',copy));panel.append(a)}let dl=el('a','doc-link','Read detailed technical walkthrough ↗');dl.href='./technical/'+id+'/';panel.append(dl);$('#workbench').append(panel)}
- const defaults=app[7],json=$('#json'),fields=$('#fields');let current=structuredClone(defaults);
- const choices={mode:['patchproof','adversesignal','filingverifier','gridshift-live'].includes(id)?['fixture','live']:['fixture'],method:['ate','did'],region:['VIC1'],unit:['USD']};
- function populate(obj){json.value=JSON.stringify(obj,null,2);for(const k of Object.keys(defaults)){let x=fields.querySelector('[data-key="'+k+'"]');if(x)x.value=obj[k]??''}}
- for(const [k,v] of Object.entries(defaults)){let lab=el('label','',names[k]||k);lab.htmlFor='input-'+k;let x=choices[k]?el('select'):el('input');x.id='input-'+k;x.dataset.key=k;if(choices[k])for(const opt of choices[k]){let o=el('option','',opt==='fixture'?'Bundled fixture (not live)':opt==='live'?'Live public API':opt);o.value=opt;x.append(o)}x.value=v;x.addEventListener('input',()=>{try{current=JSON.parse(json.value)}catch{}current[k]=x.value;json.value=JSON.stringify(current,null,2)});fields.append(lab,x)}
- $('#input-note').textContent='Edit the parameters below, or provide structured JSON for your own non-confidential test data. No customer or patient information.';
- $('#source-note').textContent='SOURCE: '+app[4]+(id==='patchproof'?' · This product uses data from the NVD API but is not endorsed or certified by the NVD.':'');
- populate(current);$('#reset').onclick=()=>{current=structuredClone(defaults);populate(current)};
- function fmt(v){if(v===null)return '—';if(typeof v==='number')return Number.isInteger(v)?v.toLocaleString('en-AU'):Number(v.toPrecision(5)).toLocaleString('en-AU');if(typeof v==='boolean')return v?'Yes':'No';if(Array.isArray(v))return v.map(fmt).join(' / ');if(typeof v==='object')return JSON.stringify(v);return String(v)}
- function disclosure(parent,title,obj){let d=el('details');d.append(el('summary','',title),el('pre','',JSON.stringify(obj,null,2)));parent.append(d)}
- $('#run-form').onsubmit=async e=>{e.preventDefault();let body;try{body=JSON.parse(json.value)}catch{$('#results').replaceChildren(el('h2','error','Invalid JSON.'));return}
- let btn=$('#run'),res=$('#results');btn.disabled=true;res.replaceChildren(el('p','eyebrow','02 / ENGINE OUTPUT'),el('h2','','Processing on server…'),el('p','','Waiting for validated source data and deterministic calculation.'));
- try{let r=await fetch(api('run/'+id),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),j=await r.json();if(!r.ok||!j.result)throw Error(j.error||'Server returned no result');
- const out=j.result,neg=/BLOCK|DENY|REFUSE|REVIEW|ABSTAIN/.test(out.decision);res.replaceChildren(el('p','eyebrow','02 / ENGINE OUTPUT · '+j.durationMs+' ms'),el('div','decision'+(neg?' negative':''),out.decision),el('p','',out.summary),el('span','badge','SERVER EXECUTION'),el('span','badge warn',j.storage));
- const badges=new Set(j.sources.map(s=>s.status));if(!badges.size){const pr=out.provenance?.status||out.details?.mode||out.details?.provenance;badges.add(typeof pr==='string'?pr:'BUNDLED FIXTURE / INPUTS')}for(const b of badges)res.append(el('span','badge',String(b)));
- let g=el('div','metric-grid');for(const [k,v] of Object.entries(out.metrics||{})){if(v&&typeof v==='object'&&!Array.isArray(v))continue;let card=el('div','metric');card.append(el('strong','',fmt(v)),el('small','',k.replace(/([A-Z])/g,' $1')));g.append(card)}if(g.childElementCount)res.append(g);
- res.append(el('h2','','Evidence and limitations'));let ul=el('ul');for(const s of out.limitations||[])ul.append(el('li','',s));res.append(ul);disclosure(res,'Inspect decision details',out.details);disclosure(res,'Inspect public-source provenance',j.sources);disclosure(res,'Inspect run receipt'+(j.receipt.persisted?' · persisted':' · not persisted'),j.receipt);let download=el('button','secondary','Download execution JSON ↓');download.onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(j,null,2)],{type:'application/json'}));let a=el('a');a.href=u;a.download=id+'-execution.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};res.append(download);
- }catch(err){res.replaceChildren(el('p','eyebrow','02 / ENGINE OUTPUT'),el('h2','error','Execution unavailable'),el('p','',err.message+' No simulated result has been substituted.'))}finally{btn.disabled=false;if(innerWidth<760)res.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}};
+import { products, core, ledger } from './catalog.mjs';
+import { proof } from './architecture.mjs';
+const $ = (s) => document.querySelector(s);
+const el = (t, c, txt) => {
+  const x = document.createElement(t);
+  if (c) x.className = c;
+  if (txt != null) x.textContent = txt;
+  return x;
+};
+const id = new URLSearchParams(location.search).get('app'),
+  app = [...products, ledger].find((p) => p[0] === id);
+const names = {
+  mode: 'Data source mode',
+  cve: 'CVE identifier',
+  drug: 'Drug generic name',
+  reaction: 'Reported adverse reaction',
+  start: 'Period start',
+  end: 'Period end',
+  asOf: 'Evidence available as of',
+  cik: 'SEC company identifier (CIK)',
+  unit: 'Currency',
+  query: 'Question',
+  validAt: 'Policy effective date',
+  knownAt: 'What was known on',
+  region: 'Energy region',
+  method: 'Method',
+};
+const api = (path) => '/api/frontier/v1/' + path;
+async function health() {
+  try {
+    let r = await fetch(api('health?edition=postgres-v1'), { cache: 'no-store' });
+    if (!r.ok) throw Error();
+    let j = await r.json();
+    $('#status').textContent =
+      'SERVER ONLINE · ' +
+      j.apps.length +
+      ' engines · database ' +
+      j.database +
+      ' · audit ' +
+      j.audit;
+  } catch {
+    $('#status').textContent = 'BACKEND UNAVAILABLE · no results will be fabricated';
+  }
+}
+health();
+if (!app) {
+  for (const [i, p] of products.entries()) {
+    let a = el('a', 'product');
+    a.href = '?app=' + p[0];
+    a.style.setProperty('--art', 'url(/' + p[5] + ')');
+    a.append(
+      el('span', 'num', String(i + 1).padStart(2, '0') + ' / ' + p[2]),
+      el('h2', '', p[1]),
+      el('p', '', p[3]),
+      el('p', 'tech', p[6]),
+    );
+    let l = el('div', 'launch');
+    l.append(el('span', '', 'Open application'), el('span', '', '↗'));
+    a.append(l);
+    $('#products').append(a);
+  }
+  for (const [i, p] of core.entries()) {
+    let row = el('article', 'core-row'),
+      a = el('a');
+    a.href = p[0] === 'ledgertrace' ? '?app=ledgertrace' : '/run/?app=' + p[0];
+    let d = el('div');
+    d.append(el('b', '', p[1]), el('small', '', p[2]));
+    a.append(el('code', '', String(i + 9).padStart(2, '0')), d, el('span', '', '↗'));
+    let explain = el('a', 'core-explain', 'How it works ↗');
+    explain.href =
+      p[0] === 'ledgertrace' ? './technical/ledgertrace/' : '/systems/' + p[0] + '/';
+    row.append(a, explain);
+    $('#core').append(row);
+  }
+} else {
+  $('#catalog').hidden = true;
+  $('.intro').hidden = true;
+  $('#workbench').hidden = false;
+  let head = $('#app-head');
+  head.style.setProperty('--app-art', 'url(/' + app[5] + ')');
+  head.append(
+    el('p', 'eyebrow', app[2] + ' / SERVER APPLICATION'),
+    el('h1', '', app[1]),
+    el('p', 'lede', app[3]),
+    el('p', 'muted', app[6]),
+  );
+  document.title = app[1] + ' | Manaz Afzal';
+  const pr = proof[id];
+  if (pr) {
+    const panel = el('section', 'architecture-panel');
+    panel.append(
+      el('p', 'eyebrow', 'SYSTEM DESIGN / ' + pr.tests),
+      el('h2', '', 'How the engine works'),
+    );
+    let flow = el('div', 'flow');
+    pr.flow.forEach((x, i) => {
+      let n = el('div', 'flow-node');
+      n.append(el('span', '', String(i + 1).padStart(2, '0')), el('b', '', x));
+      flow.append(n);
+    });
+    panel.append(flow);
+    for (const [label, copy] of [
+      ['Verified evidence', pr.result],
+      ['Security and boundaries', pr.security],
+      ['Production next steps', pr.next],
+    ]) {
+      let a = el('article');
+      a.append(el('h3', '', label), el('p', '', copy));
+      panel.append(a);
+    }
+    let dl = el('a', 'doc-link', 'Read detailed technical walkthrough ↗');
+    dl.href = './technical/' + id + '/';
+    panel.append(dl);
+    $('#workbench').append(panel);
+  }
+  const defaults = app[7],
+    json = $('#json'),
+    fields = $('#fields');
+  let current = structuredClone(defaults);
+  const choices = {
+    mode: ['patchproof', 'adversesignal', 'filingverifier', 'gridshift-live'].includes(id)
+      ? ['fixture', 'live']
+      : ['fixture'],
+    method: ['ate', 'did'],
+    region: ['VIC1'],
+    unit: ['USD'],
+  };
+  function populate(obj) {
+    json.value = JSON.stringify(obj, null, 2);
+    for (const k of Object.keys(defaults)) {
+      let x = fields.querySelector('[data-key="' + k + '"]');
+      if (x) x.value = obj[k] ?? '';
+    }
+  }
+  for (const [k, v] of Object.entries(defaults)) {
+    let lab = el('label', '', names[k] || k);
+    lab.htmlFor = 'input-' + k;
+    let x = choices[k] ? el('select') : el('input');
+    x.id = 'input-' + k;
+    x.dataset.key = k;
+    if (choices[k])
+      for (const opt of choices[k]) {
+        let o = el(
+          'option',
+          '',
+          opt === 'fixture'
+            ? 'Bundled fixture (not live)'
+            : opt === 'live'
+              ? 'Live public API'
+              : opt,
+        );
+        o.value = opt;
+        x.append(o);
+      }
+    x.value = v;
+    x.addEventListener('input', () => {
+      try {
+        current = JSON.parse(json.value);
+      } catch {}
+      current[k] = x.value;
+      json.value = JSON.stringify(current, null, 2);
+    });
+    fields.append(lab, x);
+  }
+  $('#input-note').textContent =
+    'Edit the parameters below, or provide structured JSON for your own ' +
+    'non-confidential test data. No customer or patient information.';
+  $('#source-note').textContent =
+    'SOURCE: ' +
+    app[4] +
+    (id === 'patchproof'
+      ? ' · This product uses data from the NVD API but is not endorsed or certified by the NVD.'
+      : '');
+  populate(current);
+  $('#reset').onclick = () => {
+    current = structuredClone(defaults);
+    populate(current);
+  };
+  function fmt(v) {
+    if (v === null) return '—';
+    if (typeof v === 'number')
+      return Number.isInteger(v)
+        ? v.toLocaleString('en-AU')
+        : Number(v.toPrecision(5)).toLocaleString('en-AU');
+    if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+    if (Array.isArray(v)) return v.map(fmt).join(' / ');
+    if (typeof v === 'object') return JSON.stringify(v);
+    return String(v);
+  }
+  function disclosure(parent, title, obj) {
+    let d = el('details');
+    d.append(el('summary', '', title), el('pre', '', JSON.stringify(obj, null, 2)));
+    parent.append(d);
+  }
+  $('#run-form').onsubmit = async (e) => {
+    e.preventDefault();
+    let body;
+    try {
+      body = JSON.parse(json.value);
+    } catch {
+      $('#results').replaceChildren(el('h2', 'error', 'Invalid JSON.'));
+      return;
+    }
+    let btn = $('#run'),
+      res = $('#results');
+    btn.disabled = true;
+    res.replaceChildren(
+      el('p', 'eyebrow', '02 / ENGINE OUTPUT'),
+      el('h2', '', 'Processing on server…'),
+      el('p', '', 'Waiting for validated source data and deterministic calculation.'),
+    );
+    try {
+      let r = await fetch(api('run/' + id), {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify(body),
+        }),
+        j = await r.json();
+      if (!r.ok || !j.result) throw Error(j.error || 'Server returned no result');
+      const out = j.result,
+        neg = /BLOCK|DENY|REFUSE|REVIEW|ABSTAIN/.test(out.decision);
+      res.replaceChildren(
+        el('p', 'eyebrow', '02 / ENGINE OUTPUT · ' + j.durationMs + ' ms'),
+        el('div', 'decision' + (neg ? ' negative' : ''), out.decision),
+        el('p', '', out.summary),
+        el('span', 'badge', 'SERVER EXECUTION'),
+        el('span', 'badge warn', j.storage),
+      );
+      const badges = new Set(j.sources.map((s) => s.status));
+      if (!badges.size) {
+        const pr = out.provenance?.status || out.details?.mode || out.details?.provenance;
+        badges.add(typeof pr === 'string' ? pr : 'BUNDLED FIXTURE / INPUTS');
+      }
+      for (const b of badges) res.append(el('span', 'badge', String(b)));
+      let g = el('div', 'metric-grid');
+      for (const [k, v] of Object.entries(out.metrics || {})) {
+        if (v && typeof v === 'object' && !Array.isArray(v)) continue;
+        let card = el('div', 'metric');
+        card.append(el('strong', '', fmt(v)), el('small', '', k.replace(/([A-Z])/g, ' $1')));
+        g.append(card);
+      }
+      if (g.childElementCount) res.append(g);
+      res.append(el('h2', '', 'Evidence and limitations'));
+      let ul = el('ul');
+      for (const s of out.limitations || []) ul.append(el('li', '', s));
+      res.append(ul);
+      disclosure(res, 'Inspect decision details', out.details);
+      disclosure(res, 'Inspect public-source provenance', j.sources);
+      disclosure(
+        res,
+        'Inspect run receipt' + (j.receipt.persisted ? ' · persisted' : ' · not persisted'),
+        j.receipt,
+      );
+      let download = el('button', 'secondary', 'Download execution JSON ↓');
+      download.onclick = () => {
+        const u = URL.createObjectURL(
+          new Blob([JSON.stringify(j, null, 2)], { type: 'application/json' }),
+        );
+        let a = el('a');
+        a.href = u;
+        a.download = id + '-execution.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(u), 1000);
+      };
+      res.append(download);
+    } catch (err) {
+      res.replaceChildren(
+        el('p', 'eyebrow', '02 / ENGINE OUTPUT'),
+        el('h2', 'error', 'Execution unavailable'),
+        el('p', '', err.message + ' No simulated result has been substituted.'),
+      );
+    } finally {
+      btn.disabled = false;
+      if (innerWidth < 760)
+        res.scrollIntoView({
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'instant'
+            : 'smooth',
+          block: 'start',
+        });
+    }
+  };
 }

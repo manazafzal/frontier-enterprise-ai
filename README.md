@@ -50,6 +50,7 @@ Browser -> Cloudflare Worker (bounded validated input)
 ## Repository layout
 
 - `apps/`: nine engine modules.
+- `fixtures/`, `supporting-browser/fixtures/`: frozen extracted JSON inputs; see [fixture provenance](fixtures/README.md).
 - `tests/`: unit, edge-case and concurrency tests.
 - `docs/`: per-engine methods, observed results, limitations, deployment needs.
 - `sql/`, `migrations/`: scoped PostgreSQL schema, RLS and RPCs.
@@ -63,3 +64,15 @@ Browser -> Cloudflare Worker (bounded validated input)
 These are independently built AI-assisted portfolio systems and research prototypes, not customer deployments, an audit opinion, clinical software, network scanning, actual billing, or grid control. Synthetic, archived, public live, and cached evidence are distinguished. Provider requests are server-side, allowlisted and bounded. A failed input or unavailable source never becomes a fabricated result. No claim of independently human-labelled datasets where fixtures were authored. See per-project documentation before interpreting a gate.
 
 Public visibility is for review and reproduction; no additional software license is granted here.
+
+## Source formatting checks
+
+Phase 1 uses Prettier 3.6.2 (95-column width), ESLint 9.39.1, and Black 25.11.0 (100-column width). Runtime code needs no npm dependencies. To reproduce these optional development checks:
+
+```sh
+npx --yes prettier@3.6.2 --check "**/*.mjs" "**/*.ts"
+npx --yes eslint@9.39.1 .
+python -m black --check --line-length 100 --target-version py312 tests/ledgertrace_sqlite.py
+```
+
+The fixture JSON files are excluded from formatting: they preserve the historical embedded payload byte-for-byte (plus one final newline).

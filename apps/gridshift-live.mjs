@@ -1,66 +1,311 @@
 // Derived historical evidence only; raw AEMO rows not bundled.
-const benchmark = {"sha256":"36356b8ba1b2093dd6c37718dac881f8f6c952c568c3f72bf42a895c27db6b74","dataset":{"source":"Australian Energy Market Operator (AEMO), NEMWEB aggregated price and demand, VIC1 2025","source_page":"https://www.aemo.com.au/energy-systems/electricity/national-electricity-market-nem/data-nem/aggregated-data","copyright_permissions":"https://www.aemo.com.au/privacy-and-legal-notices/copyright-permissions","source_manifest_sha256":"c78d52b8fa737ce16ffa550c727afbc83b115cfdfed324f0f86da4946da560af","raw_5min_records":105120,"complete_hours":8760,"interval_definition":"Mean of twelve consecutive 5-minute TOTALDEMAND values (MW); source interval-ending timestamps grouped to preceding hour.","source_time":"NEM market time as published, fixed timestamps; no DST conversion done","period":"2025-01-01 to 2025-12-31","raw_bundled":false},"splits":{"training":{"start":"2025-01-08","end":"2025-08-31","hours":5664},"validation":{"start":"2025-09-01","end":"2025-10-31","hours":1464},"holdout":{"start":"2025-11-01","end":"2025-12-31","hours":1464}},"reference_baseline_validation_selected":"persistence_blend","reserve_mw":716.4968629038946,"validation_coverage":0.9494535519125683,"high_demand_threshold_mw_train_p90":6864.028583333333,"stress_groups":{"train-defined high demand":{"n":8,"reserve_coverage":0.125,"candidate":{"n":8,"mae_mw":1112.576514075923,"rmse_mw":1163.491668641507,"bias_prediction_minus_actual_mw":-1112.576514075923,"p95_abs_error_mw":1546.2464453502726,"max_underforecast_mw":1556.1320486644718,"mape_pct":15.047662815232965},"day_persistence":{"n":8,"mae_mw":1082.4689583333336,"rmse_mw":1163.5861949063176,"bias_prediction_minus_actual_mw":-1082.4689583333336,"p95_abs_error_mw":1742.7497083333335,"max_underforecast_mw":1756.9541666666664,"mape_pct":14.82373836432878},"week_persistence":{"n":8,"mae_mw":2334.832916666667,"rmse_mw":2413.9571028456203,"bias_prediction_minus_actual_mw":-2334.832916666667,"p95_abs_error_mw":3186.8625416666664,"max_underforecast_mw":3212.213333333333,"mape_pct":31.645005462876192},"blend":{"n":8,"mae_mw":1708.6509375000003,"rmse_mw":1757.6971373750046,"bias_prediction_minus_actual_mw":-1708.6509375000003,"p95_abs_error_mw":2131.0244791666655,"max_underforecast_mw":2153.5083333333323,"mape_pct":23.234371913602487}},"remaining held-out demand":{"n":1456,"reserve_coverage":0.9436813186813187,"candidate":{"n":1456,"mae_mw":466.5841431192567,"rmse_mw":642.5713033557829,"bias_prediction_minus_actual_mw":204.85651712976423,"p95_abs_error_mw":1335.32685525978,"max_underforecast_mw":1945.9987012048455,"mape_pct":12.861225374228107},"day_persistence":{"n":1456,"mae_mw":550.430644459707,"rmse_mw":786.6818650377772,"bias_prediction_minus_actual_mw":28.012115384615388,"p95_abs_error_mw":1685.0435416666658,"max_underforecast_mw":3098.5124999999985,"mape_pct":14.602116326345154},"week_persistence":{"n":1456,"mae_mw":587.8880168269231,"rmse_mw":930.0372776694304,"bias_prediction_minus_actual_mw":111.85886389652015,"p95_abs_error_mw":2139.17125,"max_underforecast_mw":3304.6841666666674,"mape_pct":16.956501110811743},"blend":{"n":1456,"mae_mw":482.72011361034794,"rmse_mw":705.8275408293299,"bias_prediction_minus_actual_mw":69.9354896405678,"p95_abs_error_mw":1607.1679166666663,"max_underforecast_mw":2482.6083333333327,"mape_pct":13.500472173648284}},"all held-out":{"n":1464,"reserve_coverage":0.9392076502732241,"candidate":{"n":1464,"mae_mw":470.1141560753041,"rmse_mw":646.5593131165774,"bias_prediction_minus_actual_mw":197.65742952754735,"p95_abs_error_mw":1338.229810765675,"max_underforecast_mw":1945.9987012048455,"mape_pct":12.873173119807369},"day_persistence":{"n":1464,"mae_mw":553.3379576502732,"rmse_mw":789.2307029955723,"bias_prediction_minus_actual_mw":21.94391279599272,"p95_abs_error_mw":1694.6372916666658,"max_underforecast_mw":3098.5124999999985,"mape_pct":14.603327375733041},"week_persistence":{"n":1464,"mae_mw":597.434163820583,"rmse_mw":944.5026689827575,"bias_prediction_minus_actual_mw":98.48896345628417,"p95_abs_error_mw":2158.8662083333325,"max_underforecast_mw":3304.6841666666674,"mape_pct":17.03676616191592},"blend":{"n":1464,"mae_mw":489.41918915072864,"rmse_mw":715.788141383939,"bias_prediction_minus_actual_mw":60.21643812613844,"p95_abs_error_mw":1661.2732499999995,"max_underforecast_mw":2482.6083333333327,"mape_pct":13.553662882609782}}},"gate":{"decision":"BLOCK","checks":[{"check":"Candidate holdout MAE ratio vs validation-selected baseline","observed":0.9605552183008519,"operator":"<=","threshold":1.0,"pass":true},{"check":"Held-out upper reserve coverage","observed":0.9392076502732241,"operator":">=","threshold":0.9,"pass":true},{"check":"High-demand upper reserve coverage","observed":0.125,"operator":">=","threshold":0.85,"pass":false},{"check":"High-demand holdout sample count","observed":8,"operator":">=","threshold":48,"pass":false}]},"daily":[{"date":"2025-11-01","candidate_mae":506.30761628106535,"baseline_mae":897.8923263888892,"candidate_mean_mw":4206.937583206423,"actual_mean_mw":3780.215416666666,"candidate_peak_mw":5319.521455158941,"actual_peak_mw":5084.108333333334,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-02","candidate_mae":280.09535621954916,"baseline_mae":570.3974131944443,"candidate_mean_mw":3932.939373586893,"actual_mean_mw":3858.333888888889,"candidate_peak_mw":5410.34248141776,"actual_peak_mw":5721.340833333333,"coverage":0.9166666666666666,"high_hours":0,"uncovered_hours":2},{"date":"2025-11-03","candidate_mae":633.3711349995039,"baseline_mae":731.881753472222,"candidate_mean_mw":4897.926901315666,"actual_mean_mw":4985.6746875,"candidate_peak_mw":7213.366406989594,"actual_peak_mw":5833.316666666667,"coverage":0.75,"high_hours":0,"uncovered_hours":6},{"date":"2025-11-04","candidate_mae":633.1701309020624,"baseline_mae":390.0278819444446,"candidate_mean_mw":4848.7301057337,"actual_mean_mw":4283.5339583333325,"candidate_peak_mw":6145.500613091651,"actual_peak_mw":5544.181666666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-05","candidate_mae":270.6578432568893,"baseline_mae":350.73246527777775,"candidate_mean_mw":4464.402486861514,"actual_mean_mw":4459.553715277777,"candidate_peak_mw":5787.90253963025,"actual_peak_mw":5595.299166666668,"coverage":0.9583333333333334,"high_hours":0,"uncovered_hours":1},{"date":"2025-11-06","candidate_mae":402.94357681283356,"baseline_mae":315.79767361111107,"candidate_mean_mw":4512.3153970112535,"actual_mean_mw":4323.436631944444,"candidate_peak_mw":5882.827860350564,"actual_peak_mw":5590.784166666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-07","candidate_mae":510.8289769230814,"baseline_mae":358.74973958333356,"candidate_mean_mw":4727.914555319995,"actual_mean_mw":4747.933923611111,"candidate_peak_mw":6499.149662848127,"actual_peak_mw":5442.224166666667,"coverage":0.7916666666666666,"high_hours":0,"uncovered_hours":5},{"date":"2025-11-08","candidate_mae":712.8234335571575,"baseline_mae":642.2906076388889,"candidate_mean_mw":4032.8764163613428,"actual_mean_mw":4684.766840277778,"candidate_peak_mw":5068.905600247134,"actual_peak_mw":5974.360833333332,"coverage":0.5,"high_hours":0,"uncovered_hours":12},{"date":"2025-11-09","candidate_mae":520.0588154083736,"baseline_mae":369.61154513888874,"candidate_mean_mw":4400.412366957092,"actual_mean_mw":4102.162152777778,"candidate_peak_mw":6011.733267821589,"actual_peak_mw":5575.134999999999,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-10","candidate_mae":322.921022520646,"baseline_mae":357.01654513888894,"candidate_mean_mw":4707.261744325904,"actual_mean_mw":4874.940590277777,"candidate_peak_mw":6630.127029224374,"actual_peak_mw":6189.7375,"coverage":0.8333333333333334,"high_hours":0,"uncovered_hours":4},{"date":"2025-11-11","candidate_mae":472.2784681150768,"baseline_mae":514.0923437500004,"candidate_mean_mw":4868.185533298774,"actual_mean_mw":5022.247569444445,"candidate_peak_mw":6489.496204013989,"actual_peak_mw":6470.501666666667,"coverage":0.8333333333333334,"high_hours":0,"uncovered_hours":4},{"date":"2025-11-12","candidate_mae":381.42526988209903,"baseline_mae":275.71529513888885,"candidate_mean_mw":4926.161804450238,"actual_mean_mw":4810.467673611111,"candidate_peak_mw":6425.7461386539935,"actual_peak_mw":6013.133333333334,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-13","candidate_mae":361.35949231568264,"baseline_mae":322.6765625000001,"candidate_mean_mw":4625.370603426793,"actual_mean_mw":4264.011111111111,"candidate_peak_mw":5895.660289179899,"actual_peak_mw":5586.264166666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-14","candidate_mae":562.1344344500677,"baseline_mae":507.8441145833335,"candidate_mean_mw":4606.676082887202,"actual_mean_mw":4149.483923611111,"candidate_peak_mw":6248.326272096753,"actual_peak_mw":5608.7908333333335,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-15","candidate_mae":396.0183737172152,"baseline_mae":526.1699652777778,"candidate_mean_mw":4253.842601714842,"actual_mean_mw":3973.765277777778,"candidate_peak_mw":6244.788106311239,"actual_peak_mw":5129.651666666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-16","candidate_mae":277.06746682018155,"baseline_mae":295.6335416666666,"candidate_mean_mw":3957.3549118818187,"actual_mean_mw":4031.092986111111,"candidate_peak_mw":5366.935524013489,"actual_peak_mw":5152.9375,"coverage":0.9166666666666666,"high_hours":0,"uncovered_hours":2},{"date":"2025-11-17","candidate_mae":509.7512566614825,"baseline_mae":392.97501736111104,"candidate_mean_mw":4370.139514492891,"actual_mean_mw":4738.2868055555555,"candidate_peak_mw":6006.198951498475,"actual_peak_mw":5753.162500000001,"coverage":0.75,"high_hours":0,"uncovered_hours":6},{"date":"2025-11-18","candidate_mae":435.25196544819886,"baseline_mae":292.19684027777754,"candidate_mean_mw":4942.28645700592,"actual_mean_mw":4648.776701388889,"candidate_peak_mw":6396.446278284006,"actual_peak_mw":5512.610833333333,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-19","candidate_mae":253.9785536066744,"baseline_mae":476.367326388889,"candidate_mean_mw":4453.717986453424,"actual_mean_mw":4253.2548611111115,"candidate_peak_mw":5773.359142613766,"actual_peak_mw":5486.236666666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-20","candidate_mae":217.63938796261496,"baseline_mae":189.6417361111112,"candidate_mean_mw":4535.057865083706,"actual_mean_mw":4414.192847222222,"candidate_peak_mw":5893.742639500629,"actual_peak_mw":5755.119166666666,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-21","candidate_mae":667.0581903552309,"baseline_mae":243.31005208333332,"candidate_mean_mw":4680.471128887791,"actual_mean_mw":4070.018368055555,"candidate_peak_mw":6018.45395196567,"actual_peak_mw":5358.399999999999,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-22","candidate_mae":219.6249973880816,"baseline_mae":225.4527951388891,"candidate_mean_mw":4221.835816740367,"actual_mean_mw":4077.015798611111,"candidate_peak_mw":5725.387642434673,"actual_peak_mw":5147.495,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-23","candidate_mae":346.5204021231638,"baseline_mae":244.42644097222214,"candidate_mean_mw":4095.630250407556,"actual_mean_mw":4211.701631944445,"candidate_peak_mw":5430.874166612508,"actual_peak_mw":5042.986666666667,"coverage":0.875,"high_hours":0,"uncovered_hours":3},{"date":"2025-11-24","candidate_mae":254.34153726778584,"baseline_mae":409.25703125,"candidate_mean_mw":4403.507070478727,"actual_mean_mw":4292.3093055555555,"candidate_peak_mw":6130.90466504649,"actual_peak_mw":5796.1925,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-25","candidate_mae":743.1160557157083,"baseline_mae":319.31435763888896,"candidate_mean_mw":4889.139729184749,"actual_mean_mw":4157.660208333334,"candidate_peak_mw":6993.580076723609,"actual_peak_mw":5580.129166666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-26","candidate_mae":450.0912466065847,"baseline_mae":270.48107638888905,"candidate_mean_mw":4491.948576716121,"actual_mean_mw":4204.599618055555,"candidate_peak_mw":6387.7045309458235,"actual_peak_mw":5293.18,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-27","candidate_mae":291.58479768287845,"baseline_mae":162.6516493055556,"candidate_mean_mw":4448.13411810869,"actual_mean_mw":4176.7203125,"candidate_peak_mw":5950.058141708156,"actual_peak_mw":5383.484166666666,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-28","candidate_mae":337.07657422476433,"baseline_mae":392.81513888888895,"candidate_mean_mw":4408.971532850282,"actual_mean_mw":4395.402291666666,"candidate_peak_mw":5800.698394979696,"actual_peak_mw":5449.445833333333,"coverage":0.9166666666666666,"high_hours":0,"uncovered_hours":2},{"date":"2025-11-29","candidate_mae":228.5237412770999,"baseline_mae":262.45418402777784,"candidate_mean_mw":4246.502876354555,"actual_mean_mw":4100.327951388888,"candidate_peak_mw":5599.985724428873,"actual_peak_mw":5054.042499999999,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-11-30","candidate_mae":184.56894577730068,"baseline_mae":228.89565972222195,"candidate_mean_mw":4094.803291217857,"actual_mean_mw":3960.303576388889,"candidate_peak_mw":5338.043829083924,"actual_peak_mw":5202.9425,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-01","candidate_mae":296.9372607685131,"baseline_mae":443.5350173611111,"candidate_mean_mw":4569.431485963836,"actual_mean_mw":4545.698645833334,"candidate_peak_mw":6235.5106321139565,"actual_peak_mw":5828.550833333334,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-02","candidate_mae":397.21422844649555,"baseline_mae":299.09984374999993,"candidate_mean_mw":4644.424997206777,"actual_mean_mw":4574.700347222222,"candidate_peak_mw":6268.595337114157,"actual_peak_mw":5666.321666666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-03","candidate_mae":309.38926077707896,"baseline_mae":429.6503645833334,"candidate_mean_mw":4348.38090040196,"actual_mean_mw":4169.442777777778,"candidate_peak_mw":5550.466474060874,"actual_peak_mw":5853.0775,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-04","candidate_mae":381.83211749234664,"baseline_mae":631.8980729166668,"candidate_mean_mw":4825.067114882092,"actual_mean_mw":4768.958541666667,"candidate_peak_mw":7179.318767929719,"actual_peak_mw":6422.093333333333,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-05","candidate_mae":346.7916798621257,"baseline_mae":247.18649305555547,"candidate_mean_mw":4701.6344678274445,"actual_mean_mw":4485.040763888889,"candidate_peak_mw":6092.045937120918,"actual_peak_mw":5676.037500000001,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-06","candidate_mae":580.8872110185231,"baseline_mae":491.0474479166667,"candidate_mean_mw":4262.507134542247,"actual_mean_mw":4443.615833333333,"candidate_peak_mw":5674.738070812191,"actual_peak_mw":4841.735833333333,"coverage":0.7916666666666666,"high_hours":0,"uncovered_hours":5},{"date":"2025-12-07","candidate_mae":643.4120718551234,"baseline_mae":808.6316840277779,"candidate_mean_mw":4004.6150331820213,"actual_mean_mw":3441.7499652777774,"candidate_peak_mw":4999.880793531175,"actual_peak_mw":4942.768333333333,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-08","candidate_mae":226.44899457712395,"baseline_mae":278.9880555555556,"candidate_mean_mw":4387.498783445756,"actual_mean_mw":4263.116840277778,"candidate_peak_mw":6203.289836304516,"actual_peak_mw":5642.496666666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-09","candidate_mae":360.0575130067591,"baseline_mae":226.06130208333323,"candidate_mean_mw":4481.504290805798,"actual_mean_mw":4239.026041666667,"candidate_peak_mw":5860.9278228853445,"actual_peak_mw":5559.486666666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-10","candidate_mae":413.5350100856927,"baseline_mae":460.4090972222222,"candidate_mean_mw":4416.425281936795,"actual_mean_mw":4496.805173611111,"candidate_peak_mw":6172.145617644615,"actual_peak_mw":5305.5775,"coverage":0.875,"high_hours":0,"uncovered_hours":3},{"date":"2025-12-11","candidate_mae":329.0651760660365,"baseline_mae":625.3460590277779,"candidate_mean_mw":4250.187019214006,"actual_mean_mw":4010.8865625,"candidate_peak_mw":5273.758511426563,"actual_peak_mw":5414.2575,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-12","candidate_mae":400.94349163993314,"baseline_mae":666.9474479166668,"candidate_mean_mw":4470.227888159233,"actual_mean_mw":4815.543576388888,"candidate_peak_mw":6165.3516870776675,"actual_peak_mw":6843.259166666667,"coverage":0.8333333333333334,"high_hours":0,"uncovered_hours":4},{"date":"2025-12-13","candidate_mae":568.753240827631,"baseline_mae":477.00543402777777,"candidate_mean_mw":4699.662413323527,"actual_mean_mw":4232.896041666667,"candidate_peak_mw":6087.039204936806,"actual_peak_mw":5109.201666666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-14","candidate_mae":502.9595437745893,"baseline_mae":329.5142881944443,"candidate_mean_mw":4026.00454377459,"actual_mean_mw":3523.045,"candidate_peak_mw":5098.341702294205,"actual_peak_mw":4688.7941666666675,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-15","candidate_mae":328.91200247188186,"baseline_mae":292.66550347222216,"candidate_mean_mw":4242.853943615835,"actual_mean_mw":4119.7664583333335,"candidate_peak_mw":5813.966289334404,"actual_peak_mw":5276.239166666666,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-16","candidate_mae":443.3553892225828,"baseline_mae":194.9282986111111,"candidate_mean_mw":4421.4790686094575,"actual_mean_mw":4142.866076388888,"candidate_peak_mw":5925.278835956983,"actual_peak_mw":5369.9766666666665,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-17","candidate_mae":475.40459935806365,"baseline_mae":709.9027777777778,"candidate_mean_mw":4453.228699272405,"actual_mean_mw":4820.268055555555,"candidate_peak_mw":5987.875157005754,"actual_peak_mw":6981.86,"coverage":0.75,"high_hours":1,"uncovered_hours":6},{"date":"2025-12-18","candidate_mae":553.7471324438615,"baseline_mae":1165.0108159722222,"candidate_mean_mw":5062.4194087384685,"actual_mean_mw":5580.588124999999,"candidate_peak_mw":6501.336284668862,"actual_peak_mw":8057.468333333334,"coverage":0.625,"high_hours":5,"uncovered_hours":9},{"date":"2025-12-19","candidate_mae":600.6582138568815,"baseline_mae":951.8142881944445,"candidate_mean_mw":5438.244134590166,"actual_mean_mw":5771.073055555556,"candidate_peak_mw":7149.252409220398,"actual_peak_mw":6976.846666666667,"coverage":0.6666666666666666,"high_hours":1,"uncovered_hours":8},{"date":"2025-12-20","candidate_mae":363.53104826073536,"baseline_mae":703.1550347222222,"candidate_mean_mw":4376.076666880298,"actual_mean_mw":4298.829513888889,"candidate_peak_mw":5540.088661362526,"actual_peak_mw":5183.5841666666665,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-21","candidate_mae":568.5113502986352,"baseline_mae":547.6869444444444,"candidate_mean_mw":4005.9997356318236,"actual_mean_mw":4344.911909722222,"candidate_peak_mw":5084.092927094163,"actual_peak_mw":4883.554166666668,"coverage":0.7083333333333334,"high_hours":0,"uncovered_hours":7},{"date":"2025-12-22","candidate_mae":400.8567826087037,"baseline_mae":289.3899479166668,"candidate_mean_mw":4361.931095034444,"actual_mean_mw":3974.2144444444443,"candidate_peak_mw":5577.206895548043,"actual_peak_mw":4901.212499999999,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-23","candidate_mae":489.0880892556598,"baseline_mae":443.3823090277778,"candidate_mean_mw":4104.246040644549,"actual_mean_mw":3615.1579513888887,"candidate_peak_mw":5301.759111056906,"actual_peak_mw":4732.394166666667,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-24","candidate_mae":488.32819841605124,"baseline_mae":592.636579861111,"candidate_mean_mw":4138.090474876113,"actual_mean_mw":3801.771909722222,"candidate_peak_mw":5528.510222772794,"actual_peak_mw":4394.245833333333,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-25","candidate_mae":985.366228098882,"baseline_mae":1582.3964409722223,"candidate_mean_mw":4094.1498044877712,"actual_mean_mw":3108.783576388889,"candidate_peak_mw":5099.090708460024,"actual_peak_mw":4183.8875,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-26","candidate_mae":1000.8166657313527,"baseline_mae":1153.0306423611112,"candidate_mean_mw":4287.714339342464,"actual_mean_mw":3286.8976736111113,"candidate_peak_mw":5291.508287687896,"actual_peak_mw":4544.83,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-27","candidate_mae":989.1222201500723,"baseline_mae":669.8221354166667,"candidate_mean_mw":4112.163678483405,"actual_mean_mw":3123.041458333333,"candidate_peak_mw":5476.542870273775,"actual_peak_mw":4616.0075,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-28","candidate_mae":625.6673989624787,"baseline_mae":554.3419618055556,"candidate_mean_mw":4089.1933789918544,"actual_mean_mw":3468.0096527777773,"candidate_peak_mw":5541.890916791496,"actual_peak_mw":5360.170833333333,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-29","candidate_mae":364.24577082588604,"baseline_mae":757.3984375,"candidate_mean_mw":4661.610827264304,"actual_mean_mw":4470.346527777779,"candidate_peak_mw":6646.928252707306,"actual_peak_mw":7070.002500000001,"coverage":1.0,"high_hours":1,"uncovered_hours":0},{"date":"2025-12-30","candidate_mae":1028.3034832705582,"baseline_mae":731.8204340277781,"candidate_mean_mw":5438.248444566845,"actual_mean_mw":4410.562534722222,"candidate_peak_mw":7519.501414823221,"actual_peak_mw":5080.1325,"coverage":1.0,"high_hours":0,"uncovered_hours":0},{"date":"2025-12-31","candidate_mae":830.2330828842332,"baseline_mae":563.0982986111112,"candidate_mean_mw":4374.741207884233,"actual_mean_mw":3544.5081250000003,"candidate_peak_mw":5567.4717118348335,"actual_peak_mw":4358.0633333333335,"coverage":1.0,"high_hours":0,"uncovered_hours":0}],"candidate":{"n":1464,"mae_mw":470.1141560753041,"rmse_mw":646.5593131165774,"bias_prediction_minus_actual_mw":197.65742952754735,"p95_abs_error_mw":1338.229810765675,"max_underforecast_mw":1945.9987012048455,"mape_pct":12.873173119807369},"baseline":{"n":1464,"mae_mw":489.41918915072864,"rmse_mw":715.788141383939,"bias_prediction_minus_actual_mw":60.21643812613844,"p95_abs_error_mw":1661.2732499999995,"max_underforecast_mw":2482.6083333333327,"mape_pct":13.553662882609782}};
-const NEM='https://nempulse.com.au/api/v1/public/';
-const WEATHER='https://api.open-meteo.com/v1/forecast?latitude=-37.81&longitude=144.96&hourly=temperature_2m,wind_gusts_10m&forecast_days=2&timezone=UTC';
-const finite=x=>typeof x==='number'&&Number.isFinite(x);
-const frac=x=>finite(x)&&x>=0&&x<=1;
-export function wilson(k,n,z=1.95996398454){
- if(!Number.isInteger(k)||!Number.isInteger(n)||k<0||k>n||n<=0)throw Error('Invalid binomial sample');
- const p=k/n,d=1+z*z/n,c=(p+z*z/(2*n))/d,r=z*Math.sqrt(p*(1-p)/n+z*z/(4*n*n))/d;
- return [Math.max(0,c-r),Math.min(1,c+r)];
+import benchmark from '../fixtures/gridshift-benchmark.json' with { type: 'json' };
+const NEM = 'https://nempulse.com.au/api/v1/public/';
+const WEATHER =
+  'https://api.open-meteo.com/v1/forecast?latitude=-37.81&longitude=144.96&' +
+  'hourly=temperature_2m,wind_gusts_10m&forecast_days=2&timezone=UTC';
+const finite = (x) => typeof x === 'number' && Number.isFinite(x);
+const frac = (x) => finite(x) && x >= 0 && x <= 1;
+export function wilson(k, n, z = 1.95996398454) {
+  if (!Number.isInteger(k) || !Number.isInteger(n) || k < 0 || k > n || n <= 0)
+    throw Error('Invalid binomial sample');
+  const p = k / n,
+    d = 1 + (z * z) / n,
+    c = (p + (z * z) / (2 * n)) / d,
+    r = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+  return [Math.max(0, c - r), Math.min(1, c + r)];
 }
-export function historicalGate(b=benchmark){
- const all=b.stress_groups['all held-out'],high=b.stress_groups['train-defined high demand'];
- if(!Number.isInteger(all.n)||!Number.isInteger(high.n)||!frac(all.reserve_coverage)||!frac(high.reserve_coverage)||!finite(b.reserve_mw)||b.reserve_mw<0||high.n>all.n||!finite(b.candidate.mae_mw)||!finite(b.baseline.mae_mw)||b.baseline.mae_mw<=0)throw Error('Malformed archived evidence');
- const allCovered=Math.round(all.reserve_coverage*all.n),highCovered=Math.round(high.reserve_coverage*high.n);
- const checks=[
- {check:'MAE ratio against validation-selected baseline',observed:b.candidate.mae_mw/b.baseline.mae_mw,threshold:1,operator:'<=',pass:b.candidate.mae_mw<=b.baseline.mae_mw},
- {check:'Holdout coverage',observed:all.reserve_coverage,threshold:.90,operator:'>=',pass:all.reserve_coverage>=.90},
- {check:'High-demand coverage',observed:high.reserve_coverage,threshold:.85,operator:'>=',pass:high.reserve_coverage>=.85},
- {check:'High-demand sample count',observed:high.n,threshold:48,operator:'>=',pass:high.n>=48}];
- return {decision:checks.every(c=>c.pass)?'PASS LAB CHECKS ONLY':'BLOCK',checks,reserveMw:b.reserve_mw,holdoutHours:all.n,missHours:all.n-allCovered,holdoutCoverage:all.reserve_coverage,coverageWilson:wilson(allCovered,all.n),highDemandHours:high.n,highDemandMissHours:high.n-highCovered,highDemandCoverage:high.reserve_coverage,highDemandWilson:wilson(highCovered,high.n),worstUnderforecastMw:b.candidate.max_underforecast_mw,worstReserveShortfallMw:Math.max(0,b.candidate.max_underforecast_mw-b.reserve_mw),worstDay:b.daily.slice().sort((a,b)=>b.uncovered_hours-a.uncovered_hours||b.candidate_mae-a.candidate_mae)[0]};
+export function historicalGate(b = benchmark) {
+  const all = b.stress_groups['all held-out'],
+    high = b.stress_groups['train-defined high demand'];
+  if (
+    !Number.isInteger(all.n) ||
+    !Number.isInteger(high.n) ||
+    !frac(all.reserve_coverage) ||
+    !frac(high.reserve_coverage) ||
+    !finite(b.reserve_mw) ||
+    b.reserve_mw < 0 ||
+    high.n > all.n ||
+    !finite(b.candidate.mae_mw) ||
+    !finite(b.baseline.mae_mw) ||
+    b.baseline.mae_mw <= 0
+  )
+    throw Error('Malformed archived evidence');
+  const allCovered = Math.round(all.reserve_coverage * all.n),
+    highCovered = Math.round(high.reserve_coverage * high.n);
+  const checks = [
+    {
+      check: 'MAE ratio against validation-selected baseline',
+      observed: b.candidate.mae_mw / b.baseline.mae_mw,
+      threshold: 1,
+      operator: '<=',
+      pass: b.candidate.mae_mw <= b.baseline.mae_mw,
+    },
+    {
+      check: 'Holdout coverage',
+      observed: all.reserve_coverage,
+      threshold: 0.9,
+      operator: '>=',
+      pass: all.reserve_coverage >= 0.9,
+    },
+    {
+      check: 'High-demand coverage',
+      observed: high.reserve_coverage,
+      threshold: 0.85,
+      operator: '>=',
+      pass: high.reserve_coverage >= 0.85,
+    },
+    {
+      check: 'High-demand sample count',
+      observed: high.n,
+      threshold: 48,
+      operator: '>=',
+      pass: high.n >= 48,
+    },
+  ];
+  return {
+    decision: checks.every((c) => c.pass) ? 'PASS LAB CHECKS ONLY' : 'BLOCK',
+    checks,
+    reserveMw: b.reserve_mw,
+    holdoutHours: all.n,
+    missHours: all.n - allCovered,
+    holdoutCoverage: all.reserve_coverage,
+    coverageWilson: wilson(allCovered, all.n),
+    highDemandHours: high.n,
+    highDemandMissHours: high.n - highCovered,
+    highDemandCoverage: high.reserve_coverage,
+    highDemandWilson: wilson(highCovered, high.n),
+    worstUnderforecastMw: b.candidate.max_underforecast_mw,
+    worstReserveShortfallMw: Math.max(0, b.candidate.max_underforecast_mw - b.reserve_mw),
+    worstDay: b.daily
+      .slice()
+      .sort(
+        (a, b) => b.uncovered_hours - a.uncovered_hours || b.candidate_mae - a.candidate_mae,
+      )[0],
+  };
 }
-export function weatherSummary(data,now=new Date()){
- const h=data?.hourly,u=data?.hourly_units;
- if(data?.utc_offset_seconds!==0||u?.temperature_2m!=='°C'||u?.wind_gusts_10m!=='km/h'||!Array.isArray(h?.time)||h.time.length<1||h.time.length>384||h.temperature_2m?.length!==h.time.length||h.wind_gusts_10m?.length!==h.time.length)throw Error('Invalid weather schema/units');
- let prior=-Infinity;const selected=[];
- for(let i=0;i<h.time.length;i++){const t=Date.parse(h.time[i]+'Z'),heat=h.temperature_2m[i],gust=h.wind_gusts_10m[i];if(!Number.isFinite(t)||(prior!==-Infinity&&t-prior!==3600000)||!finite(heat)||!finite(gust)||heat< -90||heat>70||gust<0||gust>500)throw Error('Weather series invalid');prior=t;if(t>=+now&&t<+now+86400000)selected.push({time:h.time[i]+'Z',temperatureC:heat,gustKmh:gust});}
- if(selected.length!==24)throw Error('Incomplete 24-hour forecast');
- return {forecast:true,maxTempC:Math.max(...selected.map(x=>x.temperatureC)),maxGustKmh:Math.max(...selected.map(x=>x.gustKmh)),heatHours: selected.filter(x=>x.temperatureC>=35).length,gustHours:selected.filter(x=>x.gustKmh>=70).length,thresholds:{heatC:35,gustKmh:70},series:selected};
+export function weatherSummary(data, now = new Date()) {
+  const h = data?.hourly,
+    u = data?.hourly_units;
+  if (
+    data?.utc_offset_seconds !== 0 ||
+    u?.temperature_2m !== '°C' ||
+    u?.wind_gusts_10m !== 'km/h' ||
+    !Array.isArray(h?.time) ||
+    h.time.length < 1 ||
+    h.time.length > 384 ||
+    h.temperature_2m?.length !== h.time.length ||
+    h.wind_gusts_10m?.length !== h.time.length
+  )
+    throw Error('Invalid weather schema/units');
+  let prior = -Infinity;
+  const selected = [];
+  for (let i = 0; i < h.time.length; i++) {
+    const t = Date.parse(h.time[i] + 'Z'),
+      heat = h.temperature_2m[i],
+      gust = h.wind_gusts_10m[i];
+    if (
+      !Number.isFinite(t) ||
+      (prior !== -Infinity && t - prior !== 3600000) ||
+      !finite(heat) ||
+      !finite(gust) ||
+      heat < -90 ||
+      heat > 70 ||
+      gust < 0 ||
+      gust > 500
+    )
+      throw Error('Weather series invalid');
+    prior = t;
+    if (t >= +now && t < +now + 86400000)
+      selected.push({ time: h.time[i] + 'Z', temperatureC: heat, gustKmh: gust });
+  }
+  if (selected.length !== 24) throw Error('Incomplete 24-hour forecast');
+  return {
+    forecast: true,
+    maxTempC: Math.max(...selected.map((x) => x.temperatureC)),
+    maxGustKmh: Math.max(...selected.map((x) => x.gustKmh)),
+    heatHours: selected.filter((x) => x.temperatureC >= 35).length,
+    gustHours: selected.filter((x) => x.gustKmh >= 70).length,
+    thresholds: { heatC: 35, gustKmh: 70 },
+    series: selected,
+  };
 }
-export function congestionSummary(payload,now=new Date()){
- const d=payload?.data,units=d?.units;
- if(!Array.isArray(units)||units.length>2000||!Number.isInteger(d.days_covered)||d.days_covered<1||d.days_covered>366||!Number.isInteger(d.days_requested)||d.days_covered>d.days_requested||!Number.isFinite(Date.parse(d.covered_through)))throw Error('Invalid congestion schema');
- const rows=units.filter(x=>x.region==='VIC1');
- const ids=new Set();let intervals=0,charge=0,discharge=0;
- for(const r of rows){if(typeof r.duid!=='string'||ids.has(r.duid)||!Number.isInteger(r.intervals)||r.intervals<1||r.intervals>d.days_covered*288||!Number.isInteger(r.charge_limited_intervals)||!Number.isInteger(r.discharge_limited_intervals)||r.charge_limited_intervals<0||r.discharge_limited_intervals<0||r.charge_limited_intervals>r.intervals||r.discharge_limited_intervals>r.intervals)throw Error('Invalid congestion row');ids.add(r.duid);intervals+=r.intervals;charge+=r.charge_limited_intervals;discharge+=r.discharge_limited_intervals}
- if(!intervals)throw Error('No VIC1 exposure records');
- return {region:'VIC1',units:rows.length,unitIntervals:intervals,chargeExposure:charge/intervals,dischargeExposure:discharge/intervals,coveredThrough:d.covered_through,range:{start:d.start,end:d.end},daysCovered:d.days_covered,stale:(+now-Date.parse(d.covered_through))/86400000>3,sourceAsAt:payload.meta?.as_at??null,meaning:'Interval-weighted exposure; not simultaneous region congestion, lost revenue or available reserve.'};
+export function congestionSummary(payload, now = new Date()) {
+  const d = payload?.data,
+    units = d?.units;
+  if (
+    !Array.isArray(units) ||
+    units.length > 2000 ||
+    !Number.isInteger(d.days_covered) ||
+    d.days_covered < 1 ||
+    d.days_covered > 366 ||
+    !Number.isInteger(d.days_requested) ||
+    d.days_covered > d.days_requested ||
+    !Number.isFinite(Date.parse(d.covered_through))
+  )
+    throw Error('Invalid congestion schema');
+  const rows = units.filter((x) => x.region === 'VIC1');
+  const ids = new Set();
+  let intervals = 0,
+    charge = 0,
+    discharge = 0;
+  for (const r of rows) {
+    if (
+      typeof r.duid !== 'string' ||
+      ids.has(r.duid) ||
+      !Number.isInteger(r.intervals) ||
+      r.intervals < 1 ||
+      r.intervals > d.days_covered * 288 ||
+      !Number.isInteger(r.charge_limited_intervals) ||
+      !Number.isInteger(r.discharge_limited_intervals) ||
+      r.charge_limited_intervals < 0 ||
+      r.discharge_limited_intervals < 0 ||
+      r.charge_limited_intervals > r.intervals ||
+      r.discharge_limited_intervals > r.intervals
+    )
+      throw Error('Invalid congestion row');
+    ids.add(r.duid);
+    intervals += r.intervals;
+    charge += r.charge_limited_intervals;
+    discharge += r.discharge_limited_intervals;
+  }
+  if (!intervals) throw Error('No VIC1 exposure records');
+  return {
+    region: 'VIC1',
+    units: rows.length,
+    unitIntervals: intervals,
+    chargeExposure: charge / intervals,
+    dischargeExposure: discharge / intervals,
+    coveredThrough: d.covered_through,
+    range: { start: d.start, end: d.end },
+    daysCovered: d.days_covered,
+    stale: (+now - Date.parse(d.covered_through)) / 86400000 > 3,
+    sourceAsAt: payload.meta?.as_at ?? null,
+    meaning:
+      'Interval-weighted exposure; not simultaneous region congestion, lost revenue or available reserve.',
+  };
 }
-export function fleetSummary(payload){
- const rows=payload?.data;
- if(!Array.isArray(rows)||rows.length>2000)throw Error('Invalid battery registry');
- const vic=rows.filter(r=>r.region==='VIC1'),ids=new Set();
- let power=0,energy=0,missingEnergy=0;
- for(const r of vic){if(typeof r.duid!=='string'||ids.has(r.duid)||!finite(r.capacity_mw)||r.capacity_mw<=0)throw Error('Invalid battery identification/power');ids.add(r.duid);power+=r.capacity_mw;
- if(r.capacity_mwh===null||r.capacity_mwh===undefined){missingEnergy++;continue}
- if(!finite(r.capacity_mwh)||r.capacity_mwh<=0)throw Error('Invalid energy capacity');energy+=r.capacity_mwh;}
- if(!vic.length)throw Error('No Victorian battery records');
- return {region:'VIC1',registeredUnits:vic.length,registeredMw:power,knownCapacityMwh:energy,missingEnergyUnits:missingEnergy,sourceAsAt:payload.meta?.as_at??null,meaning:'Registered nameplate capacities only; no dispatch, availability or state of charge inferred.'};
+export function fleetSummary(payload) {
+  const rows = payload?.data;
+  if (!Array.isArray(rows) || rows.length > 2000) throw Error('Invalid battery registry');
+  const vic = rows.filter((r) => r.region === 'VIC1'),
+    ids = new Set();
+  let power = 0,
+    energy = 0,
+    missingEnergy = 0;
+  for (const r of vic) {
+    if (
+      typeof r.duid !== 'string' ||
+      ids.has(r.duid) ||
+      !finite(r.capacity_mw) ||
+      r.capacity_mw <= 0
+    )
+      throw Error('Invalid battery identification/power');
+    ids.add(r.duid);
+    power += r.capacity_mw;
+    if (r.capacity_mwh === null || r.capacity_mwh === undefined) {
+      missingEnergy++;
+      continue;
+    }
+    if (!finite(r.capacity_mwh) || r.capacity_mwh <= 0) throw Error('Invalid energy capacity');
+    energy += r.capacity_mwh;
+  }
+  if (!vic.length) throw Error('No Victorian battery records');
+  return {
+    region: 'VIC1',
+    registeredUnits: vic.length,
+    registeredMw: power,
+    knownCapacityMwh: energy,
+    missingEnergyUnits: missingEnergy,
+    sourceAsAt: payload.meta?.as_at ?? null,
+    meaning:
+      'Registered nameplate capacities only; no dispatch, availability or state of charge inferred.',
+  };
 }
-function dateUTC(now,days){return new Date(+now+days*86400000).toISOString().slice(0,10)}
-export async function run(input={},ctx={}){
- if(input.region!==undefined&&input.region!=='VIC1')throw Error('Only VIC1 historical gate is supported');
- const now=new Date();const h=historicalGate();
- const query='?date_from='+dateUTC(now,-31)+'&date_to='+dateUTC(now,-2);
- const sources=await Promise.all([
-  ['nempulse','congestion',NEM+'congestion'+query,86400,x=>congestionSummary(x,now)],
-  ['nempulse','fleet',NEM+'duids',3600,fleetSummary],
-  ['open-meteo','weather',WEATHER,1800,x=>weatherSummary(x,now)]
- ].map(async ([id,name,url,ttlSeconds,parse])=>{
-  try{if(typeof ctx.fetchJson!=='function')throw Error('Server fetch unavailable');const r=await ctx.fetchJson(id,url,{ttlSeconds});if(!['LIVE API','CACHED LIVE'].includes(r?.provenance?.status))throw Error('No verified source provenance');return {name,url,available:true,provenance:r.provenance,summary:parse(r.data)}}
-  catch(e){return {name,url,available:false,error:'Upstream unavailable or response not valid; no live value reported',provenance:{status:'UNAVAILABLE'}}}
- }));
- const live=Object.fromEntries(sources.map(s=>[s.name,s]));return {decision:h.decision,summary:'Historical VIC1 forecast gate '+h.decision+'; recent battery/congestion/weather feeds are context only, not validated live reserve or dispatch guidance.',metrics:{holdoutHours:h.holdoutHours,missHours:h.missHours,coverage:h.holdoutCoverage,highDemandHours:h.highDemandHours,highDemandCoverage:h.highDemandCoverage,reserveMw:h.reserveMw,worstReserveShortfallMw:h.worstReserveShortfallMw,liveSources:sources.filter(s=>s.available).length},details:{historical:{...h,provenance:'BUNDLED FIXTURE — archived real AEMO VIC1 2025 derived benchmark',benchmarkSha256:benchmark.sha256,source:benchmark.dataset.source,sourcePage:benchmark.dataset.source_page,splits:benchmark.splits,daily:benchmark.daily},feeds:live},limitations:['This tool has no control or dispatch integration.','NEMPulse aggregates are not real-time reserve availability; weather is a model forecast for Melbourne, not a statewide observed condition.','No weather or battery feature was trained or calibrated jointly on the archived VIC1 model; no live reserve forecast inferred.','Wilson intervals are descriptive; correlated hourly residuals violate the independent-binomial assumption.','AEMO 2025 holdout threshold was decided before testing; high-demand slice is sparse. No operational recommendation or promotion.','Sources: NEMPulse and AEMO (NEMPulse derived metrics CC BY 4.0); Open-Meteo forecast data.']};
+function dateUTC(now, days) {
+  return new Date(+now + days * 86400000).toISOString().slice(0, 10);
+}
+export async function run(input = {}, ctx = {}) {
+  if (input.region !== undefined && input.region !== 'VIC1')
+    throw Error('Only VIC1 historical gate is supported');
+  const now = new Date();
+  const h = historicalGate();
+  const query = '?date_from=' + dateUTC(now, -31) + '&date_to=' + dateUTC(now, -2);
+  const sources = await Promise.all(
+    [
+      [
+        'nempulse',
+        'congestion',
+        NEM + 'congestion' + query,
+        86400,
+        (x) => congestionSummary(x, now),
+      ],
+      ['nempulse', 'fleet', NEM + 'duids', 3600, fleetSummary],
+      ['open-meteo', 'weather', WEATHER, 1800, (x) => weatherSummary(x, now)],
+    ].map(async ([id, name, url, ttlSeconds, parse]) => {
+      try {
+        if (typeof ctx.fetchJson !== 'function') throw Error('Server fetch unavailable');
+        const r = await ctx.fetchJson(id, url, { ttlSeconds });
+        if (!['LIVE API', 'CACHED LIVE'].includes(r?.provenance?.status))
+          throw Error('No verified source provenance');
+        return {
+          name,
+          url,
+          available: true,
+          provenance: r.provenance,
+          summary: parse(r.data),
+        };
+      } catch (e) {
+        return {
+          name,
+          url,
+          available: false,
+          error: 'Upstream unavailable or response not valid; no live value reported',
+          provenance: { status: 'UNAVAILABLE' },
+        };
+      }
+    }),
+  );
+  const live = Object.fromEntries(sources.map((s) => [s.name, s]));
+  return {
+    decision: h.decision,
+    summary:
+      'Historical VIC1 forecast gate ' +
+      h.decision +
+      '; recent battery/congestion/weather feeds are context only, not validated live reserve or dispatch guidance.',
+    metrics: {
+      holdoutHours: h.holdoutHours,
+      missHours: h.missHours,
+      coverage: h.holdoutCoverage,
+      highDemandHours: h.highDemandHours,
+      highDemandCoverage: h.highDemandCoverage,
+      reserveMw: h.reserveMw,
+      worstReserveShortfallMw: h.worstReserveShortfallMw,
+      liveSources: sources.filter((s) => s.available).length,
+    },
+    details: {
+      historical: {
+        ...h,
+        provenance: 'BUNDLED FIXTURE — archived real AEMO VIC1 2025 derived benchmark',
+        benchmarkSha256: benchmark.sha256,
+        source: benchmark.dataset.source,
+        sourcePage: benchmark.dataset.source_page,
+        splits: benchmark.splits,
+        daily: benchmark.daily,
+      },
+      feeds: live,
+    },
+    limitations: [
+      'This tool has no control or dispatch integration.',
+      'NEMPulse aggregates are not real-time reserve availability; weather is a ' +
+        'model forecast for Melbourne, not a statewide observed condition.',
+      'No weather or battery feature was trained or calibrated jointly on the ' +
+        'archived VIC1 model; no live reserve forecast inferred.',
+      'Wilson intervals are descriptive; correlated hourly residuals violate the independent-binomial assumption.',
+      'AEMO 2025 holdout threshold was decided before testing; high-demand ' +
+        'slice is sparse. No operational recommendation or promotion.',
+      'Sources: NEMPulse and AEMO (NEMPulse derived metrics CC BY 4.0); Open-Meteo forecast data.',
+    ],
+  };
 }
 export default run;

@@ -1,0 +1,4 @@
+fixtures/
+supporting-browser/fixtures/
+node_modules/
+verification/
