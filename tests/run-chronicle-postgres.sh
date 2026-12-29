@@ -4,18 +4,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 bin="${PG_BIN_DIR:+$PG_BIN_DIR/}"
 work="$(mktemp -d)"
-port="${PG_TEST_PORT:-55442}"
+data="$work/data"
 args=()
 if [[ -n "${PG_SHARE_DIR:-}" ]]; then args=(-L "$PG_SHARE_DIR"); fi
-cleanup() {
-  "${bin}pg_ctl" -D "$work/data" -m immediate stop >/dev/null 2>&1 || true
-  rm -rf "$work"
-}
-trap cleanup EXIT
+source tests/disposable-postgres.sh
 "${bin}initdb" -D "$work/data" "${args[@]}" --locale=C.UTF-8 --encoding=UTF8 \
   --auth=trust --username=chronicle_admin >/dev/null
-"${bin}pg_ctl" -D "$work/data" -l "$work/postgres.log" \
-  -o "-k '' -p $port -h 127.0.0.1" start >/dev/null
+pg_fixture_start
 psql=("${bin}psql" -X -h 127.0.0.1 -p "$port" -U chronicle_admin -d postgres -v ON_ERROR_STOP=1)
 "${psql[@]}" -c 'CREATE ROLE service_role NOLOGIN BYPASSRLS; CREATE ROLE anon NOLOGIN; CREATE ROLE authenticated NOLOGIN;' >/dev/null
 "${psql[@]}" -f migrations/chronicle-demo-v2.sql >/dev/null
