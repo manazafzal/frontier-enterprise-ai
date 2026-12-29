@@ -174,7 +174,7 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
 }
 
 /** Separate loopback upstream HTTP connection. Only fixed server-owned URL can be used. */
-function upstreamTransport(origin, token) {
+export function upstreamTransport(origin, token) {
   let session;
   return async (message) => {
     const r = await fetch(origin + '/mcp', {

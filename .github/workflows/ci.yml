@@ -51,6 +51,8 @@ jobs:
           python -m pip install -r evidence/phase5/agentdojo/requirements.txt
           node evidence/phase5/agentdojo/run-dojo.mjs "$RUNNER_TEMP/dojo.json"
           python evidence/phase5/agentdojo/verify-replay.py evidence/phase5/agentdojo/results.json "$RUNNER_TEMP/dojo.json"
+          node evidence/rectification-artifact-taint/replay.mjs "$RUNNER_TEMP/artifact-replay.json"
+          cmp "$RUNNER_TEMP/artifact-replay.json" evidence/rectification-artifact-taint/results.json
 
   integration:
     runs-on: ubuntu-24.04
@@ -80,6 +82,7 @@ jobs:
         run: |
           npm run test:agent-gateway-db
           npm run test:agent-gateway-http
+          npm run test:artifact-provenance-db
           npm run test:chronicle-acl
           npm run test:chronicle-budget
           npm run test:chronicle-worker

@@ -19,7 +19,8 @@
     "test:chronicle-worker": "bash tests/run-phase6-worker-postgres.sh",
     "start:decision-register": "node decision-register-local.mjs",
     "demo:decision-register": "bash scripts/run-decision-register-local.sh",
-    "test:decision-register-db": "bash tests/run-decision-register-postgres.sh"
+    "test:decision-register-db": "bash tests/run-decision-register-postgres.sh",
+    "test:artifact-provenance-db": "bash tests/run-artifact-provenance-postgres.sh"
   },
   "dependencies": {
     "pg": "8.16.3"

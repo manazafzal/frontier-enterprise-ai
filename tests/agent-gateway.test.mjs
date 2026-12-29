@@ -404,6 +404,48 @@ test('taint added by trusted middleware while awaiting reservation cannot race d
   assert.equal(decision(result), 'DENY');
   assert.equal(f.fixture.dispatches.length, 0);
 });
+test('expiry during accepted reservation fails closed and keeps idempotency consumed', async () => {
+  const durable = storeDouble();
+  let time = 1700000000;
+  const f = make({
+    clock: () => time,
+    store: {
+      async reserve(row) {
+        const result = await durable.reserve(row);
+        if (result.accepted) time = row.expiresAt;
+        return result;
+      },
+    },
+  });
+  await ready(f.gateway);
+  const key = 'late-expiry-idempotency-key';
+  const token = f.gateway.issueApproval(
+    { name: 'send_report', arguments: action, idempotencyKey: key },
+    { ttl: 1 },
+  );
+  const meta = { [META.idempotencyKey]: key, [META.approval]: token };
+  const denied = await f.gateway.handle(call(3, 'send_report', action, meta));
+  assert.equal(decision(denied), 'DENY');
+  assert.match(reason(denied), /expired before dispatch; reservation consumed/);
+  assert.equal(durable.rows.length, 1);
+  assert.equal(f.fixture.dispatches.length, 0);
+  // Even a fresh approval cannot reopen an already-reserved request key.
+  const renewed = f.gateway.issueApproval({
+    name: 'send_report',
+    arguments: action,
+    idempotencyKey: key,
+  });
+  const replay = await f.gateway.handle(
+    call(4, 'send_report', action, {
+      ...meta,
+      [META.approval]: renewed,
+    }),
+  );
+  assert.equal(decision(replay), 'DENY');
+  assert.match(reason(replay), /IDEMPOTENCY_REPLAY/);
+  assert.equal(durable.rows.length, 1);
+  assert.equal(f.fixture.dispatches.length, 0);
+});
 test('structured output validates against a pinned output schema, not arbitrary metadata', async () => {
   const fixture = createFixtureMcpUpstream();
   const pin = structuredClone(DEFAULT_POLICIES.catalog_lookup);
