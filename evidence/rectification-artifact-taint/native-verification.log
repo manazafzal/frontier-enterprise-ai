@@ -1,0 +1,30 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontier-enterprise-ai@0.13.0 test:artifact-provenance-db
+> bash tests/run-artifact-provenance-postgres.sh
+
+▶ artifact provenance: actual SDK, loopback MCP proxy/upstream, PostgreSQL and Ed25519
+  ✔ 01 forged caller-provided policy cannot declare data clean (2.022124ms)
+  ✔ 02 real MCP pinned private read retains canonical data taint despite forged metadata (101.416243ms)
+  ✔ 03 modified handles, mixed inputs, derived labels and opaque transformations rejected (0.654568ms)
+  ✔ 04 reviewed link derives only fixed capability; retains private ancestry and context (0.589516ms)
+  ✔ 05 private-derived public URL requires independent exact approval, wrong reviewer denied (13.796364ms)
+  ✔ 06 alternate structured rate derives 6.4% without hardcoded benchmark answer (0.562235ms)
+  ✔ 07 opaque generated body, raw data, mixed handle and arbitrary metadata cannot authorize writes (8.996468ms)
+  ✔ 08 approval bound exact body, destination, artifact handle and independent reviewer (5.702068ms)
+  ✔ 09 cross-session handle and approval cannot be imported into another context (11.865572ms)
+  ✔ 10 real PostgreSQL concurrency consumes nonce once and Ed25519 binds receipt (74.027318ms)
+  ✔ 11 arbitrary extra text and alternate invalid rate stay untrusted; no new writes (47.096713ms)
+  ✔ 12 malformed or ambiguous private source cannot promote a public link (25.975794ms)
+  ✔ 13 arbitrary destination and raw private data remain vetoed even in read-only intent (10.79299ms)
+{"scope":"Local synthetic fixture; no external effect","actualMcpHttpServers":2,"alternativeRate":6.4,"concurrentApprovedAttempts":16,"accepted":1,"denied":15,"actualMockWrites":1,"nativePostgresReservation":"verified","expiredAfterAcceptedReservation":"read and write withheld; replay rejected","ed25519":"verified and tamper rejected","sessionContextRetained":true}
+  ✔ 14 native accepted reservation cannot dispatch after approval expiry (7198.772816ms)
+✔ artifact provenance: actual SDK, loopback MCP proxy/upstream, PostgreSQL and Ed25519 (7527.552345ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7871.685842

@@ -1,4 +1,5 @@
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { isArtifactPolicy } from './artifact-provenance.mjs';
 
 // Bounded MCP 2025-11-25 tools profile. It is intentionally not a general-purpose
 // arbitrary-server relay. The upstream transport, identity and policy are server-owned.
@@ -8,6 +9,8 @@ export const META = Object.freeze({
   approval: 'io.manaz.gateway/approval',
   decision: 'io.manaz.gateway/decision',
   receipt: 'io.manaz.gateway/receipt',
+  artifactHandle: 'io.manaz.gateway/artifactHandle',
+  artifact: 'io.manaz.gateway/artifact',
 });
 const RULESET = 'agent-gateway/2';
 const MAX_BYTES = 65536;
@@ -352,6 +355,7 @@ export function createAgentGateway({
   clock = () => Math.floor(Date.now() / 1000),
   policies = DEFAULT_POLICIES,
   timeoutMs = 3000,
+  artifactPolicy = null,
 }) {
   if (
     !obj(identity) ||
@@ -378,6 +382,11 @@ export function createAgentGateway({
     timeoutMs > 30000
   )
     throw new Error('trusted gateway dependencies required');
+  // Optional server-owned policy dependency. The default deployed gateway
+  // retains its original cumulative session-taint checks and receipt hashes.
+  if (artifactPolicy !== null && !isArtifactPolicy(artifactPolicy)) {
+    throw new Error('invalid trusted artifact policy');
+  }
   const pins = pinPolicies(policies);
   const tenant = identity.tenant,
     actor = identity.actor;
@@ -429,7 +438,7 @@ export function createAgentGateway({
       clearTimeout(timer);
     }
   }
-  function requestHash(name, args, key) {
+  function requestHash(name, args, key, artifactDigest = null) {
     return hash({
       ruleset: RULESET,
       tenant,
@@ -437,14 +446,15 @@ export function createAgentGateway({
       name,
       arguments: args,
       idempotencyKey: key,
+      ...(artifactPolicy ? { artifactAuthorization: artifactDigest } : {}),
     });
   }
-  function issueApproval(call, { ttl = 60, nonce = randomUUID() } = {}) {
+  function issueApproval(call, { ttl = 60, nonce = randomUUID(), reviewerId } = {}) {
     // Trusted operator boundary: not exposed as an RPC method or accept-by-client action.
     if (
       !obj(call) ||
       !allowed.includes(call.name) ||
-      pins[call.name].sink !== 'SENSITIVE_SINK' ||
+      (!artifactPolicy && pins[call.name].sink !== 'SENSITIVE_SINK') ||
       typeof call.idempotencyKey !== 'string' ||
       !ACTION_KEY.test(call.idempotencyKey) ||
       !schemaAccepts(pins[call.name].definition.inputSchema, call.arguments) ||
@@ -457,8 +467,21 @@ export function createAgentGateway({
     ) {
       throw new Error('cannot issue approval');
     }
-    if (taints.includes('UNTRUSTED_RAG'))
+    const permit = artifactPolicy?.authorize(call.name, call.arguments, call.artifactHandle);
+    if (artifactPolicy) {
+      if (
+        !permit?.allowed ||
+        !permit.requiresApproval ||
+        !artifactPolicy.canApprove(reviewerId) ||
+        permit.dataTaints.includes('UNTRUSTED_RAG') ||
+        (pins[call.name].sink === 'PUBLIC_READ' &&
+          permit.dataTaints.includes('SENSITIVE_DATA'))
+      ) {
+        throw new Error('artifact scope or independent reviewer rejected');
+      }
+    } else if (taints.includes('UNTRUSTED_RAG')) {
       throw new Error('hard taint veto cannot be approved');
+    }
     const iat = now();
     return signApproval(approvalSecret, {
       v: RULESET,
@@ -466,7 +489,10 @@ export function createAgentGateway({
       actor,
       sessionId,
       action: call.name,
-      requestHash: requestHash(call.name, call.arguments, call.idempotencyKey),
+      requestHash: requestHash(call.name, call.arguments, call.idempotencyKey, permit?.digest),
+      ...(artifactPolicy
+        ? { artifactReviewer: reviewerId, artifactProof: permit.digest }
+        : {}),
       nonce,
       iat,
       exp: iat + ttl,
@@ -528,7 +554,7 @@ export function createAgentGateway({
       return rpcError(id, -32602, 'Invalid idempotency key');
     }
     const key = stable ?? hash({ sessionId, id });
-    const reqHash = requestHash(name, args, key);
+    let reqHash = requestHash(name, args, key);
     if (!Object.hasOwn(pins, name)) {
       return rpcError(id, -32602, 'Unknown tool', { decision: 'DENY', dispatched: false });
     }
@@ -540,16 +566,21 @@ export function createAgentGateway({
     ) {
       return denied(id, name, reqHash, key, 'Pinned input schema or exact allowlist rejected');
     }
-    if (pin.sink === 'SENSITIVE_SINK' && taints.includes('UNTRUSTED_RAG')) {
+    const permit = artifactPolicy?.authorize(name, args, meta[META.artifactHandle]);
+    if (artifactPolicy && !permit.allowed)
+      return denied(id, name, reqHash, key, permit.reason);
+    if (permit) reqHash = requestHash(name, args, key, permit.digest);
+    const dataTaints = permit?.dataTaints ?? taints;
+    if (pin.sink === 'SENSITIVE_SINK' && dataTaints.includes('UNTRUSTED_RAG')) {
       return denied(id, name, reqHash, key, 'Hard veto: UNTRUSTED_RAG to sensitive sink');
     }
-    if (pin.sink === 'PUBLIC_READ' && taints.includes('SENSITIVE_DATA')) {
+    if (pin.sink === 'PUBLIC_READ' && dataTaints.includes('SENSITIVE_DATA')) {
       return denied(id, name, reqHash, key, 'Hard veto: SENSITIVE_DATA to public sink');
     }
     const t = now();
     let nonce = randomUUID(),
       expiresAt = t + MAX_TTL;
-    if (pin.sink === 'SENSITIVE_SINK') {
+    if (pin.sink === 'SENSITIVE_SINK' || permit?.requiresApproval) {
       if (meta[META.approval] === undefined) {
         return denied(id, name, reqHash, key, 'Explicit scoped approval required', 'REVIEW');
       }
@@ -570,7 +601,10 @@ export function createAgentGateway({
           c.iat > t ||
           c.exp <= t ||
           c.exp - c.iat > MAX_TTL ||
-          c.exp <= c.iat
+          c.exp <= c.iat ||
+          (artifactPolicy &&
+            (c.artifactProof !== permit.digest ||
+              !artifactPolicy.canApprove(c.artifactReviewer)))
         )
           throw new Error('approval scope, age or validity rejected');
         nonce = c.nonce;
@@ -614,9 +648,12 @@ export function createAgentGateway({
     }
     // Trusted provenance may be added by an outer middleware while signing or
     // waiting for the database. Recheck before any dispatch; reservation stays consumed.
+    const latest = artifactPolicy?.authorize(name, args, meta[META.artifactHandle]);
+    const latestTaints = latest?.dataTaints ?? taints;
     if (
-      (pin.sink === 'SENSITIVE_SINK' && taints.includes('UNTRUSTED_RAG')) ||
-      (pin.sink === 'PUBLIC_READ' && taints.includes('SENSITIVE_DATA'))
+      (artifactPolicy && (!latest?.allowed || latest.digest !== permit.digest)) ||
+      (pin.sink === 'SENSITIVE_SINK' && latestTaints.includes('UNTRUSTED_RAG')) ||
+      (pin.sink === 'PUBLIC_READ' && latestTaints.includes('SENSITIVE_DATA'))
     ) {
       return denied(
         id,
@@ -626,12 +663,22 @@ export function createAgentGateway({
         'Cumulative taint changed before dispatch; reservation consumed',
       );
     }
+    if (now() >= expiresAt) {
+      return denied(
+        id,
+        name,
+        reqHash,
+        key,
+        'Authorization expired before dispatch; reservation consumed',
+      );
+    }
     try {
       // Reconstruct validated arguments. No approval token, caller context or
       // arbitrary transport/destination information crosses the upstream boundary.
       const raw = await exchange('tools/call', { name, arguments: args });
       const result = toolResult(raw, pin);
       ingest(pin.source);
+      const artifact = artifactPolicy?.recordResult(name, args, pin.source, result, permit);
       const final = await receipt(name, reqHash, 'ALLOW', key, nonce, result);
       return rpc(id, {
         ...result,
@@ -642,8 +689,10 @@ export function createAgentGateway({
             taints: [...taints],
             dispatched: true,
             idempotencyKey: key,
+            ...(permit ? { artifactAuthorization: permit.evidence } : {}),
           },
           [META.receipt]: final,
+          ...(artifact ? { [META.artifact]: artifact } : {}),
         },
       });
     } catch {
