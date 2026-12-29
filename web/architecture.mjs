@@ -87,17 +87,17 @@ export const proof = {
   evaldiff: {
     flow: [
       'Paired truth + predictions',
-      'Tango score / McNemar',
-      'Recall + cost CI veto',
-      'Release decision',
+      'Intended coverage + absolute quality',
+      'Paired accuracy / recall / cost',
+      'Separate gates and final decision',
     ],
-    evidenceScope: 'Local paired statistical gate and real-model benchmark',
+    evidenceScope: 'Offline reviewer workflow; separate historical model evaluation',
     result:
-      'Hosted authored fixture (separate from offline model run): 1,600 synthetic pairs; ' +
-      'accuracy 90% to 91.5%, priority slice 90% to 85%; release BLOCK.',
+      'Bundled authored fixture: 1,600 synthetic pairs; separate historical model benchmark rejected ' +
+      'an all-escalate comparator. This tool checks evidence; it does not run or deploy models.',
     security:
-      'Predeclared paired slices and unique case IDs; Tango nominal score limits ' +
-      'and finite-sample paired loss bounds with Bonferroni adjustment.',
+      'Explicit intended counts; fixed absolute recall, precision and specificity checks; separate paired ' +
+      'Tango and loss confidence bounds. Invalid predictions block release.',
     next: 'Independently labelled held-out tasks, clustered inference, drift and versioned deployment controls.',
   },
   'chronicle-v2': {

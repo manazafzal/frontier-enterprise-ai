@@ -10,7 +10,7 @@ deployments, certification, production model validation or unaided personal engi
 | System | What it investigates | Evidence and how to run |
 |---|---|---|
 | **Agent Gateway** | Local MCP tool-call oversight, PostgreSQL replay checks, signed receipts | [Gateway architecture](docs/agent-gateway.md) · [Scripted attack and utility caveats](evidence/rectification-release/) |
-| **Release Gate** | Paired real-model evaluation and fail-closed release decisions | [Original offline experiment](evidence/phase4/model-benchmark/) · [Current reassessment and one-answer veto](evidence/rectification-release/) |
+| **Release Gate** | Absolute model quality plus paired release review | [Reviewer workflow](docs/release-gate-review.md) · [Original offline experiment](evidence/phase4/model-benchmark/) · [Current reassessment and one-answer veto](evidence/rectification-release/) |
 | **Decision Register** | Fictional APP 1.7–1.9 disclosure scope, independent approval and auditable versioned records | [Local guide](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [Verification](evidence/rectification-phase3/GATE3.json) |
 
 **Read the results with their limitations.** Neither tested model is releaseable under the
@@ -23,7 +23,7 @@ Decision Register holds unknown or unsupported disclosure facts; its current loc
 not legal advice, a tenancy decision, live customer IAM or a production disclosure service.
 
 [Latest continuous integration runs](https://github.com/manazafzal/frontier-enterprise-ai/actions).
-The raw historical benchmark files remain unchanged.
+The raw historical benchmark files remain unchanged. The local reviewer workflow separates each model's absolute quality, paired comparison and intended-data coverage; relative improvement alone cannot pass.
 
 ## Run the applications
 
@@ -48,7 +48,7 @@ The local server uses an ephemeral cache. It will not connect to the production 
 | AdverseSignal | PRR/ROR, confidence intervals and stratified safety checks; OpenFDA authentication needed for live aggregate queries | [Run](https://manazafzal.com.au/frontier/?app=adversesignal) |
 | FilingVerifier | Multi-filing GAAP normalization, exact integer checks, SEC EDGAR provenance | [Run](https://manazafzal.com.au/frontier/?app=filingverifier) |
 | MCP-Firewall | Mock tool-call taint policy, HMAC-scoped approvals and replay tests | [Run](https://manazafzal.com.au/frontier/?app=mcp-firewall) |
-| EvalDiff | Tango paired score limits, McNemar, cost-loss uncertainty and one-answer veto (local revised engine) | [Run](https://manazafzal.com.au/frontier/?app=evaldiff) |
+| EvalDiff | Independent absolute quality and intended coverage; unchanged paired Tango and cost uncertainty (local review workflow) | [Run](https://manazafzal.com.au/frontier/?app=evaldiff) |
 | Chronicle v2 | Bi-temporal access control, PostgreSQL pgvector, BM25/RRF and refusal; fictional seeded corpus | [Run](https://manazafzal.com.au/frontier/?app=chronicle-v2) |
 | GridShift Live | Historical VIC1 holdout, reserve tail risk and separately sourced NEMPulse/weather context | [Run](https://manazafzal.com.au/frontier/?app=gridshift-live) |
 | CausalGuard | Covariate balance, positivity, stratified average effect and paired difference-in-differences | [Run](https://manazafzal.com.au/frontier/?app=causalguard) |

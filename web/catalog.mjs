@@ -54,9 +54,9 @@ export const products = [
   ],
   [
     'evaldiff',
-    'EvalDiff',
+    'Release Gate · EvalDiff',
     'Model assurance',
-    'Check whether an apparent model improvement hides costly failures or subgroup regressions.',
+    'Review whether both models are usable before comparing accuracy, subgroup recall and cost.',
     'Paired prediction inputs',
     'assets/particle-v11/sentinel.webp',
     'Tango score · positive-case recall · paired loss uncertainty',
