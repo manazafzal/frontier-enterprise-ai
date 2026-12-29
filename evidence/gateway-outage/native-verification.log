@@ -1,0 +1,14 @@
+waiting for server to start.... done
+server started
+{"scope":"isolated fictional typed workflow; actual native PostgreSQL restart; no external effect","actualClusterStops":2,"sameClusterRestarts":2,"initialReservations":2,"reservationsAfterFirstRecovery":4,"downtimeMockEffects":0,"offlineReason":"Durable reservation rejected: STORE_UNAVAILABLE","offlineReadReason":"Durable reservation rejected: STORE_UNAVAILABLE","replayReason":"Durable reservation rejected: IDEMPOTENCY_REPLAY","newSessionReason":"Durable reservation rejected: IDEMPOTENCY_CONFLICT","freshReplayReason":"Durable reservation rejected: IDEMPOTENCY_REPLAY","originalMockWrites":1,"recoveredMockWrites":1,"outageKeysUnreserved":true,"signedAllowReceiptsVerified":2,"simulatedLostAcknowledgementAfterNativeCommit":true,"withheldReason":"Durable reservation unavailable; no dispatch","ambiguousReplayReason":"Durable reservation rejected: IDEMPOTENCY_REPLAY","ambiguousReservationCount":1,"ambiguousMockEffects":0,"reservationsAfterSecondRecovery":6,"idlePoolErrors":2,"noAutomaticRetry":true,"realExactlyOnceProven":false}
+✔ database unavailable: fail closed; same-cluster restart retains consumed reservations (576.006644ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 801.975118
+waiting for server to shut down.... done
+server stopped
