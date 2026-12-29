@@ -1,0 +1,23 @@
+✔ strict JSON rejects escaped duplicates, invalid nesting and malformed values (2.745032ms)
+✔ configured identity is server-owned, tokens and actor identifiers unique (1.930042ms)
+✔ hash chain rejects event removal, malformed history and projection changes (5.092939ms)
+✔ refuse hosted, credential options, and malformed database URLs before connection (0.598133ms)
+✔ legacy event projection remains verifiable when return reason metadata is introduced (0.875954ms)
+✔ six fictional scenarios produce the intended disclosure classification (1.906959ms)
+✔ sole versus substantially and directly related populate different disclosure fields (0.33035ms)
+✔ human review cannot automatically defeat substantial program involvement (0.152706ms)
+✔ coverage, personal information, significant effect, arranged use and date are mandatory (0.193393ms)
+✔ unknown and negative conditions deny drafting and never approve action (0.238608ms)
+✔ modified role and company scope do not fabricate kinds of personal information (0.140484ms)
+✔ AML is a separate designated-service contextual classification (0.262082ms)
+✔ claim verifier uses explicit official sources and uncertainty (0.194625ms)
+✔ invalid case and injected or malformed assumption fail closed (0.379342ms)
+✔ all 5832 fictional scope combinations retain conservative review hold separately (23.187029ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162.655697

@@ -51,6 +51,7 @@
 .review-buttons button{font-size:14px;max-width:100%}
 .review-workflow button:disabled{opacity:.46;cursor:not-allowed}
 .audit-card{padding:15px 0 0;border-top:1px solid var(--line);margin-top:20px}
+#chain-status{overflow-wrap:anywhere}
 .audit-events{list-style:none;padding:0;margin:13px 0}
 .audit-events li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;font-size:14px}
 .audit-events li span{display:block;color:var(--muted);font:12px/1.45 Mono,ui-monospace,monospace;margin-top:4px}

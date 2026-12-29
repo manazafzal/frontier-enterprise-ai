@@ -1,5 +1,6 @@
 import { CASES, FIELD_NAMES, classify } from './register.mjs';
 import { reviewHoldReason } from './review-hold.mjs';
+import { RETURN_REASONS, isReturnReason } from './review-reasons.mjs';
 
 const $ = (id) => document.getElementById(id);
 const api = '/api/decision-register/v1';
@@ -225,6 +226,22 @@ function renderRecord() {
   $('review-approval').textContent = record?.approval
     ? `${record.approval.reviewerId} · version ${record.approval.approvedVersion} · ${record.approval.approvedAt}`
     : '—';
+  const returned = latestUnverified ? null : record?.returnReview;
+  const returnContext = $('review-return-context');
+  returnContext.hidden = !returned;
+  returnContext.textContent = returned
+    ? 'Returned by ' +
+      returned.reviewerId +
+      ' for review of version ' +
+      returned.reviewedVersion +
+      ' (recorded at version ' +
+      returned.returnedVersion +
+      '): ' +
+      (isReturnReason(returned.reasonCode)
+        ? RETURN_REASONS[returned.reasonCode]
+        : 'Reason not established') +
+      '. Review the clarification before resubmission. This describes the earlier reviewed scope.'
+    : '';
   const scope = record?.classification;
   $('review-server-classification').hidden = !scope;
   if (scope) {
@@ -301,7 +318,10 @@ function updateControls() {
       !ownRecord(),
   );
   $('approve-review').disabled = !reviewerCan;
-  $('return-review').disabled = !reviewerCan;
+  $('review-return-wrap').hidden = !reviewerCan;
+  $('review-return-reason').disabled = !reviewerCan;
+  $('return-review').disabled =
+    !reviewerCan || !isReturnReason($('review-return-reason').value);
   $('publish-review').disabled =
     locked ||
     dirty ||
@@ -340,6 +360,7 @@ function populateRecords(list) {
 function chooseRecord(next) {
   latestUnverified = null;
   record = next;
+  $('review-return-reason').value = '';
   chooseInput(record);
   $('review-record').value = record?.id || '';
   clearAudit();
@@ -412,6 +433,7 @@ function clearSession() {
   latestUnverified = null;
   record = null;
   records = [];
+  $('review-return-reason').value = '';
   $('review-interface').hidden = true;
   $('review-actor').hidden = true;
   $('review-actor').textContent = '';
@@ -560,6 +582,10 @@ async function inspectExport(download) {
           node('span', event.actorId + ' · ' + event.at),
           node('span', 'Hash: ' + event.hash),
         );
+        const returned =
+          event.eventType === 'RETURNED' ? event.projection?.returnReview : null;
+        if (returned && isReturnReason(returned.reasonCode))
+          li.append(node('span', 'Clarification: ' + RETURN_REASONS[returned.reasonCode]));
         return li;
       }),
     );
@@ -585,6 +611,9 @@ async function inspectExport(download) {
 }
 
 for (const c of CASES) $('review-case').append(option(c.id, c.name));
+for (const [code, label] of Object.entries(RETURN_REASONS))
+  $('review-return-reason').append(option(code, label));
+$('review-return-reason').addEventListener('change', updateControls);
 for (const [key, name] of Object.entries(FIELD_NAMES)) {
   const wrap = node('div', undefined, 'field');
   const label = node('label', name);
@@ -684,7 +713,11 @@ $('return-review').addEventListener('click', () =>
   mutate(
     currentPath('/review'),
     'POST',
-    { expectedVersion: record.version, decision: 'RETURN' },
+    {
+      expectedVersion: record.version,
+      decision: 'RETURN',
+      reasonCode: $('review-return-reason').value,
+    },
     'Returned for clarification',
   ),
 );

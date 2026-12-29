@@ -1,0 +1,271 @@
+{
+  "scope": "simulated browser tests; no human participant or hosted writes",
+  "status": "PASS",
+  "checks": 24,
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "individual-lease",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "vendor-lease",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "company-lease",
+      "statutoryStatus": "NOT_TRIGGERED",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "aml-broker",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "clerical-ai",
+      "statutoryStatus": "NOT_TRIGGERED",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "uncertain-llm",
+      "statutoryStatus": "HOLD",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "changed-role",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "unknown-coverage",
+      "statutoryStatus": "HOLD",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "negative-plus-unknown",
+      "statutoryStatus": "NOT_TRIGGERED",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "new-personal-categories",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "pre-commencement-date",
+      "statutoryStatus": "NOT_TRIGGERED",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "reset",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "individual-lease",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "vendor-lease",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "company-lease",
+      "statutoryStatus": "NOT_TRIGGERED",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "aml-broker",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "clerical-ai",
+      "statutoryStatus": "NOT_TRIGGERED",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "uncertain-llm",
+      "statutoryStatus": "HOLD",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "changed-role",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "unknown-coverage",
+      "statutoryStatus": "HOLD",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "negative-plus-unknown",
+      "statutoryStatus": "NOT_TRIGGERED",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "new-personal-categories",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HOLD",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "pre-commencement-date",
+      "statutoryStatus": "NOT_TRIGGERED",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "reset",
+      "statutoryStatus": "DISCLOSURE_REVIEW",
+      "reviewStatus": "HUMAN_REVIEW_REQUIRED",
+      "exportMatchesDisplay": true,
+      "realDownload": false
+    }
+  ]
+}

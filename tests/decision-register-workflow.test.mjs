@@ -70,3 +70,16 @@ test('refuse hosted, credential options, and malformed database URLs before conn
   ])
     assert.throws(() => localDatabasePool(url), /loopback|Local PostgreSQL/);
 });
+
+test('legacy event projection remains verifiable when return reason metadata is introduced', () => {
+  const created = transition('create', null, body, actor, at, randomUUID());
+  // Old schema projections did not have a returnReview field; do not rewrite stored history.
+  delete created.record.returnReview;
+  const first = appendEvent(created.record, created.eventType, actor, at, null);
+  const legacy = { ...created.record, headHash: first.hash };
+  assert.ok(verifyHistory(legacy, [first]));
+  const submitted = transition('submit', legacy, { expectedVersion: 1 }, actor, at);
+  assert.equal(submitted.record.returnReview, null);
+  const second = appendEvent(submitted.record, submitted.eventType, actor, at, first.hash);
+  assert.ok(verifyHistory({ ...submitted.record, headHash: second.hash }, [first, second]));
+});

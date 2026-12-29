@@ -1,0 +1,39 @@
+{
+  "scope": "real local Chromium and SCRAM PostgreSQL, simulated actors only",
+  "status": "PASS",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "state": "PUBLISHED_LOCAL_ONLY",
+      "eventCount": 7,
+      "returnReasonCode": "VERSION_EVIDENCE",
+      "reviewedVersion": 2,
+      "returnedVersion": 3,
+      "authorSawReason": true,
+      "reasonRetainedInAudit": true,
+      "reasonResetOnResubmit": true,
+      "documentScrollWidth": 1440,
+      "viewportWidth": 1440
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "state": "PUBLISHED_LOCAL_ONLY",
+      "eventCount": 7,
+      "returnReasonCode": "VERSION_EVIDENCE",
+      "reviewedVersion": 2,
+      "returnedVersion": 3,
+      "authorSawReason": true,
+      "reasonRetainedInAudit": true,
+      "reasonResetOnResubmit": true,
+      "documentScrollWidth": 390,
+      "viewportWidth": 390
+    }
+  ],
+  "temporaryActorsRemoved": true
+}
