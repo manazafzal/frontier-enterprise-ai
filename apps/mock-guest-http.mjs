@@ -92,14 +92,17 @@ function page(nonce) {
   <style nonce="${nonce}">
     body{font:16px system-ui,sans-serif;background:#eef2f2;color:#17252c;margin:0}
     main{max-width:800px;margin:auto;padding:2rem}h1{font-size:2rem}p{line-height:1.5}
-    button{font:inherit;padding:.65rem;margin:.2rem;border:1px solid #475965;border-radius:.5rem;background:white;color:#17252c}
-    button:focus-visible{outline:3px solid #31669c}section,details{background:white;padding:1rem;margin:1rem 0;border-radius:.5rem}
+    button{font:inherit;padding:.65rem;margin:.2rem;border:1px solid #475965;
+      border-radius:.5rem;background:white;color:#17252c}
+    button:focus-visible{outline:3px solid #31669c}
+    section,details{background:white;padding:1rem;margin:1rem 0;border-radius:.5rem}
     pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}
   </style><main>
   <h1>Agent Gateway: controlled workflow</h1>
   <p>Choose a fictional scenario. The system reads a fixed record, prepares an action, applies a simulated review,
   and either records a mock result or stops. There is no real human sign-off or external action.</p>
-  <p>Fictional records, opaque guest identifiers, audit events and signed mock receipts are retained in the demo database.
+  <p>Fictional records, opaque guest identifiers, audit events and signed mock receipts
+  are retained in the demo database.
   Do not enter personal or client data; uploads and free text are not accepted.</p>
   <button data-scenario="inventory">Inventory review</button>
   <button data-scenario="quality">Quality rejection</button>

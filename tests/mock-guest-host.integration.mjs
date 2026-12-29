@@ -248,13 +248,15 @@ test('mock guest local HTTP + scoped native DB', async (t) => {
           await admin.query('DROP FUNCTION mock_guest_private.unexpected_check()');
         }
         await admin.query(
-          'GRANT EXECUTE ON FUNCTION agent_gateway_private.reserve_action(text,text,text,text,text,bigint) TO mock_guest_test',
+          'GRANT EXECUTE ON FUNCTION agent_gateway_private.reserve_action(text,text,text,text,text,bigint) ' +
+            'TO mock_guest_test',
         );
         try {
           await assert.rejects(verifyMockGuestRole(pool), /scope rejected/);
         } finally {
           await admin.query(
-            'REVOKE EXECUTE ON FUNCTION agent_gateway_private.reserve_action(text,text,text,text,text,bigint) FROM mock_guest_test',
+            'REVOKE EXECUTE ON FUNCTION agent_gateway_private.reserve_action(text,text,text,text,text,bigint) ' +
+              'FROM mock_guest_test',
           );
         }
         await admin.query(
