@@ -1,0 +1,89 @@
+name: Frontier verification
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  core:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Lint JavaScript
+        run: npm run lint
+      - name: Verify executable source line lengths and Python syntax
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          import subprocess
+          paths = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+          for item in paths:
+              if not item:
+                  continue
+              path = Path(item)
+              if path.suffix not in {'.py', '.js', '.mjs', '.ts'} or 'upstream' in path.parts:
+                  continue
+              source = path.read_text()
+              if path.suffix == '.py':
+                  ast.parse(source, filename=item)
+              for index, line in enumerate(source.splitlines(), 1):
+                  if len(line) > 120:
+                      raise SystemExit(f'{item}:{index} exceeds 120 characters')
+          PY
+      - run: npm test
+      - run: npm run test:ledger-sqlite
+      - name: Replay pinned AgentDojo-derived local evidence
+        run: |
+          python -m pip install -r evidence/phase5/agentdojo/requirements.txt
+          node evidence/phase5/agentdojo/run-dojo.mjs "$RUNNER_TEMP/dojo.json"
+          python evidence/phase5/agentdojo/verify-replay.py evidence/phase5/agentdojo/results.json "$RUNNER_TEMP/dojo.json"
+
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - name: Install disposable integration test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          echo "PG_BIN_DIR=$(pg_config --bindir)" >> "$GITHUB_ENV"
+          echo "PG_SHARE_DIR=$(pg_config --sharedir)" >> "$GITHUB_ENV"
+          CHROMIUM="$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')"
+          echo "AGENT_GATEWAY_TEST_CHROMIUM=$CHROMIUM" >> "$GITHUB_ENV"
+          echo "CHROMIUM_BIN=$CHROMIUM" >> "$GITHUB_ENV"
+      - name: Disposable PostgreSQL and MCP protocol tests
+        run: |
+          npm run test:agent-gateway-db
+          npm run test:agent-gateway-http
+          npm run test:chronicle-acl
+          npm run test:chronicle-budget
+          npm run test:chronicle-worker
+      - name: Browser regression checks
+        run: |
+          python tests/chronicle-ui-race.py "$CHROMIUM_BIN"
+          python tests/phase2-browser.py "$CHROMIUM_BIN"

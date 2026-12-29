@@ -8,6 +8,7 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "lint": "eslint .",
     "start": "node local.mjs",
     "test:ledger-sqlite": "python tests/ledgertrace_sqlite.py",
     "start:agent-gateway": "node agent-gateway-local.mjs",
@@ -21,6 +22,8 @@
     "pg": "8.16.3"
   },
   "devDependencies": {
-    "@modelcontextprotocol/sdk": "1.32.3"
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "eslint": "9.39.1",
+    "prettier": "3.6.2"
   }
 }

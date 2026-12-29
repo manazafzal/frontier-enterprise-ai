@@ -178,6 +178,7 @@ export function makeAdapter({
         Math.max(300, Number(options.ttlSeconds ?? options.ttl ?? 3600) || 3600),
       );
     let stale = null;
+    const cacheWarnings = [];
     const result = (data, status, at, extra = {}) => {
       const provenance = {
         status,
@@ -186,6 +187,7 @@ export function makeAdapter({
         fetchedAt: at,
         sha256: hash(canonical(data)),
         cache: store?.kind ?? 'NONE',
+        ...(cacheWarnings.length ? { cacheWarnings: [...cacheWarnings] } : {}),
         ...extra,
       };
       seen.push(provenance);
@@ -198,7 +200,10 @@ export function makeAdapter({
     }
     try {
       stale = await store?.get(key);
-    } catch {}
+    } catch {
+      // Report only a stable code: database errors may contain secrets.
+      cacheWarnings.push('CACHE_READ_UNAVAILABLE');
+    }
     if (stale && Date.parse(stale.expires_at) > Date.now())
       return result(stale.payload, 'CACHED LIVE', stale.fetched_at, { stale: false });
     const headers = {
@@ -247,7 +252,9 @@ export function makeAdapter({
             fetched_at: now,
             expires_at: new Date(Date.now() + 1000 * ttl).toISOString(),
           });
-        } catch {}
+        } catch {
+          cacheWarnings.push('CACHE_WRITE_UNAVAILABLE');
+        }
         // Never expose injected credential in provenance.
         if (id === 'openfda') u.searchParams.delete('api_key');
         return result(data, 'LIVE API', now);
@@ -334,17 +341,23 @@ export async function execute(app, run, input, env = {}, opts = {}) {
     sourceHashes: adapter.seen.map((x) => x.sha256),
   };
   let signature = null,
-    persisted = false;
+    persisted = false,
+    persistenceStatus = 'SIGNING_NOT_CONFIGURED';
   if (env.AUDIT_HMAC_KEY) {
     signature = createHmac('sha256', env.AUDIT_HMAC_KEY)
       .update(canonical(evidence))
       .digest('hex');
+    persistenceStatus = 'STORE_NOT_CONFIGURED';
     try {
       if (store) {
         await store.receipt({ id, app, created_at: evidence.at, evidence, signature });
         persisted = true;
+        persistenceStatus = 'PERSISTED';
       }
-    } catch {}
+    } catch {
+      // A signed, unpersisted research receipt is not durable evidence.
+      persistenceStatus = 'STORE_WRITE_UNAVAILABLE';
+    }
   }
   return {
     app,
@@ -353,6 +366,6 @@ export async function execute(app, run, input, env = {}, opts = {}) {
     storage: store?.kind ?? 'NOT CONFIGURED',
     sources: adapter.seen,
     result: output,
-    receipt: { ...evidence, signature, persisted },
+    receipt: { ...evidence, signature, persisted, persistenceStatus },
   };
 }

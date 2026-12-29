@@ -8,6 +8,7 @@ export default [
       'no-unreachable': 'error',
       'no-constant-condition': ['error', { checkLoops: false }],
       'no-invalid-regexp': 'error',
+      'no-empty': 'error',
     },
   },
 ];

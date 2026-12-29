@@ -1,5 +1,6 @@
 import { products, core, ledger } from './catalog.mjs';
 import { proof } from './architecture.mjs';
+import { formatMetric, parseRequestObject } from './metric-format.mjs';
 const $ = (s) => document.querySelector(s);
 const el = (t, c, txt) => {
   const x = document.createElement(t);
@@ -35,7 +36,7 @@ async function health() {
     $('#status').textContent =
       'SERVER ONLINE · ' +
       j.apps.length +
-      ' engines · database ' +
+      ' Frontier backend engines · database ' +
       j.database +
       ' · audit ' +
       j.audit;
@@ -45,33 +46,37 @@ async function health() {
 }
 health();
 if (!app) {
-  for (const [i, p] of products.entries()) {
-    let a = el('a', 'product');
-    a.href = '?app=' + p[0];
-    a.style.setProperty('--art', 'url(/' + p[5] + ')');
-    a.append(
-      el('span', 'num', String(i + 1).padStart(2, '0') + ' / ' + p[2]),
-      el('h2', '', p[1]),
-      el('p', '', p[3]),
-      el('p', 'tech', p[6]),
-    );
-    let l = el('div', 'launch');
-    l.append(el('span', '', 'Open application'), el('span', '', '↗'));
-    a.append(l);
-    $('#products').append(a);
+  if (!$('#products').children.length) {
+    for (const [i, p] of products.entries()) {
+      let a = el('a', 'product');
+      a.href = '?app=' + p[0];
+      a.style.setProperty('--art', 'url(/' + p[5] + ')');
+      a.append(
+        el('span', 'num', String(i + 1).padStart(2, '0') + ' / ' + p[2]),
+        el('h2', '', p[1]),
+        el('p', '', p[3]),
+        el('p', 'tech', p[6]),
+      );
+      let l = el('div', 'launch');
+      l.append(el('span', '', 'Open application'), el('span', '', '↗'));
+      a.append(l);
+      $('#products').append(a);
+    }
   }
-  for (const [i, p] of core.entries()) {
-    let row = el('article', 'core-row'),
-      a = el('a');
-    a.href = p[0] === 'ledgertrace' ? '?app=ledgertrace' : '/run/?app=' + p[0];
-    let d = el('div');
-    d.append(el('b', '', p[1]), el('small', '', p[2]));
-    a.append(el('code', '', String(i + 9).padStart(2, '0')), d, el('span', '', '↗'));
-    let explain = el('a', 'core-explain', 'How it works ↗');
-    explain.href =
-      p[0] === 'ledgertrace' ? './technical/ledgertrace/' : '/systems/' + p[0] + '/';
-    row.append(a, explain);
-    $('#core').append(row);
+  if (!$('#core').children.length) {
+    for (const [i, p] of core.entries()) {
+      let row = el('article', 'core-row'),
+        a = el('a');
+      a.href = p[0] === 'ledgertrace' ? '?app=ledgertrace' : '/run/?app=' + p[0];
+      let d = el('div');
+      d.append(el('b', '', p[1]), el('small', '', p[2]));
+      a.append(el('code', '', String(i + 9).padStart(2, '0')), d, el('span', '', '↗'));
+      let explain = el('a', 'core-explain', 'How it works ↗');
+      explain.href =
+        p[0] === 'ledgertrace' ? './technical/ledgertrace/' : '/systems/' + p[0] + '/';
+      row.append(a, explain);
+      $('#core').append(row);
+    }
   }
 } else {
   $('#catalog').hidden = true;
@@ -90,7 +95,7 @@ if (!app) {
   if (pr) {
     const panel = el('section', 'architecture-panel');
     panel.append(
-      el('p', 'eyebrow', 'SYSTEM DESIGN / ' + pr.tests),
+      el('p', 'eyebrow', 'SYSTEM DESIGN / ' + pr.evidenceScope),
       el('h2', '', 'How the engine works'),
     );
     let flow = el('div', 'flow');
@@ -111,12 +116,27 @@ if (!app) {
     }
     let dl = el('a', 'doc-link', 'Read detailed technical walkthrough ↗');
     dl.href = './technical/' + id + '/';
-    panel.append(dl);
+    const ci = el('a', 'doc-link', 'Source repository and CI runs ↗');
+    ci.href = 'https://github.com/manazafzal/frontier-enterprise-ai/actions';
+    panel.append(dl, ci);
     $('#workbench').append(panel);
   }
   const defaults = app[7],
     json = $('#json'),
     fields = $('#fields');
+  const inputValidation = el('p', 'error');
+  inputValidation.id = 'input-validation';
+  inputValidation.setAttribute('role', 'status');
+  inputValidation.hidden = true;
+  fields.after(inputValidation);
+  json.setAttribute('aria-describedby', inputValidation.id);
+  function setInputValidity(valid) {
+    inputValidation.hidden = valid;
+    inputValidation.textContent = valid
+      ? ''
+      : 'Invalid request JSON. Correct the advanced input or reset before changing fields.';
+    json.setAttribute('aria-invalid', String(!valid));
+  }
   let current = structuredClone(defaults);
   let generation = 0,
     inFlight = null;
@@ -146,12 +166,16 @@ if (!app) {
     region: ['VIC1'],
     unit: ['USD'],
   };
-  function populate(obj) {
-    json.value = JSON.stringify(obj, null, 2);
+  function synchronizeFields(obj) {
     for (const k of Object.keys(defaults)) {
       let x = fields.querySelector('[data-key="' + k + '"]');
-      if (x) x.value = obj[k] ?? '';
+      if (x) x.value = obj[k] ?? (k === 'demoRole' ? 'public' : '');
     }
+  }
+  function populate(obj) {
+    json.value = JSON.stringify(obj, null, 2);
+    synchronizeFields(obj);
+    setInputValidity(true);
   }
   for (const [k, v] of Object.entries(defaults)) {
     let lab = el('label', '', names[k] || k);
@@ -179,10 +203,16 @@ if (!app) {
     x.addEventListener('input', () => {
       invalidateChronicle();
       try {
-        current = JSON.parse(json.value);
-      } catch {}
+        current = parseRequestObject(json.value);
+      } catch {
+        // Never overwrite a malformed advanced draft with stale form values.
+        x.value = current[k] ?? (k === 'demoRole' ? 'public' : '');
+        setInputValidity(false);
+        return;
+      }
       current[k] = x.value;
       json.value = JSON.stringify(current, null, 2);
+      setInputValidity(true);
     });
     fields.append(lab, x);
   }
@@ -194,15 +224,17 @@ if (!app) {
       'Select a fictional demo view, not an authenticated role. On a role change prior results ' +
       'are cleared. Only exact synthetic example queries may use a configured embedding provider; ' +
       'other queries stay BM25-only. No personal or real applicant data.';
-    json.addEventListener('input', () => {
-      invalidateChronicle();
-      try {
-        current = JSON.parse(json.value);
-        const selected = fields.querySelector('[data-key="demoRole"]');
-        if (selected) selected.value = current.demoRole ?? 'public';
-      } catch {}
-    });
   }
+  json.addEventListener('input', () => {
+    invalidateChronicle();
+    try {
+      current = parseRequestObject(json.value);
+      synchronizeFields(current);
+      setInputValidity(true);
+    } catch {
+      setInputValidity(false);
+    }
+  });
   $('#source-note').textContent =
     'SOURCE: ' +
     app[4] +
@@ -215,17 +247,6 @@ if (!app) {
     current = structuredClone(defaults);
     populate(current);
   };
-  function fmt(v) {
-    if (v === null) return '—';
-    if (typeof v === 'number')
-      return Number.isInteger(v)
-        ? v.toLocaleString('en-AU')
-        : Number(v.toPrecision(5)).toLocaleString('en-AU');
-    if (typeof v === 'boolean') return v ? 'Yes' : 'No';
-    if (Array.isArray(v)) return v.map(fmt).join(' / ');
-    if (typeof v === 'object') return JSON.stringify(v);
-    return String(v);
-  }
   function disclosure(parent, title, obj) {
     let d = el('details');
     d.append(el('summary', '', title), el('pre', '', JSON.stringify(obj, null, 2)));
@@ -242,8 +263,10 @@ if (!app) {
     if (id === 'chronicle-v2') inFlight = controller;
     let body;
     try {
-      body = JSON.parse(json.value);
+      body = parseRequestObject(json.value);
+      setInputValidity(true);
     } catch {
+      setInputValidity(false);
       $('#results').replaceChildren(el('h2', 'error', 'Invalid JSON.'));
       return;
     }
@@ -292,11 +315,21 @@ if (!app) {
             : 'BM25 only — no semantic embeddings',
         );
       for (const b of badges) res.append(el('span', 'badge', String(b)));
+      const cacheWarnings = [...new Set(j.sources.flatMap((s) => s.cacheWarnings ?? []))];
+      if (cacheWarnings.length) {
+        res.append(el('p', 'error', 'Cache unavailable: ' + cacheWarnings.join(', ')));
+      }
+      if (j.receipt.persistenceStatus === 'STORE_WRITE_UNAVAILABLE') {
+        res.append(el('p', 'error', 'Receipt storage unavailable; not persisted.'));
+      }
       let g = el('div', 'metric-grid');
       for (const [k, v] of Object.entries(out.metrics || {})) {
         if (v && typeof v === 'object' && !Array.isArray(v)) continue;
         let card = el('div', 'metric');
-        card.append(el('strong', '', fmt(v)), el('small', '', k.replace(/([A-Z])/g, ' $1')));
+        card.append(
+          el('strong', '', formatMetric(id, k, v)),
+          el('small', '', k.replace(/([A-Z])/g, ' $1')),
+        );
         g.append(card);
       }
       if (g.childElementCount) res.append(g);

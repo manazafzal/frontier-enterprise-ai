@@ -6,7 +6,7 @@ export const proof = {
       'Idempotent append + SHA-256',
       'Reconcile or review',
     ],
-    tests: '14 Node tests + independent SQLite WAL race',
+    evidenceScope: 'Recorded SQLite WAL race and source tests',
     result: '35 attempts: four accepted, 31 duplicates. One invoice off by one cent; review.',
     security:
       'Account-isolated per-run journal. Chain detects edits relative to ' +
@@ -24,7 +24,7 @@ export const proof = {
       'CPE + dependency graph',
       'Remediation gate',
     ],
-    tests: '28 tests',
+    evidenceScope: 'Source applicability and dependency-boundary evidence',
     result:
       'Observed NVD and official CISA mirror data. One direct match, one ' +
       'dependent; ambiguous applicability remains unknown.',
@@ -41,7 +41,7 @@ export const proof = {
       'PRR / ROR + slice checks',
       'Review or withhold',
     ],
-    tests: '18 tests',
+    evidenceScope: 'Source aggregate-signal and slice evidence',
     result:
       'Fictional demonstration: 11,000 reports, PRR 2 and ROR 2.25. Compound live API returned authentication error.',
     security:
@@ -58,7 +58,7 @@ export const proof = {
       'Normalized XBRL + BigInt',
       'Match / review / abstain',
     ],
-    tests: '22 tests',
+    evidenceScope: 'Source arithmetic and filing evidence',
     result:
       'Actual SEC Apple FY2024 data: 36 accepted facts, nine filings, eight arithmetic matches and 19 abstentions.',
     security:
@@ -74,7 +74,7 @@ export const proof = {
       'Scoped HMAC + nonce',
       'Allow / deny / review',
     ],
-    tests: '17 tests',
+    evidenceScope: 'Recorded mock authorization and replay evidence',
     result:
       'Nine authored cases matched; 32 parallel same-token attempts in-process: one allowed, 31 replay denials.',
     security:
@@ -91,9 +91,10 @@ export const proof = {
       'Recall + cost CI veto',
       'Release decision',
     ],
-    tests: '28 tests',
+    evidenceScope: 'Local paired statistical gate and real-model benchmark',
     result:
-      '1,600 synthetic pairs: accuracy 90% to 91.5%, but priority slice 90% to 85%; release BLOCK.',
+      'Hosted authored fixture (separate from offline model run): 1,600 synthetic pairs; ' +
+      'accuracy 90% to 91.5%, priority slice 90% to 85%; release BLOCK.',
     security:
       'Predeclared paired slices and unique case IDs; Tango nominal score limits ' +
       'and finite-sample paired loss bounds with Bonferroni adjustment.',
@@ -106,7 +107,7 @@ export const proof = {
       'BM25 or guarded BGE-M3 / RRF',
       'Cited answer or abstain',
     ],
-    tests: 'Phase 6 controlled ACL regression / historical benchmark separate',
+    evidenceScope: 'Local role-access regression and separate historical retrieval benchmark',
     result:
       'Public hides restricted records; leasing sees a fictional checklist; compliance sees the ' +
       'historical corrected $240 cap and fictional AML review. Prior independent 40/54 result unchanged.',
@@ -124,7 +125,7 @@ export const proof = {
       'Coverage / tail-risk checks',
       'Historical release veto',
     ],
-    tests: '11 tests',
+    evidenceScope: 'Historical reserve benchmark and source tests',
     result:
       'Historical 89/1,464 missed hours, 7/8 high-demand misses. Three provider responses verified separately.',
     security:
@@ -140,7 +141,7 @@ export const proof = {
       'Stratified ATE / paired DiD',
       'Estimate or refuse',
     ],
-    tests: '11 tests',
+    evidenceScope: 'Authored causal-inference fixtures and limitations',
     result:
       '200 fictional observations: crude -26, adjusted +10 (Simpson reversal). Separate DiD fixture +4.',
     security:

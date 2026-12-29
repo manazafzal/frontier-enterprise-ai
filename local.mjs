@@ -6,6 +6,8 @@ import { handle } from './worker.mjs';
 import { memoryStore } from './server-core.mjs';
 const root = dirname(fileURLToPath(import.meta.url)),
   store = memoryStore();
+const port = Number(process.env.FRONTIER_LOCAL_PORT ?? 8787);
+if (!Number.isInteger(port) || port < 1024 || port > 65535) throw Error('Invalid local port');
 const mime = {
   '.json': 'application/json;charset=utf-8',
   '.html': 'text/html;charset=utf-8',
@@ -15,10 +17,11 @@ const mime = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.ttf': 'font/ttf',
+  '.woff2': 'font/woff2',
 };
 const server = createServer(async (req, res) => {
   try {
-    const url = new URL(req.url, 'http://127.0.0.1:8787');
+    const url = new URL(req.url, 'http://127.0.0.1:' + port);
     if (url.pathname.startsWith('/api/frontier/')) {
       const r = await handle(
         new Request(url, {
@@ -76,6 +79,6 @@ const server = createServer(async (req, res) => {
     res.end('Not available');
   }
 });
-server.listen(8787, '127.0.0.1', () =>
-  console.log('Local applications: http://127.0.0.1:8787/frontier/'),
+server.listen(port, '127.0.0.1', () =>
+  console.log('Local applications: http://127.0.0.1:' + port + '/frontier/'),
 );
