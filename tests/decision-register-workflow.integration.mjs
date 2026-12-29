@@ -5,7 +5,7 @@ import { request as rawHttpRequest } from 'node:http';
 import { Pool } from 'pg';
 import { localDatabasePool } from '../register-server/store.mjs';
 import { startDecisionRegisterHttp } from '../register-server/http.mjs';
-import { verifyHistory } from '../register-server/policy.mjs';
+import { hash, verifyHistory } from '../register-server/policy.mjs';
 import { CASES } from '../web/decision-register/register.mjs';
 
 const runtimeUrl = process.env.DECISION_REGISTER_TEST_DATABASE_URL;
@@ -341,16 +341,83 @@ test('durable local Decision Register HTTP + PostgreSQL acceptance gate', async 
         assert.equal(ok(await request(outside, '/records')).records.length, 0);
       },
     );
-    await t.test('17 independent return reopens draft, no approval retained', async () => {
-      record = ok(await apply(reviewer, record, 'review', { decision: 'RETURN' })).record;
-      assert.equal(record.state, 'DRAFT');
-      assert.equal(record.approval, null);
-      assert.equal(record.version, 3);
-    });
+    await t.test(
+      '17 independent return binds a bounded clarification to the reviewed version',
+      async () => {
+        const previous = record;
+        for (const details of [
+          { decision: 'RETURN' },
+          { decision: 'RETURN', reasonCode: 'arbitrary text' },
+          { decision: 'RETURN', reasonCode: 'constructor' },
+          { decision: 'RETURN', reasonCode: ['PROGRAM_ROLE'] },
+          { decision: 'RETURN', reasonCode: 'PROGRAM_ROLE', reviewerId: 'spoof' },
+          { decision: 'APPROVE', reasonCode: 'PROGRAM_ROLE' },
+        ])
+          rejected(await apply(reviewer, previous, 'review', details), 400, 'INVALID_INPUT');
+        const details = { decision: 'RETURN', reasonCode: 'PROGRAM_ROLE' };
+        rejected(
+          await apply(
+            reviewer,
+            { ...previous, version: previous.version - 1 },
+            'review',
+            details,
+          ),
+          409,
+          'STALE_VERSION',
+        );
+        rejected(await apply(author, previous, 'review', details), 403, 'FORBIDDEN');
+        rejected(await apply(outside, previous, 'review', details), 404, 'NOT_FOUND');
+        assert.equal(ok(await audit(author, previous)).chain.eventCount, 2);
+        const key = randomUUID();
+        record = ok(await apply(reviewer, previous, 'review', details, { key })).record;
+        assert.equal(record.state, 'DRAFT');
+        assert.equal(record.approval, null);
+        assert.equal(record.version, 3);
+        assert.deepEqual(record.returnReview, {
+          reasonCode: 'PROGRAM_ROLE',
+          reviewerId: reviewer.id,
+          reviewedVersion: previous.version,
+          returnedVersion: record.version,
+          returnedAt: record.updatedAt,
+          scopeHash: hash({
+            caseId: previous.caseId,
+            assumptions: previous.assumptions,
+            policyVersions: previous.policyVersions,
+            classification: previous.classification,
+            classifierVersion: previous.classifierVersion,
+          }),
+        });
+        const repeated = ok(await apply(reviewer, previous, 'review', details, { key }));
+        assert.equal(repeated.replayed, true);
+        assert.deepEqual(repeated.record, record);
+        rejected(
+          await apply(
+            reviewer,
+            previous,
+            'review',
+            { ...details, reasonCode: 'DATA_CATEGORIES' },
+            { key },
+          ),
+          409,
+          'IDEMPOTENCY_CONFLICT',
+        );
+        const exported = ok(await audit(author, record));
+        assert.ok(verifyHistory(exported.record, exported.events));
+        assert.deepEqual(exported.events.at(-1).projection.returnReview, record.returnReview);
+        const tampered = structuredClone(exported.events);
+        tampered.at(-1).projection.returnReview.reasonCode = 'SCOPE_EVIDENCE';
+        assert.equal(verifyHistory(exported.record, tampered), false);
+      },
+    );
     await t.test(
       '18 reviewer cannot forge approval metadata and must use latest version',
       async () => {
         record = ok(await apply(author, record, 'submit')).record;
+        assert.equal(record.returnReview, null);
+        const priorReview = ok(await audit(author, record)).events.find(
+          (event) => event.eventType === 'RETURNED',
+        );
+        assert.equal(priorReview.projection.returnReview.reasonCode, 'PROGRAM_ROLE');
         rejected(
           await apply(reviewer, record, 'review', { decision: 'APPROVE', reviewerId: 'fake' }),
           400,

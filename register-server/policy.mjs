@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { classify, CASES, FIELD_NAMES } from '../web/decision-register/register.mjs';
 import { reviewHoldReason } from '../web/decision-register/review-hold.mjs';
+import { isReturnReason } from '../web/decision-register/review-reasons.mjs';
 import { canonical } from '../server-core.mjs';
 
 export const SCOPE =
@@ -120,6 +121,7 @@ export function transition(action, old, body, actor, at, id) {
         ...result,
         state: result.holdReason ? 'HOLD' : 'DRAFT',
         approval: null,
+        returnReview: null,
         createdAt: at,
         updatedAt: at,
       },
@@ -146,7 +148,12 @@ export function transition(action, old, body, actor, at, id) {
     };
   }
   if (action === 'review') {
-    exactObject(body, ['expectedVersion', 'decision']);
+    exactObject(
+      body,
+      body?.decision === 'RETURN'
+        ? ['expectedVersion', 'decision', 'reasonCode']
+        : ['expectedVersion', 'decision'],
+    );
     needRole(actor, 'reviewer');
     if (old.authorId === actor.id)
       reject('SELF_APPROVAL', 'Author cannot independently review their own record', 403);
@@ -155,13 +162,31 @@ export function transition(action, old, body, actor, at, id) {
     if (!['APPROVE', 'RETURN'].includes(body.decision))
       reject('INVALID_INPUT', 'Unsupported review decision');
     if (body.decision === 'RETURN') {
-      return { eventType: 'RETURNED', record: { ...next, state: 'DRAFT', approval: null } };
+      if (!isReturnReason(body.reasonCode))
+        reject('INVALID_INPUT', 'Select a bounded fictional clarification reason');
+      return {
+        eventType: 'RETURNED',
+        record: {
+          ...next,
+          state: 'DRAFT',
+          approval: null,
+          returnReview: {
+            reasonCode: body.reasonCode,
+            reviewerId: actor.id,
+            reviewedVersion: old.version,
+            returnedVersion: next.version,
+            returnedAt: at,
+            scopeHash: scopeHash(old),
+          },
+        },
+      };
     }
     return {
       eventType: 'APPROVED',
       record: {
         ...next,
         state: 'APPROVED',
+        returnReview: null,
         approval: {
           reviewerId: actor.id,
           approvedAt: at,
@@ -176,7 +201,10 @@ export function transition(action, old, body, actor, at, id) {
   expectedVersion(body, old);
   if (action === 'submit') {
     needState(old, 'DRAFT');
-    return { eventType: 'SUBMITTED', record: { ...next, state: 'IN_REVIEW', approval: null } };
+    return {
+      eventType: 'SUBMITTED',
+      record: { ...next, state: 'IN_REVIEW', approval: null, returnReview: null },
+    };
   }
   if (action === 'publish') {
     needState(old, 'APPROVED');
