@@ -44,7 +44,10 @@ const server = createServer(async (req, res) => {
       return;
     }
     let folder, rel;
-    if (url.pathname.startsWith('/frontier/')) {
+    if (url.pathname.startsWith('/decision-register/')) {
+      folder = resolve(root, 'web/decision-register');
+      rel = url.pathname.slice('/decision-register/'.length);
+    } else if (url.pathname.startsWith('/frontier/')) {
       folder = resolve(root, 'web');
       rel = url.pathname.slice(10);
     } else if (url.pathname.startsWith('/run/')) {

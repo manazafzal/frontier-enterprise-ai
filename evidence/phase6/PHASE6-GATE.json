@@ -1,0 +1,252 @@
+{
+  "status": "PASS local design and engineering verification; live Workers AI binding pending and provider contract unverified",
+  "base_commit": "7f6ef16a5769323dbb40c5215cf255d4b3cf53b7",
+  "legal_walkthrough": {
+    "cases": 6,
+    "new_node_tests": 9,
+    "sources": {
+      "act": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub/OEBPS/document_1/document_1.html",
+      "oaic": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information",
+      "austrac": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/real-estate-designated-services"
+    },
+    "commencement_app": "2026-12-10",
+    "tranche2_start": "2026-07-01",
+    "scope": "Only qualifying APP entities, significant potential individual impact and personal info materially used. Distinguishes wholly automated/substantially-directly related decisions, clerical tools, ordinary short leases vs separate AML designated services. Fixed fictional scenarios, draft disclosure only, human review. Not legal advice or certification.",
+    "browser": {
+      "status": "PASS",
+      "chromium": "158.0.8127.0",
+      "checks": [
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "scope_switch": "PASS",
+          "reset": "PASS",
+          "claim_mapping": "PASS",
+          "json_export": "PASS",
+          "overflow": false,
+          "page_errors": [],
+          "failed_http": []
+        },
+        {
+          "viewport": [
+            1024,
+            768
+          ],
+          "scope_switch": "PASS",
+          "reset": "PASS",
+          "claim_mapping": "PASS",
+          "json_export": "PASS",
+          "overflow": false,
+          "page_errors": [],
+          "failed_http": []
+        },
+        {
+          "viewport": [
+            1440,
+            900
+          ],
+          "scope_switch": "PASS",
+          "reset": "PASS",
+          "claim_mapping": "PASS",
+          "json_export": "PASS",
+          "overflow": false,
+          "page_errors": [],
+          "failed_http": []
+        }
+      ]
+    }
+  },
+  "role_acl": {
+    "default": "public",
+    "roles": [
+      "public",
+      "leasing",
+      "compliance"
+    ],
+    "scope": "Server-mapped selectable fictional sandbox only, not actual authentication. Exact fixture metadata integrity, private scoped SQL fetch before retrieval; no legacy hash-vector RPC.",
+    "node_tests": 22,
+    "postgres_version": "17.12",
+    "sql_fixture_counts": {
+      "public": 2,
+      "leasing": 3,
+      "compliance": 10,
+      "prior": 8,
+      "pre_commencement": 1,
+      "service_public": 2
+    },
+    "browser_stale_response": "PASS; prior compliance evidence clears immediately, deliberately late response ignored, missing role/retrieval metadata rejected before rendering",
+    "worker": {
+      "status": "PASS",
+      "source": "Real PostgreSQL 17 scoped synthetic data + real atomic reservation/cache",
+      "defaultPublic": "public",
+      "offlineMode": "BM25_ONLY",
+      "explicitFixtureNoProvider": true,
+      "officialOaicCurrentCite": "EVIDENCE",
+      "beforeCommencement": "ABSTAIN",
+      "activeModelProduction": false,
+      "providerTestDoubleCalls": 4,
+      "cacheHitNoAdditionalProviderCall": true,
+      "publicRestrictedEvidence": "ABSTAIN",
+      "complianceEvidence": "fictional $240 policy",
+      "leasingEvidence": "fictional signed lease checklist",
+      "arbitraryTextNeverSentToProvider": true,
+      "forgedIdentity": "ABSTAIN",
+      "legacyDbNotInvoked": true,
+      "deniedBudgetFallback": "BM25_ONLY",
+      "roleScopeBeforeEmbedding": true,
+      "noHostedDatabaseOrProvider": true
+    }
+  },
+  "embedding": {
+    "model": "@cf/baai/bge-m3",
+    "dimension": 1024,
+    "actual_live_calls": 0,
+    "status": "PENDING DEPLOY BINDING; provider response contract needs authorized smoke check, no BGE-M3 efficacy claim",
+    "adapter_tests": 11,
+    "budget": {
+      "provider": "test double only; no Workers AI call",
+      "runtimeConnections": 40,
+      "accepted": 33,
+      "rejected": 7,
+      "exactCap": 10000,
+      "cacheProviderCalls": 2,
+      "cacheHitIncrement": 0,
+      "roleSwitchIncrement": 70,
+      "dateGuards": "PASS",
+      "directTableAccess": "DENIED",
+      "untrustedFunctionAccess": "DENIED"
+    },
+    "reservation_per_miss_neurons": 70,
+    "scope": "App-global atomic PostgreSQL UTC reservation cap, KV or PostgreSQL role-scope opaque cache, no account-wide quota claim, no paid API, no refund on failed/ambiguous call. AI disabled by default; fixture mode and arbitrary queries remain BM25-only.",
+    "official_docs": [
+      "https://developers.cloudflare.com/workers-ai/models/bge-m3/",
+      "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+    ]
+  },
+  "legacy_preservation": {
+    "status": "PASS",
+    "historicalChronicle": {
+      "sha256": "4e113ae2472ee53143beedb5315e2e4ec57c8bf2a91563b2b8c67ddbb5d328ee",
+      "pages": 120,
+      "methods": {
+        "bm25": {
+          "cases": 54,
+          "correct": 40,
+          "failureIds": [
+            "T05",
+            "T06",
+            "T08",
+            "T11",
+            "T14",
+            "T15",
+            "T25",
+            "T28",
+            "T29",
+            "T30",
+            "T32",
+            "T37",
+            "T39",
+            "T40"
+          ]
+        },
+        "hybrid": {
+          "cases": 54,
+          "correct": 40,
+          "failureIds": [
+            "T05",
+            "T06",
+            "T08",
+            "T10",
+            "T11",
+            "T14",
+            "T15",
+            "T25",
+            "T28",
+            "T29",
+            "T30",
+            "T32",
+            "T37",
+            "T39"
+          ]
+        }
+      }
+    },
+    "leaseEvidence": {
+      "n": 23,
+      "passed": 23,
+      "fixtureSha256": "d6810447e7af1c2c8a30eb416cceeefc1889554935d9dd6a554e43804df0378a",
+      "checkerSha256": "20f84ca96004e34f1d1a8293bb054fd103a043ce9aa9867b94c7be7c120d4bad"
+    },
+    "scope": "Historical BM25/LSA results preserved exactly. Not a BGE-M3 benchmark or a legal determination."
+  },
+  "tests": {
+    "node": {
+      "pass": 228,
+      "fail": 0
+    },
+    "sqlite": {
+      "pass": 1,
+      "fail": 0
+    },
+    "pg_budget": "PASS",
+    "pg_acl": "PASS",
+    "pg_combined_worker": "PASS",
+    "worker_bundle": "PASS HTTP 200 EVIDENCE BM25_ONLY"
+  },
+  "website": {
+    "sitemap_routes_200": 45,
+    "viewports": [
+      {
+        "w": 390,
+        "h": 844,
+        "expanded": {
+          "scroll": 390,
+          "width": 390,
+          "detailsFits": true,
+          "overlap": 0
+        },
+        "walkthrough": true,
+        "legacyFailuresEach": 14,
+        "leaseEvidence": true,
+        "page_errors": []
+      },
+      {
+        "w": 1024,
+        "h": 900,
+        "expanded": {
+          "scroll": 1024,
+          "width": 1024,
+          "detailsFits": true,
+          "overlap": 0
+        },
+        "walkthrough": true,
+        "legacyFailuresEach": 14,
+        "leaseEvidence": true,
+        "page_errors": []
+      },
+      {
+        "w": 1440,
+        "h": 900,
+        "expanded": {
+          "scroll": 1440,
+          "width": 1440,
+          "detailsFits": true,
+          "overlap": 0
+        },
+        "walkthrough": true,
+        "legacyFailuresEach": 14,
+        "leaseEvidence": true,
+        "page_errors": []
+      }
+    ],
+    "old_redirects_preserved": 278,
+    "new_aliases": 2,
+    "flagships": 3,
+    "constituent_links": 7,
+    "walkthrough_link": 1,
+    "lab_items": 44
+  },
+  "production": "No main change, no hosted migrations, no Cloudflare or Render deployment, no live AI, no customer data."
+}

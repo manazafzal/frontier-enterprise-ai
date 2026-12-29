@@ -28,8 +28,8 @@ export function bridgeStore(env, transport = fetch) {
   }
   return {
     kind: 'SUPABASE POSTGRES (server bridge)',
-    async chronicleSearch({ vector, validAt, knownAt }) {
-      return (await call({ op: 'chronicle', vector, validAt, knownAt })).rows;
+    async chronicleSearchV2({ role, validAt, knownAt }) {
+      return (await call({ op: 'chronicle_demo_v2', role, validAt, knownAt })).rows;
     },
     async health() {
       return (await call({ op: 'health' })).healthy === true;

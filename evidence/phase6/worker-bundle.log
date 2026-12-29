@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+  ../../../../tmp/phase6-qa/worker.mjs  144.7kb
+
+⚡ Done in 17ms
+PASS Worker bundle local HTTP200 EVIDENCE BM25_ONLY

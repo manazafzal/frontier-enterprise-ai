@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "chromium": "158.0.8127.0",
+  "checks": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "scope_switch": "PASS",
+      "reset": "PASS",
+      "claim_mapping": "PASS",
+      "json_export": "PASS",
+      "overflow": false,
+      "page_errors": [],
+      "failed_http": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "scope_switch": "PASS",
+      "reset": "PASS",
+      "claim_mapping": "PASS",
+      "json_export": "PASS",
+      "overflow": false,
+      "page_errors": [],
+      "failed_http": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "scope_switch": "PASS",
+      "reset": "PASS",
+      "claim_mapping": "PASS",
+      "json_export": "PASS",
+      "overflow": false,
+      "page_errors": [],
+      "failed_http": []
+    }
+  ]
+}

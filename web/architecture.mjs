@@ -101,24 +101,21 @@ export const proof = {
   },
   'chronicle-v2': {
     flow: [
-      'Question + two dates',
+      'Question + demo role + dates',
       'Tenant ACL before rank',
-      'BM25 + cosine / RRF',
+      'BM25 or guarded BGE-M3 / RRF',
       'Cited answer or abstain',
     ],
-    tests: '15 tests',
+    tests: 'Phase 6 controlled ACL regression / historical benchmark separate',
     result:
-      'Actual Supabase-seeded fictional policies: $250 as known in March 2026, ' +
-      '$240 after correction; private RLS role tests isolate cross-tenant ' +
-      'records.',
+      'Public hides restricted records; leasing sees a fictional checklist; compliance sees the ' +
+      'historical corrected $240 cap and fictional AML review. Prior independent 40/54 result unchanged.',
     security:
-      'Fixed fictional demo identity; actual PostgreSQL pgvector search, ' +
-      'explicit tenant scope, no private data. Independent RLS role tests ' +
-      'passed; real user sessions are not exposed. Feature-hash vectors are ' +
-      'lexical, not neural.',
+      'Role is an explicitly selected fictional demo view, not authentication. Exact fixture integrity, ' +
+      'tenant, role and both dates enforced before retrieval or embeddings. No legacy vector RPC.',
     next:
-      'Add authenticated ingestion, actual signed-user JWT end-to-end tests and ' +
-      'a new independent government-policy benchmark.',
+      'Workers AI BGE-M3 binding pending hosted deployment. Unconfigured/offline runs use BM25 only. ' +
+      'Validate new benchmark and authenticate real users separately before any deployment.',
   },
   'gridshift-live': {
     flow: [

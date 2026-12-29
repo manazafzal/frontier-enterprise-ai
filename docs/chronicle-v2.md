@@ -1,20 +1,73 @@
-# Chronicle v2 — bi-temporal, tenant-isolated evidence desk
+# Chronicle v2 — bitemporal evidence desk
+## Scope and decision
+A policy can be corrected retroactively. Chronicle separately filters when a record
+was effective and when it was known to the organisation. Half-open date windows,
+approved status and access groups are evaluated before ranking, cache access or
+embedding. It returns exact evidence or abstains; it does not offer legal advice
+or certify compliance.
 
-## Problem & approach
-A policy can be corrected retroactively, so an effective date alone is insufficient. The system distinguishes the time at which the policy was valid from the time at which it was known to the organization. Both intervals are half-open. Unauthorized documents, draft versions, and out-of-date knowledge are filtered BEFORE scoring. Caller-supplied identity/group fields are not accepted; local default identity is fixed fictional demo finance, and database retrieval needs server-derived identity. It never sends content to a reranker by default.
+The publicly selectable demo roles are **public** (default), **leasing** and
+**compliance**. Their group lists are fixed on the server and nested. This is a
+closed fictional corpus with a public OAIC guidance paraphrase, not authenticated
+user access or a multi-tenant production service. The caller cannot supply tenant,
+groups, identity, vectors or other control fields. Never populate this demonstration
+path with real customer or tenant data.
 
-BM25 (k1=1.2, b=.75) and cosine rankings are fused by RRF (k=60). The included 128-dimensional signed SHA-256 feature-hash vector is deterministic, lexical, and NOT a pretrained semantic embedding. SQL calculates actual pgvector cosine inside an authenticated, RLS-filtered Supabase relation; JS calculates BM25 and RRF over the returned authorized rows. The cap is 1000 rows; over-cap is an abstention, not silent truncation. Evidence must have at least .55 query-term coverage, nonzero BM25, and no conflicting active records for the topic, with rank-tie refusal as a further heuristic. These thresholds are engineering defaults, not calibrated probabilities. A citation binds exact body text to SHA-256 and names both temporal boundaries.
+The OAIC APP 1.7–1.9 fixture uses a 10 December 2026 effective and demo-known date
+and cites [OAIC's APP 1 Guidelines](https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information).
+That fixture is a short paraphrase, not an official quotation or legal assessment.
+It is deliberately unavailable before the commencement boundary; this does not
+claim the OAIC first published the guidance on that date.
 
-## Integration
-`run({query,validAt,knownAt},ctx)` returns a structured decision EVIDENCE/ABSTAIN. Without ctx.chronicleSearch, only a clearly labeled fictional fixture is used. With a database adapter, the auth context MUST be verified server-side and match the same JWT passed to Supabase RPC `chronicle_search`; do not use the service role for retrieval. Invalid/unavailable DB requests fail closed rather than switching to fixture. Migration `migrations/chronicle-v2.sql` installs private-schema relation (exclude it from PostgREST exposed schemas), RLS, grants, and SECURITY INVOKER RPC. Administrator-controlled app_metadata tenant/groups are authoritative; do not grant user editing. Provision/seeding of data needs privileged ingestion outside public requests. Precompute vectors with exported embed(). API must keep Supabase secret/service keys private; use JWT for retrieval. Tenant permissions must be revalidated when membership changes, and existing JWT expiry/revocation managed. Optional Cohere reranking remains disabled/unimplemented. Never send tenant documents to external providers without approved egress and privacy review.
+## Retrieval and isolation
+BM25 (k1=1.2, b=.75) is the deterministic offline engine. The old SHA-256 lexical
+feature vector is removed from the active path. Optional real BGE-M3 vectors
+(1024-dimensional) are combined with lexical ranking using RRF (k=60); malformed
+or unavailable vectors fall back to BM25 only. At least .55 query-term coverage,
+nonzero BM25, and no competing active record for the topic are required. These
+heuristic thresholds are not calibrated probabilities. A citation binds the
+exact returned text to SHA-256 and names its temporal boundaries and source.
 
-## Evidence and limits
-Run `node --test tests/chronicle-v2.test.mjs`. 15 deterministic tests: two temporal dimensions, date boundaries, tenant impersonation, role separation, unknown questions, adapter failure, conflicting records, corpus cap, source hash, deterministic embedding. Test DB adapter mocked; actual Supabase/pgvector never provisioned or executed in this environment. No live DB or neural embedding claims.
+Run `run({query,validAt,knownAt,demoRole,mode},ctx)`. Explicit fixture mode is
+always offline. A configured scoped database is used in live mode, otherwise
+abstain; it never silently falls back to fixtures. `migrations/chronicle-demo-v2.sql`
+creates an isolated private-schema synthetic corpus, FORCE RLS, dedicated NOLOGIN
+owner and narrow bounded RPC. The RPC derives the group list from the server
+allowlisted role, constrains tenant and both dates, excludes drafts, and returns
+only eligible rows. There is no legacy broad or feature-hash RPC fallback. The
+application repeats filters and verifies all returned metadata against the pinned
+fixture before rank or embedding; over-cap, duplicate, unknown or mutated rows
+are refused.
 
-Existing separate Chronicle public benchmark used pinned government PDF snapshots: NIST AI 100-1, NIST AI 600-1, OMB M-25-21 (120 parsed pages, 616 chunks, 54 held-out cases). Historical BM25 and LSA-hybrid each achieved strict 40/54 and 10/10 correct negative abstentions; this is not a v2 score. See prior project rag-public-benchmark/sources/PROVENANCE.md and benchmarks/results.json. Reuse only authorized exact sources, cite physical page/offsets, and run a new held-out benchmark for this version before claiming any accuracy.
+The worker bridge uses a server-only credential with access to the bounded
+synthetic RPC (the service credential itself is project-wide, not a real user
+identity). Its direct table access is revoked in the new schema. In a real
+deployment, use distinct least-privileged service credentials, authenticated
+memberships, revocation, isolation and audited ingestion.
 
-## Interview talking points
-Explain why access control must precede rank, how retroactive correction differs from publishing date, why two credible records require refusal instead of "latest wins", how hash verifies exact extent but not relevance, and why an actual database JWT test is needed before real user deployment. Production next steps: tenant-per-request DB connection, role revocation testing, scale retrieval and exact conflict verification, external validation, authenticated ingestion, observability and retention.
+## Neural embeddings and budget
+BGE-M3 is designed for the Cloudflare Workers AI binding with explicit
+`CHRONICLE_BGE_M3_ENABLED=1`, durable atomic budget service and optional
+role-scoped KV cache. Only allowlisted exact preset queries and pinned evidence
+may be passed; arbitrary pasted text stays lexical. The daily 10,000-neuron
+guard must succeed before any call. No live binding is enabled, no external AI
+was invoked, and the new migration was not applied to any hosted database.
 
-## Deployed database verification (28 Dec 2026)
-The migration is now applied in a dedicated Sydney Supabase project. Eight fictional policy rows were seeded. SQL tests under simulated authenticated claim contexts showed finance tenant demo could see four approved records and tenant other only its own single record; user_metadata spoof was ignored. Public site runs via a private server bridge and a fixed demo finance RPC (not a real user-JWT session), with real pgvector retrieval followed by JS BM25/RRF. The live March 2026 query returned $250 per night and persisted a signed run receipt. Existing historical benchmark remains separate.
+## Reproduction and historical evidence
+Run `node --test tests/chronicle-v2.test.mjs` and
+`bash tests/run-chronicle-postgres.sh` with a local PostgreSQL 17 installation.
+The latter uses a disposable loopback database; it verifies SQL row parity across
+roles and temporal boundaries, the public role switch, invalid-role denial and
+table/RPC grants. Never point it at a hosted database.
+
+The separate legacy Chronicle public benchmark used pinned NIST AI 100-1,
+NIST AI 600-1, OMB M-25-21 PDF snapshots (120 parsed pages, 616 chunks, 54 held-out
+cases). Historical BM25 and LSA-hybrid were each strict 40/54, with 10/10 negative
+abstentions. All 14 failures are retained in the historical
+`rag-public-benchmark` evidence; this is **not** a Phase 6 or BGE-M3 score.
+A new independently labelled benchmark and real provider deployment verification
+are needed before making any accuracy or production claim.
+
+The candidate browser also rejects legacy responses missing the exact selected demo role and retrieval
+mode; a stale hosted API cannot be rendered as newly scoped evidence. This was exercised with the
+actual fixture engine result and deliberately stripped scope metadata in the browser race test.

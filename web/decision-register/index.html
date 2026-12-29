@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Register · Australian automated-decision transparency</title>
+<meta name="description" content="Interactive fictional decision inventory exploring APP 1.7–1.9, personal information, commercial leasing and AML onboarding. Research prototype, not legal advice.">
+<link rel="canonical" href="https://manazafzal.com.au/decision-register/">
+<link rel="stylesheet" href="./register.css">
+<script type="module" src="./register-ui.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#workbench">Skip to decision workbench</a>
+<header><a class="brand" href="/" aria-label="Portfolio home">MA<span>.</span></a>
+<nav aria-label="Related research"><a href="/#chronicle">Flagship</a><a href="/systems/decree/">Decree</a><a href="/frontier/?app=chronicle-v2">Chronicle v2</a></nav>
+</header>
+<main>
+<section class="intro">
+<p class="eyebrow">DECISION REGISTER / DISCLOSURE INVENTORY</p>
+<h1>Know what<br>the system <em>decides.</em></h1>
+<p class="lead">Classify how a fictional computer-assisted decision may trigger Australian privacy-policy disclosure. Trace the assumptions, keep uncertainty visible, and hand a draft to a human reviewer.</p>
+<div class="dates"><div><span>PRIVACY ACT</span><strong>10 December 2026</strong><small>APP 1.7–1.9 transparency</small></div><div><span>AML/CTF TRANCHE 2</span><strong>1 July 2026</strong><small>Separate designated-service analysis</small></div></div>
+<p class="notice"><strong>Research instrument only.</strong> No real customer information, identity checks, tenancy scoring, eligibility decisions or external actions. Not legal advice or compliance certification.</p>
+</section>
+<section id="workbench" class="workbench">
+<div class="section-head"><div><p class="eyebrow">01 / DECISION INVENTORY</p><h2>Walk through a fictional workflow.</h2></div><span class="tag">LOCAL · DETERMINISTIC</span></div>
+<div class="case-layout">
+<div class="panel cases"><label for="scenario">Select case</label><select id="scenario"></select><p class="case-sub" id="scenario-tool"></p><p id="story"></p><ol id="workflow" class="flow"></ol><div class="aml"><span class="eyebrow">AML/CTF CONTEXT · SEPARATE</span><p id="aml-context"></p></div></div>
+<div class="panel controls">
+<h3>Explicit assumed facts</h3><p>Change an assumption to test the statutory screening logic. These are not questions about a real person.</p>
+<div id="fields" class="fields"></div>
+<button type="button" class="outline" id="reset">Reset case assumptions</button>
+</div>
+</div>
+<div class="panel conclusion">
+<div><p class="eyebrow">CLASSIFICATION / APP 1.7–1.9</p><h3 id="verdict" class="verdict" role="status" aria-live="polite"></h3><p id="meaning"></p></div>
+<div id="checks" class="checks"></div>
+<div class="review-note"><span>REVIEW HOLD</span><p id="review-note"></p></div>
+</div>
+</section>
+<section class="section-block">
+<div class="section-head"><div><p class="eyebrow">02 / DRAFT RECORD</p><h2>Describe the decision, not the applicant.</h2></div><button id="export" class="primary" type="button">Export fictional review JSON ↓</button></div>
+<div class="panel draft">
+<p class="draft-state">DRAFT ONLY · HUMAN REVIEW REQUIRED</p>
+<dl><div><dt>APP 1.8(a) · kinds of personal information</dt><dd id="policy-data"></dd></div><div><dt>APP 1.8(b) · kinds of solely computer-made decisions</dt><dd id="policy-sole"></dd></div><div><dt>APP 1.8(c) · kinds of decisions materially informed by a program</dt><dd id="policy-informed"></dd></div></dl>
+<p>APP 1.9 includes failing or refusing to act, and beneficial as well as adverse effects. Consider actual individual circumstances. These fields are only part of a privacy policy; they are not a ready-to-publish policy.</p>
+</div>
+</section>
+<section class="section-block">
+<div class="section-head"><div><p class="eyebrow">03 / CLAIM VERIFIER</p><h2>Check a proposition against the sources.</h2></div></div>
+<div class="panel claims"><label for="claim">Choose a pre-reviewed legal proposition</label><select id="claim"></select><button type="button" id="verify" class="primary">Check claim</button><div id="claim-result" class="claim-result" role="status" aria-live="polite"></div><p class="muted">The result is a deterministic look-up of reviewed source mappings, not live retrieval, legal reasoning by an LLM or a prediction about a real case.</p></div>
+<div class="link-grid"><a href="/demos/lease-evidence/"><strong>Lease Evidence ↗</strong><span>Open the existing separate fictional lease-claim verifier.</span></a><a href="/systems/decree/"><strong>Decree ↗</strong><span>Review the existing disclosure-draft evidence.</span></a><a href="/frontier/?app=chronicle-v2"><strong>Chronicle v2 ↗</strong><span>Explore the separate date-aware retrieval research engine.</span></a></div>
+</section>
+<section class="section-block sources"><p class="eyebrow">04 / OFFICIAL SOURCES</p><h2>Read the underlying rules.</h2><p>Primary legislation and regulator guidance checked 29 December 2026. The current facts of a specific entity or activity must be confirmed separately. See OAIC’s scope guidance on reporting entities that would otherwise be exempt as small businesses.</p><ul id="sources"></ul><p class="notice">Rule-based formulas, vendor scores, spreadsheets and LLMs are not separated by brand or technology under this test: the actual role, use of personal information and significant individual impact matter. An independently made human decision subsequently recorded by software is different from a human decision materially influenced by the software.</p></section>
+</main>
+<footer><span>Manaz Afzal · Independent research prototype</span><a href="#workbench">Back to workbench ↑</a></footer>
+<noscript>This research workbench requires JavaScript. Read the official OAIC and AUSTRAC guidance directly; no results can be computed without the local script.</noscript>
+</body>
+</html>

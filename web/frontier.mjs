@@ -11,6 +11,7 @@ const id = new URLSearchParams(location.search).get('app'),
   app = [...products, ledger].find((p) => p[0] === id);
 const names = {
   mode: 'Data source mode',
+  demoRole: 'Fictional demo role (not authentication)',
   cve: 'CVE identifier',
   drug: 'Drug generic name',
   reaction: 'Reported adverse reaction',
@@ -117,10 +118,30 @@ if (!app) {
     json = $('#json'),
     fields = $('#fields');
   let current = structuredClone(defaults);
+  let generation = 0,
+    inFlight = null;
+  function invalidateChronicle() {
+    if (id !== 'chronicle-v2') return;
+    generation++;
+    inFlight?.abort();
+    inFlight = null;
+    $('#run').disabled = false;
+    $('#results').replaceChildren(
+      el('h2', '', 'Scope changed. Run again.'),
+      el('p', '', 'Previous evidence, citations and metrics have been cleared.'),
+    );
+  }
   const choices = {
-    mode: ['patchproof', 'adversesignal', 'filingverifier', 'gridshift-live'].includes(id)
+    mode: [
+      'patchproof',
+      'adversesignal',
+      'filingverifier',
+      'gridshift-live',
+      'chronicle-v2',
+    ].includes(id)
       ? ['fixture', 'live']
       : ['fixture'],
+    demoRole: ['public', 'leasing', 'compliance'],
     method: ['ate', 'did'],
     region: ['VIC1'],
     unit: ['USD'],
@@ -146,7 +167,9 @@ if (!app) {
           opt === 'fixture'
             ? 'Bundled fixture (not live)'
             : opt === 'live'
-              ? 'Live public API'
+              ? id === 'chronicle-v2'
+                ? 'Scoped synthetic database (binding required)'
+                : 'Live public API'
               : opt,
         );
         o.value = opt;
@@ -154,6 +177,7 @@ if (!app) {
       }
     x.value = v;
     x.addEventListener('input', () => {
+      invalidateChronicle();
       try {
         current = JSON.parse(json.value);
       } catch {}
@@ -165,6 +189,20 @@ if (!app) {
   $('#input-note').textContent =
     'Edit the parameters below, or provide structured JSON for your own ' +
     'non-confidential test data. No customer or patient information.';
+  if (id === 'chronicle-v2') {
+    $('#input-note').textContent =
+      'Select a fictional demo view, not an authenticated role. On a role change prior results ' +
+      'are cleared. Only exact synthetic example queries may use a configured embedding provider; ' +
+      'other queries stay BM25-only. No personal or real applicant data.';
+    json.addEventListener('input', () => {
+      invalidateChronicle();
+      try {
+        current = JSON.parse(json.value);
+        const selected = fields.querySelector('[data-key="demoRole"]');
+        if (selected) selected.value = current.demoRole ?? 'public';
+      } catch {}
+    });
+  }
   $('#source-note').textContent =
     'SOURCE: ' +
     app[4] +
@@ -173,6 +211,7 @@ if (!app) {
       : '');
   populate(current);
   $('#reset').onclick = () => {
+    invalidateChronicle();
     current = structuredClone(defaults);
     populate(current);
   };
@@ -194,6 +233,13 @@ if (!app) {
   }
   $('#run-form').onsubmit = async (e) => {
     e.preventDefault();
+    if (id === 'chronicle-v2') {
+      generation++;
+      inFlight?.abort();
+    }
+    const requestGeneration = generation;
+    const controller = new AbortController();
+    if (id === 'chronicle-v2') inFlight = controller;
     let body;
     try {
       body = JSON.parse(json.value);
@@ -214,9 +260,17 @@ if (!app) {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify(body),
+          signal: controller.signal,
         }),
         j = await r.json();
+      if (requestGeneration !== generation) return;
       if (!r.ok || !j.result) throw Error(j.error || 'Server returned no result');
+      if (
+        id === 'chronicle-v2' &&
+        (j.result.details?.demoRole !== (body.demoRole ?? 'public') ||
+          !['BM25_ONLY', 'BGE-M3'].includes(j.result.details?.retrieval))
+      )
+        throw Error('Response scope mismatch or incompatible backend');
       const out = j.result,
         neg = /BLOCK|DENY|REFUSE|REVIEW|ABSTAIN/.test(out.decision);
       res.replaceChildren(
@@ -231,6 +285,12 @@ if (!app) {
         const pr = out.provenance?.status || out.details?.mode || out.details?.provenance;
         badges.add(typeof pr === 'string' ? pr : 'BUNDLED FIXTURE / INPUTS');
       }
+      if (id === 'chronicle-v2' && out.details?.retrieval)
+        badges.add(
+          out.details.retrieval === 'BGE-M3'
+            ? 'BGE-M3 provider vectors'
+            : 'BM25 only — no semantic embeddings',
+        );
       for (const b of badges) res.append(el('span', 'badge', String(b)));
       let g = el('div', 'metric-grid');
       for (const [k, v] of Object.entries(out.metrics || {})) {
@@ -264,12 +324,15 @@ if (!app) {
       };
       res.append(download);
     } catch (err) {
+      if (requestGeneration !== generation) return;
       res.replaceChildren(
         el('p', 'eyebrow', '02 / ENGINE OUTPUT'),
         el('h2', 'error', 'Execution unavailable'),
         el('p', '', err.message + ' No simulated result has been substituted.'),
       );
     } finally {
+      if (requestGeneration !== generation) return;
+      inFlight = null;
       btn.disabled = false;
       if (innerWidth < 760)
         res.scrollIntoView({

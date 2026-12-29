@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "source": "Real PostgreSQL 17 scoped synthetic data + real atomic reservation/cache",
+  "defaultPublic": "public",
+  "offlineMode": "BM25_ONLY",
+  "explicitFixtureNoProvider": true,
+  "officialOaicCurrentCite": "EVIDENCE",
+  "beforeCommencement": "ABSTAIN",
+  "activeModelProduction": false,
+  "providerTestDoubleCalls": 4,
+  "cacheHitNoAdditionalProviderCall": true,
+  "publicRestrictedEvidence": "ABSTAIN",
+  "complianceEvidence": "fictional $240 policy",
+  "leasingEvidence": "fictional signed lease checklist",
+  "arbitraryTextNeverSentToProvider": true,
+  "forgedIdentity": "ABSTAIN",
+  "legacyDbNotInvoked": true,
+  "deniedBudgetFallback": "BM25_ONLY",
+  "roleScopeBeforeEmbedding": true,
+  "noHostedDatabaseOrProvider": true
+}

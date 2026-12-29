@@ -1,0 +1,19 @@
+✔ disabled and missing durable dependencies return lexical-only without inference (2.389975ms)
+✔ valid dense binding response, exact model and conservative reserve; cached rerun costs zero (20.748717ms)
+✔ scope changes use different cache namespace; untrusted tenant or role denied (2.50482ms)
+✔ budget exhaustion denies provider; no retry, no hidden fallback vectors (1.112438ms)
+✔ invalid budget results and UTC mismatch do not call provider (2.29647ms)
+✔ rollover guard before reservation and after reservation; reservation never refunded (1.43292ms)
+✔ provider rejects or malformed shapes never cache fabricated semantic vectors (8.449906ms)
+✔ invalid input bounds and corrupted cache do not bypass validation (1.456914ms)
+✔ KV cache adapter uses role-scoped digest via exact prefix, JSON and 1 day TTL (0.882876ms)
+✔ internal binding validates dates, body size and route; fail closed malformed response (14.053644ms)
+✔ provider response deadline fails lexical-only and preserves consumed reservation (6.946296ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.953482

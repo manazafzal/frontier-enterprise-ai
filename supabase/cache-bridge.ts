@@ -130,26 +130,26 @@ Deno.serve(async (req) => {
       });
       return respond({ ok: true });
     }
-    if (data.op === 'chronicle') {
-      const v = data.vector,
-        date = (x: unknown) =>
-          typeof x === 'string' &&
-          /^\d{4}-\d{2}-\d{2}$/.test(x) &&
-          Number.isFinite(Date.parse(x));
+    if (data.op === 'chronicle_demo_v2') {
+      const date = (x: unknown) =>
+        typeof x === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(x) &&
+        Number.isFinite(Date.parse(x)) &&
+        new Date(x).toISOString().slice(0, 10) === x;
       if (
-        !Array.isArray(v) ||
-        v.length !== 128 ||
-        !v.every((x: number) => Number.isFinite(x) && Math.abs(x) <= 1) ||
+        Object.keys(data).some((k) => !['op', 'role', 'validAt', 'knownAt'].includes(k)) ||
+        !['public', 'leasing', 'compliance'].includes(data.role) ||
         !date(data.validAt) ||
         !date(data.knownAt)
       )
-        return respond({ error: 'invalid query' }, 400);
-      const rows = await rest('rpc/frontier_demo_search', {
+        return respond({ error: 'invalid scoped demo request' }, 400);
+      // Only the new scoped synthetic RPC, never legacy 128-vector search.
+      const rows = await rest('rpc/frontier_chronicle_demo_v2_fetch', {
         method: 'POST',
         body: JSON.stringify({
-          qvector: JSON.stringify(v),
-          valid_at: data.validAt,
-          known_at: data.knownAt,
+          p_role: data.role,
+          p_valid_at: data.validAt,
+          p_known_at: data.knownAt,
         }),
       });
       return respond({ rows });

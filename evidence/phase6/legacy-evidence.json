@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "historicalChronicle": {
+    "sha256": "4e113ae2472ee53143beedb5315e2e4ec57c8bf2a91563b2b8c67ddbb5d328ee",
+    "pages": 120,
+    "methods": {
+      "bm25": {
+        "cases": 54,
+        "correct": 40,
+        "failureIds": [
+          "T05",
+          "T06",
+          "T08",
+          "T11",
+          "T14",
+          "T15",
+          "T25",
+          "T28",
+          "T29",
+          "T30",
+          "T32",
+          "T37",
+          "T39",
+          "T40"
+        ]
+      },
+      "hybrid": {
+        "cases": 54,
+        "correct": 40,
+        "failureIds": [
+          "T05",
+          "T06",
+          "T08",
+          "T10",
+          "T11",
+          "T14",
+          "T15",
+          "T25",
+          "T28",
+          "T29",
+          "T30",
+          "T32",
+          "T37",
+          "T39"
+        ]
+      }
+    }
+  },
+  "leaseEvidence": {
+    "n": 23,
+    "passed": 23,
+    "fixtureSha256": "d6810447e7af1c2c8a30eb416cceeefc1889554935d9dd6a554e43804df0378a",
+    "checkerSha256": "20f84ca96004e34f1d1a8293bb054fd103a043ce9aa9867b94c7be7c120d4bad"
+  },
+  "scope": "Historical BM25/LSA results preserved exactly. Not a BGE-M3 benchmark or a legal determination."
+}

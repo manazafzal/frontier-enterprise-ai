@@ -69,10 +69,11 @@ export const products = [
     'Find the policy you were allowed to know at a specific point in time.',
     'Fictional policy corpus',
     'assets/particle-v11/chronicle.webp',
-    'Bi-temporal ACL · BM25 · reciprocal rank fusion',
+    'Demo role ACL · two dates · BM25 fallback / guarded BGE-M3',
     {
       mode: 'fixture',
-      query: 'overnight hotel accommodation reimbursement cap',
+      demoRole: 'public',
+      query: 'commercial leasing inquiries public contact desk',
       validAt: '2026-12-28',
       knownAt: '2026-12-28',
     },

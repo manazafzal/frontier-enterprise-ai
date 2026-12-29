@@ -1,0 +1,7 @@
+PASS scoped SQL exact fixture parity public: 2 rows
+PASS scoped SQL exact fixture parity leasing: 3 rows
+PASS scoped SQL exact fixture parity compliance: 10 rows
+PASS scoped SQL exact fixture parity prior: 8 rows
+PASS scoped SQL exact fixture parity pre: 1 rows
+PASS scoped SQL exact fixture parity service: 2 rows
+PASS invalid role, current corrected cite, compliance→public, table and RPC grant boundaries

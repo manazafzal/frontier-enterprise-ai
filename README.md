@@ -84,3 +84,17 @@ and deterministic AgentDojo trace replay with retained utility regressions. See
 [Agent Gateway](docs/agent-gateway.md), [database](docs/agent-gateway-postgres.md),
 [receipts](docs/agent-receipts.md) and [AgentDojo evidence](evidence/phase5/agentdojo/).
 The new transport is loopback research only; legacy fixture services and live production are unchanged.
+
+## Phase 6: Decision Register (refactor candidate)
+
+[Decision Register](docs/decision-register.md) is a local fictional disclosure walkthrough based
+on the Privacy Act APP 1.7–1.9 commencement and official OAIC/AUSTRAC sources. The
+[Chronicle v2 ACL](docs/chronicle-v2.md) maps selectable fictional roles on the server; database
+fetches use a new private scoped corpus, with pinned metadata checked before retrieval.
+The [BGE-M3 adapter](docs/chronicle-bge-m3.md) has a PostgreSQL atomic 10,000-neuron UTC daily
+reservation cap, role-scoped cache and deterministic BM25 fallback. Binding is inactive and provider
+contract verification awaits approved deployment. Historical Chronicle 40/54 and Lease Evidence
+remain unchanged. No hosted migration, legal determination or paid API use.
+
+Local disposable PostgreSQL checks: npm run test:chronicle-acl, npm run test:chronicle-budget,
+npm run test:chronicle-worker (uses a provider test double only).

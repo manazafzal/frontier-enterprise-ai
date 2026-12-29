@@ -1,4 +1,10 @@
 import { createHash, createHmac, randomUUID } from 'node:crypto';
+import { demoRequest } from './chronicle-demo.mjs';
+import {
+  createBgeM3Embedder,
+  createBindingBudgetStore,
+  createKvEmbeddingCache,
+} from './bge-m3.mjs';
 const MAX_BODY = 8 * 1024 * 1024;
 const SOURCES = {
   nvd: (u) =>
@@ -89,6 +95,12 @@ export function supabaseStore(env, transport = fetch) {
   }
   return {
     kind: 'SUPABASE',
+    async chronicleSearchV2({ role, validAt, knownAt }) {
+      return rpc('rpc/frontier_chronicle_demo_v2_fetch', {
+        method: 'POST',
+        body: JSON.stringify({ p_role: role, p_valid_at: validAt, p_known_at: knownAt }),
+      });
+    },
     async get(k) {
       const rows = await rpc(
         'api_cache?cache_key=eq.' +
@@ -271,12 +283,42 @@ export async function execute(app, run, input, env = {}, opts = {}) {
     });
   const start = Date.now(),
     id = randomUUID();
+  const role = app === 'chronicle-v2' ? demoRequest(input) : null;
+  let embedder;
+  if (app === 'chronicle-v2') {
+    try {
+      embedder = createBgeM3Embedder({
+        enabled: env.CHRONICLE_BGE_M3_ENABLED === '1',
+        ai: env.AI,
+        store: env.CHRONICLE_EMBEDDING_BUDGET
+          ? createBindingBudgetStore(env.CHRONICLE_EMBEDDING_BUDGET)
+          : null,
+        cache: env.CHRONICLE_EMBEDDING_CACHE
+          ? createKvEmbeddingCache(env.CHRONICLE_EMBEDDING_CACHE)
+          : null,
+      });
+    } catch {
+      // Invalid binding config: deterministic BM25 fallback, never unguarded AI.
+    }
+  }
   const output = await run(input, {
     ...adapter,
-    ...(app === 'chronicle-v2' && store?.chronicleSearch
+    ...(app === 'chronicle-v2' && role
       ? {
-          auth: { tenant: 'demo', groups: ['finance'] },
-          chronicleSearch: store.chronicleSearch.bind(store),
+          demoRole: role.role,
+          embedder,
+          ...(store?.chronicleSearchV2
+            ? {
+                chronicleSearchV2: store.chronicleSearchV2.bind(store),
+              }
+            : store?.chronicleSearch
+              ? {
+                  // An older store is intentionally not a compatible v2 lookup.
+                  chronicleSearchV2: async () => {
+                    throw Error('Legacy search disabled');
+                  },
+                }
+              : {}),
         }
       : {}),
     consumeNonce: store

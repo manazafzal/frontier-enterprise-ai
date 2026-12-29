@@ -1,0 +1,10 @@
+{"provider":"test double only; no Workers AI call","runtimeConnections":40,"accepted":33,"rejected":7,"exactCap":10000,"cacheProviderCalls":2,"cacheHitIncrement":0,"roleSwitchIncrement":70,"dateGuards":"PASS","directTableAccess":"DENIED","untrustedFunctionAccess":"DENIED"}
+✔ real PostgreSQL global UTC budget, concurrent cap, private role/cache permissions (168.834049ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 331.247646
