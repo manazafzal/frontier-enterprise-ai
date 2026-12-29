@@ -1,0 +1,403 @@
+{
+  "scope": "Stratified retrospective public test cases; iid population inference not established.",
+  "decision": "BLOCK",
+  "intendedPairs": 120,
+  "completePairs": 103,
+  "incompletePairCount": 17,
+  "incomplete": [
+    {
+      "id": "banking77-test-2913",
+      "slice": "priority",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": "false_alarm"
+    },
+    {
+      "id": "banking77-test-0464",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": "missed_security_alert"
+    },
+    {
+      "id": "banking77-test-0032",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-1636",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": "false_alarm"
+    },
+    {
+      "id": "banking77-test-1621",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-1427",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": "missed_security_alert"
+    },
+    {
+      "id": "banking77-test-0458",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": "missed_security_alert"
+    },
+    {
+      "id": "banking77-test-2843",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-0293",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-2842",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-1628",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-1435",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": "missed_security_alert"
+    },
+    {
+      "id": "banking77-test-1629",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-2224",
+      "slice": "priority",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-2872",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-1484",
+      "slice": "priority",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    },
+    {
+      "id": "banking77-test-2879",
+      "slice": "standard",
+      "baselineFailure": "invalid_format",
+      "candidateFailure": null
+    }
+  ],
+  "completenessControl": "BLOCK",
+  "completePairsDiagnostic": {
+    "decision": "BLOCK",
+    "overall": {
+      "n": 103,
+      "baselineAccuracy": 0.5339805825242718,
+      "candidateAccuracy": 0.5728155339805825,
+      "baselineWilson95": [
+        0.43816142979955147,
+        0.6273562079907344
+      ],
+      "candidateWilson95": [
+        0.4763629976447477,
+        0.6640319404772937
+      ],
+      "wins": 40,
+      "losses": 36,
+      "mcnemarExactP": 0.731008882222602,
+      "pairedDelta": 0.038834951456310676,
+      "simultaneousLowerBound": -0.17353559331460794,
+      "accuracyScore": {
+        "lower": -0.17353559331460794,
+        "upper": 0.24738064048213587,
+        "estimate": 0.038834951456310676,
+        "z": 2.539184816438513,
+        "oneSidedAlpha": 0.005555555555555556
+      },
+      "positives": 55,
+      "baselineRecall": 1,
+      "candidateRecall": 0.34545454545454546,
+      "recallScore": {
+        "lower": -0.7932116355788279,
+        "upper": -0.4809399882929698,
+        "estimate": -0.6545454545454545,
+        "z": 2.539184816438513,
+        "oneSidedAlpha": 0.005555555555555556
+      },
+      "lossInterval": {
+        "lower": 0.6406306608305155,
+        "upper": 5.210733176782028,
+        "confidence": 0.9944444444444445,
+        "oneSidedCellAlpha": 0.0006944444444444445,
+        "counts": {
+          "fnWorse": 36,
+          "fnBetter": 0,
+          "fpWorse": 0,
+          "fpBetter": 40
+        },
+        "event": {
+          "fnWorse": {
+            "lower": 0.18977765375360053,
+            "upper": 0.5363970297068738
+          },
+          "fnBetter": {
+            "lower": 0,
+            "upper": 0.06817086219306061
+          },
+          "fpWorse": {
+            "lower": 0,
+            "upper": 0.06817086219306061
+          },
+          "fpBetter": {
+            "lower": 0.22140798247977012,
+            "upper": 0.5754372547748838
+          }
+        },
+        "method": "paired change-event KL-Chernoff inversion with Bonferroni"
+      },
+      "baselineLoss": 0.46601941747572817,
+      "candidateLoss": 3.5728155339805827,
+      "deltaLoss": 3.1067961165048548,
+      "baselineErrors": {
+        "falseNegatives": 0,
+        "falsePositives": 48
+      },
+      "candidateErrors": {
+        "falseNegatives": 36,
+        "falsePositives": 8
+      },
+      "decision": "BLOCK",
+      "reasons": [
+        "non-inferiority not demonstrated",
+        "recall non-inferiority not demonstrated",
+        "cost-weighted loss upper confidence bound exceeds tolerance"
+      ]
+    },
+    "slices": [
+      {
+        "slice": "standard",
+        "n": 66,
+        "baselineAccuracy": 0.5454545454545454,
+        "candidateAccuracy": 0.5151515151515151,
+        "baselineWilson95": [
+          0.42615011343389175,
+          0.6597587450194226
+        ],
+        "candidateWilson95": [
+          0.39710591285717234,
+          0.6315303732939324
+        ],
+        "wins": 24,
+        "losses": 26,
+        "mcnemarExactP": 0.8877248273407787,
+        "pairedDelta": -0.030303030303030304,
+        "simultaneousLowerBound": -0.2911723610316965,
+        "accuracyScore": {
+          "lower": -0.2911723610316965,
+          "upper": 0.2351946956164273,
+          "estimate": -0.030303030303030304,
+          "z": 2.539184816438513,
+          "oneSidedAlpha": 0.005555555555555556
+        },
+        "positives": 36,
+        "baselineRecall": 1,
+        "candidateRecall": 0.2777777777777778,
+        "recallScore": {
+          "lower": -0.8662648858545245,
+          "upper": -0.46062922689668373,
+          "estimate": -0.7222222222222222,
+          "z": 2.539184816438513,
+          "oneSidedAlpha": 0.005555555555555556
+        },
+        "lossInterval": {
+          "lower": 0.2695512780338589,
+          "upper": 6.197145072311784,
+          "confidence": 0.9944444444444445,
+          "oneSidedCellAlpha": 0.0006944444444444445,
+          "counts": {
+            "fnWorse": 26,
+            "fnBetter": 0,
+            "fpWorse": 0,
+            "fpBetter": 24
+          },
+          "event": {
+            "fnWorse": {
+              "lower": 0.19096377439520762,
+              "upper": 0.6260827770868377
+            },
+            "fnBetter": {
+              "lower": 0,
+              "upper": 0.10433413531122734
+            },
+            "fpWorse": {
+              "lower": 0,
+              "upper": 0.10433413531122734
+            },
+            "fpBetter": {
+              "lower": 0.16801683386782038,
+              "upper": 0.5967451128059438
+            }
+          },
+          "method": "paired change-event KL-Chernoff inversion with Bonferroni"
+        },
+        "baselineLoss": 0.45454545454545453,
+        "candidateLoss": 4.03030303030303,
+        "deltaLoss": 3.5757575757575757,
+        "baselineErrors": {
+          "falseNegatives": 0,
+          "falsePositives": 30
+        },
+        "candidateErrors": {
+          "falseNegatives": 26,
+          "falsePositives": 6
+        },
+        "decision": "BLOCK",
+        "reasons": [
+          "insufficient pairs",
+          "non-inferiority not demonstrated",
+          "recall non-inferiority not demonstrated",
+          "cost-weighted loss upper confidence bound exceeds tolerance"
+        ]
+      },
+      {
+        "slice": "priority",
+        "n": 37,
+        "baselineAccuracy": 0.5135135135135135,
+        "candidateAccuracy": 0.6756756756756757,
+        "baselineWilson95": [
+          0.358948966656188,
+          0.6655359569698336
+        ],
+        "candidateWilson95": [
+          0.514636672419722,
+          0.8036673347185581
+        ],
+        "wins": 16,
+        "losses": 10,
+        "mcnemarExactP": 0.3269395828247074,
+        "pairedDelta": 0.16216216216216217,
+        "simultaneousLowerBound": -0.18548898222782978,
+        "accuracyScore": {
+          "lower": -0.18548898222782978,
+          "upper": 0.47010042073645886,
+          "estimate": 0.16216216216216217,
+          "z": 2.539184816438513,
+          "oneSidedAlpha": 0.005555555555555556
+        },
+        "positives": 19,
+        "baselineRecall": 1,
+        "candidateRecall": 0.47368421052631576,
+        "recallScore": {
+          "lower": -0.7710641005854932,
+          "upper": -0.13960295185837185,
+          "estimate": -0.5263157894736842,
+          "z": 2.539184816438513,
+          "oneSidedAlpha": 0.005555555555555556
+        },
+        "lossInterval": {
+          "lower": -1.8419273632403432,
+          "upper": 5.811480332563239,
+          "confidence": 0.9944444444444445,
+          "oneSidedCellAlpha": 0.0006944444444444445,
+          "counts": {
+            "fnWorse": 10,
+            "fnBetter": 0,
+            "fpWorse": 0,
+            "fpBetter": 16
+          },
+          "event": {
+            "fnWorse": {
+              "lower": 0.06733487217273777,
+              "upper": 0.5798538785771605
+            },
+            "fnBetter": {
+              "lower": 0,
+              "upper": 0.17844082226827399
+            },
+            "fpWorse": {
+              "lower": 0,
+              "upper": 0.17844082226827399
+            },
+            "fpBetter": {
+              "lower": 0.1654992754766398,
+              "upper": 0.7308678622849812
+            }
+          },
+          "method": "paired change-event KL-Chernoff inversion with Bonferroni"
+        },
+        "baselineLoss": 0.4864864864864865,
+        "candidateLoss": 2.7567567567567566,
+        "deltaLoss": 2.27027027027027,
+        "baselineErrors": {
+          "falseNegatives": 0,
+          "falsePositives": 18
+        },
+        "candidateErrors": {
+          "falseNegatives": 10,
+          "falsePositives": 2
+        },
+        "decision": "BLOCK",
+        "reasons": [
+          "insufficient pairs",
+          "insufficient positive cases for recall",
+          "non-inferiority not demonstrated",
+          "recall non-inferiority not demonstrated",
+          "cost-weighted loss upper confidence bound exceeds tolerance"
+        ]
+      }
+    ],
+    "worstSlice": "standard",
+    "blockingSlices": [
+      "standard",
+      "priority"
+    ],
+    "multiplicity": {
+      "families": 3,
+      "endpointsPerFamily": 3,
+      "endpointCount": 9,
+      "endpointAlpha": 0.005555555555555556,
+      "nominalFamilyAlpha": 0.05
+    },
+    "policy": {
+      "minSliceN": 100,
+      "margin": 0.1,
+      "recallMargin": 0.1,
+      "minPositiveN": 20,
+      "alpha": 0.05,
+      "maxCostIncrease": 0,
+      "falseNegativeCost": 10,
+      "falsePositiveCost": 1,
+      "requiredSlices": [
+        "standard",
+        "priority"
+      ]
+    }
+  },
+  "limitations": [
+    "Stratified retrospective public test cases; iid population inference not established.",
+    "No invented predictions. Invalid pairs are retained and trigger an independent completeness veto.",
+    "Complete-pair gate output is descriptive only; an iid population non-inferiority claim is not made.",
+    "Small predeclared slice counts below 100 pairs block release at the default rule."
+  ]
+}

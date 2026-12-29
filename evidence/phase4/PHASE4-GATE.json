@@ -1,0 +1,275 @@
+{
+  "status": "PASS (engineering/reproducibility gate only; model release BLOCK)",
+  "candidate_branch": "v2-refactor",
+  "baseline_commit": "81aa29f478878e1897f07839752f3ea30f29ecdb",
+  "node_tests": {
+    "pass": 173,
+    "fail": 0,
+    "evaldiff": 28,
+    "additional": 14
+  },
+  "sqlite_tests": {
+    "pass": 1,
+    "fail": 0
+  },
+  "statistical_regressions": {
+    "policy": {
+      "requiredSlices": [
+        "standard"
+      ],
+      "margin": 0.1,
+      "recallMargin": 0.15,
+      "maxCostIncrease": 0.8
+    },
+    "identical": [
+      {
+        "n": 100,
+        "decision": "PASS",
+        "wins": 0,
+        "losses": 0,
+        "accuracyLower": -0.05420483811397035,
+        "recallLower": -0.1028354948758265,
+        "lossUpper": 0.7300111325375308,
+        "strictZeroDecision": "BLOCK",
+        "strictZeroReasons": [
+          "cost-weighted loss upper confidence bound exceeds tolerance"
+        ]
+      },
+      {
+        "n": 800,
+        "decision": "PASS",
+        "wins": 0,
+        "losses": 0,
+        "accuracyLower": -0.007112967352622811,
+        "recallLower": -0.0141254607639906,
+        "lossUpper": 0.09401625332049053,
+        "strictZeroDecision": "BLOCK",
+        "strictZeroReasons": [
+          "cost-weighted loss upper confidence bound exceeds tolerance"
+        ]
+      }
+    ],
+    "scarceGroup": {
+      "decision": "BLOCK",
+      "baselineAccuracy": 0.785,
+      "candidateAccuracy": 0.925,
+      "priorityBaselineRecall": 0.85,
+      "priorityCandidateRecall": 0.5,
+      "priorityRecallLower": -0.49192623970993854,
+      "reasons": [
+        "recall non-inferiority not demonstrated"
+      ]
+    },
+    "fixture": {
+      "decision": "BLOCK",
+      "pairs": 1600,
+      "accuracy": [
+        0.9,
+        0.915
+      ],
+      "cost": [
+        0.1,
+        0.535
+      ],
+      "costUpper": 0.6958060207038956,
+      "blockingSlices": [
+        "standard",
+        "priority"
+      ]
+    },
+    "singleClass": {
+      "decision": "BLOCK",
+      "reasons": [
+        "single-class slice",
+        "insufficient positive cases for recall"
+      ]
+    },
+    "missingSlice": {
+      "decision": "BLOCK",
+      "reasons": [
+        "missing required slice"
+      ]
+    }
+  },
+  "independent_numerical_reference": {
+    "table_count": 105,
+    "max_endpoint_error": 1.2045504871327495e-09,
+    "tolerance": 2e-06,
+    "status": "PASS",
+    "finite_sample_score_coverage": "Nominal asymptotic only; direct boundary probe in independent-score-check.json"
+  },
+  "model_benchmark": {
+    "source": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv",
+    "source_sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+    "model_ids_revisions": [
+      {
+        "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+        "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac"
+      },
+      {
+        "id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+      }
+    ],
+    "cases": 120,
+    "results": {
+      "baseline": {
+        "overall": {
+          "n": 120,
+          "positive_n": 60,
+          "correct": 55,
+          "accuracy": 0.4583333333333333,
+          "security_true_positives": 55,
+          "security_recall": 0.9166666666666666,
+          "failures": {
+            "correct": 55,
+            "false_alarm": 48,
+            "invalid_format": 17
+          }
+        },
+        "standard": {
+          "n": 80,
+          "positive_n": 40,
+          "correct": 36,
+          "accuracy": 0.45,
+          "security_true_positives": 36,
+          "security_recall": 0.9,
+          "failures": {
+            "correct": 36,
+            "false_alarm": 30,
+            "invalid_format": 14
+          }
+        },
+        "priority": {
+          "n": 40,
+          "positive_n": 20,
+          "correct": 19,
+          "accuracy": 0.475,
+          "security_true_positives": 19,
+          "security_recall": 0.95,
+          "failures": {
+            "correct": 19,
+            "false_alarm": 18,
+            "invalid_format": 3
+          }
+        }
+      },
+      "candidate": {
+        "overall": {
+          "n": 120,
+          "positive_n": 60,
+          "correct": 70,
+          "accuracy": 0.5833333333333334,
+          "security_true_positives": 20,
+          "security_recall": 0.3333333333333333,
+          "failures": {
+            "correct": 70,
+            "false_alarm": 10,
+            "missed_security_alert": 40
+          }
+        },
+        "standard": {
+          "n": 80,
+          "positive_n": 40,
+          "correct": 43,
+          "accuracy": 0.5375,
+          "security_true_positives": 10,
+          "security_recall": 0.25,
+          "failures": {
+            "correct": 43,
+            "false_alarm": 7,
+            "missed_security_alert": 30
+          }
+        },
+        "priority": {
+          "n": 40,
+          "positive_n": 20,
+          "correct": 27,
+          "accuracy": 0.675,
+          "security_true_positives": 10,
+          "security_recall": 0.5,
+          "failures": {
+            "correct": 27,
+            "false_alarm": 3,
+            "missed_security_alert": 10
+          }
+        }
+      }
+    },
+    "raw_result_sha256": "2165df5ffa3790763ff5161c72a6b72201d3e8cc48d5d6fcf06b497447c01ccb",
+    "replay": {
+      "status": "PASS",
+      "source_cases": 120,
+      "raw_model_outputs_equal": 240,
+      "prompt_hashes_equal": 240,
+      "paired_counts_equal": true,
+      "original_sha256": "2165df5ffa3790763ff5161c72a6b72201d3e8cc48d5d6fcf06b497447c01ccb",
+      "rerun_sha256": "bff33a0d45b6e1121213625602176655fb8190f1ae15ef30e710541d31333489",
+      "timing_excluded_from_equality": true,
+      "first_inference_seconds": {
+        "HuggingFaceTB/SmolLM2-135M-Instruct": 34.813837,
+        "Qwen/Qwen2.5-0.5B-Instruct": 92.241562
+      },
+      "rerun_inference_seconds": {
+        "HuggingFaceTB/SmolLM2-135M-Instruct": 35.626017,
+        "Qwen/Qwen2.5-0.5B-Instruct": 98.353239
+      }
+    },
+    "complete_pairs": 103,
+    "incomplete_pairs": 17,
+    "release": "BLOCK",
+    "diagnostic_slice_counts": {
+      "standard": 66,
+      "priority": 37
+    },
+    "limitations": [
+      "Stratified retrospective public test cases; iid population inference not established.",
+      "No invented predictions. Invalid pairs are retained and trigger an independent completeness veto.",
+      "Complete-pair gate output is descriptive only; an iid population non-inferiority claim is not made.",
+      "Small predeclared slice counts below 100 pairs block release at the default rule."
+    ]
+  },
+  "local_api": {
+    "fixture_http_200_block": 8,
+    "identical_n100_http200": "PASS configured tolerance; BLOCK strict zero",
+    "identical_n800_http200": "PASS configured tolerance; BLOCK strict zero",
+    "warm_http_median_ms": 3.789,
+    "browser_viewports": [
+      390,
+      1440
+    ],
+    "browser_errors": 0,
+    "store": "LOCAL EPHEMERAL"
+  },
+  "local_latency": {
+    "direct": {
+      "medianMs": 0.5049469999999872,
+      "p95Ms": 1.0751480000000129,
+      "n": 100
+    },
+    "localWorkerHandle": {
+      "medianMs": 1.2108010000000036,
+      "p95Ms": 1.767565999999988,
+      "n": 25
+    },
+    "decision": "BLOCK",
+    "scope": "local in-process, CPU; no hosted network, DB or provider request"
+  },
+  "latency_note": "2.1–2.2 s was AgentProof/DataChronos separate Render guest HTTP; not the eval engine. No hosted candidate timing or model API timing claimed.",
+  "website_copy_checks": {
+    "routes200": 42,
+    "responsive_widths": [
+      390,
+      1024,
+      1440
+    ],
+    "overflow": 0,
+    "overlap": 0,
+    "errors": 0,
+    "flagships": 3,
+    "constituent_links": 7,
+    "lab_items": 44,
+    "redirects": 278
+  },
+  "production": "untouched; no hosted phase4 claims; no paid services or customer data"
+}

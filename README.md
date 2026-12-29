@@ -24,7 +24,7 @@ The local server uses an ephemeral cache. It will not connect to the production 
 | AdverseSignal | PRR/ROR, confidence intervals and stratified safety checks; OpenFDA authentication needed for live aggregate queries | [Run](https://manazafzal.com.au/frontier/?app=adversesignal) |
 | FilingVerifier | Multi-filing GAAP normalization, exact integer checks, SEC EDGAR provenance | [Run](https://manazafzal.com.au/frontier/?app=filingverifier) |
 | MCP-Firewall | Mock tool-call taint policy, HMAC-scoped approvals and replay tests | [Run](https://manazafzal.com.au/frontier/?app=mcp-firewall) |
-| EvalDiff | Paired model release gate with Wilson intervals, McNemar, simultaneous slice bounds and cost veto | [Run](https://manazafzal.com.au/frontier/?app=evaldiff) |
+| EvalDiff | Phase 4 refactor candidate: Tango paired accuracy/recall score limits, McNemar and paired loss uncertainty veto | [Run](https://manazafzal.com.au/frontier/?app=evaldiff) |
 | Chronicle v2 | Bi-temporal access control, PostgreSQL pgvector, BM25/RRF and refusal; fictional seeded corpus | [Run](https://manazafzal.com.au/frontier/?app=chronicle-v2) |
 | GridShift Live | Historical VIC1 holdout, reserve tail risk and separately sourced NEMPulse/weather context | [Run](https://manazafzal.com.au/frontier/?app=gridshift-live) |
 | CausalGuard | Covariate balance, positivity, stratified average effect and paired difference-in-differences | [Run](https://manazafzal.com.au/frontier/?app=causalguard) |

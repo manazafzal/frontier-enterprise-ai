@@ -87,16 +87,16 @@ export const proof = {
   evaldiff: {
     flow: [
       'Paired truth + predictions',
-      'Wilson / McNemar',
-      'Cost + slice veto',
+      'Tango score / McNemar',
+      'Recall + cost CI veto',
       'Release decision',
     ],
-    tests: '14 tests',
+    tests: '28 tests',
     result:
       '1,600 synthetic pairs: accuracy 90% to 91.5%, but priority slice 90% to 85%; release BLOCK.',
     security:
-      'Predeclared slice membership and unique case IDs; noninferiority uses ' +
-      'simultaneous conservative confidence bounds.',
+      'Predeclared paired slices and unique case IDs; Tango nominal score limits ' +
+      'and finite-sample paired loss bounds with Bonferroni adjustment.',
     next: 'Independently labelled held-out tasks, clustered inference, drift and versioned deployment controls.',
   },
   'chronicle-v2': {

@@ -1,0 +1,249 @@
+{
+  "test_tables": 105,
+  "max_endpoint_absolute_error": 1.2045504871327495e-09,
+  "tolerance": 2e-06,
+  "status": "PASS",
+  "exact_boundary_probe": [
+    {
+      "n": 20,
+      "delta_null": -0.1,
+      "nominal_tail": 0.005555555555555556,
+      "grid": [
+        {
+          "q": 0.1,
+          "rejection_probability": 0.0
+        },
+        {
+          "q": 0.1001,
+          "rejection_probability": 5.602205662186571e-15
+        },
+        {
+          "q": 0.11,
+          "rejection_probability": 4.778184283538063e-07
+        },
+        {
+          "q": 0.15,
+          "rejection_probability": 0.00015489900363747683
+        },
+        {
+          "q": 0.2,
+          "rejection_probability": 0.0010621392976461726
+        },
+        {
+          "q": 0.3,
+          "rejection_probability": 0.0030736030385127094
+        },
+        {
+          "q": 0.5,
+          "rejection_probability": 0.00403423370305625
+        },
+        {
+          "q": 0.7,
+          "rejection_probability": 0.00473966058329933
+        },
+        {
+          "q": 0.9,
+          "rejection_probability": 0.004531240260482941
+        },
+        {
+          "q": 1.0,
+          "rejection_probability": 0.006433552464067467
+        }
+      ],
+      "max_grid_rate": 0.006433552464067467
+    },
+    {
+      "n": 50,
+      "delta_null": -0.1,
+      "nominal_tail": 0.005555555555555556,
+      "grid": [
+        {
+          "q": 0.1,
+          "rejection_probability": 0.0
+        },
+        {
+          "q": 0.1001,
+          "rejection_probability": 1.4257796238867924e-05
+        },
+        {
+          "q": 0.11,
+          "rejection_probability": 0.0010141392610331032
+        },
+        {
+          "q": 0.15,
+          "rejection_probability": 0.002840563408845971
+        },
+        {
+          "q": 0.2,
+          "rejection_probability": 0.004131990057033982
+        },
+        {
+          "q": 0.3,
+          "rejection_probability": 0.004839084416422343
+        },
+        {
+          "q": 0.5,
+          "rejection_probability": 0.00532202467325625
+        },
+        {
+          "q": 0.7,
+          "rejection_probability": 0.005674501738668464
+        },
+        {
+          "q": 0.9,
+          "rejection_probability": 0.005611775585560284
+        },
+        {
+          "q": 1.0,
+          "rejection_probability": 0.005296751882125182
+        }
+      ],
+      "max_grid_rate": 0.005674501738668464
+    },
+    {
+      "n": 100,
+      "delta_null": -0.1,
+      "nominal_tail": 0.005555555555555556,
+      "grid": [
+        {
+          "q": 0.1,
+          "rejection_probability": 0.0019448846518800129
+        },
+        {
+          "q": 0.1001,
+          "rejection_probability": 0.0019361510494080064
+        },
+        {
+          "q": 0.11,
+          "rejection_probability": 0.0018355505592523775
+        },
+        {
+          "q": 0.15,
+          "rejection_probability": 0.003551812060243568
+        },
+        {
+          "q": 0.2,
+          "rejection_probability": 0.004486655323468749
+        },
+        {
+          "q": 0.3,
+          "rejection_probability": 0.005324001938547528
+        },
+        {
+          "q": 0.5,
+          "rejection_probability": 0.0054998055273768566
+        },
+        {
+          "q": 0.7,
+          "rejection_probability": 0.0055212098912593025
+        },
+        {
+          "q": 0.9,
+          "rejection_probability": 0.005907424221078107
+        },
+        {
+          "q": 1.0,
+          "rejection_probability": 0.006106041912573515
+        }
+      ],
+      "max_grid_rate": 0.006106041912573515
+    },
+    {
+      "n": 400,
+      "delta_null": -0.1,
+      "nominal_tail": 0.005555555555555556,
+      "grid": [
+        {
+          "q": 0.1,
+          "rejection_probability": 0.0030801956747290747
+        },
+        {
+          "q": 0.1001,
+          "rejection_probability": 0.003099713690331089
+        },
+        {
+          "q": 0.11,
+          "rejection_probability": 0.0038555867406690992
+        },
+        {
+          "q": 0.15,
+          "rejection_probability": 0.004489588981949975
+        },
+        {
+          "q": 0.2,
+          "rejection_probability": 0.005008020232943825
+        },
+        {
+          "q": 0.3,
+          "rejection_probability": 0.005346839026240404
+        },
+        {
+          "q": 0.5,
+          "rejection_probability": 0.005575185489207564
+        },
+        {
+          "q": 0.7,
+          "rejection_probability": 0.005631961350590193
+        },
+        {
+          "q": 0.9,
+          "rejection_probability": 0.005680255489990196
+        },
+        {
+          "q": 1.0,
+          "rejection_probability": 0.0052860141340462345
+        }
+      ],
+      "max_grid_rate": 0.005680255489990196
+    },
+    {
+      "n": 800,
+      "delta_null": -0.1,
+      "nominal_tail": 0.005555555555555556,
+      "grid": [
+        {
+          "q": 0.1,
+          "rejection_probability": 0.004247008858954522
+        },
+        {
+          "q": 0.1001,
+          "rejection_probability": 0.00426930920049469
+        },
+        {
+          "q": 0.11,
+          "rejection_probability": 0.004451960026356219
+        },
+        {
+          "q": 0.15,
+          "rejection_probability": 0.004864932634656921
+        },
+        {
+          "q": 0.2,
+          "rejection_probability": 0.005255305065978397
+        },
+        {
+          "q": 0.3,
+          "rejection_probability": 0.0054560300875964845
+        },
+        {
+          "q": 0.5,
+          "rejection_probability": 0.0055926424075954636
+        },
+        {
+          "q": 0.7,
+          "rejection_probability": 0.005624388596127474
+        },
+        {
+          "q": 0.9,
+          "rejection_probability": 0.00566545809923571
+        },
+        {
+          "q": 1.0,
+          "rejection_probability": 0.0059018499024106625
+        }
+      ],
+      "max_grid_rate": 0.0059018499024106625
+    }
+  ],
+  "interpretation": "Tango score approximation; nominal, not exact finite-sample family coverage."
+}

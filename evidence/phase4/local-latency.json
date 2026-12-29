@@ -1,0 +1,14 @@
+{
+  "direct": {
+    "medianMs": 0.5049469999999872,
+    "p95Ms": 1.0751480000000129,
+    "n": 100
+  },
+  "localWorkerHandle": {
+    "medianMs": 1.2108010000000036,
+    "p95Ms": 1.767565999999988,
+    "n": 25
+  },
+  "decision": "BLOCK",
+  "scope": "local in-process, CPU; no hosted network, DB or provider request"
+}

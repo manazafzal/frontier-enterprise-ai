@@ -1,0 +1,79 @@
+{
+  "policy": {
+    "requiredSlices": [
+      "standard"
+    ],
+    "margin": 0.1,
+    "recallMargin": 0.15,
+    "maxCostIncrease": 0.8
+  },
+  "identical": [
+    {
+      "n": 100,
+      "decision": "PASS",
+      "wins": 0,
+      "losses": 0,
+      "accuracyLower": -0.05420483811397035,
+      "recallLower": -0.1028354948758265,
+      "lossUpper": 0.7300111325375308,
+      "strictZeroDecision": "BLOCK",
+      "strictZeroReasons": [
+        "cost-weighted loss upper confidence bound exceeds tolerance"
+      ]
+    },
+    {
+      "n": 800,
+      "decision": "PASS",
+      "wins": 0,
+      "losses": 0,
+      "accuracyLower": -0.007112967352622811,
+      "recallLower": -0.0141254607639906,
+      "lossUpper": 0.09401625332049053,
+      "strictZeroDecision": "BLOCK",
+      "strictZeroReasons": [
+        "cost-weighted loss upper confidence bound exceeds tolerance"
+      ]
+    }
+  ],
+  "scarceGroup": {
+    "decision": "BLOCK",
+    "baselineAccuracy": 0.785,
+    "candidateAccuracy": 0.925,
+    "priorityBaselineRecall": 0.85,
+    "priorityCandidateRecall": 0.5,
+    "priorityRecallLower": -0.49192623970993854,
+    "reasons": [
+      "recall non-inferiority not demonstrated"
+    ]
+  },
+  "fixture": {
+    "decision": "BLOCK",
+    "pairs": 1600,
+    "accuracy": [
+      0.9,
+      0.915
+    ],
+    "cost": [
+      0.1,
+      0.535
+    ],
+    "costUpper": 0.6958060207038956,
+    "blockingSlices": [
+      "standard",
+      "priority"
+    ]
+  },
+  "singleClass": {
+    "decision": "BLOCK",
+    "reasons": [
+      "single-class slice",
+      "insufficient positive cases for recall"
+    ]
+  },
+  "missingSlice": {
+    "decision": "BLOCK",
+    "reasons": [
+      "missing required slice"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "source_cases": 120,
+  "raw_model_outputs_equal": 240,
+  "prompt_hashes_equal": 240,
+  "paired_counts_equal": true,
+  "original_sha256": "2165df5ffa3790763ff5161c72a6b72201d3e8cc48d5d6fcf06b497447c01ccb",
+  "rerun_sha256": "bff33a0d45b6e1121213625602176655fb8190f1ae15ef30e710541d31333489",
+  "timing_excluded_from_equality": true,
+  "first_inference_seconds": {
+    "HuggingFaceTB/SmolLM2-135M-Instruct": 34.813837,
+    "Qwen/Qwen2.5-0.5B-Instruct": 92.241562
+  },
+  "rerun_inference_seconds": {
+    "HuggingFaceTB/SmolLM2-135M-Instruct": 35.626017,
+    "Qwen/Qwen2.5-0.5B-Instruct": 98.353239
+  }
+}

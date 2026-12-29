@@ -59,7 +59,7 @@ export const products = [
     'Check whether an apparent model improvement hides costly failures or subgroup regressions.',
     'Paired prediction inputs',
     'assets/particle-v11/sentinel.webp',
-    'Wilson intervals · McNemar · cost-sensitive veto',
+    'Tango score · positive-case recall · paired loss uncertainty',
     { mode: 'fixture' },
   ],
   [
