@@ -3,7 +3,8 @@
  * This is not a general-purpose declassifier or an LLM safety classifier.
  */
 import { createHash, randomUUID } from 'node:crypto';
-import { canonicalGatewayJSON, createAgentGateway } from './agent-gateway.mjs';
+import { canonicalGatewayJSON, createAgentGateway, MCP_VERSION } from './agent-gateway.mjs';
+import { buildTypedMockPolicy } from './typed-artifact-policy.mjs';
 
 export const INTENT = Object.freeze({
   READ: 'READ_APPROVED_ARTICLE',
@@ -297,4 +298,47 @@ export function createArtifactGateway({ intent, reviewerId, ...deps }) {
   const artifactPolicy = provenancePolicy(intent, reviewerId, deps.identity?.actor);
   const instance = createAgentGateway({ ...deps, artifactPolicy });
   return Object.freeze({ ...instance, deriveArtifact: artifactPolicy.derive });
+}
+
+// Explicit synthetic development factory; no external tool transport is accepted.
+export function createTypedMockGateway({ capability, record, ...deps }) {
+  if (Object.hasOwn(deps, 'upstream')) throw Error('External upstream rejected');
+  const { policies, policy } = buildTypedMockPolicy(capability, deps.identity?.actor);
+  const fixture = clone(record),
+    actions = [];
+  registered.add(policy);
+  const instance = createAgentGateway({
+    ...deps,
+    policies,
+    artifactPolicy: policy,
+    upstream: async (req) => {
+      let result;
+      if (req.method === 'initialize')
+        result = {
+          protocolVersion: MCP_VERSION,
+          capabilities: { tools: {} },
+          serverInfo: { name: 'Fictional typed mock', version: '1' },
+        };
+      else if (req.method === 'notifications/initialized') return null;
+      else if (req.method === 'tools/list')
+        result = { tools: Object.values(policies).map((p) => p.definition) };
+      else if (req.method === 'tools/call' && req.params.name === 'read_mock_record')
+        result = {
+          content: [{ type: 'text', text: 'Fictional typed source' }],
+          structuredContent: clone(fixture),
+        };
+      else if (req.method === 'tools/call' && req.params.name === 'record_mock_action') {
+        actions.push(clone(req.params));
+        result = {
+          content: [{ type: 'text', text: 'Fictional mock action recorded; nothing sent' }],
+        };
+      } else throw Error('Unknown mock tool');
+      return { jsonrpc: '2.0', id: req.id, result };
+    },
+  });
+  return Object.freeze({
+    ...instance,
+    deriveArtifact: policy.derive,
+    mockActions: () => clone(actions),
+  });
 }

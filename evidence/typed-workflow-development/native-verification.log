@@ -1,0 +1,29 @@
+waiting for server to start.... done
+server started
+▶ three controlled schemas × three independent fixtures, no model
+  ✔ inventory fixture 1 (62.27545ms)
+  ✔ inventory fixture 2 (29.581566ms)
+  ✔ inventory fixture 3 (26.1864ms)
+  ✔ quality fixture 1 (29.19957ms)
+  ✔ quality fixture 2 (21.751284ms)
+  ✔ quality fixture 3 (28.724533ms)
+  ✔ maintenance fixture 1 (24.023115ms)
+  ✔ maintenance fixture 2 (24.266063ms)
+  ✔ maintenance fixture 3 (22.577085ms)
+  ✔ review rejection and cancellation have no mock effect (13.499839ms)
+  ✔ malformed typed data stops workflow (2.288665ms)
+  ✔ precommit journal failure prevents effects (3.863641ms)
+  ✔ posteffect journal failure remains uncertain, no repeat (6.85108ms)
+{"scope":"controlled mock workflow, no model or real effects","verifiedCases":9,"outputs":[{"capability":"inventory","fixture":1,"expected":{"units":17,"inStock":true},"actual":{"inStock":true,"units":17},"state":"VERIFIED","commits":1},{"capability":"inventory","fixture":2,"expected":{"units":0,"inStock":false},"actual":{"inStock":false,"units":0},"state":"VERIFIED","commits":1},{"capability":"inventory","fixture":3,"expected":{"units":500,"inStock":true},"actual":{"inStock":true,"units":500},"state":"VERIFIED","commits":1},{"capability":"quality","fixture":1,"expected":{"score":91,"status":"accepted"},"actual":{"score":91,"status":"accepted"},"state":"VERIFIED","commits":1},{"capability":"quality","fixture":2,"expected":{"score":28,"status":"rejected"},"actual":{"score":28,"status":"rejected"},"state":"VERIFIED","commits":1},{"capability":"quality","fixture":3,"expected":{"score":55,"status":"pending"},"actual":{"score":55,"status":"pending"},"state":"VERIFIED","commits":1},{"capability":"maintenance","fixture":1,"expected":{"days":0,"due":true,"category":"inspection"},"actual":{"category":"inspection","days":0,"due":true},"state":"VERIFIED","commits":1},{"capability":"maintenance","fixture":2,"expected":{"days":120,"due":false,"category":"routine"},"actual":{"category":"routine","days":120,"due":false},"state":"VERIFIED","commits":1},{"capability":"maintenance","fixture":3,"expected":{"days":366,"due":false,"category":"inspection"},"actual":{"category":"inspection","days":366,"due":false},"state":"VERIFIED","commits":1}]}
+  ✔ lost approval acknowledgement cannot enable commit (3.778662ms)
+✔ three controlled schemas × three independent fixtures, no model (304.263212ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 434.421726
+waiting for server to shut down.... done
+server stopped

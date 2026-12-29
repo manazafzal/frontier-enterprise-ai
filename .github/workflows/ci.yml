@@ -83,6 +83,8 @@ jobs:
           npm run test:agent-gateway-db
           npm run test:agent-gateway-http
           npm run test:artifact-provenance-db
+          bash tests/run-typed-artifact-postgres.sh
+          bash tests/run-typed-workflow-postgres.sh
           npm run test:chronicle-acl
           npm run test:chronicle-budget
           npm run test:chronicle-worker
