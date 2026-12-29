@@ -10,7 +10,7 @@ deployments, certification, production model validation or unaided personal engi
 | System | What it investigates | Evidence and how to run |
 |---|---|---|
 | **Agent Gateway** | Local MCP tool-call oversight, PostgreSQL replay checks, signed receipts | [Gateway architecture](docs/agent-gateway.md) · [Scripted attack and utility caveats](evidence/rectification-release/) |
-| **Release Gate** | Absolute model quality plus paired release review | [Reviewer workflow](docs/release-gate-review.md) · [Original offline experiment](evidence/phase4/model-benchmark/) · [Current reassessment and one-answer veto](evidence/rectification-release/) |
+| **Release Gate** | Absolute model quality plus paired release review | [Reviewer workflow](docs/release-gate-review.md) · [Original offline experiment](evidence/phase4/model-benchmark/) · [Current reassessment and one-answer veto](evidence/rectification-release/) · [240-case reproducibility repeat](evidence/fresh-release-gate-repeat/) |
 | **Decision Register** | Fictional APP 1.7–1.9 disclosure scope, independent approval and auditable versioned records | [Local guide](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [Verification](evidence/rectification-phase3/GATE3.json) |
 
 **Read the results with their limitations.** Neither tested model is releaseable under the
@@ -23,7 +23,7 @@ Decision Register holds unknown or unsupported disclosure facts; its current loc
 not legal advice, a tenancy decision, live customer IAM or a production disclosure service.
 
 [Latest continuous integration runs](https://github.com/manazafzal/frontier-enterprise-ai/actions).
-The raw historical benchmark files remain unchanged. The local reviewer workflow separates each model's absolute quality, paired comparison and intended-data coverage; relative improvement alone cannot pass.
+The raw historical benchmark files remain unchanged. A 240-case offline reproducibility repeat on identical recovered frozen cases again BLOCKED both models: the baseline escalated all 218 valid outputs; candidate recall was 27/60 priority and 15/60 standard. The retained original gate and newly generated repeat gate agree in every field except the raw artifact digest. The original raw file was lost; repeat outputs are supplied explicitly, not described as a new unseen validation. [Repeat raw evidence and protocol](evidence/fresh-release-gate-repeat/README.md). The local reviewer workflow separates each model's absolute quality, paired comparison and intended-data coverage; relative improvement alone cannot pass.
 
 ## Run the applications
 

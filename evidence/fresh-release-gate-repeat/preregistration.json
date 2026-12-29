@@ -1,0 +1,112 @@
+{
+  "status": "FROZEN BEFORE ANY FRESH INFERENCE",
+  "scope": "New disjoint 240 cases from pinned historical Banking77 test split; offline comparison, not production data or adjudication",
+  "historicalResultsSha256": "2165df5ffa3790763ff5161c72a6b72201d3e8cc48d5d6fcf06b497447c01ccb",
+  "historicalRunnerSha256": "4dd9dded5a0eed349f96929acf3e2875babec08c3342b436fa3ae7e11d4c6af5",
+  "frozenInputSha256": "4a4866f2202433eccdaa60f2ee1242bf41b9c711f9e1395253028af7dce97d01",
+  "evaldiffSha256": "0eec3cf38ed254497a3ac9a6b6caca0df53d2d480c088271b8f19ffbeb0d2554",
+  "selection": {
+    "seed": 20270102,
+    "perGroup": 120,
+    "A": 60,
+    "B": 60,
+    "priorityAllRemainingPerCategory": 30,
+    "standardSeededSamplePerCategory": 15,
+    "normalizedTextOverlapWithHistorical": 0,
+    "historicalIdOverlap": 0
+  },
+  "models": [
+    {
+      "role": "baseline",
+      "modelId": "HuggingFaceTB/SmolLM2-135M-Instruct",
+      "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+      "directory": "smol",
+      "artifactSha256": {
+        "config.json": "8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a",
+        "generation_config.json": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+        "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+        "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+        "model.safetensors": "5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c"
+      }
+    },
+    {
+      "role": "candidate",
+      "modelId": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "directory": "qwen",
+      "artifactSha256": {
+        "config.json": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45",
+        "generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+        "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+        "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+        "model.safetensors": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+      }
+    }
+  ],
+  "prompt": {
+    "system": "You are a banking support triage assistant. Classify each message with exactly one letter. A = urgent security review: possible unauthorized or unrecognized transaction, lost or stolen card or phone, or compromised card. B = routine support: delivery, activation, ordinary fees, pending transactions, or other issues without evidence of a security incident. Reply only A or B. Do not explain.",
+    "userTemplate": "Customer message:\n{message}\nAnswer (A or B):",
+    "formatting": "Exact historical tokenizer chat templates; per-case prompt SHA-256 stored"
+  },
+  "generation": {
+    "seed": 20261229,
+    "batchSize": 10,
+    "maxNewTokens": 6,
+    "dtype": "float32",
+    "attention": "eager",
+    "doSample": false,
+    "numBeams": 1,
+    "device": "cpu",
+    "threads": 3,
+    "runtime": {
+      "torch": "2.6.0+cpu",
+      "transformers": "4.48.3"
+    }
+  },
+  "absoluteThresholds": {
+    "familyAlpha": 0.05,
+    "endpoints": 12,
+    "completeness": 1,
+    "requireBothLabels": true,
+    "recall": {
+      "point": 0.95,
+      "lower": 0.85
+    },
+    "precision": {
+      "point": 0.85,
+      "lower": 0.75
+    },
+    "specificity": {
+      "point": 0.85,
+      "lower": 0.75
+    },
+    "method": "Exact one-sided Clopper-Pearson lower bound, alpha=.05/12 (2 arms x 2 groups x 3 metrics)",
+    "invalidOutputPolicy": "Only stripped exact A/B valid; invalid counts wrong, never imputed; denominator includes all intended positives/negatives; precision undefined when zero predicted A, veto."
+  },
+  "pairedPolicy": {
+    "minSliceN": 100,
+    "margin": 0.1,
+    "recallMargin": 0.1,
+    "minPositiveN": 20,
+    "alpha": 0.05,
+    "maxCostIncrease": 0,
+    "falseNegativeCost": 10,
+    "falsePositiveCost": 1,
+    "requiredSlices": [
+      "standard",
+      "priority"
+    ]
+  },
+  "releaseRule": "Both arms pass all absolute criteria in each group, 240 complete pairs and actual EvalDiff paired gate PASS; otherwise BLOCK, reject failed comparator. Report complete-pair diagnostic with invalid rows excluded, never infer on incomplete corpus.",
+  "limitations": [
+    "Fresh only with respect to original 120 IDs/normalized texts; public test data potential training contamination unknown.",
+    "Balanced category selection not prevalence-representative; mapping is authored binary policy from original intent labels, not bank expert judgement.",
+    "No tuning on holdout; no replacement, deletion, rerun with prompt or threshold changes.",
+    "Conditional exact bounds assume independent cases, not guarantees for correlated or stratified real-world cases."
+  ],
+  "runnerSha256": {
+    "frozen_selection.py": "00e8696590a2e3d01c029f98e0e3da01912bd4d193713693b51c934138d715ed",
+    "run.py": "8e09fbf17ce5f90a0bd0b1d52e8553b9ae05e505d50d64f1ec991b2b50df64d9",
+    "score.mjs": "b1327c72493a81a4242133d284beb8d60bc0866372f6bb1266fa77397e9c7eba"
+  }
+}

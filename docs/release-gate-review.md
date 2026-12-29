@@ -66,5 +66,5 @@ not legal or operational requirements. Predeclare criteria; never tune them on h
   or external application was simulated as successful.
 
 The historical 120-case result and previously executed 240-case fresh release decision remain
-separate evidence. The 240-case decision is BLOCK; the all-escalate baseline and low-recall
+separate evidence. The [240-case exact-protocol repeat](../evidence/fresh-release-gate-repeat/README.md) reproduces the retained original BLOCK gate; the all-escalate baseline and low-recall
 candidate were not established usable. No previous experiment is reinterpreted as a model pass.

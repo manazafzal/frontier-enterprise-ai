@@ -1,0 +1,7 @@
+{
+  "status": "Original repeat interrupted with exit code 137 after baseline checkpoint complete",
+  "interruptionLogSha256": "a021002b2f67ac199b23d0e73e4e19d6fe681d879682689f6e1cf0a0c6cfc0cb",
+  "completedBaselineCheckpointSha256": "2ca102e5626ee5afdd229c99554c03dc73ab355f465fae4dec75b391601d8a1d",
+  "resumeRule": "Do not rerun baseline. Run candidate only in a fresh physically offline process with original pinned inference function, model bytes, greedy sampling-disabled configuration, original seed and exact recovered source cases. Distinguish repeat and split process from original raw artifacts.",
+  "originalPreregistrationSha256": "72022045f190ddbc3bf94267aa446c2b85716024897ab5a56181490d94420332"
+}

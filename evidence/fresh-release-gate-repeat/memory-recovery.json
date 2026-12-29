@@ -1,0 +1,8 @@
+{
+  "firstCandidateContinuation": "exit137 before any candidate batch, empty log retained",
+  "baselineCheckpointSha256": "2ca102e5626ee5afdd229c99554c03dc73ab355f465fae4dec75b391601d8a1d",
+  "candidateResumeSourceSha256": "46722a1010469ce0524a82c3d3a5be383a81d1884fd5c5d6d697ec4726f1864c",
+  "action": "Verified complete byte-for-byte disk copy (all file hashes and symlink targets) of generated qwen/smol/runtime caches; prior paths preserved by symlinks. No evidence or unrelated files removed.",
+  "freeMemoryPostRelocation": "6.2GiB available; tmpfs 1.6GiB used",
+  "reason": "Repeat same candidate only, original dtype/seed/batch/prompt/settings unchanged."
+}

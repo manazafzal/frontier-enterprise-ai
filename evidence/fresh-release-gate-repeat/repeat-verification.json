@@ -1,0 +1,20 @@
+{
+  "type": "Independent exact protocol repeat on identical recovered frozen cases, not new unseen holdout",
+  "originalRawSha256": "2453cf06c76a891de1b93bf704380408d6947380a1689a27b4e3f309d4b409f8",
+  "repeatRawSha256": "ae447b1d3dd25b8b431d1e833d8d2c4f9bcec93aaf8dc479882f8af27491bc6a",
+  "originalRetainedGateSha256": "5d80c87594dab45691d139a779526337f74c564ca1dfe6a9f3991e63fe3856d5",
+  "repeatGateSha256": "74ec879f09f710eb9559df38b9687c2415698c9b9effa501969982a7374c29b9",
+  "sameGateExceptRawResultsSha256": true,
+  "checkpointParity": {
+    "baseline": 240,
+    "candidate": 240
+  },
+  "releaseDecision": "BLOCK",
+  "dispositions": {
+    "baseline": "REJECT COMPARATOR",
+    "candidate": "WITHHOLD"
+  },
+  "completePairs": 218,
+  "originalRawRestored": false,
+  "note": "Original raw bytes not recovered. Real repeated inference matches all retained original gate statistics, rows-incomplete list and decision. Raw timing metadata differs; run scope discloses split process."
+}
