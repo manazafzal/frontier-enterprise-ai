@@ -1,0 +1,11 @@
+{
+  "purpose": "Exact protocol repeat after local scratch artifacts lost; no unseen new sample or original raw restoration claim.",
+  "originalPreregistrationSha256": "72022045f190ddbc3bf94267aa446c2b85716024897ab5a56181490d94420332",
+  "originalFrozenInputSha256": "4a4866f2202433eccdaa60f2ee1242bf41b9c711f9e1395253028af7dce97d01",
+  "originalRawResultsSha256": "2453cf06c76a891de1b93bf704380408d6947380a1689a27b4e3f309d4b409f8",
+  "retainedOriginalGateSha256": "5d80c87594dab45691d139a779526337f74c564ca1dfe6a9f3991e63fe3856d5",
+  "method": "Recovered exact frozen case list, scripts and preregistration by matching original published hashes. Run same deterministic inference under physically isolated network, exact model file hashes and settings. Compare repeat gate with retained original gate, ignoring only raw result SHA if timing metadata changes. Report mismatch honestly. Never tune prompts, thresholds, seeds or cases.",
+  "repeatOutput": "repeat-results.json",
+  "repeatScore": "repeat-gate.json",
+  "notNewIndependentValidation": true
+}
