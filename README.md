@@ -21,13 +21,22 @@ To verify the counts from recorded predictions using Node.js 22 or later, run th
 node --test tests/portfolio-evidence.test.mjs
 ```
 
-## Three projects to explore
+## Five projects to explore
+
+[Run the five browser studies](studies/README.md) · [Inspect calculation code](studies/engines.mjs) · [Run the tests](tests/experiments.test.mjs)
+
+### Governance and model evaluation
 
 | Decision | Public walkthrough | Local implementation and evidence |
 |---|---|---|
 | Can an agent complete legitimate work under stricter controls? | [Agent Gateway receipt verifier](https://manazafzal.com.au/frontier/agent-gateway/verify/) | [Architecture](docs/agent-gateway.md) · [Replay results](evidence/rectification-release/) |
 | Does the candidate meet an absolute safety threshold? | [Release Gate](https://manazafzal.com.au/release-review/) | [Reviewer workflow](docs/release-gate-review.md) · [Original experiment](evidence/phase4/model-benchmark/) · [Recovery repeat](evidence/fresh-release-gate-repeat/) |
 | When should a reviewer wait for more evidence? | [Decision Register classifier](https://manazafzal.com.au/decision-register/#workbench) | [Local review workflow](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [Verification](evidence/rectification-phase3/GATE3.json) |
+
+### Reliability and data integrity
+
+- [Incident Atlas](https://manazafzal.com.au/#atlas) replays two synthetic paths to find the smallest service repair. Incomplete traces require review.
+- [DataChronos](https://manazafzal.com.au/#chronos) compares incremental corrections with an independent full rebuild over 100,000 synthetic events.
 
 ### What the evidence supports
 
