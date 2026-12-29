@@ -1,0 +1,25 @@
+waiting for server to start.... done
+server started
+▶ mock guest local HTTP + scoped native DB
+  ✔ no raw public MCP or approval endpoint; hostile request shape refused (65.889559ms)
+  ✔ ordinary two guest sessions, fixed approval and rejection, signed mock result (66.158172ms)
+  ✔ runtime cannot directly read journal or gateway reservation table (24.743206ms)
+  ✔ startup role audit rejects direct table, unexpected functions and role admin grants (81.655845ms)
+BROWSER_PASS: fictional inventory VERIFIED, quality ABORTED, repeat REPLAY; cookie HttpOnly Secure
+  ✔ ordinary Chromium user flow with HttpOnly cookie and no credential in script (1220.388826ms)
+  ✔ four concurrent workflows bound and extra requests refused (192.429173ms)
+  ✔ unavailable admission stays explicit; no DB run or mock effect (3.728726ms)
+  ✔ global daily cap stored durably and cannot reset on process restart (91.045801ms)
+  ✔ retained lifetime budget denies further admissions but preserves replay rows (3.60294ms)
+  ✔ nonloopback TLS adapter rejects unverified config without connecting (0.649579ms)
+✔ mock guest local HTTP + scoped native DB (1795.003185ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1917.935263
+waiting for server to shut down.... done
+server stopped

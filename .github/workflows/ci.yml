@@ -86,6 +86,7 @@ jobs:
           bash tests/run-typed-artifact-postgres.sh
           bash tests/run-typed-workflow-postgres.sh
           bash tests/run-gateway-outage-postgres.sh
+          bash tests/run-mock-guest-host-postgres.sh
           npm run test:chronicle-acl
           npm run test:chronicle-budget
           npm run test:chronicle-worker
