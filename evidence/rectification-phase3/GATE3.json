@@ -1,0 +1,57 @@
+{
+  "scope": "LOCAL ENGINEERING VERIFICATION ONLY \u2014 no hosted migration or customer deployment",
+  "baseline_commit": "bf51328075977447ebffc85b09534b32ea9c034f",
+  "baseline_tree": "4916d61e495cc38805b79ec05bfc81686688514b",
+  "result": "PASS_LOCAL_ENGINEERING",
+  "core_node": {
+    "tests": 237,
+    "pass": 237,
+    "fail": 0,
+    "skip": 0
+  },
+  "sqlite": {
+    "tests": 1,
+    "pass": 1
+  },
+  "decision_register_native": {
+    "named_scenarios": 32,
+    "node_total_including_wrapper": 33,
+    "pass": 33,
+    "fail": 0,
+    "skip": 0
+  },
+  "scram_launcher": {
+    "passwordless_admin": "DENIED",
+    "passwordless_runtime": "DENIED",
+    "temporary_actor_file": "REMOVED"
+  },
+  "retained_native_suites": [
+    "agent-gateway-db",
+    "agent-gateway-http",
+    "chronicle-acl",
+    "chronicle-budget",
+    "chronicle-worker"
+  ],
+  "retained_browser": [
+    "chronicle-ui-race",
+    "phase2-browser"
+  ],
+  "historical_agentdojo": "exact offline replay retained",
+  "browser_review": {
+    "actual_local_workflow_states_per_viewport": 8,
+    "viewports": [
+      "1440x900",
+      "390x844"
+    ],
+    "mock_replay_latest_verification": "PASS",
+    "public_static_api_calls": "none",
+    "portable_mock_replay_regression": "PASS, tracked tests/decision-register-replay-browser.py"
+  },
+  "reviewer_participation": {
+    "external_humans_completed": 0,
+    "planned": 3,
+    "status": "PENDING REAL PARTICIPATION"
+  },
+  "remote_ci": "Workflow configured; this record describes local checks before publication.",
+  "production": "UNTOUCHED"
+}

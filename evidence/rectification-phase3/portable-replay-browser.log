@@ -1,0 +1,33 @@
+Local applications: http://127.0.0.1:40477/frontier/
+{
+  "status": "PASS",
+  "mockReplay": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "historicalVersion": 6,
+      "latestVersion": 8,
+      "approvalCleared": true,
+      "sameKeyAndBody": true,
+      "expectedFailures": [
+        503
+      ]
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "historicalVersion": 6,
+      "latestVersion": 8,
+      "approvalCleared": true,
+      "sameKeyAndBody": true,
+      "expectedFailures": [
+        503,
+        503
+      ]
+    }
+  ]
+}

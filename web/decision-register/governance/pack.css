@@ -1,0 +1,20 @@
+.pack{max-width:1180px}
+.pack-intro{padding:clamp(40px,7vw,100px) 0 42px}
+.pack h1{font:400 clamp(43px,7vw,88px)/1 Space,system-ui,Arial,sans-serif;letter-spacing:-.065em;margin:18px 0 25px}
+.pack h1 em{color:var(--lime);font:italic 1em Space,system-ui,Arial,sans-serif}
+.pack-index,.pack-actions{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}
+.pack-actions a{display:inline-flex;align-items:center}
+.pack-index a{color:var(--muted);font:13px/1.5 Mono,ui-monospace,monospace;padding:9px 12px;background:var(--panel);border:1px solid var(--line)}
+.pack-section{padding:35px 0;border-top:1px solid var(--line)}
+.pack-section h2{font:400 clamp(27px,4vw,50px)/1.15 Space,system-ui,Arial,sans-serif;letter-spacing:-.04em;margin:10px 0 25px}
+.pack-section p,.pack-section li{max-width:90ch;color:var(--muted)}
+.pack-section li{margin-bottom:10px}
+.pack-section a{color:var(--lime);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.table-scroll{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:3px}
+.table-scroll:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.pack table{border-collapse:collapse;min-width:660px;width:100%;font-size:15px;line-height:1.5;text-align:left}
+.pack th{font:13px/1.5 Mono,ui-monospace,monospace;color:var(--lime);background:#18232a;vertical-align:top}
+.pack th,.pack td{padding:14px;vertical-align:top;border-bottom:1px solid var(--line)}
+.pack td{color:var(--muted)}
+.pack-section .table-scroll+p{margin-top:22px}
+@media(max-width:760px){.pack h1{font-size:clamp(42px,10vw,66px)}.pack-section{padding:25px 0}.pack-actions a{width:100%}}

@@ -1,0 +1,1 @@
+PASS: SCRAM rejects passwordless admin/runtime, local HTTP auth works, temporary actor file removed.

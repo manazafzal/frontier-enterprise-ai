@@ -1,0 +1,28 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "public_origin": "candidate intercepted only; no deployment",
+    "credentialsHidden": true,
+    "localApiRequests": [],
+    "browserClassifierFunctional": true,
+    "governancePackVisible": true,
+    "consoleErrors": [],
+    "badHttp": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "public_origin": "candidate intercepted only; no deployment",
+    "credentialsHidden": true,
+    "localApiRequests": [],
+    "browserClassifierFunctional": true,
+    "governancePackVisible": true,
+    "consoleErrors": [],
+    "badHttp": []
+  }
+]

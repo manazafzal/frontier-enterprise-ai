@@ -48,12 +48,19 @@ for (const [key, name] of Object.entries(FIELD_NAMES)) {
   wrap.append(label, select);
   $('fields').append(wrap);
 }
+// The published source registry is the canonical authority; provenance URLs
+// must not carry referral tracking. Keep every other URL component unchanged.
+function canonicalSourceHref(source) {
+  const url = new URL(source.url);
+  if (url.searchParams.has('utm_source')) url.searchParams.delete('utm_source');
+  return url.href;
+}
 const sourceLinks = (ids, root) => {
   const list = node('ul', undefined, 'source-list');
   for (const id of ids) {
     const s = SOURCES[id];
     const a = node('a', s.title);
-    a.href = s.url;
+    a.href = canonicalSourceHref(s);
     const li = node('li');
     li.append(a, node('small', s.locator));
     list.append(li);
@@ -132,7 +139,7 @@ const sources = $('sources');
 for (const s of Object.values(SOURCES)) {
   const li = node('li');
   const a = node('a', s.title);
-  a.href = s.url;
+  a.href = canonicalSourceHref(s);
   li.append(a, node('small', s.locator));
   sources.append(li);
 }

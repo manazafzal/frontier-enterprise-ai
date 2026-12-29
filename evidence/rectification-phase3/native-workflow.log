@@ -1,0 +1,47 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontier-enterprise-ai@0.13.0 test:decision-register-db
+> bash tests/run-decision-register-postgres.sh
+
+▶ durable local Decision Register HTTP + PostgreSQL acceptance gate
+  ✔ 01 health and authenticated session return scope, never bearer credentials (31.300703ms)
+  ✔ 02 missing or forged bearer token fails closed (5.035574ms)
+  ✔ 03 foreign origin and host denied (8.175162ms)
+  ✔ 04 mutations require idempotency keys and JSON media type (6.70255ms)
+  ✔ 05 invalid case, arbitrary personal field and spoofed reviewer rejected (33.560452ms)
+  ✔ 06 malformed JSON, duplicate escaped keys and oversized input refused (12.574302ms)
+  ✔ 07 validated schema refuses missing assumptions and arbitrary version labels (19.404642ms)
+  ✔ 08 blank guided intake classifies HOLD and cannot be submitted (26.353394ms)
+  ✔ 09 unknown plus definite negative retains classifier NOT_TRIGGERED but workflow holds (27.911998ms)
+  ✔ 10 create exact fictional scope and idempotent retry (10.378785ms)
+  ✔ 11 reused key with changed request is conflict, not a second creation (4.995348ms)
+  ✔ 12 reviewer cannot create; same workspace non-owner cannot edit (6.750551ms)
+  ✔ 13 current version required and no-op does not append events (12.310584ms)
+  ✔ 14 submit draft with durable version and replay (10.765641ms)
+  ✔ 15 author cannot approve, including actor holding both roles (21.825132ms)
+  ✔ 16 cross-workspace read, review and export indistinguishable from absence (10.114459ms)
+  ✔ 17 independent return reopens draft, no approval retained (5.975226ms)
+  ✔ 18 reviewer cannot forge approval metadata and must use latest version (18.520674ms)
+  ✔ 19 local publish only after independent approval by record author (18.01466ms)
+  ✔ 20 vendor change reopens published record and stale publication rejected (12.54613ms)
+  ✔ 21 data change after approval revokes approval and blocks stale reviewer (22.673653ms)
+  ✔ 22 rules change and material assumption change reopen and HOLD conservatively (31.368449ms)
+  ✔ 23 concurrent identical creation requests result in one durable record (31.339756ms)
+  ✔ 24 concurrent distinct updates using same version allow only one change (16.243614ms)
+  ✔ 25 full hash chain export verifies and changed character invalidates (6.309463ms)
+  ✔ 26 database runtime grants prohibit history edits/deletes and direct cross-workspace reads (3.185905ms)
+  ✔ 27 privileged snapshot tamper is detected and mutations refused (24.061857ms)
+  ✔ 28 restart and fresh pool preserve record chain and old idempotent response (24.820149ms)
+  ✔ 29 changed decision kind stays HOLD and cannot be approved or published (19.824609ms)
+  ✔ 30 newly introduced personal information categories cannot be cleared (17.357393ms)
+  ✔ 31 service rejects superuser, schema owner membership and BYPASSRLS roles at startup (14.441324ms)
+  ✔ 32 database outage refuses success without exposing internal error (2.698911ms)
+✔ durable local Decision Register HTTP + PostgreSQL acceptance gate (544.192549ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 677.34435

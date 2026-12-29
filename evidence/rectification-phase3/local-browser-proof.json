@@ -1,0 +1,316 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "states": [
+      {
+        "state": "HOLD",
+        "version": 1
+      },
+      {
+        "state": "DRAFT",
+        "version": 2
+      },
+      {
+        "state": "IN_REVIEW",
+        "version": 3
+      },
+      {
+        "state": "DRAFT",
+        "version": 4
+      },
+      {
+        "state": "IN_REVIEW",
+        "version": 5
+      },
+      {
+        "state": "APPROVED",
+        "version": 6
+      },
+      {
+        "state": "PUBLISHED",
+        "version": 7
+      },
+      {
+        "state": "DRAFT",
+        "version": 8
+      }
+    ],
+    "mock_roles_separate": true,
+    "unknowns_held": true,
+    "return_then_approve": true,
+    "local_publish_only": true,
+    "audit_export_verified": true,
+    "reopen_removes_approval": true,
+    "no_token_storage": true,
+    "legacy_classifier": true,
+    "governance_pack_routes": true,
+    "console_errors": [],
+    "bad_http": [],
+    "api_requests": [
+      [
+        "GET",
+        "/health"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "POST",
+        "/records"
+      ],
+      [
+        "PATCH",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3"
+      ],
+      [
+        "POST",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3/submit"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "GET",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3"
+      ],
+      [
+        "POST",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3/review"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "GET",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3"
+      ],
+      [
+        "POST",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3/submit"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "GET",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3"
+      ],
+      [
+        "POST",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3/review"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "GET",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3"
+      ],
+      [
+        "POST",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3/publish"
+      ],
+      [
+        "GET",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3/export"
+      ],
+      [
+        "GET",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3/export"
+      ],
+      [
+        "PATCH",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3"
+      ],
+      [
+        "GET",
+        "/records/12c60608-14fe-4562-8df2-e3085a340cf3/export"
+      ]
+    ]
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "states": [
+      {
+        "state": "HOLD",
+        "version": 1
+      },
+      {
+        "state": "DRAFT",
+        "version": 2
+      },
+      {
+        "state": "IN_REVIEW",
+        "version": 3
+      },
+      {
+        "state": "DRAFT",
+        "version": 4
+      },
+      {
+        "state": "IN_REVIEW",
+        "version": 5
+      },
+      {
+        "state": "APPROVED",
+        "version": 6
+      },
+      {
+        "state": "PUBLISHED",
+        "version": 7
+      },
+      {
+        "state": "DRAFT",
+        "version": 8
+      }
+    ],
+    "mock_roles_separate": true,
+    "unknowns_held": true,
+    "return_then_approve": true,
+    "local_publish_only": true,
+    "audit_export_verified": true,
+    "reopen_removes_approval": true,
+    "no_token_storage": true,
+    "legacy_classifier": true,
+    "governance_pack_routes": true,
+    "console_errors": [],
+    "bad_http": [],
+    "api_requests": [
+      [
+        "GET",
+        "/health"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "POST",
+        "/records"
+      ],
+      [
+        "PATCH",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e"
+      ],
+      [
+        "POST",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e/submit"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "GET",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e"
+      ],
+      [
+        "POST",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e/review"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "GET",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e"
+      ],
+      [
+        "POST",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e/submit"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "GET",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e"
+      ],
+      [
+        "POST",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e/review"
+      ],
+      [
+        "GET",
+        "/session"
+      ],
+      [
+        "GET",
+        "/records"
+      ],
+      [
+        "GET",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e"
+      ],
+      [
+        "POST",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e/publish"
+      ],
+      [
+        "GET",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e/export"
+      ],
+      [
+        "GET",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e/export"
+      ],
+      [
+        "PATCH",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e"
+      ],
+      [
+        "GET",
+        "/records/714796d0-89a5-4785-9af2-a99843bc084e/export"
+      ]
+    ]
+  }
+]

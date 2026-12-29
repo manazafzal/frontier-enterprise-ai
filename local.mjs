@@ -18,10 +18,19 @@ const mime = {
   '.svg': 'image/svg+xml',
   '.ttf': 'font/ttf',
   '.woff2': 'font/woff2',
+  '.md': 'text/plain;charset=utf-8',
+  '.csv': 'text/csv;charset=utf-8',
 };
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://127.0.0.1:' + port);
+    // This server runs the original research engines, not the dedicated
+    // persistent review service. Make that status explicit for the local UI.
+    if (url.pathname === '/api/decision-register/v1/health' && req.method === 'GET') {
+      res.writeHead(200, { 'content-type': mime['.json'], 'cache-control': 'no-store' });
+      res.end(JSON.stringify({ status: 'LOCAL_REVIEW_NOT_CONFIGURED' }));
+      return;
+    }
     if (url.pathname.startsWith('/api/frontier/')) {
       const r = await handle(
         new Request(url, {
@@ -63,6 +72,16 @@ const server = createServer(async (req, res) => {
     }
     let path = resolve(folder, rel || 'index.html');
     if (rel.endsWith('/')) path = resolve(path, 'index.html');
+    const governanceDownload = [
+      '/decision-register/governance/governance-pack.md',
+      '/decision-register/governance/local-run.md',
+      '/decision-register/governance/walkthrough-feedback.csv',
+    ].includes(url.pathname);
+    if (['.md', '.csv'].includes(extname(path)) && !governanceDownload) {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
     if (!path.startsWith(folder + '/') || !mime[extname(path)]) {
       res.writeHead(404);
       res.end();

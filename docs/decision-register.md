@@ -2,11 +2,13 @@
 
 ## Purpose and boundary
 
-The Decision Register is a browser-only research instrument. It classifies **fictional
+The public Decision Register is a browser-only research instrument. It classifies **fictional
 workflow assumptions**, never the suitability of an applicant, identity match,
 money-laundering risk, approval, rejection, or an actual financial/tenancy action.
-No personal information is requested or persisted. No provider call, backend, or
-external tool action is made. Export is a local JSON record, marked unreviewed.
+No personal information is requested or persisted. No provider call or
+external tool action is made. Its browser export is marked unreviewed. The separate
+loopback review service below persists only synthetic categorical assumptions and
+local fictional actor aliases. It is not deployed on the public website.
 Not legal advice or compliance certification; it does not prove an entity is an
 APP entity, a reporting entity, or compliant.
 
@@ -69,16 +71,102 @@ hypothetical facts only**. No model or arbitrary text.
   combined or replaced. The existing Chronicle strict benchmark remains separate
   from this walkthrough.
 
+## Durable local review workflow
+
+The separate `decision-register-local.mjs` service runs on loopback with a private
+PostgreSQL schema. Use the [fictional governance pack](../web/decision-register/governance/governance-pack.md)
+and [local operator guide](../web/decision-register/governance/local-run.md).
+
+- Create a bounded fictional intake from the same six cases. All six explicit
+  assumptions and fixed vendor/data/rule version labels are required.
+- The existing APP classifier returns its original conditional outcome. A stricter
+  workflow HOLD prevents review of any unknown assumption, a changed program role
+  whose actual decision kind is unresolved, or new personal-information categories
+  that the chosen fictional case cannot substantiate. Choose a matching case or
+  obtain qualified review rather than inventing categories. No real applicant
+  information can be entered.
+- The authenticated fictional author submits the current version; a separately
+  configured reviewer checks it and returns or approves. A dual-role actor cannot
+  review their own record. The author can mark an independently approved version
+  recorded locally; no real policy, tenancy decision or external publication occurs.
+- Every material assumption/vendor/data/rule change increments the version,
+  invalidates approval and reopens review. An unchanged edit is refused. The
+  recorded approval binds the reviewer identity, exact scope hash and version.
+- PostgreSQL holds the record projection, immutable append-only event history and
+  actor/workspace-scoped idempotency ledger in one transaction. Row locks and a
+  version check permit only one competing update; the idempotency unique key and
+  transaction advisory lock prevent a duplicate write. Exact retry returns the
+  original historical response, not a fresh mutation; the UI refreshes latest state.
+- Every event stores canonical SHA-256 linked to the previous event and the full
+  projected record. Export verifies continuity, sequence, current record integrity
+  and head digest before returning a record. This is a tamper-evident chain, not a
+  signature or independent timestamp. A privileged database administrator could
+  replace the complete history; an independent trusted head is necessary to detect this.
+
+### Trust and API boundaries
+
+The disposable launcher creates a fresh database using SCRAM TCP authentication,
+random distinct admin/runtime credentials, and random local bearer tokens. It never
+prints passwords/tokens. The path of a mode-0600, temporary actor-token file is
+shown to the operator, and the entire demo database and file are removed on exit.
+The local server rejects public/remote database URLs and unsafe startup roles,
+including database superuser, owner role membership, BYPASSRLS, broad data-access
+roles or direct privileges to edit history. Authenticated server config alone
+selects actor/workspace; a client cannot select these via body fields or headers.
+The runtime DB role has transaction-local workspace/actor RLS as defence-in-depth,
+not production identity isolation against theft of the runtime credentials.
+
+Only loopback HTTP is supported, with Origin and Host checks. The trusted local
+operator/OS user can access the demo processes and database files. Do not run on a
+shared or untrusted host, reuse credentials, or enter an actual person’s details.
+A production system still needs real identity lifecycle, secret management,
+authorization and tenant isolation review, independent audit anchoring, monitored
+retention/recovery and qualified legal/privacy review. Three external reviewer
+walkthroughs are proposed, not performed; the [feedback log](../web/decision-register/governance/walkthrough-feedback.csv)
+remains pending.
+
+The API is rooted at `/api/decision-register/v1`. `/health` indicates local service
+availability without disclosing credentials; all record/session endpoints require
+an operator-provided bearer token. Requests are bounded JSON with exact fields.
+Every mutation requires a unique `Idempotency-Key`; exact retry replays the recorded
+response and changed key payload is a conflict. `expectedVersion` is mandatory for
+updates and transitions. See the acceptance tests for executable request examples.
+
+| Method and path | Operation |
+|---|---|
+| GET `/session` | Authenticated fictional actor/workspace/roles |
+| GET `/records` or `/records/:id` | Scoped verified record read |
+| POST `/records` | Create fictional intake |
+| PATCH `/records/:id` | Full replacement of assumptions and version labels |
+| POST `/records/:id/submit` | Author submits current draft |
+| POST `/records/:id/review` | Independent reviewer approves or returns |
+| POST `/records/:id/publish` | Author marks approved version recorded locally |
+| GET `/records/:id/export` | Verified record, event chain and scope statement |
+
 ## Reproduce
 
 ```sh
+npm ci
 node --test tests/decision-register.test.mjs
-python evidence/phase6/verify-decision-browser.py
+npm run test:decision-register-db
+python tests/decision-register-demo-smoke.py
+python tests/decision-register-replay-browser.py /path/to/chromium
+npm run demo:decision-register
 ```
 
-The browser test serves files from the local `web` directory only; select a
-modern Chromium executable via CHROMIUM_PATH if needed. It checks 390×844,
-1024×768 and 1440×900: scope switch, reset, claim result and JSON export, no
-overflow, page errors or HTTP failures. Existing first-party routes are verified
-by the parent integration gate. The static portfolio path may differ from the
-Frontier local path.
+Use locally installed PostgreSQL tools (`PG_BIN_DIR` and optionally `PG_SHARE_DIR`
+if outside PATH). The launcher destroys the temporary database on exit; the HTTP
+acceptance test uses separate disposable PostgreSQL. No hosted database is touched.
+For a deliberate service restart experiment on a dedicated persistent local
+research database, apply `migrations/decision-register.sql` once as its local
+administrator, provision a separate password-protected login in
+`decision_register_runtime`, and supply a loopback-only
+`DECISION_REGISTER_DATABASE_URL` and private `DECISION_REGISTER_ACTORS` JSON array
+(`id`, `workspace`, `roles`, random `token`) from protected local configuration.
+Run `npm run start:decision-register`. Never place tokens/passwords in source, logs,
+screenshots or a public environment. The acceptance suite verifies persistence
+across actual HTTP server and database-pool restart while the local database survives.
+The prior Phase 6 static-browser verification and exact historical evidence remain
+under `evidence/phase6/`. The current repository browser regression is
+`python tests/phase2-browser.py /path/to/chromium`; it uses the generic Frontier
+local runtime, which intentionally marks the dedicated review service unavailable.

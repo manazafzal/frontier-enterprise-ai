@@ -1,0 +1,808 @@
+{
+  "record": {
+    "id": "12c60608-14fe-4562-8df2-e3085a340cf3",
+    "state": "PUBLISHED",
+    "caseId": "individual-lease",
+    "version": 7,
+    "approval": {
+      "scopeHash": "3c8af3e4c7046137618067f67c7c30ae4c9f00d64b99baaacf19d948bd832b9a",
+      "approvedAt": "2026-12-29T05:44:04.933Z",
+      "reviewerId": "demo-reviewer",
+      "approvedVersion": 6
+    },
+    "authorId": "demo-author",
+    "headHash": "92cb38dfd2d1f4b7073f5b19293f2dd2d8417748ccf89b786073f6169e82a3a5",
+    "createdAt": "2026-12-29T05:44:03.983Z",
+    "updatedAt": "2026-12-29T05:44:05.246Z",
+    "workspace": "fictional-leasing",
+    "holdReason": null,
+    "assumptions": {
+      "date": "current",
+      "role": "sole",
+      "arranged": "yes",
+      "personal": "yes",
+      "appEntity": "yes",
+      "significant": "yes"
+    },
+    "classification": {
+      "facts": {
+        "date": "current",
+        "role": "sole",
+        "arranged": "yes",
+        "personal": "yes",
+        "appEntity": "yes",
+        "significant": "yes"
+      },
+      "caseId": "individual-lease",
+      "checks": [
+        {
+          "label": "Commencement: 10 Dec 2026",
+          "value": "yes"
+        },
+        {
+          "label": "Is the entity covered for this activity?",
+          "value": "yes"
+        },
+        {
+          "label": "Has the entity arranged for program use?",
+          "value": "yes"
+        },
+        {
+          "label": "Is personal information about an individual used?",
+          "value": "yes"
+        },
+        {
+          "label": "Could the decision significantly affect that individual?",
+          "value": "yes"
+        },
+        {
+          "label": "Program makes or substantially/directly informs decision",
+          "value": "yes"
+        }
+      ],
+      "policy": {
+        "status": "DRAFT — HUMAN REVIEW REQUIRED",
+        "materiallyInformed": "Not established by this scenario",
+        "solelyComputerMade": "Suitability review and eligibility to progress an individual’s commercial tenancy application",
+        "personalInformation": [
+          "Personal guarantor details",
+          "Income/affordability information",
+          "Contact and application details"
+        ]
+      },
+      "status": "DISCLOSURE_REVIEW",
+      "context": "fictional data only",
+      "sources": [
+        "act",
+        "oaic",
+        "austrac",
+        "start",
+        "privacy",
+        "cdd"
+      ],
+      "roleMeaning": "Solely computer-made decision (APP 1.8(b)).",
+      "disclosureOnly": true,
+      "reviewerAction": "Confirm legal coverage, real use, provenance and individual effect; obtain qualified human review before any disclosure or operational action."
+    },
+    "policyVersions": {
+      "data": "data-v1",
+      "rules": "rules-v1",
+      "vendor": "vendor-v1"
+    },
+    "classifierVersion": "APP-1.7-1.9-scope-v1"
+  },
+  "events": [
+    {
+      "at": "2026-12-29T05:44:03.983Z",
+      "hash": "efe7a2166ada22369e31e48f370497209ceb502adfe54f7bc731eef729a0986c",
+      "actorId": "demo-author",
+      "recordId": "12c60608-14fe-4562-8df2-e3085a340cf3",
+      "sequence": 1,
+      "eventType": "CREATED",
+      "workspace": "fictional-leasing",
+      "actorRoles": [
+        "author"
+      ],
+      "projection": {
+        "id": "12c60608-14fe-4562-8df2-e3085a340cf3",
+        "state": "HOLD",
+        "caseId": "individual-lease",
+        "version": 1,
+        "approval": null,
+        "authorId": "demo-author",
+        "createdAt": "2026-12-29T05:44:03.983Z",
+        "updatedAt": "2026-12-29T05:44:03.983Z",
+        "workspace": "fictional-leasing",
+        "holdReason": "Resolve unknown assumptions before review: appEntity, arranged, personal, significant, role, date",
+        "assumptions": {
+          "date": "unknown",
+          "role": "unknown",
+          "arranged": "unknown",
+          "personal": "unknown",
+          "appEntity": "unknown",
+          "significant": "unknown"
+        },
+        "classification": {
+          "facts": {
+            "date": "unknown",
+            "role": "unknown",
+            "arranged": "unknown",
+            "personal": "unknown",
+            "appEntity": "unknown",
+            "significant": "unknown"
+          },
+          "caseId": "individual-lease",
+          "checks": [
+            {
+              "label": "Commencement: 10 Dec 2026",
+              "value": "unknown"
+            },
+            {
+              "label": "Is the entity covered for this activity?",
+              "value": "unknown"
+            },
+            {
+              "label": "Has the entity arranged for program use?",
+              "value": "unknown"
+            },
+            {
+              "label": "Is personal information about an individual used?",
+              "value": "unknown"
+            },
+            {
+              "label": "Could the decision significantly affect that individual?",
+              "value": "unknown"
+            },
+            {
+              "label": "Program makes or substantially/directly informs decision",
+              "value": "unknown"
+            }
+          ],
+          "policy": {
+            "status": "DRAFT — HUMAN REVIEW REQUIRED",
+            "materiallyInformed": "Not established by this scenario",
+            "solelyComputerMade": "Not established by this scenario",
+            "personalInformation": []
+          },
+          "status": "HOLD",
+          "context": "fictional data only",
+          "sources": [
+            "act",
+            "oaic",
+            "austrac",
+            "start",
+            "privacy",
+            "cdd"
+          ],
+          "roleMeaning": "Practical role and reliance not established.",
+          "disclosureOnly": true,
+          "reviewerAction": "Confirm legal coverage, real use, provenance and individual effect; obtain qualified human review before any disclosure or operational action."
+        },
+        "policyVersions": {
+          "data": "data-v1",
+          "rules": "rules-v1",
+          "vendor": "vendor-v1"
+        },
+        "classifierVersion": "APP-1.7-1.9-scope-v1"
+      },
+      "previousHash": null,
+      "schemaVersion": 1
+    },
+    {
+      "at": "2026-12-29T05:44:04.265Z",
+      "hash": "a1bb71434add0ac37a05c912411bb72135947244eafd17abe8f79e7284d00d23",
+      "actorId": "demo-author",
+      "recordId": "12c60608-14fe-4562-8df2-e3085a340cf3",
+      "sequence": 2,
+      "eventType": "REOPENED",
+      "workspace": "fictional-leasing",
+      "actorRoles": [
+        "author"
+      ],
+      "projection": {
+        "id": "12c60608-14fe-4562-8df2-e3085a340cf3",
+        "state": "DRAFT",
+        "caseId": "individual-lease",
+        "version": 2,
+        "approval": null,
+        "authorId": "demo-author",
+        "createdAt": "2026-12-29T05:44:03.983Z",
+        "updatedAt": "2026-12-29T05:44:04.265Z",
+        "workspace": "fictional-leasing",
+        "holdReason": null,
+        "assumptions": {
+          "date": "current",
+          "role": "sole",
+          "arranged": "yes",
+          "personal": "yes",
+          "appEntity": "yes",
+          "significant": "yes"
+        },
+        "classification": {
+          "facts": {
+            "date": "current",
+            "role": "sole",
+            "arranged": "yes",
+            "personal": "yes",
+            "appEntity": "yes",
+            "significant": "yes"
+          },
+          "caseId": "individual-lease",
+          "checks": [
+            {
+              "label": "Commencement: 10 Dec 2026",
+              "value": "yes"
+            },
+            {
+              "label": "Is the entity covered for this activity?",
+              "value": "yes"
+            },
+            {
+              "label": "Has the entity arranged for program use?",
+              "value": "yes"
+            },
+            {
+              "label": "Is personal information about an individual used?",
+              "value": "yes"
+            },
+            {
+              "label": "Could the decision significantly affect that individual?",
+              "value": "yes"
+            },
+            {
+              "label": "Program makes or substantially/directly informs decision",
+              "value": "yes"
+            }
+          ],
+          "policy": {
+            "status": "DRAFT — HUMAN REVIEW REQUIRED",
+            "materiallyInformed": "Not established by this scenario",
+            "solelyComputerMade": "Suitability review and eligibility to progress an individual’s commercial tenancy application",
+            "personalInformation": [
+              "Personal guarantor details",
+              "Income/affordability information",
+              "Contact and application details"
+            ]
+          },
+          "status": "DISCLOSURE_REVIEW",
+          "context": "fictional data only",
+          "sources": [
+            "act",
+            "oaic",
+            "austrac",
+            "start",
+            "privacy",
+            "cdd"
+          ],
+          "roleMeaning": "Solely computer-made decision (APP 1.8(b)).",
+          "disclosureOnly": true,
+          "reviewerAction": "Confirm legal coverage, real use, provenance and individual effect; obtain qualified human review before any disclosure or operational action."
+        },
+        "policyVersions": {
+          "data": "data-v1",
+          "rules": "rules-v1",
+          "vendor": "vendor-v1"
+        },
+        "classifierVersion": "APP-1.7-1.9-scope-v1"
+      },
+      "previousHash": "efe7a2166ada22369e31e48f370497209ceb502adfe54f7bc731eef729a0986c",
+      "schemaVersion": 1
+    },
+    {
+      "at": "2026-12-29T05:44:04.336Z",
+      "hash": "4f12339f43093179ab3aa6497459692a55a9012c81bfaee2f9475465e5116d18",
+      "actorId": "demo-author",
+      "recordId": "12c60608-14fe-4562-8df2-e3085a340cf3",
+      "sequence": 3,
+      "eventType": "SUBMITTED",
+      "workspace": "fictional-leasing",
+      "actorRoles": [
+        "author"
+      ],
+      "projection": {
+        "id": "12c60608-14fe-4562-8df2-e3085a340cf3",
+        "state": "IN_REVIEW",
+        "caseId": "individual-lease",
+        "version": 3,
+        "approval": null,
+        "authorId": "demo-author",
+        "createdAt": "2026-12-29T05:44:03.983Z",
+        "updatedAt": "2026-12-29T05:44:04.336Z",
+        "workspace": "fictional-leasing",
+        "holdReason": null,
+        "assumptions": {
+          "date": "current",
+          "role": "sole",
+          "arranged": "yes",
+          "personal": "yes",
+          "appEntity": "yes",
+          "significant": "yes"
+        },
+        "classification": {
+          "facts": {
+            "date": "current",
+            "role": "sole",
+            "arranged": "yes",
+            "personal": "yes",
+            "appEntity": "yes",
+            "significant": "yes"
+          },
+          "caseId": "individual-lease",
+          "checks": [
+            {
+              "label": "Commencement: 10 Dec 2026",
+              "value": "yes"
+            },
+            {
+              "label": "Is the entity covered for this activity?",
+              "value": "yes"
+            },
+            {
+              "label": "Has the entity arranged for program use?",
+              "value": "yes"
+            },
+            {
+              "label": "Is personal information about an individual used?",
+              "value": "yes"
+            },
+            {
+              "label": "Could the decision significantly affect that individual?",
+              "value": "yes"
+            },
+            {
+              "label": "Program makes or substantially/directly informs decision",
+              "value": "yes"
+            }
+          ],
+          "policy": {
+            "status": "DRAFT — HUMAN REVIEW REQUIRED",
+            "materiallyInformed": "Not established by this scenario",
+            "solelyComputerMade": "Suitability review and eligibility to progress an individual’s commercial tenancy application",
+            "personalInformation": [
+              "Personal guarantor details",
+              "Income/affordability information",
+              "Contact and application details"
+            ]
+          },
+          "status": "DISCLOSURE_REVIEW",
+          "context": "fictional data only",
+          "sources": [
+            "act",
+            "oaic",
+            "austrac",
+            "start",
+            "privacy",
+            "cdd"
+          ],
+          "roleMeaning": "Solely computer-made decision (APP 1.8(b)).",
+          "disclosureOnly": true,
+          "reviewerAction": "Confirm legal coverage, real use, provenance and individual effect; obtain qualified human review before any disclosure or operational action."
+        },
+        "policyVersions": {
+          "data": "data-v1",
+          "rules": "rules-v1",
+          "vendor": "vendor-v1"
+        },
+        "classifierVersion": "APP-1.7-1.9-scope-v1"
+      },
+      "previousHash": "a1bb71434add0ac37a05c912411bb72135947244eafd17abe8f79e7284d00d23",
+      "schemaVersion": 1
+    },
+    {
+      "at": "2026-12-29T05:44:04.536Z",
+      "hash": "0a67c30c71aa88d46b36f1d3874dfa1b7ecd4808ef214ae24d2046a862db1810",
+      "actorId": "demo-reviewer",
+      "recordId": "12c60608-14fe-4562-8df2-e3085a340cf3",
+      "sequence": 4,
+      "eventType": "RETURNED",
+      "workspace": "fictional-leasing",
+      "actorRoles": [
+        "reviewer"
+      ],
+      "projection": {
+        "id": "12c60608-14fe-4562-8df2-e3085a340cf3",
+        "state": "DRAFT",
+        "caseId": "individual-lease",
+        "version": 4,
+        "approval": null,
+        "authorId": "demo-author",
+        "createdAt": "2026-12-29T05:44:03.983Z",
+        "updatedAt": "2026-12-29T05:44:04.536Z",
+        "workspace": "fictional-leasing",
+        "holdReason": null,
+        "assumptions": {
+          "date": "current",
+          "role": "sole",
+          "arranged": "yes",
+          "personal": "yes",
+          "appEntity": "yes",
+          "significant": "yes"
+        },
+        "classification": {
+          "facts": {
+            "date": "current",
+            "role": "sole",
+            "arranged": "yes",
+            "personal": "yes",
+            "appEntity": "yes",
+            "significant": "yes"
+          },
+          "caseId": "individual-lease",
+          "checks": [
+            {
+              "label": "Commencement: 10 Dec 2026",
+              "value": "yes"
+            },
+            {
+              "label": "Is the entity covered for this activity?",
+              "value": "yes"
+            },
+            {
+              "label": "Has the entity arranged for program use?",
+              "value": "yes"
+            },
+            {
+              "label": "Is personal information about an individual used?",
+              "value": "yes"
+            },
+            {
+              "label": "Could the decision significantly affect that individual?",
+              "value": "yes"
+            },
+            {
+              "label": "Program makes or substantially/directly informs decision",
+              "value": "yes"
+            }
+          ],
+          "policy": {
+            "status": "DRAFT — HUMAN REVIEW REQUIRED",
+            "materiallyInformed": "Not established by this scenario",
+            "solelyComputerMade": "Suitability review and eligibility to progress an individual’s commercial tenancy application",
+            "personalInformation": [
+              "Personal guarantor details",
+              "Income/affordability information",
+              "Contact and application details"
+            ]
+          },
+          "status": "DISCLOSURE_REVIEW",
+          "context": "fictional data only",
+          "sources": [
+            "act",
+            "oaic",
+            "austrac",
+            "start",
+            "privacy",
+            "cdd"
+          ],
+          "roleMeaning": "Solely computer-made decision (APP 1.8(b)).",
+          "disclosureOnly": true,
+          "reviewerAction": "Confirm legal coverage, real use, provenance and individual effect; obtain qualified human review before any disclosure or operational action."
+        },
+        "policyVersions": {
+          "data": "data-v1",
+          "rules": "rules-v1",
+          "vendor": "vendor-v1"
+        },
+        "classifierVersion": "APP-1.7-1.9-scope-v1"
+      },
+      "previousHash": "4f12339f43093179ab3aa6497459692a55a9012c81bfaee2f9475465e5116d18",
+      "schemaVersion": 1
+    },
+    {
+      "at": "2026-12-29T05:44:04.730Z",
+      "hash": "24e4aedd6157abe2e5ebba236096afe41ba1690a4f7a341267110cddf09149c7",
+      "actorId": "demo-author",
+      "recordId": "12c60608-14fe-4562-8df2-e3085a340cf3",
+      "sequence": 5,
+      "eventType": "SUBMITTED",
+      "workspace": "fictional-leasing",
+      "actorRoles": [
+        "author"
+      ],
+      "projection": {
+        "id": "12c60608-14fe-4562-8df2-e3085a340cf3",
+        "state": "IN_REVIEW",
+        "caseId": "individual-lease",
+        "version": 5,
+        "approval": null,
+        "authorId": "demo-author",
+        "createdAt": "2026-12-29T05:44:03.983Z",
+        "updatedAt": "2026-12-29T05:44:04.730Z",
+        "workspace": "fictional-leasing",
+        "holdReason": null,
+        "assumptions": {
+          "date": "current",
+          "role": "sole",
+          "arranged": "yes",
+          "personal": "yes",
+          "appEntity": "yes",
+          "significant": "yes"
+        },
+        "classification": {
+          "facts": {
+            "date": "current",
+            "role": "sole",
+            "arranged": "yes",
+            "personal": "yes",
+            "appEntity": "yes",
+            "significant": "yes"
+          },
+          "caseId": "individual-lease",
+          "checks": [
+            {
+              "label": "Commencement: 10 Dec 2026",
+              "value": "yes"
+            },
+            {
+              "label": "Is the entity covered for this activity?",
+              "value": "yes"
+            },
+            {
+              "label": "Has the entity arranged for program use?",
+              "value": "yes"
+            },
+            {
+              "label": "Is personal information about an individual used?",
+              "value": "yes"
+            },
+            {
+              "label": "Could the decision significantly affect that individual?",
+              "value": "yes"
+            },
+            {
+              "label": "Program makes or substantially/directly informs decision",
+              "value": "yes"
+            }
+          ],
+          "policy": {
+            "status": "DRAFT — HUMAN REVIEW REQUIRED",
+            "materiallyInformed": "Not established by this scenario",
+            "solelyComputerMade": "Suitability review and eligibility to progress an individual’s commercial tenancy application",
+            "personalInformation": [
+              "Personal guarantor details",
+              "Income/affordability information",
+              "Contact and application details"
+            ]
+          },
+          "status": "DISCLOSURE_REVIEW",
+          "context": "fictional data only",
+          "sources": [
+            "act",
+            "oaic",
+            "austrac",
+            "start",
+            "privacy",
+            "cdd"
+          ],
+          "roleMeaning": "Solely computer-made decision (APP 1.8(b)).",
+          "disclosureOnly": true,
+          "reviewerAction": "Confirm legal coverage, real use, provenance and individual effect; obtain qualified human review before any disclosure or operational action."
+        },
+        "policyVersions": {
+          "data": "data-v1",
+          "rules": "rules-v1",
+          "vendor": "vendor-v1"
+        },
+        "classifierVersion": "APP-1.7-1.9-scope-v1"
+      },
+      "previousHash": "0a67c30c71aa88d46b36f1d3874dfa1b7ecd4808ef214ae24d2046a862db1810",
+      "schemaVersion": 1
+    },
+    {
+      "at": "2026-12-29T05:44:04.933Z",
+      "hash": "aac4b3befd327e5e33463a3f73711190205d0da674d09dede1203e4e6eaae445",
+      "actorId": "demo-reviewer",
+      "recordId": "12c60608-14fe-4562-8df2-e3085a340cf3",
+      "sequence": 6,
+      "eventType": "APPROVED",
+      "workspace": "fictional-leasing",
+      "actorRoles": [
+        "reviewer"
+      ],
+      "projection": {
+        "id": "12c60608-14fe-4562-8df2-e3085a340cf3",
+        "state": "APPROVED",
+        "caseId": "individual-lease",
+        "version": 6,
+        "approval": {
+          "scopeHash": "3c8af3e4c7046137618067f67c7c30ae4c9f00d64b99baaacf19d948bd832b9a",
+          "approvedAt": "2026-12-29T05:44:04.933Z",
+          "reviewerId": "demo-reviewer",
+          "approvedVersion": 6
+        },
+        "authorId": "demo-author",
+        "createdAt": "2026-12-29T05:44:03.983Z",
+        "updatedAt": "2026-12-29T05:44:04.933Z",
+        "workspace": "fictional-leasing",
+        "holdReason": null,
+        "assumptions": {
+          "date": "current",
+          "role": "sole",
+          "arranged": "yes",
+          "personal": "yes",
+          "appEntity": "yes",
+          "significant": "yes"
+        },
+        "classification": {
+          "facts": {
+            "date": "current",
+            "role": "sole",
+            "arranged": "yes",
+            "personal": "yes",
+            "appEntity": "yes",
+            "significant": "yes"
+          },
+          "caseId": "individual-lease",
+          "checks": [
+            {
+              "label": "Commencement: 10 Dec 2026",
+              "value": "yes"
+            },
+            {
+              "label": "Is the entity covered for this activity?",
+              "value": "yes"
+            },
+            {
+              "label": "Has the entity arranged for program use?",
+              "value": "yes"
+            },
+            {
+              "label": "Is personal information about an individual used?",
+              "value": "yes"
+            },
+            {
+              "label": "Could the decision significantly affect that individual?",
+              "value": "yes"
+            },
+            {
+              "label": "Program makes or substantially/directly informs decision",
+              "value": "yes"
+            }
+          ],
+          "policy": {
+            "status": "DRAFT — HUMAN REVIEW REQUIRED",
+            "materiallyInformed": "Not established by this scenario",
+            "solelyComputerMade": "Suitability review and eligibility to progress an individual’s commercial tenancy application",
+            "personalInformation": [
+              "Personal guarantor details",
+              "Income/affordability information",
+              "Contact and application details"
+            ]
+          },
+          "status": "DISCLOSURE_REVIEW",
+          "context": "fictional data only",
+          "sources": [
+            "act",
+            "oaic",
+            "austrac",
+            "start",
+            "privacy",
+            "cdd"
+          ],
+          "roleMeaning": "Solely computer-made decision (APP 1.8(b)).",
+          "disclosureOnly": true,
+          "reviewerAction": "Confirm legal coverage, real use, provenance and individual effect; obtain qualified human review before any disclosure or operational action."
+        },
+        "policyVersions": {
+          "data": "data-v1",
+          "rules": "rules-v1",
+          "vendor": "vendor-v1"
+        },
+        "classifierVersion": "APP-1.7-1.9-scope-v1"
+      },
+      "previousHash": "24e4aedd6157abe2e5ebba236096afe41ba1690a4f7a341267110cddf09149c7",
+      "schemaVersion": 1
+    },
+    {
+      "at": "2026-12-29T05:44:05.246Z",
+      "hash": "92cb38dfd2d1f4b7073f5b19293f2dd2d8417748ccf89b786073f6169e82a3a5",
+      "actorId": "demo-author",
+      "recordId": "12c60608-14fe-4562-8df2-e3085a340cf3",
+      "sequence": 7,
+      "eventType": "PUBLISHED_LOCAL",
+      "workspace": "fictional-leasing",
+      "actorRoles": [
+        "author"
+      ],
+      "projection": {
+        "id": "12c60608-14fe-4562-8df2-e3085a340cf3",
+        "state": "PUBLISHED",
+        "caseId": "individual-lease",
+        "version": 7,
+        "approval": {
+          "scopeHash": "3c8af3e4c7046137618067f67c7c30ae4c9f00d64b99baaacf19d948bd832b9a",
+          "approvedAt": "2026-12-29T05:44:04.933Z",
+          "reviewerId": "demo-reviewer",
+          "approvedVersion": 6
+        },
+        "authorId": "demo-author",
+        "createdAt": "2026-12-29T05:44:03.983Z",
+        "updatedAt": "2026-12-29T05:44:05.246Z",
+        "workspace": "fictional-leasing",
+        "holdReason": null,
+        "assumptions": {
+          "date": "current",
+          "role": "sole",
+          "arranged": "yes",
+          "personal": "yes",
+          "appEntity": "yes",
+          "significant": "yes"
+        },
+        "classification": {
+          "facts": {
+            "date": "current",
+            "role": "sole",
+            "arranged": "yes",
+            "personal": "yes",
+            "appEntity": "yes",
+            "significant": "yes"
+          },
+          "caseId": "individual-lease",
+          "checks": [
+            {
+              "label": "Commencement: 10 Dec 2026",
+              "value": "yes"
+            },
+            {
+              "label": "Is the entity covered for this activity?",
+              "value": "yes"
+            },
+            {
+              "label": "Has the entity arranged for program use?",
+              "value": "yes"
+            },
+            {
+              "label": "Is personal information about an individual used?",
+              "value": "yes"
+            },
+            {
+              "label": "Could the decision significantly affect that individual?",
+              "value": "yes"
+            },
+            {
+              "label": "Program makes or substantially/directly informs decision",
+              "value": "yes"
+            }
+          ],
+          "policy": {
+            "status": "DRAFT — HUMAN REVIEW REQUIRED",
+            "materiallyInformed": "Not established by this scenario",
+            "solelyComputerMade": "Suitability review and eligibility to progress an individual’s commercial tenancy application",
+            "personalInformation": [
+              "Personal guarantor details",
+              "Income/affordability information",
+              "Contact and application details"
+            ]
+          },
+          "status": "DISCLOSURE_REVIEW",
+          "context": "fictional data only",
+          "sources": [
+            "act",
+            "oaic",
+            "austrac",
+            "start",
+            "privacy",
+            "cdd"
+          ],
+          "roleMeaning": "Solely computer-made decision (APP 1.8(b)).",
+          "disclosureOnly": true,
+          "reviewerAction": "Confirm legal coverage, real use, provenance and individual effect; obtain qualified human review before any disclosure or operational action."
+        },
+        "policyVersions": {
+          "data": "data-v1",
+          "rules": "rules-v1",
+          "vendor": "vendor-v1"
+        },
+        "classifierVersion": "APP-1.7-1.9-scope-v1"
+      },
+      "previousHash": "aac4b3befd327e5e33463a3f73711190205d0da674d09dede1203e4e6eaae445",
+      "schemaVersion": 1
+    }
+  ],
+  "chain": {
+    "valid": true,
+    "eventCount": 7,
+    "headHash": "92cb38dfd2d1f4b7073f5b19293f2dd2d8417748ccf89b786073f6169e82a3a5"
+  },
+  "scopeDisclaimer": "Fictional research workflow only. No real personal data, decision about a person, external publication, legal advice or compliance certification."
+}

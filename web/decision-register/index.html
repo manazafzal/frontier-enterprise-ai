@@ -8,6 +8,8 @@
 <link rel="canonical" href="https://manazafzal.com.au/decision-register/">
 <link rel="stylesheet" href="./register.css">
 <script type="module" src="./register-ui.mjs"></script>
+<script type="module" src="./review-workflow.mjs"></script>
+<link rel="stylesheet" href="./review-workflow.css">
 </head>
 <body>
 <a class="skip" href="#workbench">Skip to decision workbench</a>
@@ -21,6 +23,61 @@
 <p class="lead">Classify how a fictional computer-assisted decision may trigger Australian privacy-policy disclosure. Trace the assumptions, keep uncertainty visible, and hand a draft to a human reviewer.</p>
 <div class="dates"><div><span>PRIVACY ACT</span><strong>10 December 2026</strong><small>APP 1.7–1.9 transparency</small></div><div><span>AML/CTF TRANCHE 2</span><strong>1 July 2026</strong><small>Separate designated-service analysis</small></div></div>
 <p class="notice"><strong>Research instrument only.</strong> No real customer information, identity checks, tenancy scoring, eligibility decisions or external actions. Not legal advice or compliance certification.</p>
+<p class="intro-actions"><a class="primary" href="#review-workflow">Open independent review workflow ↓</a><a class="outline" href="#workbench">Explore browser-only classifier ↓</a></p>
+</section>
+<section id="review-workflow" class="section-block review-workflow" aria-labelledby="review-title">
+  <div class="section-head">
+    <div><p class="eyebrow">REVIEW WORKSPACE / VERSIONED DECISION INTAKE</p><h2 id="review-title">From an assumption to a reviewed record.</h2></div>
+    <span class="tag">LOCAL SERVICE ONLY</span>
+  </div>
+  <p class="workflow-lead">Start with unknown facts, save a fictional decision, switch to a separate reviewer, and see how changes reopen the record. No real decisions or policy publication.</p>
+  <ol class="review-steps" aria-label="Workflow">
+    <li><b>01</b><span>Record assumptions</span></li><li><b>02</b><span>Submit for review</span></li><li><b>03</b><span>Independent decision</span></li><li><b>04</b><span>Export and reopen</span></li>
+  </ol>
+  <div class="panel workspace-access">
+    <div class="workspace-top"><div><h3>Local review service</h3><p id="workflow-health" role="status" aria-live="polite">Checking local availability…</p></div><a class="outline workflow-doc" href="./governance/">Governance pack ↗</a></div>
+    <div id="workflow-offline">
+      <p>On the public site, the review service is intentionally unavailable. The browser-only classifier below still works; it does not store, approve or publish records.</p>
+      <details><summary>How to run independent review locally</summary><p>Get the <a href="https://github.com/manazafzal/frontier-enterprise-ai/tree/v2-refactor">source repository</a>. With Node.js and a disposable PostgreSQL database, follow the <a href="./governance/local-run.md" download>Decision Register local-run instructions</a>. The operator configures distinct mock authors and reviewers; do not use real credentials or customer data.</p><p>Start the local service and open <code>http://127.0.0.1:8798/decision-register/</code>. No credential is embedded in this page. Local service availability, authorisation and signing boundaries are separate from the browser classifier.</p></details>
+      <a class="subtle" href="#workbench">Explore browser-only classification ↓</a>
+    </div>
+    <form id="review-login" hidden novalidate>
+      <label for="review-token">Local mock actor token</label><p id="token-help" class="small-note">Use only the local operator-provided demo token. It stays in this page's memory, is cleared from the field immediately and is never saved in browser storage.</p>
+      <div class="review-login-row"><input type="password" id="review-token" autocomplete="off" spellcheck="false" aria-describedby="token-help" required><button class="primary" type="submit" id="connect-review">Connect actor</button><button type="button" class="outline" id="disconnect-review" disabled>Disconnect</button></div>
+    </form>
+    <div id="review-actor" class="review-actor" hidden></div><div id="review-message" role="status" aria-live="polite" class="review-message" hidden></div>
+  </div>
+  <div id="review-interface" hidden>
+    <div class="panel toolbar-review">
+      <div class="field"><label for="review-record">Workspace records</label><select id="review-record"><option value="">New blank intake</option></select></div>
+      <div class="review-buttons"><button class="outline" id="new-review" type="button">New blank intake</button><button class="outline" id="refresh-review" type="button">Refresh confirmed records</button></div>
+    </div>
+    <div class="review-columns">
+      <section class="panel intake-panel">
+        <p class="eyebrow">STEP 01 / AUTHOR</p><h3>Describe the decision</h3><p>Choose a fictional context. Every assumption starts unknown; do not infer a fact from the example.</p>
+        <label for="review-case">Fictional context</label><select id="review-case"><option value="">Choose fictional workflow</option></select>
+        <p id="review-story" class="small-note"></p><div id="review-assumptions"></div>
+        <fieldset class="versions"><legend>Version watch</legend><p class="small-note">Changing the vendor, information or rules reopens a reviewed record.</p><div class="version-grid">
+         <div class="field"><label for="review-vendor">Vendor</label><select id="review-vendor"><option value="vendor-v1">Original · v1</option><option value="vendor-v2">Changed · v2</option></select></div>
+         <div class="field"><label for="review-data">Data category</label><select id="review-data"><option value="data-v1">Original · v1</option><option value="data-v2">Changed · v2</option></select></div>
+         <div class="field"><label for="review-rules">Rules</label><select id="review-rules"><option value="rules-v1">Original · v1</option><option value="rules-v2">Changed · v2</option></select></div>
+        </div></fieldset>
+        <div class="review-preview" id="review-preview"><span class="eyebrow">BROWSER PREVIEW · NOT SAVED</span><strong id="review-preview-title">Choose a fictional case to begin.</strong><p id="review-preview-note"></p></div>
+        <p class="small-note" id="review-dirty" role="status"></p><button id="save-review" class="primary" type="button" disabled>Save fictional intake</button>
+      </section>
+      <section class="panel review-stage">
+        <p class="eyebrow">STEP 02–04 / SERVER-CONFIRMED RECORD</p><h3>Review, record, export</h3>
+        <div class="review-state-card"><span class="eyebrow">WORKFLOW STATUS</span><strong id="review-state" class="review-state">No record selected</strong><p id="review-hold-note"></p></div>
+        <dl class="record-meta"><div><dt>Record</dt><dd id="review-id">—</dd></div><div><dt>Version</dt><dd id="review-version">—</dd></div><div><dt>Author</dt><dd id="review-author">—</dd></div><div><dt>Independent approval</dt><dd id="review-approval">—</dd></div></dl>
+        <div id="review-server-classification" class="confirmed-classification" hidden><h4>Confirmed conditional scope</h4><strong id="review-scope-result"></strong><ul id="review-confirmed-checks"></ul><details><summary>Review draft disclosure categories</summary><dl id="review-policy" class="record-meta"></dl></details></div>
+        <p id="review-next-action" class="small-note"></p>
+        <div class="review-buttons"><button id="submit-review" class="primary" type="button" disabled>Submit to independent review</button><button id="approve-review" class="primary" type="button" disabled>Approve review</button><button id="return-review" type="button" class="outline" disabled>Return for clarification</button><button id="publish-review" type="button" class="outline" disabled>Mark approved version recorded</button></div>
+        <p class="small-note">The recorded “published” state is local only; no privacy policy, tenancy result, service decision or message is published anywhere.</p>
+        <div class="audit-card"><h4>Hash-linked audit trail</h4><p class="small-note">Inspect the server-confirmed record and events. Verification checks internal chain integrity, not legal validity or immunity to full-history replacement.</p><div class="review-buttons"><button type="button" class="outline" id="inspect-chain" disabled>Inspect chain</button><button type="button" class="outline" id="export-chain" disabled>Export audit JSON ↓</button></div><p id="chain-status" role="status"></p><ol id="audit-events" class="audit-events"></ol><details id="audit-details" hidden><summary>Machine-readable audit export</summary><pre id="audit-json"></pre></details></div>
+      </section>
+    </div>
+    <div id="retry-wrap" class="panel retry-wrap" hidden><p>Outcome not confirmed. Reconnect only after you can establish the current record state, or retry this exact pending request using its original idempotency key.</p><button id="retry-review" class="outline" type="button">Retry exact pending request</button></div>
+  </div>
 </section>
 <section id="workbench" class="workbench">
 <div class="section-head"><div><p class="eyebrow">01 / DECISION INVENTORY</p><h2>Walk through a fictional workflow.</h2></div><span class="tag">LOCAL · DETERMINISTIC</span></div>

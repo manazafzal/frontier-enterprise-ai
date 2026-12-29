@@ -98,3 +98,25 @@ remain unchanged. No hosted migration, legal determination or paid API use.
 
 Local disposable PostgreSQL checks: npm run test:chronicle-acl, npm run test:chronicle-budget,
 npm run test:chronicle-worker (uses a provider test double only).
+
+## Decision Register — durable local review workflow
+
+The public portfolio remains a browser-only classifier. A separate loopback
+PostgreSQL research service now supports versioned fictional intake, conservative
+HOLD handling for missing scope/draft evidence, independent mock-actor review,
+version-bound approval, locally recorded status, material-change reopening and
+verified hash-linked audit export. See the [implementation and operational boundaries](docs/decision-register.md),
+[local operator instructions](web/decision-register/governance/local-run.md) and
+[governance pack](web/decision-register/governance/governance-pack.md).
+
+```sh
+npm ci
+npm run test:decision-register-db
+python tests/decision-register-demo-smoke.py
+npm run demo:decision-register
+```
+
+The launcher requires local PostgreSQL tools, creates a disposable password-protected
+database and removes it on shutdown. The local actor tokens are generated at runtime,
+never stored in the repository. No customer data, hosted service, real external
+publication, legal opinion, compliance certification or paid API is involved.

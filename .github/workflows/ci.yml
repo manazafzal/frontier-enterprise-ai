@@ -83,7 +83,10 @@ jobs:
           npm run test:chronicle-acl
           npm run test:chronicle-budget
           npm run test:chronicle-worker
+          npm run test:decision-register-db
+          python tests/decision-register-demo-smoke.py
       - name: Browser regression checks
         run: |
           python tests/chronicle-ui-race.py "$CHROMIUM_BIN"
           python tests/phase2-browser.py "$CHROMIUM_BIN"
+          python tests/decision-register-replay-browser.py "$CHROMIUM_BIN"
