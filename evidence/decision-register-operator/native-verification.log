@@ -1,0 +1,46 @@
+waiting for server to start.... done
+server started
+▶ durable local Decision Register HTTP + PostgreSQL acceptance gate
+  ✔ 01 health and authenticated session return scope, never bearer credentials (39.149391ms)
+  ✔ 02 missing or forged bearer token fails closed (6.252687ms)
+  ✔ 03 foreign origin and host denied (12.404395ms)
+  ✔ 04 mutations require idempotency keys and JSON media type (10.744061ms)
+  ✔ 05 invalid case, arbitrary personal field and spoofed reviewer rejected (40.995335ms)
+  ✔ 06 malformed JSON, duplicate escaped keys and oversized input refused (22.799902ms)
+  ✔ 07 validated schema refuses missing assumptions and arbitrary version labels (27.395386ms)
+  ✔ 08 blank guided intake classifies HOLD and cannot be submitted (46.643784ms)
+  ✔ 09 unknown plus definite negative retains classifier NOT_TRIGGERED but workflow holds (15.187498ms)
+  ✔ 10 create exact fictional scope and idempotent retry (15.414314ms)
+  ✔ 11 reused key with changed request is conflict, not a second creation (4.088292ms)
+  ✔ 12 reviewer cannot create; same workspace non-owner cannot edit (10.074506ms)
+  ✔ 13 current version required and no-op does not append events (13.435661ms)
+  ✔ 14 submit draft with durable version and replay (12.923681ms)
+  ✔ 15 author cannot approve, including actor holding both roles (24.849956ms)
+  ✔ 16 cross-workspace read, review and export indistinguishable from absence (11.368588ms)
+  ✔ 17 independent return reopens draft, no approval retained (6.236442ms)
+  ✔ 18 reviewer cannot forge approval metadata and must use latest version (24.164705ms)
+  ✔ 19 local publish only after independent approval by record author (18.153363ms)
+  ✔ 20 vendor change reopens published record and stale publication rejected (28.619012ms)
+  ✔ 21 data change after approval revokes approval and blocks stale reviewer (35.630598ms)
+  ✔ 22 rules change and material assumption change reopen and HOLD conservatively (61.953701ms)
+  ✔ 23 concurrent identical creation requests result in one durable record (48.013403ms)
+  ✔ 24 concurrent distinct updates using same version allow only one change (16.009751ms)
+  ✔ 25 full hash chain export verifies and changed character invalidates (6.666839ms)
+  ✔ 26 database runtime grants prohibit history edits/deletes and direct cross-workspace reads (3.44823ms)
+  ✔ 27 privileged snapshot tamper is detected and mutations refused (35.651602ms)
+  ✔ 28 restart and fresh pool preserve record chain and old idempotent response (25.477918ms)
+  ✔ 29 changed decision kind stays HOLD and cannot be approved or published (16.419864ms)
+  ✔ 30 newly introduced personal information categories cannot be cleared (19.427277ms)
+  ✔ 31 service rejects superuser, schema owner membership and BYPASSRLS roles at startup (21.566437ms)
+  ✔ 32 database outage refuses success without exposing internal error (2.713111ms)
+✔ durable local Decision Register HTTP + PostgreSQL acceptance gate (713.527908ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 886.930754
+waiting for server to shut down.... done
+server stopped

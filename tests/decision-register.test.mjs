@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CASES, CLAIMS, SOURCES, classify } from '../web/decision-register/register.mjs';
+import { reviewHoldReason } from '../web/decision-register/review-hold.mjs';
 test('six fictional scenarios produce the intended disclosure classification', () => {
   const expected = [
     'DISCLOSURE_REVIEW', 'DISCLOSURE_REVIEW', 'NOT_TRIGGERED',
@@ -57,4 +58,39 @@ test('invalid case and injected or malformed assumption fail closed', () => {
   assert.throws(() => classify('actual-person'));
   assert.throws(() => classify('aml-broker', { personal: true }));
   assert.throws(() => classify('aml-broker', { approval: 'allow' }));
+});
+
+test('all 5832 fictional scope combinations retain conservative review hold separately', () => {
+  const tri = ['yes', 'no', 'unknown'];
+  let checked = 0, holds = 0;
+  for (const c of CASES) {
+    for (const date of ['current', 'before', 'unknown']) {
+      for (const appEntity of tri) {
+        for (const arranged of tri) {
+          for (const personal of tri) {
+            for (const significant of tri) {
+              for (const role of ['sole', 'substantial', 'clerical', 'unknown']) {
+                const facts = { date, appEntity, arranged, personal, significant, role };
+                const outside = date === 'before' || role === 'clerical' ||
+                  [appEntity, arranged, personal, significant].includes('no');
+                const unknown = Object.values(facts).includes('unknown');
+                const expected = outside ? 'NOT_TRIGGERED' : unknown ? 'HOLD' : 'DISCLOSURE_REVIEW';
+                const unconfirmedDraft = role !== c.assumptions.role ||
+                  (personal === 'yes' && c.assumptions.personal !== 'yes');
+                const expectedHold = unknown || (expected === 'DISCLOSURE_REVIEW' && unconfirmedDraft);
+                const actual = classify(c.id, facts);
+                const hold = reviewHoldReason(c.id, facts, actual);
+                assert.equal(actual.status, expected);
+                assert.equal(Boolean(hold), expectedHold);
+                checked++;
+                holds += Number(Boolean(hold));
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+  assert.equal(checked, 5832);
+  assert.equal(holds, 5265);
 });
