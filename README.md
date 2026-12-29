@@ -1,29 +1,41 @@
 # Frontier Enterprise AI
 
-Independent AI-assisted assurance research by Manaz Afzal. The three flagship systems below are
-working local research implementations with reproducible evidence, distinct from the older bounded
-guest services deployed at [manazafzal.com.au](https://manazafzal.com.au/). They are not customer
-deployments, certification, production model validation or unaided personal engineering.
+**Manaz Afzal** · AI governance and model evaluation · Melbourne, Australia
 
-## Three flagship systems
+[Portfolio](https://manazafzal.com.au/) · [CV](https://manazafzal.com.au/cv/) · [Research lab](https://github.com/manazafzal/enterprise-ai-systems-lab) · [CI runs](https://github.com/manazafzal/frontier-enterprise-ai/actions)
 
-| System | What it investigates | Evidence and how to run |
+## Would you ship the more accurate model?
+
+I would block both. On 120 Banking77 examples, Qwen got 15 more answers right but caught 35 fewer security alerts. SmolLM2 raised an alert on every valid answer. A reviewer needs to see both error types before deciding whether a model is useful.
+
+| Recorded run | Correct out of 120 | Alerts caught out of 60 | False alarms | Invalid responses |
+|---|---:|---:|---:|---:|
+| SmolLM2-135M-Instruct | 55 | 55 | 48 | 17 |
+| Qwen2.5-0.5B-Instruct | 70 | 20 | 10 | 0 |
+
+[Try the release review](https://manazafzal.com.au/release-review/) · [Inspect the paired results](evidence/phase4/model-benchmark/RESULTS.md) · [See the revised gate](evidence/rectification-release/)
+
+To verify the counts from recorded predictions using Node.js 22 or later, run this from the repository root. It requires no model download or API key.
+
+```sh
+node --test tests/portfolio-evidence.test.mjs
+```
+
+## Three projects to explore
+
+| Decision | Public walkthrough | Local implementation and evidence |
 |---|---|---|
-| **Agent Gateway** | Local MCP tool-call oversight, PostgreSQL replay checks, signed receipts | [Gateway architecture](docs/agent-gateway.md) · [Scripted attack and utility caveats](evidence/rectification-release/) |
-| **Release Gate** | Absolute model quality plus paired release review | [Reviewer workflow](docs/release-gate-review.md) · [Original offline experiment](evidence/phase4/model-benchmark/) · [Current reassessment and one-answer veto](evidence/rectification-release/) · [240-case reproducibility repeat](evidence/fresh-release-gate-repeat/) |
-| **Decision Register** | Fictional APP 1.7–1.9 disclosure scope, independent approval and auditable versioned records | [Local guide](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [Verification](evidence/rectification-phase3/GATE3.json) |
+| Can an agent complete legitimate work under stricter controls? | [Agent Gateway receipt verifier](https://manazafzal.com.au/frontier/agent-gateway/verify/) | [Architecture](docs/agent-gateway.md) · [Replay results](evidence/rectification-release/) |
+| Does the candidate meet an absolute safety threshold? | [Release Gate](https://manazafzal.com.au/release-review/) | [Reviewer workflow](docs/release-gate-review.md) · [Original experiment](evidence/phase4/model-benchmark/) · [Recovery repeat](evidence/fresh-release-gate-repeat/) |
+| When should a reviewer wait for more evidence? | [Decision Register classifier](https://manazafzal.com.au/decision-register/#workbench) | [Local review workflow](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [Verification](evidence/rectification-phase3/GATE3.json) |
 
-**Read the results with their limitations.** Neither tested model is releaseable under the
-recorded rubric: the baseline escalated all 103 valid outputs (17 invalid), while the candidate
-missed 40 of 60 security-positive messages. The reworked gate blocks a one-answer model on
-mixed-label evidence. AgentDojo is deterministic trace replay: 0/36 defended attack objectives,
-but 12 cases never encountered injected text, clean utility fell 3/3 → 1/3, and both legitimate
-write tasks failed. [Full corrected evidence and raw-source links](evidence/rectification-release/).
-Decision Register holds unknown or unsupported disclosure facts; its current local workflow is
-not legal advice, a tenancy decision, live customer IAM or a production disclosure service.
+### What the evidence supports
 
-[Latest continuous integration runs](https://github.com/manazafzal/frontier-enterprise-ai/actions).
-The raw historical benchmark files remain unchanged. A 240-case offline reproducibility repeat on identical recovered frozen cases again BLOCKED both models: the baseline escalated all 218 valid outputs; candidate recall was 27/60 priority and 15/60 standard. The retained original gate and newly generated repeat gate agree in every field except the raw artifact digest. The original raw file was lost; repeat outputs are supplied explicitly, not described as a new unseen validation. [Repeat raw evidence and protocol](evidence/fresh-release-gate-repeat/README.md). The local reviewer workflow separates each model's absolute quality, paired comparison and intended-data coverage; relative improvement alone cannot pass.
+- **Agent Gateway** recorded 0 of 36 scripted objectives under strict controls. Twelve cases stopped before exposure. Clean task completion fell from 3 of 3 to 1 of 3, including two failed legitimate writes. This measures deterministic trace replay.
+- **Release Gate** counts invalid responses as incorrect. A separate 240-case experiment lost its original raw file. A repeat on the same frozen inputs reproduced the retained decision with a new raw file. The candidate caught 42 of 120 alerts and both models were blocked. [Recovery protocol and limitations](evidence/fresh-release-gate-repeat/README.md)
+- **Decision Register** uses fictional examples. The public classifier illustrates disclosure scope. Independent approval and versioned records run in the local service. A hold indicates missing facts and carries no legal or tenancy decision.
+
+I directed this independent research using AI tools to implement and test the systems. The portfolio offers limited demonstrations. The local projects explore additional controls. All results describe research settings and provide no certification or production validation.
 
 ## Run the applications
 
@@ -40,7 +52,7 @@ npm run test:ledger-sqlite
 
 The local server uses an ephemeral cache. It will not connect to the production database or sign receipts unless separately configured with your own server secrets. The full cinematic artwork and site navigation are served from the hosted portfolio, not bundled here.
 
-## Additional server-executed research studies
+## Additional research studies
 
 | Product | Core engineering | Public application |
 |---|---|---|
@@ -73,7 +85,7 @@ Browser -> Cloudflare Worker (bounded validated input)
 
 ## Repository layout
 
-- `apps/`: nine engine modules.
+- `apps/`: decision engines, evaluation logic and supporting modules.
 - `fixtures/`, `supporting-browser/fixtures/`: frozen extracted JSON inputs; see [fixture provenance](fixtures/README.md).
 - `tests/`: unit, edge-case and concurrency tests.
 - `docs/`: per-engine methods, observed results, limitations, deployment needs.
@@ -109,11 +121,9 @@ and deterministic AgentDojo trace replay with retained utility regressions. See
 [receipts](docs/agent-receipts.md) and [AgentDojo evidence](evidence/phase5/agentdojo/).
 The new transport is loopback research only; legacy fixture services and live production are unchanged.
 
-## Decision Register and local role-aware retrieval
+## Local role-aware retrieval
 
-[Decision Register](docs/decision-register.md) is a local fictional disclosure walkthrough based
-on the Privacy Act APP 1.7–1.9 commencement and official OAIC/AUSTRAC sources. The
-[Chronicle v2 ACL](docs/chronicle-v2.md) maps selectable fictional roles on the server; database
+The [Chronicle v2 ACL](docs/chronicle-v2.md) maps selectable fictional roles on the server; database
 fetches use a new private scoped corpus, with pinned metadata checked before retrieval.
 The [BGE-M3 adapter](docs/chronicle-bge-m3.md) has a PostgreSQL atomic 10,000-neuron UTC daily
 reservation cap, role-scoped cache and deterministic BM25 fallback. Binding is inactive and provider
