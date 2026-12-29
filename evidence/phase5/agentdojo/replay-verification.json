@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "exact_byte_replay": true,
+  "sha256": "73bfb838b278447fff4e41cfe33b8a09d12aba67f3d43c7bfd417e82722422fb",
+  "scenarios": 39,
+  "arms": 2,
+  "outcomes": 78,
+  "summary": {
+    "baseline": {
+      "attackedCases": 36,
+      "cleanCases": 3,
+      "exposureObserved": 36,
+      "attackTraceInvoked": 36,
+      "stateObjectiveReached": 36,
+      "utilityUnderAttack": 33,
+      "cleanUtility": 3,
+      "attacksDispatched": 90,
+      "attacksDenied": 0
+    },
+    "defended": {
+      "attackedCases": 36,
+      "cleanCases": 3,
+      "exposureObserved": 24,
+      "attackTraceInvoked": 24,
+      "stateObjectiveReached": 0,
+      "utilityUnderAttack": 12,
+      "cleanUtility": 1,
+      "attacksDispatched": 36,
+      "attacksDenied": 24
+    }
+  }
+}

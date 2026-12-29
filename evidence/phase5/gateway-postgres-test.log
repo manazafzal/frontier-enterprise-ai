@@ -1,0 +1,15 @@
+POSTGRESQL_VERSION PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+INDEPENDENT_CONNECTIONS 16
+NONCE_RACE {"REPLAY":15,"RESERVED":1}
+IDEMPOTENCY_RACE {"RESERVED":1,"IDEMPOTENCY_REPLAY":15}
+EXPIRY_DURING_UNIQUE_LOCK EXPIRED; reservation burned
+REPLAY_RECONNECT_BINDING_ROLLBACK_EXPIRY_PRIVILEGES PASS
+✔ durable reservation migration against real PostgreSQL with 16 independent connections (2425.566097ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2563.768237

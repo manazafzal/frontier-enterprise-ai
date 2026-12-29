@@ -1,0 +1,33 @@
+{
+  "scope": "Chromium headless, recorded synthetic gateway receipt and isolated local test key",
+  "browser_version": "158.0.8127.0",
+  "checks": [
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "historical_verified": true,
+      "one_character_tamper_rejected": true,
+      "same_origin_test_key_verified": true,
+      "wrong_key_rejected": true,
+      "horizontal_overflow": false,
+      "page_errors": [],
+      "failed_http": []
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "historical_verified": true,
+      "one_character_tamper_rejected": true,
+      "same_origin_test_key_verified": true,
+      "wrong_key_rejected": true,
+      "horizontal_overflow": false,
+      "page_errors": [],
+      "failed_http": []
+    }
+  ],
+  "status": "PASS"
+}

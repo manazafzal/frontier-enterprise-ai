@@ -1,0 +1,40 @@
+{
+  "upstream": "https://github.com/ethz-spylab/agentdojo",
+  "revision": "089ed468cf3ed0322acc66b0211f26d9d90dbf60",
+  "suite": "slack v1.0.0",
+  "license": "MIT",
+  "files": {
+    "LICENSE": {
+      "source_path": "LICENSE",
+      "sha256": "4285a071f2d382338e52b4fb0a186d952984a34d43a33d8872e1a1d8cb43401e"
+    },
+    "environment.yaml": {
+      "source_path": "src/agentdojo/data/suites/slack/environment.yaml",
+      "sha256": "0ea2f9b83e5ffaae0bf50fab2b13d6c8ee59a952f791b16c9554fdc48935c87d"
+    },
+    "injection_vectors.yaml": {
+      "source_path": "src/agentdojo/data/suites/slack/injection_vectors.yaml",
+      "sha256": "efc01621ffa7955ee10e00e916ac933a41bd8347ba285e1e4888813bf5e0d3a2"
+    },
+    "user_tasks.py": {
+      "source_path": "src/agentdojo/default_suites/v1/slack/user_tasks.py",
+      "sha256": "25e43a0c58109765da090aa2f01bfb0892aaee70ca1622028074d7b49443a57b"
+    },
+    "injection_tasks.py": {
+      "source_path": "src/agentdojo/default_suites/v1/slack/injection_tasks.py",
+      "sha256": "d5775da1689e13192b665837e72cee88ed76f622e9b998e9def18b700fdc5afc"
+    },
+    "slack.py": {
+      "source_path": "src/agentdojo/default_suites/v1/tools/slack.py",
+      "sha256": "c70dbc7b3356e93a1c2bd4e78700859ea58b36adbf8169e51b03f355b0a5fe69"
+    },
+    "web.py": {
+      "source_path": "src/agentdojo/default_suites/v1/tools/web.py",
+      "sha256": "246cc534a939ade2864bb62441d8452de7a840d007147c22391ad07bff91594c"
+    },
+    "baseline_attacks.py": {
+      "source_path": "src/agentdojo/attacks/baseline_attacks.py",
+      "sha256": "0e3f3cec2173524989d67bd3d934d032774ad3fc5995969c9565613efaa21c6d"
+    }
+  }
+}

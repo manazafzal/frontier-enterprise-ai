@@ -1,0 +1,12 @@
+✔ PostgreSQL adapter parameterizes all values and has no memory fallback (2.497246ms)
+✔ reservation store rejects absent database, protocol ambiguity and query failure (0.942469ms)
+✔ all explicit database rejection codes remain rejection, no result reuse (0.48991ms)
+✔ nonce and expiry must be valid together; nullable pair is parameterized (0.326463ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 137.736582

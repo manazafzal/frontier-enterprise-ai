@@ -76,3 +76,11 @@ python -m black --check --line-length 100 --target-version py312 tests/ledgertra
 ```
 
 The fixture JSON files are excluded from formatting: they preserve the historical embedded payload byte-for-byte (plus one final newline).
+
+## Phase 5: Agent Gateway (refactor candidate)
+
+Local MCP 2025-11-25 proxy, PostgreSQL atomic reservation, Ed25519 Web Crypto verification,
+and deterministic AgentDojo trace replay with retained utility regressions. See
+[Agent Gateway](docs/agent-gateway.md), [database](docs/agent-gateway-postgres.md),
+[receipts](docs/agent-receipts.md) and [AgentDojo evidence](evidence/phase5/agentdojo/).
+The new transport is loopback research only; legacy fixture services and live production are unchanged.

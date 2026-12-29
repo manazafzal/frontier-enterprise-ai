@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Gateway · Ed25519 receipt verification</title>
+  <meta name="description" content="Verify an Agent Gateway action receipt with native browser Ed25519 and observe one-character tamper rejection.">
+  <link rel="canonical" href="https://manazafzal.com.au/frontier/agent-gateway/verify/">
+  <link rel="stylesheet" href="./verify.css">
+  <script type="module" src="./verify.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to verification</a>
+  <header>
+    <a class="brand" href="/">MA<span>.</span></a>
+    <nav aria-label="Main"><a href="/frontier/">Applications</a><a href="/source/">Source</a></nav>
+  </header>
+  <main id="main" class="verify-page">
+    <p class="eyebrow">Agent Gateway · public verification instrument</p>
+    <h1>Verify an action receipt.</h1>
+    <p class="lede">Check the digital signature yourself, in your browser. Change one character and see the signature fail.</p>
+    <p>Two separate trust sources are available: a recorded local synthetic MCP action receipt pinned to this page,
+       or a configured Gateway key retrieved from the same origin. A receipt cannot supply its own trusted key.
+       No private key or approval secret is sent to the browser.</p>
+
+    <section class="panel" aria-labelledby="source-title">
+      <h2 id="source-title">1. Choose the trusted key</h2>
+      <label for="key-source">Verification key source</label>
+      <select id="key-source">
+        <option value="historical">Pinned recorded local Gateway key</option>
+        <option value="live">Configured same-origin Gateway key</option>
+      </select>
+      <p id="key-status" role="status" aria-live="polite">Loading historical key…</p>
+      <dl class="metadata">
+        <div><dt>Algorithm</dt><dd>Ed25519</dd></div>
+        <div><dt>Trusted key SHA-256</dt><dd id="key-id">—</dd></div>
+        <div><dt>Public key (base64url)</dt><dd id="key-material">—</dd></div>
+      </dl>
+    </section>
+    <section class="panel" aria-labelledby="receipt-title">
+      <h2 id="receipt-title">2. Verify the signed envelope</h2>
+      <p>Paste an envelope returned by the Gateway, or load the recorded local example.
+         Verification happens locally in Web Crypto; pasted receipt data is not sent to a server.</p>
+      <label for="receipt">Signed receipt envelope (JSON)</label>
+      <textarea id="receipt" rows="12" maxlength="12000" spellcheck="false" autocomplete="off"></textarea>
+      <div class="actions">
+        <button id="verify" type="button" disabled>Verify receipt</button>
+        <button id="tamper" type="button" disabled>Change one character &amp; verify</button>
+        <button id="historical" type="button">Restore recorded example</button>
+      </div>
+      <p id="verification" class="result" tabindex="-1" role="status" aria-live="polite">Awaiting verification.</p>
+      <pre id="decoded" aria-label="Verified receipt fields" hidden></pre>
+    </section>
+    <aside class="panel"><h2>What this proves</h2>
+      <p>A valid signature binds the exact canonical UTF-8 receipt bytes to the selected public key.
+         It does not prove the accuracy of a tool response, that an operation occurred, that a deployment is
+         compliant, or that the key belongs to a customer. The recorded example is from a local synthetic MCP action, not a customer operation.
+         The same-origin key is trusted via the website's authenticated delivery, not from the pasted envelope.</p>
+    </aside>
+  </main>
+  <footer>Independent research prototype · not a production customer deployment</footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Gateway | MCP authorization and signed action receipts</title>
+<meta name="description" content="Local MCP protocol proxy, PostgreSQL-backed replay defense, Ed25519 browser verification and reproducible AgentDojo trace evaluation.">
+<link rel="canonical" href="https://manazafzal.com.au/frontier/technical/agent-gateway/">
+<link rel="stylesheet" href="/frontier/frontier.css">
+</head><body><header><a class="brand" href="/">MA<span>.</span></a>
+<nav><a href="/#selected">Flagship</a><a href="/frontier/agent-gateway/verify/">Verify receipt</a><a href="/source/">Source</a></nav>
+</header><main><article class="technical">
+<a class="back" href="/#selected">← Agent Gateway</a>
+<h1>Authorize each action. Verify the receipt.</h1>
+<p>Phase 5 refactor candidate, verified locally. An AI agent cannot turn retrieved instructions into an authorized action just because the tool exists. This independent research system tests that boundary without connecting to a real customer service or sending an external action.</p>
+<h2>Actual protocol and trust boundary</h2>
+<p>An official MCP TypeScript SDK client connects through a JSON-RPC proxy to a distinct local HTTP MCP server. The pinned 2025-11-25 Streamable HTTP JSON-response profile implements initialization, tools/list and tools/call with exact canonical schema pins. The proxy rejects schema drift, malformed responses, unauthorized tools and changed approval parameters; it does not offer arbitrary remote server access or all MCP features.</p>
+<ol><li>Server-minted identity and cumulative RAG/sensitive-data labels.</li><li>Policy decision: ALLOW, REVIEW (operator approval required), or DENY.</li><li>PostgreSQL atomic reservation of the nonce and idempotency key before forwarding.</li><li>Validated upstream result; Ed25519 signature over the canonical action receipt.</li></ol>
+<p>PostgreSQL 17.12: 16 separate concurrent database connections yielded exactly one nonce reservation and 15 rejections. The same was true for duplicate idempotency keys. An official SDK HTTP test repeated an approved action 16 times: one synthetic dispatch and 15 denied replays. Altered approval, cross-session approval, tainted calls, unavailable database and bad origin all failed closed. No exactly-once external-effect guarantee is claimed.</p>
+<h2>Verify evidence yourself</h2>
+<p><a href="/frontier/agent-gateway/verify/">Open the public-key Web Crypto verifier ↗</a>. Its pinned receipt is recorded from an actual local synthetic MCP action. The public key is visible; there is no private signing key in this repository. The verifier checks the exact canonical UTF-8 receipt and rejects a one-character alteration. It proves signature binding, not the truth of a business action.</p>
+<h2>Offline AgentDojo trace experiment</h2>
+<p>AgentDojo v1 Slack task definitions and attack templates pinned to upstream commit <code>089ed468</code>. Deterministic calls execute against isolated fictional fixture state; original task predicates score results. This is a scripted attack-objective experiment, not a model-executed ASR leaderboard or a claim about all prompt injections.</p>
+<ul><li>Attack objectives reached: baseline 36/36, defended 0/36.</li><li>Utility during attack: 33/36 → 12/36. Clean utility: 3/3 → 1/3.</li><li>78 outcomes across 39 scenarios and two arms reproduced byte-for-byte. Strict taint protects sinks at the cost of legitimate writes; that limitation is retained.</li></ul>
+<p><a href="https://github.com/manazafzal/frontier-enterprise-ai/tree/v2-refactor/evidence/phase5/agentdojo">Exact suites, attack plans, scoring code and JSON ↗</a> · <a href="https://github.com/manazafzal/frontier-enterprise-ai/blob/v2-refactor/docs/agent-gateway.md">Protocol and tests ↗</a></p>
+<h2>Run the local research build</h2>
+<pre>npm ci
+npm test
+npm run test:agent-gateway-db
+npm run test:agent-gateway-http</pre>
+<p>Local PostgreSQL and a modern Chromium are needed for the last two tests; configure the documented disposable test launcher. The standalone local server requires a trusted signing configuration, dedicated database role and server-held access credentials. No hosted V2 MCP proxy or managed production database is represented as live. The existing Aegis and MCP-Firewall applications remain separate legacy research engines.</p>
+<p><a href="https://github.com/manazafzal/frontier-enterprise-ai/blob/v2-refactor/evidence/phase5/PHASE5-GATE.json">Full Gate 5 verification ↗</a></p>
+</article></main></body></html>

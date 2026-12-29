@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "version": "2025-11-25",
+  "sdk": "@modelcontextprotocol/sdk@1.32.3",
+  "actualMcpHttpServers": 2,
+  "toolsDiscovered": 5,
+  "reviewBeforeApproval": "REVIEW",
+  "tamperedApproval": "DENY",
+  "parallelApprovedActionAttempts": 16,
+  "approvedDispatches": 1,
+  "replayDenials": 15,
+  "crossSessionApproval": "DENY",
+  "untrustedRagToSensitiveSink": "DENY",
+  "sensitiveDataToPublicSink": "DENY",
+  "databaseUnavailable": "DENY",
+  "unauthorizedHttpStatus": 401,
+  "foreignOriginHttpStatus": 403,
+  "syntheticDispatches": 3,
+  "browser": {
+    "verified": true,
+    "tamperRejected": true,
+    "changedCharacters": 1,
+    "signatureUnchanged": true,
+    "pageErrors": [],
+    "width": 390
+  },
+  "scope": "Local research, actual PostgreSQL, actual Ed25519, synthetic upstream only; no external actions."
+}

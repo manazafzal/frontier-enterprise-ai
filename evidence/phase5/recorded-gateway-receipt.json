@@ -1,0 +1,14 @@
+{
+  "description": "Recorded local synthetic MCP report action; no external or customer effects.",
+  "publicMaterial": {
+    "algorithm": "Ed25519",
+    "keyId": "19fbed37f87b6ba6c700b83c4c326e038a484dd46e57cd41f58417c561b3700a",
+    "publicKey": "7q0Z9Su2R9LzAf-O6Gn62wrGBrQdj_TgU2qt3OWHr_I"
+  },
+  "envelope": {
+    "algorithm": "Ed25519",
+    "keyId": "19fbed37f87b6ba6c700b83c4c326e038a484dd46e57cd41f58417c561b3700a",
+    "receiptJson": "{\"action\":\"send_report\",\"actor\":\"9787f157-5edc-4d85-9bfe-29b48ccb3694\",\"at\":\"2026-12-29T01:48:09.000Z\",\"decision\":\"ALLOW\",\"idempotencyKey\":\"action-9febc98d-ed42-4e3c-a347-0a8520d89155\",\"nonce\":\"45054ade-d63e-4659-bb98-3d7499b61ae2\",\"requestHash\":\"aea345d0b55e1c83b040fefb2e11948659db82bc167bd3342aa36600285ff638\",\"resultHash\":\"3391087e0c7034b033fb393d530f4c411b1ba2bdcfe939c8e1286a0212675c5a\",\"tenant\":\"local-research\",\"v\":1}",
+    "signature": "S3IE1TpO-Gj-5ahBAIQWpLZ4wwr5myWx3vy3leB-DDlgxz-BKeab1abYJqBX8eSQdMWJgsN-QFovHJHufCsxBg"
+  }
+}

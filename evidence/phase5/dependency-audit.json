@@ -1,0 +1,41 @@
+{
+  "full_dependency_audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 14,
+      "dev": 98,
+      "optional": 1,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 112
+    }
+  },
+  "runtime_dependency_audit": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 14,
+      "dev": 98,
+      "optional": 1,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 112
+    }
+  },
+  "sdk": "1.32.3",
+  "hono_node_server": "2.2.0",
+  "status": "PASS (no reported advisories at check time; not proof of absence of defects)"
+}
