@@ -1,4 +1,5 @@
 import { CASES, CLAIMS, SOURCES, FIELD_NAMES, classify } from './register.mjs';
+import { reviewHoldReason } from './review-hold.mjs';
 
 const $ = (id) => document.getElementById(id);
 const node = (tag, text, cls) => {
@@ -84,11 +85,17 @@ function render() {
   const facts = Object.fromEntries(
     Object.keys(FIELD_NAMES).map((k) => [k, $('fact-' + k).value]),
   );
-  current = classify(currentCase().id, facts);
+  const classification = classify(currentCase().id, facts);
+  const holdReason = reviewHoldReason(currentCase().id, facts, classification);
+  const reviewStatus = holdReason ? 'HOLD' : 'HUMAN_REVIEW_REQUIRED';
+  current = { ...classification, holdReason, reviewStatus };
   $('verdict').textContent = labels[current.status];
   $('verdict').dataset.status = current.status;
   $('meaning').textContent = current.roleMeaning;
-  $('review-note').textContent = current.reviewerAction;
+  $('review-note-label').textContent = holdReason ? 'REVIEW HOLD' : 'HUMAN REVIEW REQUIRED';
+  $('review-note').textContent = holdReason
+    ? holdReason + ' ' + current.reviewerAction
+    : current.reviewerAction;
   $('checks').replaceChildren(
     ...current.checks.map((c) => {
       const row = node('div', undefined, 'check');

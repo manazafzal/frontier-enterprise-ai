@@ -95,3 +95,4 @@ jobs:
           python tests/chronicle-ui-race.py "$CHROMIUM_BIN"
           python tests/phase2-browser.py "$CHROMIUM_BIN"
           python tests/decision-register-replay-browser.py "$CHROMIUM_BIN"
+          python tests/decision-register-classifier-browser.py "$CHROMIUM_BIN"
