@@ -140,27 +140,34 @@ if (!app) {
   let current = structuredClone(defaults);
   let generation = 0,
     inFlight = null;
-  function invalidateChronicle() {
-    if (id !== 'chronicle-v2') return;
+  function invalidateReview() {
+    if (!['chronicle-v2', 'evaldiff'].includes(id)) return;
     generation++;
     inFlight?.abort();
     inFlight = null;
     $('#run').disabled = false;
     $('#results').replaceChildren(
-      el('h2', '', 'Scope changed. Run again.'),
+      el(
+        'h2',
+        '',
+        id === 'evaldiff' ? 'Review inputs changed. Run again.' : 'Scope changed. Run again.',
+      ),
       el('p', '', 'Previous evidence, citations and metrics have been cleared.'),
     );
   }
   const choices = {
-    mode: [
-      'patchproof',
-      'adversesignal',
-      'filingverifier',
-      'gridshift-live',
-      'chronicle-v2',
-    ].includes(id)
-      ? ['fixture', 'live']
-      : ['fixture'],
+    mode:
+      id === 'evaldiff'
+        ? ['fixture', 'paired']
+        : [
+              'patchproof',
+              'adversesignal',
+              'filingverifier',
+              'gridshift-live',
+              'chronicle-v2',
+            ].includes(id)
+          ? ['fixture', 'live']
+          : ['fixture'],
     demoRole: ['public', 'leasing', 'compliance'],
     method: ['ate', 'did'],
     region: ['VIC1'],
@@ -194,14 +201,16 @@ if (!app) {
               ? id === 'chronicle-v2'
                 ? 'Scoped synthetic database (binding required)'
                 : 'Live public API'
-              : opt,
+              : opt === 'paired'
+                ? 'Review your own paired predictions'
+                : opt,
         );
         o.value = opt;
         x.append(o);
       }
     x.value = v;
     x.addEventListener('input', () => {
-      invalidateChronicle();
+      invalidateReview();
       try {
         current = parseRequestObject(json.value);
       } catch {
@@ -225,8 +234,71 @@ if (!app) {
       'are cleared. Only exact synthetic example queries may use a configured embedding provider; ' +
       'other queries stay BM25-only. No personal or real applicant data.';
   }
+  if (id === 'evaldiff') {
+    $('#input-note').textContent =
+      'Run the synthetic example, or load a non-confidential JSON file of paired predictions. ' +
+      'Declare counts before review; this gate does not run models or authorize deployment.';
+    const actions = el('div', 'review-input-actions');
+    const template = el('button', 'secondary', 'Use custom review template');
+    template.type = 'button';
+    template.onclick = () => {
+      invalidateReview();
+      current = {
+        mode: 'paired',
+        expectedPairsBySlice: { standard: 2, priority: 2 },
+        rows: [
+          { id: 'standard-01', slice: 'standard', truth: 1, baseline: 1, candidate: 1 },
+          { id: 'standard-02', slice: 'standard', truth: 0, baseline: 0, candidate: 0 },
+          { id: 'priority-01', slice: 'priority', truth: 1, baseline: 1, candidate: null },
+          { id: 'priority-02', slice: 'priority', truth: 0, baseline: 1, candidate: 0 },
+        ],
+      };
+      populate(current);
+      if (json.closest('details')) json.closest('details').open = true;
+    };
+    const label = el('label', '', 'Load paired prediction JSON (local preview)');
+    const file = el('input');
+    file.type = 'file';
+    file.accept = '.json,application/json';
+    file.setAttribute('aria-label', 'Load paired prediction JSON');
+    file.onchange = async () => {
+      const selected = file.files?.[0];
+      if (!selected) return;
+      invalidateReview();
+      const fileGeneration = generation;
+      try {
+        if (selected.size > 8 * 1024 * 1024) throw Error('JSON file exceeds 8 MB.');
+        const parsed = parseRequestObject(await selected.text());
+        if (fileGeneration !== generation) return;
+        if (parsed.mode !== 'paired') throw Error('Set mode to paired in your JSON file.');
+        current = parsed;
+        populate(current);
+        if (json.closest('details')) json.closest('details').open = true;
+      } catch (error) {
+        if (fileGeneration !== generation) return;
+        $('#results').replaceChildren(
+          el('h2', 'error', 'File not loaded'),
+          el('p', '', error.message),
+        );
+      } finally {
+        file.value = '';
+      }
+    };
+    label.append(file);
+    actions.append(template, label);
+    fields.after(actions);
+    actions.after(
+      el(
+        'p',
+        'muted',
+        'Template has four synthetic rows and is intentionally too small to pass. ' +
+          'Use 0/1 reference labels and predictions, null for invalid output. ' +
+          'Replace intended counts and rows with your predeclared evaluation cohort.',
+      ),
+    );
+  }
   json.addEventListener('input', () => {
-    invalidateChronicle();
+    invalidateReview();
     try {
       current = parseRequestObject(json.value);
       synchronizeFields(current);
@@ -243,7 +315,7 @@ if (!app) {
       : '');
   populate(current);
   $('#reset').onclick = () => {
-    invalidateChronicle();
+    invalidateReview();
     current = structuredClone(defaults);
     populate(current);
   };
@@ -252,15 +324,100 @@ if (!app) {
     d.append(el('summary', '', title), el('pre', '', JSON.stringify(obj, null, 2)));
     parent.append(d);
   }
+  function renderReleaseReview(parent, details) {
+    parent.append(el('h2', '', 'Review gates and evidence coverage'));
+    if (details.reason) parent.append(el('p', 'error', details.reason));
+    for (const c of details.coverage || []) {
+      parent.append(
+        el(
+          'p',
+          '',
+          c.slice +
+            ': ' +
+            c.complete +
+            ' complete / ' +
+            c.submitted +
+            ' submitted / ' +
+            c.intended +
+            ' intended' +
+            (c.countMatches ? '' : ' — count mismatch'),
+        ),
+      );
+    }
+    for (const slice of details.absoluteBySlice || []) {
+      const section = el('section', 'architecture-panel');
+      section.append(el('h3', '', slice.slice + ' · absolute quality'));
+      for (const role of ['baseline', 'candidate']) {
+        const a = slice[role];
+        const title =
+          role + ' — ' + a.decision + ' · ' + a.valid + '/' + a.intended + ' valid';
+        section.append(el('h4', '', title));
+        for (const [metric, m] of Object.entries(a.metrics)) {
+          const pct = (x) => (x == null ? 'undefined' : (x * 100).toFixed(1) + '%');
+          section.append(
+            el(
+              'p',
+              '',
+              metric +
+                ': ' +
+                m.numerator +
+                '/' +
+                m.denominator +
+                ' (' +
+                pct(m.value) +
+                '), lower confidence limit ' +
+                pct(m.lower) +
+                ' · required ' +
+                pct(m.target) +
+                ' / lower ' +
+                pct(m.lowerTarget) +
+                ' · ' +
+                (m.pass ? 'PASS' : 'BLOCK'),
+            ),
+          );
+        }
+        if (a.reasons.length) section.append(el('p', '', a.reasons.join(' ')));
+      }
+      parent.append(section);
+    }
+    parent.append(
+      el('h3', '', 'Relative comparison — ' + (details.relativeDecision || 'NOT EVALUATED')),
+    );
+    const paired = details.pairedDiagnostic;
+    if (paired) {
+      for (const slice of [{ slice: 'Overall', ...paired.overall }, ...paired.slices]) {
+        parent.append(
+          el(
+            'p',
+            '',
+            slice.slice +
+              ': ' +
+              slice.decision +
+              (slice.reasons?.length ? ' — ' + slice.reasons.join('; ') : ''),
+          ),
+        );
+      }
+    } else {
+      parent.append(el('p', '', 'No relative conclusion is available.'));
+    }
+    if (details.relativeDecision === 'DIAGNOSTIC ONLY')
+      parent.append(
+        el(
+          'p',
+          'error',
+          'Incomplete intended predictions: paired comparison is diagnostic only, never a release decision.',
+        ),
+      );
+  }
   $('#run-form').onsubmit = async (e) => {
     e.preventDefault();
-    if (id === 'chronicle-v2') {
+    if (['chronicle-v2', 'evaldiff'].includes(id)) {
       generation++;
       inFlight?.abort();
     }
     const requestGeneration = generation;
     const controller = new AbortController();
-    if (id === 'chronicle-v2') inFlight = controller;
+    if (['chronicle-v2', 'evaldiff'].includes(id)) inFlight = controller;
     let body;
     try {
       body = parseRequestObject(json.value);
@@ -294,6 +451,15 @@ if (!app) {
           !['BM25_ONLY', 'BGE-M3'].includes(j.result.details?.retrieval))
       )
         throw Error('Response scope mismatch or incompatible backend');
+      if (
+        id === 'evaldiff' &&
+        !j.result.details?.absoluteBySlice &&
+        j.result.details?.absoluteDecision !== 'NOT EVALUATED'
+      ) {
+        throw Error(
+          'Review workflow backend is unavailable or incompatible; no release decision displayed.',
+        );
+      }
       const out = j.result,
         neg = /BLOCK|DENY|REFUSE|REVIEW|ABSTAIN/.test(out.decision);
       res.replaceChildren(
@@ -333,6 +499,7 @@ if (!app) {
         g.append(card);
       }
       if (g.childElementCount) res.append(g);
+      if (id === 'evaldiff') renderReleaseReview(res, out.details);
       res.append(el('h2', '', 'Evidence and limitations'));
       let ul = el('ul');
       for (const s of out.limitations || []) ul.append(el('li', '', s));

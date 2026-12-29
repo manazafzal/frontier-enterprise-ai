@@ -4,7 +4,7 @@ import { run as patchproof } from './apps/patchproof.mjs';
 import { run as adversesignal } from './apps/adversesignal.mjs';
 import { run as filingverifier } from './apps/filingverifier.mjs';
 import { run as firewall } from './apps/mcp-firewall.mjs';
-import { run as evaldiff } from './apps/evaldiff.mjs';
+import { run as evaldiff } from './apps/release-gate-review.mjs';
 import { run as chronicle } from './apps/chronicle-v2.mjs';
 import { run as gridshift } from './apps/gridshift-live.mjs';
 import { run as ledgertrace } from './apps/ledgertrace.mjs';
