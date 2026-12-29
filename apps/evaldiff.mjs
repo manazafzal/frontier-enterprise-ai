@@ -321,7 +321,43 @@ function stats(rows, p, endpointAlpha) {
       ? tango(counts.fnBetter, counts.fnWorse, positives, endpointAlpha)
       : null,
     lossInterval = pairedLossInterval(n, counts, p, endpointAlpha);
+  // A mathematically correct paired comparison is not proof that either arm
+  // discriminates between classes. A constant positive classifier can achieve
+  // 100% recall on valid positives while falsely alarming every negative.
+  // This non-statistical, non-configurable veto applies overall and to mixed-
+  // truth slices. Single-class truth is separately blocked as insufficient
+  // evidence; constant predictions matching that class are not mislabelled
+  // as demonstrated model collapse.
+  const negatives = n - positives;
+  const mixedTruth = positives > 0 && negatives > 0;
+  const coverage = (fn, fp) => {
+    const tp = positives - fn;
+    const tn = negatives - fp;
+    const predictedPositive = tp + fp;
+    const predictedNegative = tn + fn;
+    return {
+      predictedNegative,
+      predictedPositive,
+      distinctLabels: Number(predictedNegative > 0) + Number(predictedPositive > 0),
+      oneAnswerObserved: predictedNegative === 0 || predictedPositive === 0,
+      degenerateOnMixedTruth:
+        mixedTruth && (predictedNegative === 0 || predictedPositive === 0),
+      precision: predictedPositive ? tp / predictedPositive : null,
+      specificity: negatives ? tn / negatives : null,
+      truePositives: tp,
+      trueNegatives: tn,
+    };
+  };
+  const predictionCoverage = {
+    mixedTruth,
+    baseline: coverage(bfn, bfp),
+    candidate: coverage(cfn, cfp),
+  };
   const reasons = [];
+  if (predictionCoverage.baseline.degenerateOnMixedTruth)
+    reasons.push('one-answer baseline on mixed truth; comparison withheld');
+  if (predictionCoverage.candidate.degenerateOnMixedTruth)
+    reasons.push('one-answer candidate on mixed truth; release withheld');
   if (n < p.minSliceN) reasons.push('insufficient pairs');
   if (positives === 0 || positives === n) reasons.push('single-class slice');
   if (positives < p.minPositiveN) reasons.push('insufficient positive cases for recall');
@@ -343,6 +379,7 @@ function stats(rows, p, endpointAlpha) {
     simultaneousLowerBound: lower,
     accuracyScore,
     positives,
+    predictionCoverage,
     baselineRecall: positives ? (positives - bfn) / positives : null,
     candidateRecall: positives ? (positives - cfn) / positives : null,
     recallScore,
@@ -427,10 +464,13 @@ export async function run(input = {}, ctx = {}) {
         method:
           'Wilson 95% marginal intervals; exact paired McNemar; simultaneous ' +
           'Bonferroni-adjusted Tango asymptotic score lower bounds for accuracy and recall; ' +
-          'paired loss KL-Chernoff interval with Bonferroni event bounds',
+          'paired loss KL-Chernoff interval with Bonferroni event bounds; ' +
+          'fail-closed one-answer prediction veto on mixed truth',
       },
       limitations: [
         'Offline synthetic or caller-provided data. No claim of actual production release readiness.',
+        'Prediction collapse is a hard observed-data veto, not statistical evidence ' +
+          'that both-label predictions generalize or are safe.',
         'Requires independently sampled paired cases and predeclared ' +
           'thresholds/slices; repeated, clustered or adaptive sampling invalidates ' +
           'coverage.',

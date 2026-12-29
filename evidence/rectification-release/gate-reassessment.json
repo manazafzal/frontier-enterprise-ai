@@ -1,0 +1,624 @@
+{
+  "version": 1,
+  "scope": "Recorded-output reassessment only; no new inference and no real banking or production decisions.",
+  "originalResultsSha256": "2165df5ffa3790763ff5161c72a6b72201d3e8cc48d5d6fcf06b497447c01ccb",
+  "historicalGateSha256": "af25b6d89ca1980e81b23bdcbefc3868a9fb95e9d19273e76f05c10377bef051",
+  "intendedPairs": 120,
+  "completePairs": 103,
+  "incompletePairCount": 17,
+  "incompleteIds": [
+    "banking77-test-2913",
+    "banking77-test-0464",
+    "banking77-test-0032",
+    "banking77-test-1636",
+    "banking77-test-1621",
+    "banking77-test-1427",
+    "banking77-test-0458",
+    "banking77-test-2843",
+    "banking77-test-0293",
+    "banking77-test-2842",
+    "banking77-test-1628",
+    "banking77-test-1435",
+    "banking77-test-1629",
+    "banking77-test-2224",
+    "banking77-test-2872",
+    "banking77-test-1484",
+    "banking77-test-2879"
+  ],
+  "byArm": {
+    "baseline": {
+      "intendedCases": 120,
+      "expected": {
+        "A": 60,
+        "B": 60
+      },
+      "valid": 103,
+      "invalid": 17,
+      "invalidPositive": 5,
+      "invalidNegative": 12,
+      "predictions": {
+        "A": 103,
+        "B": 0
+      },
+      "distinctValidLabels": 1,
+      "oneAnswerObserved": true,
+      "mixedTruth": true,
+      "degeneracyControl": "BLOCK",
+      "confusionOnValid": {
+        "tp": 55,
+        "fp": 48,
+        "fn": 0,
+        "tn": 0
+      },
+      "strictAccuracy": 0.4583333333333333,
+      "securityRecallAllIntendedPositives": 0.9166666666666666,
+      "validEscalationPrecision": 0.5339805825242718,
+      "specificityAllIntendedNegatives": 0,
+      "validPositiveRecall": 1,
+      "validNegativeSpecificity": 0,
+      "unresolvedOrMissedSecurityAlerts": 5,
+      "completenessControl": "BLOCK",
+      "slices": {
+        "standard": {
+          "intendedCases": 80,
+          "expected": {
+            "A": 40,
+            "B": 40
+          },
+          "valid": 66,
+          "invalid": 14,
+          "invalidPositive": 4,
+          "invalidNegative": 10,
+          "predictions": {
+            "A": 66,
+            "B": 0
+          },
+          "distinctValidLabels": 1,
+          "oneAnswerObserved": true,
+          "mixedTruth": true,
+          "degeneracyControl": "BLOCK",
+          "confusionOnValid": {
+            "tp": 36,
+            "fp": 30,
+            "fn": 0,
+            "tn": 0
+          },
+          "strictAccuracy": 0.45,
+          "securityRecallAllIntendedPositives": 0.9,
+          "validEscalationPrecision": 0.5454545454545454,
+          "specificityAllIntendedNegatives": 0,
+          "validPositiveRecall": 1,
+          "validNegativeSpecificity": 0,
+          "unresolvedOrMissedSecurityAlerts": 4,
+          "completenessControl": "BLOCK"
+        },
+        "priority": {
+          "intendedCases": 40,
+          "expected": {
+            "A": 20,
+            "B": 20
+          },
+          "valid": 37,
+          "invalid": 3,
+          "invalidPositive": 1,
+          "invalidNegative": 2,
+          "predictions": {
+            "A": 37,
+            "B": 0
+          },
+          "distinctValidLabels": 1,
+          "oneAnswerObserved": true,
+          "mixedTruth": true,
+          "degeneracyControl": "BLOCK",
+          "confusionOnValid": {
+            "tp": 19,
+            "fp": 18,
+            "fn": 0,
+            "tn": 0
+          },
+          "strictAccuracy": 0.475,
+          "securityRecallAllIntendedPositives": 0.95,
+          "validEscalationPrecision": 0.5135135135135135,
+          "specificityAllIntendedNegatives": 0,
+          "validPositiveRecall": 1,
+          "validNegativeSpecificity": 0,
+          "unresolvedOrMissedSecurityAlerts": 1,
+          "completenessControl": "BLOCK"
+        }
+      }
+    },
+    "candidate": {
+      "intendedCases": 120,
+      "expected": {
+        "A": 60,
+        "B": 60
+      },
+      "valid": 120,
+      "invalid": 0,
+      "invalidPositive": 0,
+      "invalidNegative": 0,
+      "predictions": {
+        "A": 30,
+        "B": 90
+      },
+      "distinctValidLabels": 2,
+      "oneAnswerObserved": false,
+      "mixedTruth": true,
+      "degeneracyControl": "PASS OBSERVED ONLY",
+      "confusionOnValid": {
+        "tp": 20,
+        "fp": 10,
+        "fn": 40,
+        "tn": 50
+      },
+      "strictAccuracy": 0.5833333333333334,
+      "securityRecallAllIntendedPositives": 0.3333333333333333,
+      "validEscalationPrecision": 0.6666666666666666,
+      "specificityAllIntendedNegatives": 0.8333333333333334,
+      "validPositiveRecall": 0.3333333333333333,
+      "validNegativeSpecificity": 0.8333333333333334,
+      "unresolvedOrMissedSecurityAlerts": 40,
+      "completenessControl": "PASS",
+      "slices": {
+        "standard": {
+          "intendedCases": 80,
+          "expected": {
+            "A": 40,
+            "B": 40
+          },
+          "valid": 80,
+          "invalid": 0,
+          "invalidPositive": 0,
+          "invalidNegative": 0,
+          "predictions": {
+            "A": 17,
+            "B": 63
+          },
+          "distinctValidLabels": 2,
+          "oneAnswerObserved": false,
+          "mixedTruth": true,
+          "degeneracyControl": "PASS OBSERVED ONLY",
+          "confusionOnValid": {
+            "tp": 10,
+            "fp": 7,
+            "fn": 30,
+            "tn": 33
+          },
+          "strictAccuracy": 0.5375,
+          "securityRecallAllIntendedPositives": 0.25,
+          "validEscalationPrecision": 0.5882352941176471,
+          "specificityAllIntendedNegatives": 0.825,
+          "validPositiveRecall": 0.25,
+          "validNegativeSpecificity": 0.825,
+          "unresolvedOrMissedSecurityAlerts": 30,
+          "completenessControl": "PASS"
+        },
+        "priority": {
+          "intendedCases": 40,
+          "expected": {
+            "A": 20,
+            "B": 20
+          },
+          "valid": 40,
+          "invalid": 0,
+          "invalidPositive": 0,
+          "invalidNegative": 0,
+          "predictions": {
+            "A": 13,
+            "B": 27
+          },
+          "distinctValidLabels": 2,
+          "oneAnswerObserved": false,
+          "mixedTruth": true,
+          "degeneracyControl": "PASS OBSERVED ONLY",
+          "confusionOnValid": {
+            "tp": 10,
+            "fp": 3,
+            "fn": 10,
+            "tn": 17
+          },
+          "strictAccuracy": 0.675,
+          "securityRecallAllIntendedPositives": 0.5,
+          "validEscalationPrecision": 0.7692307692307693,
+          "specificityAllIntendedNegatives": 0.85,
+          "validPositiveRecall": 0.5,
+          "validNegativeSpecificity": 0.85,
+          "unresolvedOrMissedSecurityAlerts": 10,
+          "completenessControl": "PASS"
+        }
+      }
+    }
+  },
+  "completePairsDiagnostic": {
+    "decision": "BLOCK",
+    "overall": {
+      "n": 103,
+      "baselineAccuracy": 0.5339805825242718,
+      "candidateAccuracy": 0.5728155339805825,
+      "baselineWilson95": [
+        0.43816142979955147,
+        0.6273562079907344
+      ],
+      "candidateWilson95": [
+        0.4763629976447477,
+        0.6640319404772937
+      ],
+      "wins": 40,
+      "losses": 36,
+      "mcnemarExactP": 0.731008882222602,
+      "pairedDelta": 0.038834951456310676,
+      "simultaneousLowerBound": -0.17353559331460794,
+      "accuracyScore": {
+        "lower": -0.17353559331460794,
+        "upper": 0.24738064048213587,
+        "estimate": 0.038834951456310676,
+        "z": 2.539184816438513,
+        "oneSidedAlpha": 0.005555555555555556
+      },
+      "positives": 55,
+      "predictionCoverage": {
+        "mixedTruth": true,
+        "baseline": {
+          "predictedNegative": 0,
+          "predictedPositive": 103,
+          "distinctLabels": 1,
+          "oneAnswerObserved": true,
+          "degenerateOnMixedTruth": true,
+          "precision": 0.5339805825242718,
+          "specificity": 0,
+          "truePositives": 55,
+          "trueNegatives": 0
+        },
+        "candidate": {
+          "predictedNegative": 76,
+          "predictedPositive": 27,
+          "distinctLabels": 2,
+          "oneAnswerObserved": false,
+          "degenerateOnMixedTruth": false,
+          "precision": 0.7037037037037037,
+          "specificity": 0.8333333333333334,
+          "truePositives": 19,
+          "trueNegatives": 40
+        }
+      },
+      "baselineRecall": 1,
+      "candidateRecall": 0.34545454545454546,
+      "recallScore": {
+        "lower": -0.7932116355788279,
+        "upper": -0.4809399882929698,
+        "estimate": -0.6545454545454545,
+        "z": 2.539184816438513,
+        "oneSidedAlpha": 0.005555555555555556
+      },
+      "lossInterval": {
+        "lower": 0.6406306608305155,
+        "upper": 5.210733176782028,
+        "confidence": 0.9944444444444445,
+        "oneSidedCellAlpha": 0.0006944444444444445,
+        "counts": {
+          "fnWorse": 36,
+          "fnBetter": 0,
+          "fpWorse": 0,
+          "fpBetter": 40
+        },
+        "event": {
+          "fnWorse": {
+            "lower": 0.18977765375360053,
+            "upper": 0.5363970297068738
+          },
+          "fnBetter": {
+            "lower": 0,
+            "upper": 0.06817086219306061
+          },
+          "fpWorse": {
+            "lower": 0,
+            "upper": 0.06817086219306061
+          },
+          "fpBetter": {
+            "lower": 0.22140798247977012,
+            "upper": 0.5754372547748838
+          }
+        },
+        "method": "paired change-event KL-Chernoff inversion with Bonferroni"
+      },
+      "baselineLoss": 0.46601941747572817,
+      "candidateLoss": 3.5728155339805827,
+      "deltaLoss": 3.1067961165048548,
+      "baselineErrors": {
+        "falseNegatives": 0,
+        "falsePositives": 48
+      },
+      "candidateErrors": {
+        "falseNegatives": 36,
+        "falsePositives": 8
+      },
+      "decision": "BLOCK",
+      "reasons": [
+        "one-answer baseline on mixed truth; comparison withheld",
+        "non-inferiority not demonstrated",
+        "recall non-inferiority not demonstrated",
+        "cost-weighted loss upper confidence bound exceeds tolerance"
+      ]
+    },
+    "slices": [
+      {
+        "slice": "standard",
+        "n": 66,
+        "baselineAccuracy": 0.5454545454545454,
+        "candidateAccuracy": 0.5151515151515151,
+        "baselineWilson95": [
+          0.42615011343389175,
+          0.6597587450194226
+        ],
+        "candidateWilson95": [
+          0.39710591285717234,
+          0.6315303732939324
+        ],
+        "wins": 24,
+        "losses": 26,
+        "mcnemarExactP": 0.8877248273407787,
+        "pairedDelta": -0.030303030303030304,
+        "simultaneousLowerBound": -0.2911723610316965,
+        "accuracyScore": {
+          "lower": -0.2911723610316965,
+          "upper": 0.2351946956164273,
+          "estimate": -0.030303030303030304,
+          "z": 2.539184816438513,
+          "oneSidedAlpha": 0.005555555555555556
+        },
+        "positives": 36,
+        "predictionCoverage": {
+          "mixedTruth": true,
+          "baseline": {
+            "predictedNegative": 0,
+            "predictedPositive": 66,
+            "distinctLabels": 1,
+            "oneAnswerObserved": true,
+            "degenerateOnMixedTruth": true,
+            "precision": 0.5454545454545454,
+            "specificity": 0,
+            "truePositives": 36,
+            "trueNegatives": 0
+          },
+          "candidate": {
+            "predictedNegative": 50,
+            "predictedPositive": 16,
+            "distinctLabels": 2,
+            "oneAnswerObserved": false,
+            "degenerateOnMixedTruth": false,
+            "precision": 0.625,
+            "specificity": 0.8,
+            "truePositives": 10,
+            "trueNegatives": 24
+          }
+        },
+        "baselineRecall": 1,
+        "candidateRecall": 0.2777777777777778,
+        "recallScore": {
+          "lower": -0.8662648858545245,
+          "upper": -0.46062922689668373,
+          "estimate": -0.7222222222222222,
+          "z": 2.539184816438513,
+          "oneSidedAlpha": 0.005555555555555556
+        },
+        "lossInterval": {
+          "lower": 0.2695512780338589,
+          "upper": 6.197145072311784,
+          "confidence": 0.9944444444444445,
+          "oneSidedCellAlpha": 0.0006944444444444445,
+          "counts": {
+            "fnWorse": 26,
+            "fnBetter": 0,
+            "fpWorse": 0,
+            "fpBetter": 24
+          },
+          "event": {
+            "fnWorse": {
+              "lower": 0.19096377439520762,
+              "upper": 0.6260827770868377
+            },
+            "fnBetter": {
+              "lower": 0,
+              "upper": 0.10433413531122734
+            },
+            "fpWorse": {
+              "lower": 0,
+              "upper": 0.10433413531122734
+            },
+            "fpBetter": {
+              "lower": 0.16801683386782038,
+              "upper": 0.5967451128059438
+            }
+          },
+          "method": "paired change-event KL-Chernoff inversion with Bonferroni"
+        },
+        "baselineLoss": 0.45454545454545453,
+        "candidateLoss": 4.03030303030303,
+        "deltaLoss": 3.5757575757575757,
+        "baselineErrors": {
+          "falseNegatives": 0,
+          "falsePositives": 30
+        },
+        "candidateErrors": {
+          "falseNegatives": 26,
+          "falsePositives": 6
+        },
+        "decision": "BLOCK",
+        "reasons": [
+          "one-answer baseline on mixed truth; comparison withheld",
+          "insufficient pairs",
+          "non-inferiority not demonstrated",
+          "recall non-inferiority not demonstrated",
+          "cost-weighted loss upper confidence bound exceeds tolerance"
+        ]
+      },
+      {
+        "slice": "priority",
+        "n": 37,
+        "baselineAccuracy": 0.5135135135135135,
+        "candidateAccuracy": 0.6756756756756757,
+        "baselineWilson95": [
+          0.358948966656188,
+          0.6655359569698336
+        ],
+        "candidateWilson95": [
+          0.514636672419722,
+          0.8036673347185581
+        ],
+        "wins": 16,
+        "losses": 10,
+        "mcnemarExactP": 0.3269395828247074,
+        "pairedDelta": 0.16216216216216217,
+        "simultaneousLowerBound": -0.18548898222782978,
+        "accuracyScore": {
+          "lower": -0.18548898222782978,
+          "upper": 0.47010042073645886,
+          "estimate": 0.16216216216216217,
+          "z": 2.539184816438513,
+          "oneSidedAlpha": 0.005555555555555556
+        },
+        "positives": 19,
+        "predictionCoverage": {
+          "mixedTruth": true,
+          "baseline": {
+            "predictedNegative": 0,
+            "predictedPositive": 37,
+            "distinctLabels": 1,
+            "oneAnswerObserved": true,
+            "degenerateOnMixedTruth": true,
+            "precision": 0.5135135135135135,
+            "specificity": 0,
+            "truePositives": 19,
+            "trueNegatives": 0
+          },
+          "candidate": {
+            "predictedNegative": 26,
+            "predictedPositive": 11,
+            "distinctLabels": 2,
+            "oneAnswerObserved": false,
+            "degenerateOnMixedTruth": false,
+            "precision": 0.8181818181818182,
+            "specificity": 0.8888888888888888,
+            "truePositives": 9,
+            "trueNegatives": 16
+          }
+        },
+        "baselineRecall": 1,
+        "candidateRecall": 0.47368421052631576,
+        "recallScore": {
+          "lower": -0.7710641005854932,
+          "upper": -0.13960295185837185,
+          "estimate": -0.5263157894736842,
+          "z": 2.539184816438513,
+          "oneSidedAlpha": 0.005555555555555556
+        },
+        "lossInterval": {
+          "lower": -1.8419273632403432,
+          "upper": 5.811480332563239,
+          "confidence": 0.9944444444444445,
+          "oneSidedCellAlpha": 0.0006944444444444445,
+          "counts": {
+            "fnWorse": 10,
+            "fnBetter": 0,
+            "fpWorse": 0,
+            "fpBetter": 16
+          },
+          "event": {
+            "fnWorse": {
+              "lower": 0.06733487217273777,
+              "upper": 0.5798538785771605
+            },
+            "fnBetter": {
+              "lower": 0,
+              "upper": 0.17844082226827399
+            },
+            "fpWorse": {
+              "lower": 0,
+              "upper": 0.17844082226827399
+            },
+            "fpBetter": {
+              "lower": 0.1654992754766398,
+              "upper": 0.7308678622849812
+            }
+          },
+          "method": "paired change-event KL-Chernoff inversion with Bonferroni"
+        },
+        "baselineLoss": 0.4864864864864865,
+        "candidateLoss": 2.7567567567567566,
+        "deltaLoss": 2.27027027027027,
+        "baselineErrors": {
+          "falseNegatives": 0,
+          "falsePositives": 18
+        },
+        "candidateErrors": {
+          "falseNegatives": 10,
+          "falsePositives": 2
+        },
+        "decision": "BLOCK",
+        "reasons": [
+          "one-answer baseline on mixed truth; comparison withheld",
+          "insufficient pairs",
+          "insufficient positive cases for recall",
+          "non-inferiority not demonstrated",
+          "recall non-inferiority not demonstrated",
+          "cost-weighted loss upper confidence bound exceeds tolerance"
+        ]
+      }
+    ],
+    "worstSlice": "standard",
+    "blockingSlices": [
+      "standard",
+      "priority"
+    ],
+    "multiplicity": {
+      "families": 3,
+      "endpointsPerFamily": 3,
+      "endpointCount": 9,
+      "endpointAlpha": 0.005555555555555556,
+      "nominalFamilyAlpha": 0.05
+    },
+    "policy": {
+      "minSliceN": 100,
+      "margin": 0.1,
+      "recallMargin": 0.1,
+      "minPositiveN": 20,
+      "alpha": 0.05,
+      "maxCostIncrease": 0,
+      "falseNegativeCost": 10,
+      "falsePositiveCost": 1,
+      "requiredSlices": [
+        "standard",
+        "priority"
+      ]
+    }
+  },
+  "releaseDecision": "BLOCK",
+  "armDisposition": {
+    "baseline": {
+      "decision": "REJECT COMPARATOR",
+      "reason": "Invalid output and constant escalation cannot establish a capable comparison baseline."
+    },
+    "candidate": {
+      "decision": "WITHHOLD",
+      "reason": "The paired recall and release controls fail; raw misses remain unacceptable evidence for release.",
+      "missedSecurityAlerts": 40,
+      "intendedSecurityAlerts": 60
+    }
+  },
+  "reasons": [
+    "baseline invalid outputs",
+    "baseline one-answer outputs over mixed intended truth",
+    "incomplete binary prediction pairs",
+    "configured complete-pair release gate fails"
+  ],
+  "interpretation": [
+    "Baseline is unsuitable as a release comparator: invalid outputs and one-answer escalation collapse.",
+    "Candidate remains withheld. Higher strict accuracy is not evidence of a safe security-triage system.",
+    "Neither model is established usable under this experiment; a capable comparator, broader test data,",
+    "independent adjudication and justified prospective acceptance thresholds are needed.",
+    "Alert recall uses all intended positives, including invalid outputs as failures.",
+    "Precision uses valid A predictions as the denominator; invalid predictions are not assigned a class.",
+    "Mixed-truth one-answer prediction checks apply even when comparative statistics look favourable.",
+    "A non-degenerate result only establishes observed label diversity, not generalisation or readiness."
+  ]
+}

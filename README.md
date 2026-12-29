@@ -1,12 +1,36 @@
 # Frontier Enterprise AI
 
-Working AI-assisted enterprise assurance applications by Manaz Afzal. This repository accompanies the deployed portfolio at [manazafzal.com.au/frontier](https://manazafzal.com.au/frontier/). It contains nine deterministic server-side engines, the supporting browser-adapted systems, reproducible tests, PostgreSQL migrations, and implementation notes.
+Independent AI-assisted assurance research by Manaz Afzal. The three flagship systems below are
+working local research implementations with reproducible evidence, distinct from the older bounded
+guest services deployed at [manazafzal.com.au](https://manazafzal.com.au/). They are not customer
+deployments, certification, production model validation or unaided personal engineering.
+
+## Three flagship systems
+
+| System | What it investigates | Evidence and how to run |
+|---|---|---|
+| **Agent Gateway** | Local MCP tool-call oversight, PostgreSQL replay checks, signed receipts | [Gateway architecture](docs/agent-gateway.md) · [Scripted attack and utility caveats](evidence/rectification-release/) |
+| **Release Gate** | Paired real-model evaluation and fail-closed release decisions | [Original offline experiment](evidence/phase4/model-benchmark/) · [Current reassessment and one-answer veto](evidence/rectification-release/) |
+| **Decision Register** | Fictional APP 1.7–1.9 disclosure scope, independent approval and auditable versioned records | [Local guide](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [Verification](evidence/rectification-phase3/GATE3.json) |
+
+**Read the results with their limitations.** Neither tested model is releaseable under the
+recorded rubric: the baseline escalated all 103 valid outputs (17 invalid), while the candidate
+missed 40 of 60 security-positive messages. The reworked gate blocks a one-answer model on
+mixed-label evidence. AgentDojo is deterministic trace replay: 0/36 defended attack objectives,
+but 12 cases never encountered injected text, clean utility fell 3/3 → 1/3, and both legitimate
+write tasks failed. [Full corrected evidence and raw-source links](evidence/rectification-release/).
+Decision Register holds unknown or unsupported disclosure facts; its current local workflow is
+not legal advice, a tenancy decision, live customer IAM or a production disclosure service.
+
+[Latest continuous integration runs](https://github.com/manazafzal/frontier-enterprise-ai/actions).
+The raw historical benchmark files remain unchanged.
 
 ## Run the applications
 
-**Requirements:** Node.js 22 or later. Python 3 is optional for the independent SQLite concurrency test. No paid model API or external package is needed for offline tests.
+**Requirements:** Node.js 22 or later. Python 3 is optional for the independent SQLite concurrency test. Offline tests require the pinned npm dependencies, but no paid model API.
 
 ```sh
+npm ci
 npm test
 npm start
 # Open http://127.0.0.1:8787/frontier/
@@ -16,7 +40,7 @@ npm run test:ledger-sqlite
 
 The local server uses an ephemeral cache. It will not connect to the production database or sign receipts unless separately configured with your own server secrets. The full cinematic artwork and site navigation are served from the hosted portfolio, not bundled here.
 
-## Eight flagships
+## Additional server-executed research studies
 
 | Product | Core engineering | Public application |
 |---|---|---|
@@ -24,12 +48,12 @@ The local server uses an ephemeral cache. It will not connect to the production 
 | AdverseSignal | PRR/ROR, confidence intervals and stratified safety checks; OpenFDA authentication needed for live aggregate queries | [Run](https://manazafzal.com.au/frontier/?app=adversesignal) |
 | FilingVerifier | Multi-filing GAAP normalization, exact integer checks, SEC EDGAR provenance | [Run](https://manazafzal.com.au/frontier/?app=filingverifier) |
 | MCP-Firewall | Mock tool-call taint policy, HMAC-scoped approvals and replay tests | [Run](https://manazafzal.com.au/frontier/?app=mcp-firewall) |
-| EvalDiff | Phase 4 refactor candidate: Tango paired accuracy/recall score limits, McNemar and paired loss uncertainty veto | [Run](https://manazafzal.com.au/frontier/?app=evaldiff) |
+| EvalDiff | Tango paired score limits, McNemar, cost-loss uncertainty and one-answer veto (local revised engine) | [Run](https://manazafzal.com.au/frontier/?app=evaldiff) |
 | Chronicle v2 | Bi-temporal access control, PostgreSQL pgvector, BM25/RRF and refusal; fictional seeded corpus | [Run](https://manazafzal.com.au/frontier/?app=chronicle-v2) |
 | GridShift Live | Historical VIC1 holdout, reserve tail risk and separately sourced NEMPulse/weather context | [Run](https://manazafzal.com.au/frontier/?app=gridshift-live) |
 | CausalGuard | Covariate balance, positivity, stratified average effect and paired difference-in-differences | [Run](https://manazafzal.com.au/frontier/?app=causalguard) |
 
-**Supporting upgrade:** [LedgerTrace](https://manazafzal.com.au/frontier/?app=ledgertrace) reconciles integer cents, append-only adjustments, idempotency and SHA-256 account journal links. PostgreSQL transactional append has been tested; public runs remain isolated per request. The other 16 supporting systems run as browser-adapted research implementations; their deeper server integration is ongoing. See the [25-product catalog](https://manazafzal.com.au/frontier/).
+**Supporting upgrade:** [LedgerTrace](https://manazafzal.com.au/frontier/?app=ledgertrace) reconciles integer cents, append-only adjustments, idempotency and SHA-256 account journal links. PostgreSQL transactional append has been tested; public runs remain isolated per request. The other 16 supporting systems run as browser-adapted research implementations; their deeper server integration is ongoing. See the [supporting research catalog](https://manazafzal.com.au/frontier/).
 
 ## Architecture and verified evidence
 
@@ -41,9 +65,9 @@ Browser -> Cloudflare Worker (bounded validated input)
               -> private fictional Chronicle pgvector corpus
 ```
 
-- 156 passing Node tests as of Dec 28, 2026, plus independent SQLite retry-concurrency test.
+- Historical deployment snapshot: 156 passing Node tests as of Dec 28, 2026, plus independent SQLite retry-concurrency test. Current source verification is in the CI runs linked above.
 - Dedicated Supabase PostgreSQL project in Sydney; six tables enforce row-level security, and server-only cache/receipt/nonce/ledger permissions are restricted.
-- Nine deployed engines completed live site API runs with HMAC-signed receipts persisted; five live source types cached. Fresh and cached SEC evidence independently checked.
+- Historical bounded guest deployment: nine engines completed live site API runs with HMAC-signed receipts persisted; five live source types cached. Fresh and cached SEC evidence independently checked.
 - Chronicle uses a fixed fictional demo identity in public, not real end-user JWT sessions. Database role tests verify tenant isolation; real authentication is a future integration.
 - No raw caller input is written to shared audit receipts; only hashes and run metadata. Do not submit confidential/patient/customer data.
 
@@ -67,7 +91,7 @@ Public visibility is for review and reproduction; no additional software license
 
 ## Source formatting checks
 
-Phase 1 uses Prettier 3.6.2 (95-column width), ESLint 9.39.1, and Black 25.11.0 (100-column width). Runtime code needs no npm dependencies. To reproduce these optional development checks:
+Phase 1 uses Prettier 3.6.2 (95-column width), ESLint 9.39.1, and Black 25.11.0 (100-column width). Current runtime and verification use the pinned npm dependencies. To reproduce these optional development checks:
 
 ```sh
 npx --yes prettier@3.6.2 --check "**/*.mjs" "**/*.ts"
@@ -77,7 +101,7 @@ python -m black --check --line-length 100 --target-version py312 tests/ledgertra
 
 The fixture JSON files are excluded from formatting: they preserve the historical embedded payload byte-for-byte (plus one final newline).
 
-## Phase 5: Agent Gateway (refactor candidate)
+## Agent Gateway: local protocol and receipt verification
 
 Local MCP 2025-11-25 proxy, PostgreSQL atomic reservation, Ed25519 Web Crypto verification,
 and deterministic AgentDojo trace replay with retained utility regressions. See
@@ -85,7 +109,7 @@ and deterministic AgentDojo trace replay with retained utility regressions. See
 [receipts](docs/agent-receipts.md) and [AgentDojo evidence](evidence/phase5/agentdojo/).
 The new transport is loopback research only; legacy fixture services and live production are unchanged.
 
-## Phase 6: Decision Register (refactor candidate)
+## Decision Register and local role-aware retrieval
 
 [Decision Register](docs/decision-register.md) is a local fictional disclosure walkthrough based
 on the Privacy Act APP 1.7–1.9 commencement and official OAIC/AUSTRAC sources. The

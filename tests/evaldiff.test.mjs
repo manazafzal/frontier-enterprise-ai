@@ -267,3 +267,100 @@ test('run exposes provenance, multiplicity, recall and loss uncertainty', async 
   assert.ok(r.metrics.lossUpperBound > 0);
   assert.match(r.details.method, /Tango/);
 });
+
+test('constant baseline on mixed truth blocks even a flawless candidate and permissive cost gate', () => {
+  for (const answer of [0, 1]) {
+    const rows = identical(800).map((r) => ({ ...r, baseline: answer }));
+    const result = evaluate(rows, { ...examplePolicy, maxCostIncrease: 20 });
+    assert.equal(result.decision, 'BLOCK');
+    assert.ok(
+      result.overall.reasons.includes(
+        'one-answer baseline on mixed truth; comparison withheld',
+      ),
+    );
+    assert.equal(result.overall.predictionCoverage.baseline.degenerateOnMixedTruth, true);
+    assert.equal(result.overall.predictionCoverage.baseline.distinctLabels, 1);
+    assert.equal(result.overall.predictionCoverage.candidate.distinctLabels, 2);
+  }
+});
+
+test('constant candidate on mixed truth blocks even if comparative tolerances would otherwise pass', () => {
+  // Baseline is deliberately worse than either constant candidate but predicts both labels.
+  for (const answer of [0, 1]) {
+    const rows = identical(800).map((r) => ({
+      ...r,
+      baseline: 1 - r.truth,
+      candidate: answer,
+    }));
+    const result = evaluate(rows, {
+      ...examplePolicy,
+      recallMargin: 0.25,
+      maxCostIncrease: 20,
+    });
+    assert.equal(result.decision, 'BLOCK');
+    assert.ok(
+      result.overall.reasons.includes('one-answer candidate on mixed truth; release withheld'),
+    );
+    assert.equal(result.overall.predictionCoverage.candidate.degenerateOnMixedTruth, true);
+    assert.equal(result.overall.predictionCoverage.baseline.distinctLabels, 2);
+    const expectedRecall = answer === 1 ? 1 : 0;
+    assert.equal(result.overall.candidateRecall, expectedRecall);
+    assert.equal(result.overall.predictionCoverage.candidate.specificity, 1 - expectedRecall);
+    assert.equal(result.overall.predictionCoverage.candidate.precision, answer ? 0.5 : null);
+  }
+});
+
+test('both one-answer comparators explicitly block; no caller opt-out', () => {
+  const rows = identical(800).map((r) => ({ ...r, baseline: 1, candidate: 1 }));
+  const response = evaluate(rows, {
+    ...examplePolicy,
+    maxCostIncrease: 20,
+    allowOneAnswer: true,
+  });
+  assert.equal(response.decision, 'BLOCK');
+  assert.ok(
+    response.overall.reasons.includes(
+      'one-answer baseline on mixed truth; comparison withheld',
+    ),
+  );
+  assert.ok(
+    response.overall.reasons.includes('one-answer candidate on mixed truth; release withheld'),
+  );
+});
+
+test('mixed corpus with a single-class truth slice blocks for evidence not prediction collapse', () => {
+  const rows = [
+    ...identical(800),
+    ...identical(800, 'priority').map((r) => ({ ...r, truth: 1, baseline: 1, candidate: 1 })),
+  ];
+  const result = evaluate(rows, {
+    ...examplePolicy,
+    requiredSlices: ['standard', 'priority'],
+  });
+  assert.equal(result.decision, 'BLOCK');
+  assert.equal(result.overall.predictionCoverage.baseline.degenerateOnMixedTruth, false);
+  assert.equal(result.overall.predictionCoverage.candidate.degenerateOnMixedTruth, false);
+  const priority = result.slices.find((s) => s.slice === 'priority');
+  assert.ok(priority.reasons.includes('single-class slice'));
+  assert.equal(priority.predictionCoverage.mixedTruth, false);
+  assert.equal(priority.predictionCoverage.baseline.oneAnswerObserved, true);
+  assert.equal(priority.predictionCoverage.baseline.degenerateOnMixedTruth, false);
+  assert.ok(priority.reasons.every((reason) => !reason.includes('one-answer')));
+});
+
+test('mixed-truth subgroup collapse vetoes release even if overall models predict both labels', () => {
+  const rows = [
+    ...identical(800),
+    ...identical(800, 'priority').map((r) => ({ ...r, candidate: 1 })),
+  ];
+  const result = evaluate(rows, {
+    ...examplePolicy,
+    requiredSlices: ['standard', 'priority'],
+  });
+  assert.equal(result.decision, 'BLOCK');
+  assert.equal(result.overall.predictionCoverage.candidate.degenerateOnMixedTruth, false);
+  const priority = result.slices.find((s) => s.slice === 'priority');
+  assert.ok(
+    priority.reasons.includes('one-answer candidate on mixed truth; release withheld'),
+  );
+});
