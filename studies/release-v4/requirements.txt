@@ -1,0 +1,7 @@
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+# Optional local arm: torch==2.6.0+cpu from official PyTorch CPU index,
+# transformers==4.48.3, huggingface-hub==0.28.1

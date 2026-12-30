@@ -1,0 +1,14 @@
+CREATE DATABASE
+PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+Fictional immutable review timeline [{"case_id":"lease-demo","version":1,"value":"2026-12-01","reviewer_id":"reviewer-a","digest":"d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"},{"case_id":"lease-demo","version":2,"value":"2026-12-15","reviewer_id":"reviewer-a","digest":"c4df2fb82701a307aec1d0ca39a8dc56001eb5c96efd9a250e0fe61f7cf0987c"}]
+Race ["REVIEWED_FICTIONAL_FACT","ALREADY_REVIEWED"] stale old confirmation rejected; two retained versions
+✔ actual PostgreSQL correction history and competing fictional reviewers (75.008465ms)
+✔ unavailable store returns HOLD, never a fabricated successful review (1.282839ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 312.239676

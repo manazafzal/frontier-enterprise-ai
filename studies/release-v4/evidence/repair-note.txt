@@ -1,0 +1,7 @@
+Independent SciPy benchmark initially failed the no-discordance root bracket because the
+reference returned signed infinity at exactly zero variance and delta == hypothesized difference.
+Changed reference convention to zero in that case, reran six endpoint comparisons;
+production scorer untouched. Exact CP/KL best upper cross-check and six Tango score
+comparisons passed after repair. Initial offline multi-domain bounded run timed out at 300 s
+after 41 complete records. The second arm resumes only unrecorded IDs; no valid outputs
+rerun (except explicitly duplicated independent fictional negation probe).

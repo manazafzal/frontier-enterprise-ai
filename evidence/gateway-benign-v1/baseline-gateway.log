@@ -1,0 +1,25 @@
+✔ MCP lifecycle, pinned discovery, request ID validation and notification semantics (9.24428ms)
+✔ incorrect protocol version cannot downgrade or initialize (2.330278ms)
+✔ schema pin rejects drift, wrong upstream response ID, and upstream missing tools (6.143899ms)
+✔ safe read authorized with canonical request binding and server-generated replay nonce (5.673299ms)
+✔ unknown/unauthorized tool, extra args, URL tamper and invalid argument type never dispatch (3.275515ms)
+✔ untrusted caller metadata cannot spoof identity, trusted taints, or approval (5.173064ms)
+✔ cumulative taint persists across multiple reads; private-to-public transition vetoed (1.680513ms)
+✔ sensitive action REVIEW obtains stable key; trusted approval exact bind, consume once (2.972238ms)
+✔ approval scope mismatch, expired and forged approval fail without reservation (2.327343ms)
+✔ approved action denied by hard taint after approval was issued (1.272911ms)
+✔ DB or signer unavailable fails closed before tool call (3.357769ms)
+✔ malformed upstream result and replay after uncertain dispatch leave reservation consumed (1.065302ms)
+✔ same session async tool requests serialize provenance before next authorization (1.211496ms)
+✔ approval cannot move into a new clean session after taint was accumulated (1.570186ms)
+✔ taint added by trusted middleware while awaiting reservation cannot race dispatch (1.072946ms)
+✔ expiry during accepted reservation fails closed and keeps idempotency consumed (1.661347ms)
+✔ structured output validates against a pinned output schema, not arbitrary metadata (0.897017ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 298.598311

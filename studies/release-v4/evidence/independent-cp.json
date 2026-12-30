@@ -1,0 +1,6 @@
+{
+  "method": "SciPy beta quantile independent one-sided exact CP",
+  "20/20": 0.7603077859533318,
+  "source_revision": "scipy 1.17.0",
+  "limitation": "CP only; no independent full Tango and KL port"
+}

@@ -12,6 +12,7 @@ const result = $('verification');
 const decoded = $('decoded');
 let trusted = null;
 let revision = 0;
+let receiptRevision = 0;
 let historical = null;
 
 function setResult(state, message, receipt) {
@@ -53,6 +54,7 @@ async function loadExample() {
 
 async function selectTrustedSource(restore = false) {
   const version = ++revision;
+  const inputVersion = receiptRevision;
   setKey(null, 'Loading selected trust source…');
   setResult('', 'Awaiting verification.');
   try {
@@ -60,7 +62,7 @@ async function selectTrustedSource(restore = false) {
       const example = await loadExample();
       if (version !== revision) return;
       setKey(HISTORICAL_KEY, 'Pinned recorded Gateway key · actual local synthetic action receipt');
-      if (restore) text.value = JSON.stringify(example, null, 2);
+      if (restore && inputVersion === receiptRevision) text.value = JSON.stringify(example, null, 2);
     } else {
       const response = await fetch('/api/frontier/v1/agent-gateway/public-key', {
         method: 'GET', cache: 'no-store', mode: 'same-origin', redirect: 'error',
@@ -118,6 +120,7 @@ $('historical').addEventListener('click', () => {
 $('verify').addEventListener('click', () => runVerification());
 $('tamper').addEventListener('click', () => runVerification({ tamper: true }));
 text.addEventListener('input', () => {
+  receiptRevision++;
   if (trusted) {
     revision++;
     setResult('', 'Receipt changed. Verify again before trusting it.');

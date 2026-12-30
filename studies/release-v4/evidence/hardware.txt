@@ -1,0 +1,6 @@
+Linux x86_64
+               total        used        free      shared  buff/cache   available
+Mem:            9967        5501        4375        3032        3440        4466
+Swap:              0           0           0
+Runtime: torch 2.6.0+cpu / transformers 4.48.3 / Qwen 0.5B BF16 / 2 CPU threads / batch 1
+4B BF16 weights alone approx 8GB; exceeds assigned 3GB worker budget.

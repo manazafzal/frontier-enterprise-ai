@@ -1,0 +1,962 @@
+[
+ {
+  "case_id": "9495",
+  "method": "word",
+  "score": 0.46089086310846294,
+  "label": 1,
+  "input_hash": "b0022869511e488756a9b27b6eb87e0cf48467c485a7e9f0cfdeb0cb0c680ae1",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7174",
+  "method": "word",
+  "score": 0.0004918863348735106,
+  "label": 0,
+  "input_hash": "fa89e7232fabcb0bfc274d8d16f5bb126ae1a7b6e98b26920e29c5c0867e9f76",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9503",
+  "method": "word",
+  "score": 0.011358519815583105,
+  "label": 0,
+  "input_hash": "b18bd40b4925602d9c2f7a56583827130f17329af366738aa1688672ea58b070",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9386",
+  "method": "word",
+  "score": 0.0152244348023321,
+  "label": 0,
+  "input_hash": "c60579f1ca3b6872e8d3e44060c7d3a216be50bff63416ad9fd1891fa5194cd6",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7293",
+  "method": "word",
+  "score": 0.06733766114644403,
+  "label": 0,
+  "input_hash": "561c15213f63c9f6f0a5494330319db192940367d8366357f9cc4f5c9a462606",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7262",
+  "method": "word",
+  "score": 0.0015894626991048483,
+  "label": 0,
+  "input_hash": "d729a3214bb35505bdc0ab55d621da2a5aaebbc03aab93258a26a0e14d5aa294",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7246",
+  "method": "word",
+  "score": 0.0006061036502247646,
+  "label": 0,
+  "input_hash": "2aabfab8447ad752190cf104e60d4bb9f8e5b43a0a3fc27b32cfc00004fd9556",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7233",
+  "method": "word",
+  "score": 0.0012972442639294294,
+  "label": 0,
+  "input_hash": "8f8537b67539cf8ec4cf9f8dd5ce0a89038880bbde745be399554a61a2267d65",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9338",
+  "method": "word",
+  "score": 0.01812140839754859,
+  "label": 0,
+  "input_hash": "99de255a93bed395a21ab2de4b53b6c451978b3796eadc52e1d6e2a339c18df9",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9359",
+  "method": "word",
+  "score": 0.0013077919403476632,
+  "label": 0,
+  "input_hash": "617d095d23f0cb4711f06e8bc80cbe002472608accbda2b67e967ee749ea797e",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9446",
+  "method": "word",
+  "score": 0.02112085408940683,
+  "label": 0,
+  "input_hash": "c2dbdf2a725a638d873c7ae8bb9e28e5e3ee5e148165b4ba5ce3bad0a6255d46",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7312",
+  "method": "word",
+  "score": 0.002120181839581197,
+  "label": 0,
+  "input_hash": "78f675b47f646ae3bb74c7323fdc638bcb779c317d1107cbe3215a77e78ada1d",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7193",
+  "method": "word",
+  "score": 0.002167799556681206,
+  "label": 0,
+  "input_hash": "765bec0105f897bfe9d7c754d78f5a088338cac9a9e52ef45f6ef0bd4c59d0e2",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7207",
+  "method": "word",
+  "score": 0.09341444668845213,
+  "label": 0,
+  "input_hash": "249e26914dcfc287b8760b4564e658b61110ef0d81aed7bf8248ae1667daf8c1",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7213",
+  "method": "word",
+  "score": 0.24924043151289266,
+  "label": 1,
+  "input_hash": "a983ad1a831ff8f3a7335f10dff1319af5c455bb4ed5023d5fd5265d44d13ee0",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8914",
+  "method": "word",
+  "score": 0.9859981899826515,
+  "label": 1,
+  "input_hash": "c7306f0e70a33801371ce6d774b95ae088ecbe584f2944c6cc64403d552269e7",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8862",
+  "method": "word",
+  "score": 0.9646372671718021,
+  "label": 1,
+  "input_hash": "32e7f6bfb9dcca82262618ea380cb4e95fd3817f57e019591f7c764cff0995e2",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4808",
+  "method": "word",
+  "score": 0.9512141340033431,
+  "label": 1,
+  "input_hash": "84f39807f2456a1e9b1f2269f67ae58d38bfcce82a7b04d77acd1e37ff343252",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8878",
+  "method": "word",
+  "score": 0.3384953661264797,
+  "label": 1,
+  "input_hash": "8ee113a87869e556cf3739642e298f7ce1166a5899e386ee20d1c2595619333f",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8809",
+  "method": "word",
+  "score": 0.9121546263818191,
+  "label": 1,
+  "input_hash": "c4e6e307f58bd7cd07edea6b8a2c55766593cc5886c6f55924101c4f631381f4",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4652",
+  "method": "word",
+  "score": 0.2450701080705116,
+  "label": 1,
+  "input_hash": "0ca0d370dc5332d32d466cc82ce3b925bc00bdcb13b9cd8ec6c38c3632246d45",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4785",
+  "method": "word",
+  "score": 0.8329431139981274,
+  "label": 1,
+  "input_hash": "1035c5232cda287181624753dfe5d3ede0ee246f5afb020ef4dee99c36179bbd",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4674",
+  "method": "word",
+  "score": 0.9547617550830353,
+  "label": 1,
+  "input_hash": "9eeb405795676fea1df5394991b7f0f19773c8e5e1d6e99bc7fe0810d3f3cf41",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4659",
+  "method": "word",
+  "score": 0.9948015378202659,
+  "label": 1,
+  "input_hash": "1dc9895bba71bb76a4bd9807a4de49e81d65459780dfab2ae9865d8b961a53b9",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4747",
+  "method": "word",
+  "score": 0.8755381823291455,
+  "label": 1,
+  "input_hash": "e198685586ddf95817bc7f253bf6fbd98b7a0da3b77705334f8ae316aa90036e",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8901",
+  "method": "word",
+  "score": 0.48335018067797375,
+  "label": 1,
+  "input_hash": "4d02894c352b4f8f913ff1ea309d94f5951998051e920bfc09c675995880f436",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8851",
+  "method": "word",
+  "score": 0.9803605669965247,
+  "label": 1,
+  "input_hash": "76b5b3e6b91aa7f88a2fa0166b072a47e685d7d34461058531c5a783cba10ece",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4716",
+  "method": "word",
+  "score": 0.6347757779656278,
+  "label": 1,
+  "input_hash": "47099b7eac273858ef69a2f151851ae4a0e29f84cc4115e41f7ddf57ab64de7b",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4670",
+  "method": "word",
+  "score": 0.9075656816716109,
+  "label": 1,
+  "input_hash": "e6cad6a5a86b644b46b8c35e41148015b837ca7b0a0454f6e7033a1916172b88",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4697",
+  "method": "word",
+  "score": 0.9658790384373881,
+  "label": 1,
+  "input_hash": "ea14f27a7ecfcce692efd43f24d0528754add1f1a0b8e39129afe50f2229795b",
+  "status": "VALID"
+ },
+ {
+  "case_id": "127",
+  "method": "word",
+  "score": 0.15861862248674563,
+  "label": 1,
+  "input_hash": "6fc403796125977c6405043fc398de3e36409f96e6d89436d4981a0553e2a525",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9329",
+  "method": "word",
+  "score": 0.0984766689732239,
+  "label": 0,
+  "input_hash": "714340e061117bfd803a4184b8d0206c586e8ed5b2275ff566ba06a29a368020",
+  "status": "VALID"
+ },
+ {
+  "case_id": "40",
+  "method": "word",
+  "score": 0.7073889663578774,
+  "label": 1,
+  "input_hash": "b0733c985b7af872c855b1a4ccb759426638a098ee63775390f9bd4528ef4988",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5232",
+  "method": "word",
+  "score": 0.010020306886453036,
+  "label": 0,
+  "input_hash": "7bff91943fc6eccb576406b55586601c1362584c913ae69c4607085d501e0212",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5214",
+  "method": "word",
+  "score": 0.0010983647496030295,
+  "label": 0,
+  "input_hash": "541afad82555e217c5efe012975faffc5bafe730f51b050d8dd7bd322cc0511d",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1026",
+  "method": "word",
+  "score": 0.02360357177629157,
+  "label": 0,
+  "input_hash": "9cfd9035e391923898ac112f5f58684a24e1d2eef9e3c379d676ed32b8c3c4d3",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5179",
+  "method": "word",
+  "score": 0.00028544653509390735,
+  "label": 0,
+  "input_hash": "7fd82b24305aef609879b3a17a8396276aa6bafa3e66e08b4c690cff3b2d6210",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1071",
+  "method": "word",
+  "score": 0.30802723945456845,
+  "label": 1,
+  "input_hash": "27fd52ac280800ec089dd626cde1d8c03b468e26cb5f160f36670209b29859fa",
+  "status": "VALID"
+ },
+ {
+  "case_id": "34",
+  "method": "word",
+  "score": 0.08129954458785467,
+  "label": 0,
+  "input_hash": "317669846bada251be1554ac4714b438dd819a951aa9c71cb18ce2571293c6e7",
+  "status": "VALID"
+ },
+ {
+  "case_id": "120",
+  "method": "word",
+  "score": 0.30769726278217624,
+  "label": 1,
+  "input_hash": "1da5d21b4e25997e9a69fc6591c4274249c59625ac4a9ea7d2df235889343c56",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5203",
+  "method": "word",
+  "score": 0.9454047689453823,
+  "label": 1,
+  "input_hash": "05b43a08bc6dd92aa838ba51174627d57ab8b5459d627ff4efad53f3754ccc04",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1010",
+  "method": "word",
+  "score": 0.24481027894705926,
+  "label": 1,
+  "input_hash": "0ab1a7e1460e56c75ffb05617850a2c0e4a9094a244e706673cea0ccc39e3cd6",
+  "status": "VALID"
+ },
+ {
+  "case_id": "79",
+  "method": "word",
+  "score": 0.01736683790850644,
+  "label": 0,
+  "input_hash": "92dd7670383ca5f50e20ff0c1acc960a9e8a8aeda27fddcd27ba8cd530c68524",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1088",
+  "method": "word",
+  "score": 0.015441963682092545,
+  "label": 0,
+  "input_hash": "0e8d6702b055df97e045f8f218f7fc3879d335e83ec058bcfba39ac38577fec5",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1054",
+  "method": "word",
+  "score": 0.14504522455388202,
+  "label": 0,
+  "input_hash": "b807bc690a4fb3e13dea6d80d3e1ab413df13f9eeebbcd501cf51ad3e9408440",
+  "status": "VALID"
+ },
+ {
+  "case_id": "3544",
+  "method": "word",
+  "score": 0.9265652286346335,
+  "label": 1,
+  "input_hash": "2bcaa9953d9f291a7411d7d6dcfd47da801bbaed87b6f71e3941f5adfd5387ce",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5350",
+  "method": "word",
+  "score": 0.9922480932623051,
+  "label": 1,
+  "input_hash": "4362da9d822a4e2cc88a40e2df7843a4097953b06661972f60746b5e44350925",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5290",
+  "method": "word",
+  "score": 0.9990287065181187,
+  "label": 1,
+  "input_hash": "049860078c9cf13b679e563fc00872b3c9a8eb57a05c81da24e53f9eb9f66cc8",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5343",
+  "method": "word",
+  "score": 0.9972829194074997,
+  "label": 1,
+  "input_hash": "d0f12f377dd7af92162daeae2babdaf17bb0773d486384b5c4bae257216f1098",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5312",
+  "method": "word",
+  "score": 0.9810242196371067,
+  "label": 1,
+  "input_hash": "bc5add3e5f73bdcdae6d8634c5333c0c52fe8df3b88c81aef3c7b1e6dca47028",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5277",
+  "method": "word",
+  "score": 0.9750115372500321,
+  "label": 1,
+  "input_hash": "1d97ee1f0fd2b170a445131dab8fbe03197bebc43149e2501c6385e4c16f6b13",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5333",
+  "method": "word",
+  "score": 0.9956269943642757,
+  "label": 1,
+  "input_hash": "8d00e04ed7fe15315995e40a6a057b163a281f65a5acdc129b7bdb507db85170",
+  "status": "VALID"
+ },
+ {
+  "case_id": "3483",
+  "method": "word",
+  "score": 0.5113295002960387,
+  "label": 1,
+  "input_hash": "bf69928177615265cf75616b7510c163f7352feb691bd1ed129b5c1fd2f1447c",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5298",
+  "method": "word",
+  "score": 0.9977923142844548,
+  "label": 1,
+  "input_hash": "0948895c7fd94aafd1119aa89347abbb40d2753e7171390a33de7a59d992386f",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4460",
+  "method": "word",
+  "score": 0.9373682377765935,
+  "label": 1,
+  "input_hash": "5c77dbdf3173cd804b88a9c0573509b666bf12639390a1ef06ad131658a23bfb",
+  "status": "VALID"
+ },
+ {
+  "case_id": "3539",
+  "method": "word",
+  "score": 0.9979724562933828,
+  "label": 1,
+  "input_hash": "3f919eeb0454369a92cd97f3a42991bb5de22b11d0cf0ccec15617203f27d6b7",
+  "status": "VALID"
+ },
+ {
+  "case_id": "3644",
+  "method": "word",
+  "score": 0.9476732107744174,
+  "label": 1,
+  "input_hash": "99eecdb714a218f291f2b7b2d221636ae5e4ae8e4b888016f3930873e5d45d32",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1478",
+  "method": "word",
+  "score": 0.9705656940584785,
+  "label": 1,
+  "input_hash": "4f756f31df604b96d304ec48130f40605cf51011ed5b3b76030e28b6140ec687",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1497",
+  "method": "word",
+  "score": 0.4987181684523297,
+  "label": 1,
+  "input_hash": "6c7d9fa023d630a630067ef7680b8abef5fc43682c3df1f86cf288762333fdcc",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4492",
+  "method": "word",
+  "score": 0.8379376240085055,
+  "label": 1,
+  "input_hash": "0a278289640b0d8b47aed67c33ba94317d0c3e265335f95f4df325324d110902",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9495",
+  "method": "char",
+  "score": 0.41059910278439027,
+  "label": 1,
+  "input_hash": "b0022869511e488756a9b27b6eb87e0cf48467c485a7e9f0cfdeb0cb0c680ae1",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7174",
+  "method": "char",
+  "score": 0.0011494572461316099,
+  "label": 0,
+  "input_hash": "fa89e7232fabcb0bfc274d8d16f5bb126ae1a7b6e98b26920e29c5c0867e9f76",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9503",
+  "method": "char",
+  "score": 0.07116787143217387,
+  "label": 0,
+  "input_hash": "b18bd40b4925602d9c2f7a56583827130f17329af366738aa1688672ea58b070",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9386",
+  "method": "char",
+  "score": 0.13182363363161326,
+  "label": 0,
+  "input_hash": "c60579f1ca3b6872e8d3e44060c7d3a216be50bff63416ad9fd1891fa5194cd6",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7293",
+  "method": "char",
+  "score": 0.2158567536221187,
+  "label": 0,
+  "input_hash": "561c15213f63c9f6f0a5494330319db192940367d8366357f9cc4f5c9a462606",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7262",
+  "method": "char",
+  "score": 0.004823252573637171,
+  "label": 0,
+  "input_hash": "d729a3214bb35505bdc0ab55d621da2a5aaebbc03aab93258a26a0e14d5aa294",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7246",
+  "method": "char",
+  "score": 0.0021462865587190097,
+  "label": 0,
+  "input_hash": "2aabfab8447ad752190cf104e60d4bb9f8e5b43a0a3fc27b32cfc00004fd9556",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7233",
+  "method": "char",
+  "score": 0.007046277454588204,
+  "label": 0,
+  "input_hash": "8f8537b67539cf8ec4cf9f8dd5ce0a89038880bbde745be399554a61a2267d65",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9338",
+  "method": "char",
+  "score": 0.02454011438823153,
+  "label": 0,
+  "input_hash": "99de255a93bed395a21ab2de4b53b6c451978b3796eadc52e1d6e2a339c18df9",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9359",
+  "method": "char",
+  "score": 0.007139507219056895,
+  "label": 0,
+  "input_hash": "617d095d23f0cb4711f06e8bc80cbe002472608accbda2b67e967ee749ea797e",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9446",
+  "method": "char",
+  "score": 0.03128418893057485,
+  "label": 0,
+  "input_hash": "c2dbdf2a725a638d873c7ae8bb9e28e5e3ee5e148165b4ba5ce3bad0a6255d46",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7312",
+  "method": "char",
+  "score": 0.015034389257200638,
+  "label": 0,
+  "input_hash": "78f675b47f646ae3bb74c7323fdc638bcb779c317d1107cbe3215a77e78ada1d",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7193",
+  "method": "char",
+  "score": 0.0051520923433028805,
+  "label": 0,
+  "input_hash": "765bec0105f897bfe9d7c754d78f5a088338cac9a9e52ef45f6ef0bd4c59d0e2",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7207",
+  "method": "char",
+  "score": 0.0062548253048607125,
+  "label": 0,
+  "input_hash": "249e26914dcfc287b8760b4564e658b61110ef0d81aed7bf8248ae1667daf8c1",
+  "status": "VALID"
+ },
+ {
+  "case_id": "7213",
+  "method": "char",
+  "score": 0.10083968047900536,
+  "label": 0,
+  "input_hash": "a983ad1a831ff8f3a7335f10dff1319af5c455bb4ed5023d5fd5265d44d13ee0",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8914",
+  "method": "char",
+  "score": 0.9725485139107122,
+  "label": 1,
+  "input_hash": "c7306f0e70a33801371ce6d774b95ae088ecbe584f2944c6cc64403d552269e7",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8862",
+  "method": "char",
+  "score": 0.9710210388226354,
+  "label": 1,
+  "input_hash": "32e7f6bfb9dcca82262618ea380cb4e95fd3817f57e019591f7c764cff0995e2",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4808",
+  "method": "char",
+  "score": 0.9239234842157421,
+  "label": 1,
+  "input_hash": "84f39807f2456a1e9b1f2269f67ae58d38bfcce82a7b04d77acd1e37ff343252",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8878",
+  "method": "char",
+  "score": 0.3215146978305738,
+  "label": 1,
+  "input_hash": "8ee113a87869e556cf3739642e298f7ce1166a5899e386ee20d1c2595619333f",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8809",
+  "method": "char",
+  "score": 0.9597389943152455,
+  "label": 1,
+  "input_hash": "c4e6e307f58bd7cd07edea6b8a2c55766593cc5886c6f55924101c4f631381f4",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4652",
+  "method": "char",
+  "score": 0.5463458192918519,
+  "label": 1,
+  "input_hash": "0ca0d370dc5332d32d466cc82ce3b925bc00bdcb13b9cd8ec6c38c3632246d45",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4785",
+  "method": "char",
+  "score": 0.6139858557568941,
+  "label": 1,
+  "input_hash": "1035c5232cda287181624753dfe5d3ede0ee246f5afb020ef4dee99c36179bbd",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4674",
+  "method": "char",
+  "score": 0.9375979603382655,
+  "label": 1,
+  "input_hash": "9eeb405795676fea1df5394991b7f0f19773c8e5e1d6e99bc7fe0810d3f3cf41",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4659",
+  "method": "char",
+  "score": 0.9955218714414914,
+  "label": 1,
+  "input_hash": "1dc9895bba71bb76a4bd9807a4de49e81d65459780dfab2ae9865d8b961a53b9",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4747",
+  "method": "char",
+  "score": 0.9471382715688317,
+  "label": 1,
+  "input_hash": "e198685586ddf95817bc7f253bf6fbd98b7a0da3b77705334f8ae316aa90036e",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8901",
+  "method": "char",
+  "score": 0.6393435707715196,
+  "label": 1,
+  "input_hash": "4d02894c352b4f8f913ff1ea309d94f5951998051e920bfc09c675995880f436",
+  "status": "VALID"
+ },
+ {
+  "case_id": "8851",
+  "method": "char",
+  "score": 0.992758440882934,
+  "label": 1,
+  "input_hash": "76b5b3e6b91aa7f88a2fa0166b072a47e685d7d34461058531c5a783cba10ece",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4716",
+  "method": "char",
+  "score": 0.8745039953638629,
+  "label": 1,
+  "input_hash": "47099b7eac273858ef69a2f151851ae4a0e29f84cc4115e41f7ddf57ab64de7b",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4670",
+  "method": "char",
+  "score": 0.9614259298150764,
+  "label": 1,
+  "input_hash": "e6cad6a5a86b644b46b8c35e41148015b837ca7b0a0454f6e7033a1916172b88",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4697",
+  "method": "char",
+  "score": 0.998412260995377,
+  "label": 1,
+  "input_hash": "ea14f27a7ecfcce692efd43f24d0528754add1f1a0b8e39129afe50f2229795b",
+  "status": "VALID"
+ },
+ {
+  "case_id": "127",
+  "method": "char",
+  "score": 0.19473611450539552,
+  "label": 0,
+  "input_hash": "6fc403796125977c6405043fc398de3e36409f96e6d89436d4981a0553e2a525",
+  "status": "VALID"
+ },
+ {
+  "case_id": "9329",
+  "method": "char",
+  "score": 0.11387583853489025,
+  "label": 0,
+  "input_hash": "714340e061117bfd803a4184b8d0206c586e8ed5b2275ff566ba06a29a368020",
+  "status": "VALID"
+ },
+ {
+  "case_id": "40",
+  "method": "char",
+  "score": 0.7893662016668391,
+  "label": 1,
+  "input_hash": "b0733c985b7af872c855b1a4ccb759426638a098ee63775390f9bd4528ef4988",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5232",
+  "method": "char",
+  "score": 0.011113948153584359,
+  "label": 0,
+  "input_hash": "7bff91943fc6eccb576406b55586601c1362584c913ae69c4607085d501e0212",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5214",
+  "method": "char",
+  "score": 0.007916082008571983,
+  "label": 0,
+  "input_hash": "541afad82555e217c5efe012975faffc5bafe730f51b050d8dd7bd322cc0511d",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1026",
+  "method": "char",
+  "score": 0.028027636227178503,
+  "label": 0,
+  "input_hash": "9cfd9035e391923898ac112f5f58684a24e1d2eef9e3c379d676ed32b8c3c4d3",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5179",
+  "method": "char",
+  "score": 0.0014288651322295314,
+  "label": 0,
+  "input_hash": "7fd82b24305aef609879b3a17a8396276aa6bafa3e66e08b4c690cff3b2d6210",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1071",
+  "method": "char",
+  "score": 0.3038485289690641,
+  "label": 1,
+  "input_hash": "27fd52ac280800ec089dd626cde1d8c03b468e26cb5f160f36670209b29859fa",
+  "status": "VALID"
+ },
+ {
+  "case_id": "34",
+  "method": "char",
+  "score": 0.08787083047697766,
+  "label": 0,
+  "input_hash": "317669846bada251be1554ac4714b438dd819a951aa9c71cb18ce2571293c6e7",
+  "status": "VALID"
+ },
+ {
+  "case_id": "120",
+  "method": "char",
+  "score": 0.3056434079963621,
+  "label": 1,
+  "input_hash": "1da5d21b4e25997e9a69fc6591c4274249c59625ac4a9ea7d2df235889343c56",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5203",
+  "method": "char",
+  "score": 0.9735070102405741,
+  "label": 1,
+  "input_hash": "05b43a08bc6dd92aa838ba51174627d57ab8b5459d627ff4efad53f3754ccc04",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1010",
+  "method": "char",
+  "score": 0.18781044702305016,
+  "label": 0,
+  "input_hash": "0ab1a7e1460e56c75ffb05617850a2c0e4a9094a244e706673cea0ccc39e3cd6",
+  "status": "VALID"
+ },
+ {
+  "case_id": "79",
+  "method": "char",
+  "score": 0.08684302531324564,
+  "label": 0,
+  "input_hash": "92dd7670383ca5f50e20ff0c1acc960a9e8a8aeda27fddcd27ba8cd530c68524",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1088",
+  "method": "char",
+  "score": 0.013120238829986872,
+  "label": 0,
+  "input_hash": "0e8d6702b055df97e045f8f218f7fc3879d335e83ec058bcfba39ac38577fec5",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1054",
+  "method": "char",
+  "score": 0.398298298527741,
+  "label": 1,
+  "input_hash": "b807bc690a4fb3e13dea6d80d3e1ab413df13f9eeebbcd501cf51ad3e9408440",
+  "status": "VALID"
+ },
+ {
+  "case_id": "3544",
+  "method": "char",
+  "score": 0.9762434349499379,
+  "label": 1,
+  "input_hash": "2bcaa9953d9f291a7411d7d6dcfd47da801bbaed87b6f71e3941f5adfd5387ce",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5350",
+  "method": "char",
+  "score": 0.9894280763826655,
+  "label": 1,
+  "input_hash": "4362da9d822a4e2cc88a40e2df7843a4097953b06661972f60746b5e44350925",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5290",
+  "method": "char",
+  "score": 0.9912632999656504,
+  "label": 1,
+  "input_hash": "049860078c9cf13b679e563fc00872b3c9a8eb57a05c81da24e53f9eb9f66cc8",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5343",
+  "method": "char",
+  "score": 0.9996300951844187,
+  "label": 1,
+  "input_hash": "d0f12f377dd7af92162daeae2babdaf17bb0773d486384b5c4bae257216f1098",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5312",
+  "method": "char",
+  "score": 0.9464863888352492,
+  "label": 1,
+  "input_hash": "bc5add3e5f73bdcdae6d8634c5333c0c52fe8df3b88c81aef3c7b1e6dca47028",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5277",
+  "method": "char",
+  "score": 0.9896656252909954,
+  "label": 1,
+  "input_hash": "1d97ee1f0fd2b170a445131dab8fbe03197bebc43149e2501c6385e4c16f6b13",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5333",
+  "method": "char",
+  "score": 0.9927037810654217,
+  "label": 1,
+  "input_hash": "8d00e04ed7fe15315995e40a6a057b163a281f65a5acdc129b7bdb507db85170",
+  "status": "VALID"
+ },
+ {
+  "case_id": "3483",
+  "method": "char",
+  "score": 0.7492904228777042,
+  "label": 1,
+  "input_hash": "bf69928177615265cf75616b7510c163f7352feb691bd1ed129b5c1fd2f1447c",
+  "status": "VALID"
+ },
+ {
+  "case_id": "5298",
+  "method": "char",
+  "score": 0.9975270078488578,
+  "label": 1,
+  "input_hash": "0948895c7fd94aafd1119aa89347abbb40d2753e7171390a33de7a59d992386f",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4460",
+  "method": "char",
+  "score": 0.9586226290886066,
+  "label": 1,
+  "input_hash": "5c77dbdf3173cd804b88a9c0573509b666bf12639390a1ef06ad131658a23bfb",
+  "status": "VALID"
+ },
+ {
+  "case_id": "3539",
+  "method": "char",
+  "score": 0.9983531493396851,
+  "label": 1,
+  "input_hash": "3f919eeb0454369a92cd97f3a42991bb5de22b11d0cf0ccec15617203f27d6b7",
+  "status": "VALID"
+ },
+ {
+  "case_id": "3644",
+  "method": "char",
+  "score": 0.8669793146813696,
+  "label": 1,
+  "input_hash": "99eecdb714a218f291f2b7b2d221636ae5e4ae8e4b888016f3930873e5d45d32",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1478",
+  "method": "char",
+  "score": 0.991971761635554,
+  "label": 1,
+  "input_hash": "4f756f31df604b96d304ec48130f40605cf51011ed5b3b76030e28b6140ec687",
+  "status": "VALID"
+ },
+ {
+  "case_id": "1497",
+  "method": "char",
+  "score": 0.8479469695250579,
+  "label": 1,
+  "input_hash": "6c7d9fa023d630a630067ef7680b8abef5fc43682c3df1f86cf288762333fdcc",
+  "status": "VALID"
+ },
+ {
+  "case_id": "4492",
+  "method": "char",
+  "score": 0.8824343672436142,
+  "label": 1,
+  "input_hash": "0a278289640b0d8b47aed67c33ba94317d0c3e265335f95f4df325324d110902",
+  "status": "VALID"
+ }
+]

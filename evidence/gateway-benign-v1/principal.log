@@ -1,0 +1,19 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> frontier-enterprise-ai@0.13.0 test:agent-gateway-principal
+> bash tests/run-gateway-principal-postgres.sh
+
+waiting for server to start.... done
+server started
+{"reconnectRows":1,"differentActorRows":2,"parallelAttempts":16,"parallelAccepted":1,"parallelDenied":15,"expiredRows":0,"fixtureEffects":3}
+✔ authenticated principal continuity and isolation on an actual local PostgreSQL ledger (2583.132016ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3169.260673
+waiting for server to shut down.... done
+server stopped

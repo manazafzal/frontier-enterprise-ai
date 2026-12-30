@@ -41,7 +41,7 @@ function checkPolicy(policy) {
         !v.length ||
         v.length > 100 ||
         new Set(v).size !== v.length ||
-        v.some((s) => typeof s !== 'string' || !s.trim() || s.length > 80)
+        v.some((s) => typeof s !== 'string' || !s.trim() || s !== s.trim() || s.length > 80)
       ) {
         throw Error('Required slices must be unique named groups.');
       }
@@ -78,7 +78,9 @@ function prepare(input) {
     throw Error('Unknown request field or malformed request.');
   const policy = checkPolicy(input.policy);
   const slices = policy.requiredSlices ?? DEFAULT_SLICES;
-  const mode = input.mode ?? (input.rows === undefined ? 'fixture' : 'paired');
+  const mode = Object.hasOwn(input, 'mode')
+    ? input.mode
+    : (input.rows === undefined ? 'fixture' : 'paired');
   if (!['fixture', 'paired'].includes(mode))
     throw Error('Select fixture or paired review mode.');
   let rows, expected;
@@ -120,6 +122,7 @@ function prepare(input) {
       Object.keys(row).length !== rowKeys.length ||
       typeof row.id !== 'string' ||
       !row.id.trim() ||
+      row.id !== row.id.trim() ||
       row.id.length > 120 ||
       seen.has(row.id) ||
       !slices.includes(row.slice) ||
@@ -170,6 +173,7 @@ export function exactLower(k, n, alpha) {
     k < 0 ||
     n < 1 ||
     k > n ||
+    !Number.isFinite(alpha) ||
     alpha <= 0 ||
     alpha >= 1
   )

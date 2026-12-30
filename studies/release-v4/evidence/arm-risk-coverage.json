@@ -1,0 +1,27 @@
+[
+  {
+    "arm": "classifier",
+    "coverage": 1.0,
+    "accepted_error": 0.1
+  },
+  {
+    "arm": "offline",
+    "coverage": 1.0,
+    "accepted_error": 0.6333333333333333
+  },
+  {
+    "arm": "routing",
+    "coverage": 1.0,
+    "accepted_error": 0.11666666666666667
+  },
+  {
+    "arm": "defer_disagreement",
+    "coverage": 0.95,
+    "accepted_error": 0.08771929824561403
+  },
+  {
+    "arm": "random",
+    "coverage": 1.0,
+    "accepted_error": 0.2
+  }
+]

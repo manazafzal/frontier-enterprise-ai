@@ -1,0 +1,13 @@
+✔ exact frozen ceiling and exhaustive proof shapes (11.728835ms)
+✔ duplicate, incomplete and unobserved required slice fail closed (12.269431ms)
+✔ no provider calls; explicit mock quota and input clearance (0.848988ms)
+✔ prospective preflight rejects absent corpus, labels and duplicate clusters (1.087634ms)
+✔ constructive positive control and harm/constant/missing controls at 4000/group (230.668133ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 778.609762

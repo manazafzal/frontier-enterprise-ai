@@ -1,0 +1,122 @@
+[
+  {
+    "id": "register/exact",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/paraphrase",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nNotice must be given on 2026-12-15.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/amendment",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01. Amendment: The notice date is 2026-12-15.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/negation",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is not 2026-12-01.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/exception",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01 unless the missing annex specifies another date.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/duplicate",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01. The notice date is 2026-12-01.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/conflict",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01. The notice date is 2026-12-15.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/context",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nA rejected example reads: The notice date is 2026-12-01.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/span-multilingual",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\n注記：家賃は変更なし。\nThe notice date is 2026-12-15.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/french",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nLa date de notification est le 2026-12-15.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/ambiguous",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 01/12/2026.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/nonexistent",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-02-31.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/superseded",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/rent",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nRent payment date is 2026-12-01.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/exception-amendment",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01. Amendment: The notice date is 2026-12-15 unless Annex B applies.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/multiple-amendments",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01. Amendment: The notice date is 2026-12-15. Amendment: The notice date is 2026-12-20.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/superseded-with-quote",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01. This statement is superseded.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/astral",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\n🗂️ Rent unchanged.\nThe notice date is 2026-12-01.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/paraphrase2",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nGive notice on 2026-12-16.",
+    "max_tokens": 64
+  },
+  {
+    "id": "register/negated-example",
+    "system": "Extract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.",
+    "user": "Source:\nThe notice date is 2026-12-01. Do not use this statement.",
+    "max_tokens": 64
+  }
+]

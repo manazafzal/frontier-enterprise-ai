@@ -1,0 +1,5 @@
+config.json: verified
+generation_config.json: verified
+model.safetensors: verified
+tokenizer.json: verified
+tokenizer_config.json: verified

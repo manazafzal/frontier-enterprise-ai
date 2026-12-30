@@ -1,0 +1,48 @@
+{
+  "scope": "Frozen 240-case design, two required groups of 60 positives and 60 negatives each",
+  "allowedConfusionMatricesPerArm": 21,
+  "allowedFalseNegatives": [
+    0,
+    1,
+    2
+  ],
+  "allowedFalsePositives": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "feasiblePairedTablesPerGroup": 1960,
+  "withinCost": 0,
+  "maxCostIncrease": 0,
+  "minimumUpperBoundCase": {
+    "baseline": {
+      "fn": 2,
+      "fp": 6
+    },
+    "candidate": {
+      "fn": 0,
+      "fp": 0
+    },
+    "sharedFN": 0,
+    "sharedFP": 0,
+    "upper": 0.6388577440013739
+  },
+  "decisionForBest": "BLOCK",
+  "reasonsForBest": [
+    "cost-weighted loss upper confidence bound exceeds tolerance"
+  ],
+  "perfectVsPerfect": "BLOCK",
+  "largerPositiveControl": {
+    "perGroup": 4000,
+    "baselineAccuracy": 0.95,
+    "candidateAccuracy": 1,
+    "decision": "PASS"
+  },
+  "original120PriorityBestRecallLowerBound": 0.7603077859533318,
+  "requiredRecallLowerBound": 0.85,
+  "interpretation": "If withinCost is zero, no single required group of this shape can pass. Overall pooling cannot change the decision."
+}

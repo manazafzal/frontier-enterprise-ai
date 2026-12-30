@@ -41,12 +41,14 @@ export async function sha(text) {
 }
 export async function makeDocument({ id, version, text }) {
   if (
+    typeof id !== "string" ||
     !/^[a-z0-9-]{1,60}$/.test(id) ||
-    !Number.isInteger(version) ||
+    !Number.isSafeInteger(version) ||
     version < 1 ||
     typeof text !== "string" ||
     text.length > MAX_TEXT ||
-    !text.trim()
+    !text.trim() ||
+    !text.isWellFormed()
   )
     throw Error("bounded fictional document required");
   return { id, version, kind: "FICTIONAL_WORKFLOW_NOTE", text, sha256: await sha(text) };
@@ -66,9 +68,9 @@ function occurrence(text, needle) {
   return out;
 }
 export async function propose(document) {
-  if (document.kind !== "FICTIONAL_WORKFLOW_NOTE" || document.sha256 !== (await sha(document.text)))
+  const canonical = await makeDocument(document);
+  if (document.kind !== canonical.kind || document.sha256 !== canonical.sha256)
     throw Error("document hash or kind invalid");
-  if (document.text.length > MAX_TEXT) throw Error("document over limit");
   // These intentionally conservative markers make document-level scope uncertain.
   const scopeRisk =
     /\b(superseded|except(?:ion)?|unless|does not apply|different workflow|ambiguous scope)\b/i.test(
@@ -79,10 +81,11 @@ export async function propose(document) {
       const matches = Object.entries(VOCAB[field]).flatMap(([value, phrase]) =>
         occurrence(document.text, phrase).map((span) => ({ value, span })),
       );
-      const embedded = Object.values(VOCAB[field]).some(
-        (phrase) =>
-          document.text.includes(phrase) && occurrence(document.text, phrase).length === 0,
-      );
+      const embedded = Object.values(VOCAB[field]).some((phrase) => {
+        // Also reject an exact statement repeated inside commentary or quotation.
+        const all = document.text.split(phrase).length - 1;
+        return all !== occurrence(document.text, phrase).length;
+      });
       const unique = matches.length === 1 && !scopeRisk && !embedded ? matches[0] : null;
       return [
         field,
@@ -158,6 +161,9 @@ export const k3and = (a, b) => {
       ? "UNKNOWN"
       : "TRUE";
 };
+// Actor identity values are bounded opaque aliases or UUIDs, not coerced imports.
+export const validReviewIdentity = (value) =>
+  typeof value === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(value);
 const valueTruth = (value) =>
   value === "unknown" ? "UNKNOWN" : ["no", "before", "clerical"].includes(value) ? "FALSE" : "TRUE";
 export async function reviewManifest(bundle, { confirmation = null, activeHash } = {}) {
@@ -189,10 +195,11 @@ export async function reviewManifest(bundle, { confirmation = null, activeHash }
     current &&
     confirmation.manifestSha256 === bundle.manifestSha256 &&
     confirmation.reviewer !== confirmation.author &&
-    confirmation.reviewer &&
-    confirmation.author &&
+    validReviewIdentity(confirmation.reviewer) &&
+    validReviewIdentity(confirmation.author) &&
     confirmation.reviewKind === "FICTIONAL_OPERATOR_REVIEW" &&
     Array.isArray(confirmation.fields) &&
+    confirmation.fields.length === FIELDS.length &&
     new Set(confirmation.fields).size === FIELDS.length &&
     FIELDS.every((f) => confirmation.fields.includes(f));
   const leaves = FIELDS.map((field) => {

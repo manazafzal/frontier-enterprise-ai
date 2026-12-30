@@ -1,0 +1,24 @@
+waiting for server to start.... done
+server started
+POSTGRESQL PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+PASS role separation
+PASS rollback invisible to issuer; no receipt and no persisted outcome
+PASS real SIGKILL after committed claim; fence takeover; stale finalizer denied; exact canonical signature
+PASS same-scope receipt replay, conflicting digest denied, no synthetic re-execution
+PASS unknown effect remains burned; explicit UNKNOWN receipt; one concurrent claimer
+PASS simulated late upstream failure records unknown and does not dispatch again
+PASS seeded independent oracle {"seed":"0x5eed","cases":24,"rolledBack":10,"final":14,"unknown":7,"duplicateFinalizationWins":14}
+PASS retired-key drain/new-key rotation; revoked key denied finalization
+FINALIZED_RECEIPTS 18
+✔ actual PostgreSQL: additive outcome journal, fencing, replay and canonical issuance (2093.208846ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2851.720486
+PASS real database restart exact committed operations/outbox snapshot: c8c8e07dc48ce4b27ee4c0fdb8e40e0aa0b52df8deb405c409c434ef905d8d83
+waiting for server to shut down.... done
+server stopped

@@ -916,6 +916,11 @@ export function createAgentGateway({
   }
   return {
     handle,
+    // Do not tear down an upstream transport while a legitimate call is in flight.
+    async close() {
+      await queue;
+      await upstream.close?.();
+    },
     issueApproval,
     ingest,
     state: () => state,

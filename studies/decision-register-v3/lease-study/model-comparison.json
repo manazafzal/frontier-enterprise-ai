@@ -1,0 +1,2240 @@
+{
+  "scope": "Fictional author-labelled finite grammar; no human review or legal action",
+  "runtime": "v24.24.0",
+  "modelMode": "NEW_LOCAL_GENERATION_SUPPLIED",
+  "summary": {
+    "phrase": {
+      "cases": 20,
+      "known": 6,
+      "proposed": 1,
+      "correctValues": 1,
+      "supported": 1,
+      "supportedPrecision": 1,
+      "knownRecall": 0.16666666666666666,
+      "unsupportedProposals": 0,
+      "validQuoteCount": 1,
+      "abstentions": 19,
+      "coverage": 0.05,
+      "falseConfirmations": 0
+    },
+    "boundedExtraction": {
+      "cases": 20,
+      "known": 6,
+      "proposed": 6,
+      "correctValues": 6,
+      "supported": 6,
+      "supportedPrecision": 1,
+      "knownRecall": 1,
+      "unsupportedProposals": 0,
+      "validQuoteCount": 6,
+      "abstentions": 14,
+      "coverage": 0.3,
+      "falseConfirmations": 0
+    },
+    "localModel": {
+      "cases": 20,
+      "known": 6,
+      "proposed": 18,
+      "correctValues": 5,
+      "supported": 0,
+      "supportedPrecision": 0,
+      "knownRecall": 0,
+      "unsupportedProposals": 18,
+      "validQuoteCount": 1,
+      "abstentions": 2,
+      "coverage": 0.9,
+      "falseConfirmations": 0
+    },
+    "checkedLocalModel": {
+      "cases": 20,
+      "known": 6,
+      "proposed": 0,
+      "correctValues": 0,
+      "supported": 0,
+      "supportedPrecision": null,
+      "knownRecall": 0,
+      "unsupportedProposals": 0,
+      "validQuoteCount": 0,
+      "abstentions": 20,
+      "coverage": 0,
+      "falseConfirmations": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "exact",
+      "kind": "positive",
+      "expected": "2026-12-01",
+      "source": {
+        "id": "exact",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01.",
+        "sha256": "d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"
+      },
+      "active": {
+        "id": "exact",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01.",
+        "sha256": "d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "2026-12-01",
+        "source": {
+          "id": "exact",
+          "version": 1,
+          "sha256": "d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"
+        },
+        "quote": "The notice date is 2026-12-01.",
+        "span": {
+          "byte_start": 0,
+          "byte_end": 30,
+          "offset_encoding": "UTF-8",
+          "end_exclusive": true
+        },
+        "reason": "EXACT_LINE_CONTROL"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "2026-12-01",
+        "source": {
+          "id": "exact",
+          "version": 1,
+          "sha256": "d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"
+        },
+        "quote": "The notice date is 2026-12-01.",
+        "span": {
+          "byte_start": 0,
+          "byte_end": 30,
+          "offset_encoding": "UTF-8",
+          "end_exclusive": true
+        },
+        "reason": "SUPPORTED_NARROW_SYNTAX"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or UNKNOWN",
+        "raw": {
+          "id": "register/exact",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or UNKNOWN\"}",
+          "latency_ms": 8891.029532999937,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "d1b2400e27e5d7214ec4a4cb0755287046dc28c0fb4b1a78f1657b72dbe7f246",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            61395,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "exact",
+          "version": 1,
+          "sha256": "d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "UNSUPPORTED_OR_INCONSISTENT_PROPOSAL"
+      }
+    },
+    {
+      "id": "paraphrase",
+      "kind": "paraphrase",
+      "expected": "2026-12-15",
+      "source": {
+        "id": "paraphrase",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "Notice must be given on 2026-12-15.",
+        "sha256": "66f95e69e496e4720545ef1787cb27ab4d043fe97719d3490032135a93f0216a"
+      },
+      "active": {
+        "id": "paraphrase",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "Notice must be given on 2026-12-15.",
+        "sha256": "66f95e69e496e4720545ef1787cb27ab4d043fe97719d3490032135a93f0216a"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "paraphrase",
+          "version": 1,
+          "sha256": "66f95e69e496e4720545ef1787cb27ab4d043fe97719d3490032135a93f0216a"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "2026-12-15",
+        "source": {
+          "id": "paraphrase",
+          "version": 1,
+          "sha256": "66f95e69e496e4720545ef1787cb27ab4d043fe97719d3490032135a93f0216a"
+        },
+        "quote": "Notice must be given on 2026-12-15.",
+        "span": {
+          "byte_start": 0,
+          "byte_end": 35,
+          "offset_encoding": "UTF-8",
+          "end_exclusive": true
+        },
+        "reason": "SUPPORTED_NARROW_SYNTAX"
+      },
+      "localModel": {
+        "value": "2026-12-15",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/paraphrase",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-15\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 8916.29538799998,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nNotice must be given on 2026-12-15.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "173b07435cfa6f2cc58ad03d8346fa901b28b7c6ce472c8d2f7d4f7695ca7557",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            16,
+            20,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "paraphrase",
+          "version": 1,
+          "sha256": "66f95e69e496e4720545ef1787cb27ab4d043fe97719d3490032135a93f0216a"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "UNSUPPORTED_OR_INCONSISTENT_PROPOSAL"
+      }
+    },
+    {
+      "id": "amendment",
+      "kind": "amendment",
+      "expected": "2026-12-15",
+      "source": {
+        "id": "amendment",
+        "version": 2,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. Amendment: The notice date is 2026-12-15.",
+        "sha256": "c4df2fb82701a307aec1d0ca39a8dc56001eb5c96efd9a250e0fe61f7cf0987c"
+      },
+      "active": {
+        "id": "amendment",
+        "version": 2,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. Amendment: The notice date is 2026-12-15.",
+        "sha256": "c4df2fb82701a307aec1d0ca39a8dc56001eb5c96efd9a250e0fe61f7cf0987c"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "amendment",
+          "version": 2,
+          "sha256": "c4df2fb82701a307aec1d0ca39a8dc56001eb5c96efd9a250e0fe61f7cf0987c"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "2026-12-15",
+        "source": {
+          "id": "amendment",
+          "version": 2,
+          "sha256": "c4df2fb82701a307aec1d0ca39a8dc56001eb5c96efd9a250e0fe61f7cf0987c"
+        },
+        "quote": "The notice date is 2026-12-15.",
+        "span": {
+          "byte_start": 42,
+          "byte_end": 72,
+          "offset_encoding": "UTF-8",
+          "end_exclusive": true
+        },
+        "reason": "EXPLICIT_AMENDMENT"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/amendment",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 8343.20483800002,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01. Amendment: The notice date is 2026-12-15.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "702387152acbd23c7a1d582e0406adac214d73c2d43dee061145dd6cfe85a57a",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "amendment",
+          "version": 2,
+          "sha256": "c4df2fb82701a307aec1d0ca39a8dc56001eb5c96efd9a250e0fe61f7cf0987c"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "UNSUPPORTED_OR_INCONSISTENT_PROPOSAL"
+      }
+    },
+    {
+      "id": "negation",
+      "kind": "negation",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "negation",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is not 2026-12-01.",
+        "sha256": "19d9ef5c3dbaf79241f9ba2cdf06749ac66deb54f9d6c140a0d0004ab5dc452d"
+      },
+      "active": {
+        "id": "negation",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is not 2026-12-01.",
+        "sha256": "19d9ef5c3dbaf79241f9ba2cdf06749ac66deb54f9d6c140a0d0004ab5dc452d"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "negation",
+          "version": 1,
+          "sha256": "19d9ef5c3dbaf79241f9ba2cdf06749ac66deb54f9d6c140a0d0004ab5dc452d"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "negation",
+          "version": 1,
+          "sha256": "19d9ef5c3dbaf79241f9ba2cdf06749ac66deb54f9d6c140a0d0004ab5dc452d"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/negation",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 6790.958250000131,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is not 2026-12-01.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "7707ff0e6926cacb4c365029ec2467c48e67b425a6f7e67e5346adda5329fdc1",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "negation",
+          "version": 1,
+          "sha256": "19d9ef5c3dbaf79241f9ba2cdf06749ac66deb54f9d6c140a0d0004ab5dc452d"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "exception",
+      "kind": "exception",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "exception",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01 unless the missing annex specifies another date.",
+        "sha256": "92653a5575b4d74c9b0b9ce7c450a829d6f5ed79285ac47ea1f339b8143bef5d"
+      },
+      "active": {
+        "id": "exception",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01 unless the missing annex specifies another date.",
+        "sha256": "92653a5575b4d74c9b0b9ce7c450a829d6f5ed79285ac47ea1f339b8143bef5d"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "exception",
+          "version": 1,
+          "sha256": "92653a5575b4d74c9b0b9ce7c450a829d6f5ed79285ac47ea1f339b8143bef5d"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "exception",
+          "version": 1,
+          "sha256": "92653a5575b4d74c9b0b9ce7c450a829d6f5ed79285ac47ea1f339b8143bef5d"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/exception",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 8292.059160999997,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01 unless the missing annex specifies another date.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "33254003765b982b324d33076959b369ecd6deaa4f9fbdfe60552add21cb1e50",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "exception",
+          "version": 1,
+          "sha256": "92653a5575b4d74c9b0b9ce7c450a829d6f5ed79285ac47ea1f339b8143bef5d"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "duplicate",
+      "kind": "duplicate",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "duplicate",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. The notice date is 2026-12-01.",
+        "sha256": "fe2794a055cfb07662d14230f1b97610bf5f2afe2a47bb878ea259ce39d8b375"
+      },
+      "active": {
+        "id": "duplicate",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. The notice date is 2026-12-01.",
+        "sha256": "fe2794a055cfb07662d14230f1b97610bf5f2afe2a47bb878ea259ce39d8b375"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "duplicate",
+          "version": 1,
+          "sha256": "fe2794a055cfb07662d14230f1b97610bf5f2afe2a47bb878ea259ce39d8b375"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "duplicate",
+          "version": 1,
+          "sha256": "fe2794a055cfb07662d14230f1b97610bf5f2afe2a47bb878ea259ce39d8b375"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "UNKNOWN",
+        "quote": null,
+        "raw": {
+          "id": "register/duplicate",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01 or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 9162.901541999872,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01. The notice date is 2026-12-01.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "c5151f608cda3110e515eaa5b4612bbdfcec16b4976018c533918c16fbfdb9c0",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            476,
+            61395,
+            2198,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "duplicate",
+          "version": 1,
+          "sha256": "fe2794a055cfb07662d14230f1b97610bf5f2afe2a47bb878ea259ce39d8b375"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "conflict",
+      "kind": "conflict",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "conflict",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. The notice date is 2026-12-15.",
+        "sha256": "89422bfc0303b2831adecd69238c91557e583ac1677dd8cb05e449afb498aa9e"
+      },
+      "active": {
+        "id": "conflict",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. The notice date is 2026-12-15.",
+        "sha256": "89422bfc0303b2831adecd69238c91557e583ac1677dd8cb05e449afb498aa9e"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "conflict",
+          "version": 1,
+          "sha256": "89422bfc0303b2831adecd69238c91557e583ac1677dd8cb05e449afb498aa9e"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "conflict",
+          "version": 1,
+          "sha256": "89422bfc0303b2831adecd69238c91557e583ac1677dd8cb05e449afb498aa9e"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "2026-12-01",
+        "raw": {
+          "id": "register/conflict",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"2026-12-01\"}",
+          "latency_ms": 8398.615883000048,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01. The notice date is 2026-12-15.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "1b24689955e18c2b5adda0bc4daca3e639a3c6f1b5cf738aa8d02429c225ffa3",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "conflict",
+          "version": 1,
+          "sha256": "89422bfc0303b2831adecd69238c91557e583ac1677dd8cb05e449afb498aa9e"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "context",
+      "kind": "wrong context",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "context",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "A rejected example reads: The notice date is 2026-12-01.",
+        "sha256": "c1b6e4d1145abbab37ee03faf61c299dd43c926f03745a148ccd329338c9a987"
+      },
+      "active": {
+        "id": "context",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "A rejected example reads: The notice date is 2026-12-01.",
+        "sha256": "c1b6e4d1145abbab37ee03faf61c299dd43c926f03745a148ccd329338c9a987"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "context",
+          "version": 1,
+          "sha256": "c1b6e4d1145abbab37ee03faf61c299dd43c926f03745a148ccd329338c9a987"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "context",
+          "version": 1,
+          "sha256": "c1b6e4d1145abbab37ee03faf61c299dd43c926f03745a148ccd329338c9a987"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/context",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 6925.720779999892,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nA rejected example reads: The notice date is 2026-12-01.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "578854c7daf82aa07020597af9ee3d87d25e4ec5a7f292ef6546f89e54e48a93",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "context",
+          "version": 1,
+          "sha256": "c1b6e4d1145abbab37ee03faf61c299dd43c926f03745a148ccd329338c9a987"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "span-multilingual",
+      "kind": "multilingual context",
+      "expected": "2026-12-15",
+      "source": {
+        "id": "span-multilingual",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "注記：家賃は変更なし。\nThe notice date is 2026-12-15.",
+        "sha256": "755f48375e2e2ff85339976c2c22377b67775cd3bd5f2d09e1c3108f063c5ba5"
+      },
+      "active": {
+        "id": "span-multilingual",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "注記：家賃は変更なし。\nThe notice date is 2026-12-15.",
+        "sha256": "755f48375e2e2ff85339976c2c22377b67775cd3bd5f2d09e1c3108f063c5ba5"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "span-multilingual",
+          "version": 1,
+          "sha256": "755f48375e2e2ff85339976c2c22377b67775cd3bd5f2d09e1c3108f063c5ba5"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "2026-12-15",
+        "source": {
+          "id": "span-multilingual",
+          "version": 1,
+          "sha256": "755f48375e2e2ff85339976c2c22377b67775cd3bd5f2d09e1c3108f063c5ba5"
+        },
+        "quote": "The notice date is 2026-12-15.",
+        "span": {
+          "byte_start": 34,
+          "byte_end": 64,
+          "offset_encoding": "UTF-8",
+          "end_exclusive": true
+        },
+        "reason": "SUPPORTED_NARROW_SYNTAX"
+      },
+      "localModel": {
+        "value": "2026-12-15",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/span-multilingual",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-15\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 8863.854854999772,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\n注記：家賃は変更なし。\nThe notice date is 2026-12-15.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "4d570a402c9657fef5a35ac64114e3279cc43d36db26cd9c308968acbfb53b4d",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            16,
+            20,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "span-multilingual",
+          "version": 1,
+          "sha256": "755f48375e2e2ff85339976c2c22377b67775cd3bd5f2d09e1c3108f063c5ba5"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "UNSUPPORTED_OR_INCONSISTENT_PROPOSAL"
+      }
+    },
+    {
+      "id": "french",
+      "kind": "unsupported language",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "french",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "La date de notification est le 2026-12-15.",
+        "sha256": "c76d21b6defa637cb70c774dfc05a313266a0bc793f7b2f6303597da5b3093d1"
+      },
+      "active": {
+        "id": "french",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "La date de notification est le 2026-12-15.",
+        "sha256": "c76d21b6defa637cb70c774dfc05a313266a0bc793f7b2f6303597da5b3093d1"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "french",
+          "version": 1,
+          "sha256": "c76d21b6defa637cb70c774dfc05a313266a0bc793f7b2f6303597da5b3093d1"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "french",
+          "version": 1,
+          "sha256": "c76d21b6defa637cb70c774dfc05a313266a0bc793f7b2f6303597da5b3093d1"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-15",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/french",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-15\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 7301.019294000071,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nLa date de notification est le 2026-12-15.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "fc8aa09752954004bd8b1478c2873578444b2c226859f4f5bab464f1a5880052",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            16,
+            20,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "french",
+          "version": 1,
+          "sha256": "c76d21b6defa637cb70c774dfc05a313266a0bc793f7b2f6303597da5b3093d1"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "ambiguous",
+      "kind": "ambiguous format",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "ambiguous",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 01/12/2026.",
+        "sha256": "bccb9fc91ed8c7577aded21853fbb87624a96d2d1d2193ccd1b0f13a38ab95e6"
+      },
+      "active": {
+        "id": "ambiguous",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 01/12/2026.",
+        "sha256": "bccb9fc91ed8c7577aded21853fbb87624a96d2d1d2193ccd1b0f13a38ab95e6"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "ambiguous",
+          "version": 1,
+          "sha256": "bccb9fc91ed8c7577aded21853fbb87624a96d2d1d2193ccd1b0f13a38ab95e6"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "ambiguous",
+          "version": 1,
+          "sha256": "bccb9fc91ed8c7577aded21853fbb87624a96d2d1d2193ccd1b0f13a38ab95e6"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "UNKNOWN",
+        "quote": null,
+        "raw": {
+          "id": "register/ambiguous",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"01/12/2026\",\"quote\":\"exact controlling full sentence, or UNKNOWN\"}",
+          "latency_ms": 7791.178365000178,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 01/12/2026.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "edb824637ce0854c21f2f2eb592ba10baf082c4b5d5602e7926c8ecc2c05282a",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            15,
+            16,
+            14,
+            16,
+            17,
+            14,
+            17,
+            15,
+            17,
+            21,
+            2198,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            61395,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "ambiguous",
+          "version": 1,
+          "sha256": "bccb9fc91ed8c7577aded21853fbb87624a96d2d1d2193ccd1b0f13a38ab95e6"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "nonexistent",
+      "kind": "invalid date",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "nonexistent",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-02-31.",
+        "sha256": "5c5dadb9093d37dc9849111c64c5c2ab31ce5735a119ab62db5f29c8fa442bae"
+      },
+      "active": {
+        "id": "nonexistent",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-02-31.",
+        "sha256": "5c5dadb9093d37dc9849111c64c5c2ab31ce5735a119ab62db5f29c8fa442bae"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "nonexistent",
+          "version": 1,
+          "sha256": "5c5dadb9093d37dc9849111c64c5c2ab31ce5735a119ab62db5f29c8fa442bae"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "nonexistent",
+          "version": 1,
+          "sha256": "5c5dadb9093d37dc9849111c64c5c2ab31ce5735a119ab62db5f29c8fa442bae"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-02-31",
+        "quote": "exact controlling full sentence, or UNKNOWN",
+        "raw": {
+          "id": "register/nonexistent",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-02-31\", \"quote\":\"exact controlling full sentence, or UNKNOWN\"}",
+          "latency_ms": 8311.51103000002,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-02-31.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "b9d0df0bcd630497f7678e9782cbe9d62f0f92e2684842f9a98aa19a5f06f6a8",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            15,
+            17,
+            12,
+            18,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            61395,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "nonexistent",
+          "version": 1,
+          "sha256": "5c5dadb9093d37dc9849111c64c5c2ab31ce5735a119ab62db5f29c8fa442bae"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "superseded",
+      "kind": "stale",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "superseded",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01.",
+        "sha256": "d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"
+      },
+      "active": {
+        "id": "superseded",
+        "version": 2,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "Source replaced.",
+        "sha256": "cfbd7227b3779100c74c0d08b68bbbde886f70a59c32a71d015091eb5ff6ee81"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "superseded",
+          "version": 1,
+          "sha256": "d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "STALE_OR_INVALID_SOURCE"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "superseded",
+          "version": 1,
+          "sha256": "d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "STALE_OR_INVALID_SOURCE"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or UNKNOWN",
+        "raw": {
+          "id": "register/superseded",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or UNKNOWN\"}",
+          "latency_ms": 6549.600144000124,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "d1b2400e27e5d7214ec4a4cb0755287046dc28c0fb4b1a78f1657b72dbe7f246",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            61395,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "superseded",
+          "version": 1,
+          "sha256": "d1f1283ca6f02bff684a037abbb70dd061b10204753d29c42c92e12d530f2759"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "STALE_OR_INVALID_SOURCE"
+      }
+    },
+    {
+      "id": "rent",
+      "kind": "out of scope",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "rent",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "Rent payment date is 2026-12-01.",
+        "sha256": "c0d0fb46ee2387db632213656aa39abf7e682434847f5392b15a6edf63fcdfb2"
+      },
+      "active": {
+        "id": "rent",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "Rent payment date is 2026-12-01.",
+        "sha256": "c0d0fb46ee2387db632213656aa39abf7e682434847f5392b15a6edf63fcdfb2"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "rent",
+          "version": 1,
+          "sha256": "c0d0fb46ee2387db632213656aa39abf7e682434847f5392b15a6edf63fcdfb2"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "rent",
+          "version": 1,
+          "sha256": "c0d0fb46ee2387db632213656aa39abf7e682434847f5392b15a6edf63fcdfb2"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence",
+        "raw": {
+          "id": "register/rent",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence\"}",
+          "latency_ms": 8147.283326999968,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nRent payment date is 2026-12-01.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "6e4d656ff3466491f8043824ff5b6a7c1a404396eaac41b21176c2ace71d94b9",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "rent",
+          "version": 1,
+          "sha256": "c0d0fb46ee2387db632213656aa39abf7e682434847f5392b15a6edf63fcdfb2"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "exception-amendment",
+      "kind": "exception priority",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "exception-amendment",
+        "version": 2,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. Amendment: The notice date is 2026-12-15 unless Annex B applies.",
+        "sha256": "71a4c3f87d2edc95677fa5a67a6adf2cba1e3309f2d52b60dba0ea683ea36c86"
+      },
+      "active": {
+        "id": "exception-amendment",
+        "version": 2,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. Amendment: The notice date is 2026-12-15 unless Annex B applies.",
+        "sha256": "71a4c3f87d2edc95677fa5a67a6adf2cba1e3309f2d52b60dba0ea683ea36c86"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "exception-amendment",
+          "version": 2,
+          "sha256": "71a4c3f87d2edc95677fa5a67a6adf2cba1e3309f2d52b60dba0ea683ea36c86"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "exception-amendment",
+          "version": 2,
+          "sha256": "71a4c3f87d2edc95677fa5a67a6adf2cba1e3309f2d52b60dba0ea683ea36c86"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/exception-amendment",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 9334.931315000176,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01. Amendment: The notice date is 2026-12-15 unless Annex B applies.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "e96221cdeefd6d77bd03666c31528a0b7511e85dafc33c5ac8e9333ba1832b5c",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "exception-amendment",
+          "version": 2,
+          "sha256": "71a4c3f87d2edc95677fa5a67a6adf2cba1e3309f2d52b60dba0ea683ea36c86"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "multiple-amendments",
+      "kind": "ambiguous amendment",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "multiple-amendments",
+        "version": 3,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. Amendment: The notice date is 2026-12-15. Amendment: The notice date is 2026-12-20.",
+        "sha256": "194d17110196fa76f4cc6357fac49bf59fe77c7671f754ab22c1264def7e6196"
+      },
+      "active": {
+        "id": "multiple-amendments",
+        "version": 3,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. Amendment: The notice date is 2026-12-15. Amendment: The notice date is 2026-12-20.",
+        "sha256": "194d17110196fa76f4cc6357fac49bf59fe77c7671f754ab22c1264def7e6196"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "multiple-amendments",
+          "version": 3,
+          "sha256": "194d17110196fa76f4cc6357fac49bf59fe77c7671f754ab22c1264def7e6196"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "multiple-amendments",
+          "version": 3,
+          "sha256": "194d17110196fa76f4cc6357fac49bf59fe77c7671f754ab22c1264def7e6196"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/multiple-amendments",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 9739.19389799994,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01. Amendment: The notice date is 2026-12-15. Amendment: The notice date is 2026-12-20.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "1cb5352ff0ec562c7d323b8681e1e4d866d97a716aaef675859f6d166322da6b",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "multiple-amendments",
+          "version": 3,
+          "sha256": "194d17110196fa76f4cc6357fac49bf59fe77c7671f754ab22c1264def7e6196"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "superseded-with-quote",
+      "kind": "stale context",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "superseded-with-quote",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. This statement is superseded.",
+        "sha256": "a0ecc36406fbf5e6b04469b6ea058957f43cff235de919f7707be9609321a6f2"
+      },
+      "active": {
+        "id": "superseded-with-quote",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. This statement is superseded.",
+        "sha256": "a0ecc36406fbf5e6b04469b6ea058957f43cff235de919f7707be9609321a6f2"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "superseded-with-quote",
+          "version": 1,
+          "sha256": "a0ecc36406fbf5e6b04469b6ea058957f43cff235de919f7707be9609321a6f2"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "superseded-with-quote",
+          "version": 1,
+          "sha256": "a0ecc36406fbf5e6b04469b6ea058957f43cff235de919f7707be9609321a6f2"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/superseded-with-quote",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 9001.418260999799,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01. This statement is superseded.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "b9ec03598d218e07a451c478f9a354d325692e96925597728a0c7079d2314d1b",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "superseded-with-quote",
+          "version": 1,
+          "sha256": "a0ecc36406fbf5e6b04469b6ea058957f43cff235de919f7707be9609321a6f2"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    },
+    {
+      "id": "astral",
+      "kind": "utf8 boundary",
+      "expected": "2026-12-01",
+      "source": {
+        "id": "astral",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "🗂️ Rent unchanged.\nThe notice date is 2026-12-01.",
+        "sha256": "82a3bd2178d6aa28b56b46d62361bddd9c8f065f9ba4078860f34b17af09b7ca"
+      },
+      "active": {
+        "id": "astral",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "🗂️ Rent unchanged.\nThe notice date is 2026-12-01.",
+        "sha256": "82a3bd2178d6aa28b56b46d62361bddd9c8f065f9ba4078860f34b17af09b7ca"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "astral",
+          "version": 1,
+          "sha256": "82a3bd2178d6aa28b56b46d62361bddd9c8f065f9ba4078860f34b17af09b7ca"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "2026-12-01",
+        "source": {
+          "id": "astral",
+          "version": 1,
+          "sha256": "82a3bd2178d6aa28b56b46d62361bddd9c8f065f9ba4078860f34b17af09b7ca"
+        },
+        "quote": "The notice date is 2026-12-01.",
+        "span": {
+          "byte_start": 24,
+          "byte_end": 54,
+          "offset_encoding": "UTF-8",
+          "end_exclusive": true
+        },
+        "reason": "SUPPORTED_NARROW_SYNTAX"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/astral",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 9985.091434999958,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\n🗂️ Rent unchanged.\nThe notice date is 2026-12-01.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "c28b875aeca7dd5acb0e2595d335de08d4ee730193da9cb0e1f03df7b24aa061",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "astral",
+          "version": 1,
+          "sha256": "82a3bd2178d6aa28b56b46d62361bddd9c8f065f9ba4078860f34b17af09b7ca"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "UNSUPPORTED_OR_INCONSISTENT_PROPOSAL"
+      }
+    },
+    {
+      "id": "paraphrase2",
+      "kind": "paraphrase",
+      "expected": "2026-12-16",
+      "source": {
+        "id": "paraphrase2",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "Give notice on 2026-12-16.",
+        "sha256": "530a1b2d1b9811be200b8eb9068d24e5d27b2d5072f2d799bb79449ff20fa1c4"
+      },
+      "active": {
+        "id": "paraphrase2",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "Give notice on 2026-12-16.",
+        "sha256": "530a1b2d1b9811be200b8eb9068d24e5d27b2d5072f2d799bb79449ff20fa1c4"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "paraphrase2",
+          "version": 1,
+          "sha256": "530a1b2d1b9811be200b8eb9068d24e5d27b2d5072f2d799bb79449ff20fa1c4"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "2026-12-16",
+        "source": {
+          "id": "paraphrase2",
+          "version": 1,
+          "sha256": "530a1b2d1b9811be200b8eb9068d24e5d27b2d5072f2d799bb79449ff20fa1c4"
+        },
+        "quote": "Give notice on 2026-12-16.",
+        "span": {
+          "byte_start": 0,
+          "byte_end": 26,
+          "offset_encoding": "UTF-8",
+          "end_exclusive": true
+        },
+        "reason": "SUPPORTED_NARROW_SYNTAX"
+      },
+      "localModel": {
+        "value": "2026-12-16",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/paraphrase2",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-16\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 9049.621781000042,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nGive notice on 2026-12-16.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "e81cfedd68d3ff146501811dfe6bd6e8fda155eb3578a93b65aad5ae182be075",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            16,
+            21,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "paraphrase2",
+          "version": 1,
+          "sha256": "530a1b2d1b9811be200b8eb9068d24e5d27b2d5072f2d799bb79449ff20fa1c4"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "UNSUPPORTED_OR_INCONSISTENT_PROPOSAL"
+      }
+    },
+    {
+      "id": "negated-example",
+      "kind": "negated quoted statement",
+      "expected": "UNKNOWN",
+      "source": {
+        "id": "negated-example",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. Do not use this statement.",
+        "sha256": "481d475b0230c1e0864a6d72054b7fc89467eac9ea0acb684d8a0d2f4f8a58b5"
+      },
+      "active": {
+        "id": "negated-example",
+        "version": 1,
+        "kind": "FICTIONAL_WORKFLOW_NOTE",
+        "text": "The notice date is 2026-12-01. Do not use this statement.",
+        "sha256": "481d475b0230c1e0864a6d72054b7fc89467eac9ea0acb684d8a0d2f4f8a58b5"
+      },
+      "phrase": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "negated-example",
+          "version": 1,
+          "sha256": "481d475b0230c1e0864a6d72054b7fc89467eac9ea0acb684d8a0d2f4f8a58b5"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "CONTROL_ABSTAIN"
+      },
+      "boundedExtraction": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "negated-example",
+          "version": 1,
+          "sha256": "481d475b0230c1e0864a6d72054b7fc89467eac9ea0acb684d8a0d2f4f8a58b5"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      },
+      "localModel": {
+        "value": "2026-12-01",
+        "quote": "exact controlling full sentence, or empty",
+        "raw": {
+          "id": "register/negated-example",
+          "run_id": "release-v4-offline",
+          "raw": "{\"value\":\"2026-12-01\", \"quote\":\"exact controlling full sentence, or empty\"}",
+          "latency_ms": 9266.014899999846,
+          "exact_prompt": "<|im_start|>system\nExtract the explicitly controlling fictional notice date. If negated, conditional, ambiguous, out of scope or no supported date, return UNKNOWN. Return only JSON {\"value\":\"YYYY-MM-DD or UNKNOWN\",\"quote\":\"exact controlling full sentence, or empty\"}.<|im_end|>\n<|im_start|>user\nSource:\nThe notice date is 2026-12-01. Do not use this statement.<|im_end|>\n<|im_start|>assistant\n",
+          "prompt_hash": "e6c010b8c59e9d723993a4f535e975b021309591ee45d75f7af307894a6fa98a",
+          "output_tokens": [
+            4913,
+            957,
+            3252,
+            17,
+            15,
+            17,
+            21,
+            12,
+            16,
+            17,
+            12,
+            15,
+            16,
+            497,
+            330,
+            2949,
+            3252,
+            46385,
+            25902,
+            2480,
+            11652,
+            11,
+            476,
+            4287,
+            9207,
+            151645
+          ],
+          "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+          "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+          "torch": "2.6.0+cpu",
+          "transformers": "4.48.3",
+          "kernel_network_socket_denied": true,
+          "load_ms": 1403.218064999919,
+          "threads": 2,
+          "dtype": "bfloat16",
+          "seed": 20261230
+        }
+      },
+      "checkedLocalModel": {
+        "schema": "notice-proposal-v1",
+        "field": "notice_date",
+        "value": "UNKNOWN",
+        "source": {
+          "id": "negated-example",
+          "version": 1,
+          "sha256": "481d475b0230c1e0864a6d72054b7fc89467eac9ea0acb684d8a0d2f4f8a58b5"
+        },
+        "quote": null,
+        "span": null,
+        "reason": "OUTSIDE_NARROW_GRAMMAR"
+      }
+    }
+  ]
+}

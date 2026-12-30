@@ -1,0 +1,162 @@
+{
+  "scope": "Post hoc diagnostic on known public cases, shared intent categories. Not a fresh benchmark.",
+  "sklearn": "1.8.0",
+  "method": "Default word TF-IDF and logistic regression, trained on 120 earlier labelled messages.",
+  "comparison": "Recorded prompted LMs did not receive equivalent supervised training. No new LM calls.",
+  "overlap_ids": 0,
+  "overlap_normalized_text": 0,
+  "overlap_categories": 12,
+  "historical_120": {
+    "baseline": {
+      "n": 120,
+      "correct": 55,
+      "errors": 65,
+      "accuracy": 0.458333,
+      "alerts": 60,
+      "caught": 55,
+      "missed_including_invalid": 5,
+      "false_alarms": 48,
+      "invalid": 17,
+      "recall": 0.916667,
+      "specificity": 0.0
+    },
+    "candidate": {
+      "n": 120,
+      "correct": 70,
+      "errors": 50,
+      "accuracy": 0.583333,
+      "alerts": 60,
+      "caught": 20,
+      "missed_including_invalid": 40,
+      "false_alarms": 10,
+      "invalid": 0,
+      "recall": 0.333333,
+      "specificity": 0.833333
+    }
+  },
+  "repeat_240": {
+    "all": {
+      "baseline": {
+        "n": 240,
+        "correct": 111,
+        "errors": 129,
+        "accuracy": 0.4625,
+        "alerts": 120,
+        "caught": 111,
+        "missed_including_invalid": 9,
+        "false_alarms": 107,
+        "invalid": 22,
+        "recall": 0.925,
+        "specificity": 0.0
+      },
+      "candidate": {
+        "n": 240,
+        "correct": 155,
+        "errors": 85,
+        "accuracy": 0.645833,
+        "alerts": 120,
+        "caught": 42,
+        "missed_including_invalid": 78,
+        "false_alarms": 7,
+        "invalid": 0,
+        "recall": 0.35,
+        "specificity": 0.941667
+      },
+      "linear": {
+        "n": 240,
+        "correct": 220,
+        "errors": 20,
+        "accuracy": 0.916667,
+        "alerts": 120,
+        "caught": 115,
+        "missed_including_invalid": 5,
+        "false_alarms": 15,
+        "invalid": 0,
+        "recall": 0.958333,
+        "specificity": 0.875
+      }
+    },
+    "priority": {
+      "baseline": {
+        "n": 120,
+        "correct": 53,
+        "errors": 67,
+        "accuracy": 0.441667,
+        "alerts": 60,
+        "caught": 53,
+        "missed_including_invalid": 7,
+        "false_alarms": 51,
+        "invalid": 16,
+        "recall": 0.883333,
+        "specificity": 0.0
+      },
+      "candidate": {
+        "n": 120,
+        "correct": 84,
+        "errors": 36,
+        "accuracy": 0.7,
+        "alerts": 60,
+        "caught": 27,
+        "missed_including_invalid": 33,
+        "false_alarms": 3,
+        "invalid": 0,
+        "recall": 0.45,
+        "specificity": 0.95
+      },
+      "linear": {
+        "n": 120,
+        "correct": 113,
+        "errors": 7,
+        "accuracy": 0.941667,
+        "alerts": 60,
+        "caught": 58,
+        "missed_including_invalid": 2,
+        "false_alarms": 5,
+        "invalid": 0,
+        "recall": 0.966667,
+        "specificity": 0.916667
+      }
+    },
+    "standard": {
+      "baseline": {
+        "n": 120,
+        "correct": 58,
+        "errors": 62,
+        "accuracy": 0.483333,
+        "alerts": 60,
+        "caught": 58,
+        "missed_including_invalid": 2,
+        "false_alarms": 56,
+        "invalid": 6,
+        "recall": 0.966667,
+        "specificity": 0.0
+      },
+      "candidate": {
+        "n": 120,
+        "correct": 71,
+        "errors": 49,
+        "accuracy": 0.591667,
+        "alerts": 60,
+        "caught": 15,
+        "missed_including_invalid": 45,
+        "false_alarms": 4,
+        "invalid": 0,
+        "recall": 0.25,
+        "specificity": 0.933333
+      },
+      "linear": {
+        "n": 120,
+        "correct": 107,
+        "errors": 13,
+        "accuracy": 0.891667,
+        "alerts": 60,
+        "caught": 57,
+        "missed_including_invalid": 3,
+        "false_alarms": 10,
+        "invalid": 0,
+        "recall": 0.95,
+        "specificity": 0.833333
+      }
+    }
+  }
+}

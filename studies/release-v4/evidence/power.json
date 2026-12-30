@@ -1,0 +1,201 @@
+{
+  "scope": "synthetic iid planning; fixed balanced groups",
+  "wrapperComparisons": 15,
+  "summary": {
+    "800:benefit": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 2383,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 9998,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "800:null": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 911,
+      "accuracy": 0,
+      "recall": 2,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "800:harm": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 9999,
+      "accuracy": 0,
+      "recall": 5317,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "800:rare_regression": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 9902,
+      "accuracy": 1,
+      "recall": 3286,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "800:shared_failure": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 10000,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "1600:benefit": {
+      "n": 10000,
+      "pass": 551,
+      "absolute": 1269,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 9181,
+      "passRate": 0.0551,
+      "mcWilson95": [
+        0.05079628235660827,
+        0.05974539939361975
+      ]
+    },
+    "1600:null": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 243,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "1600:harm": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 10000,
+      "accuracy": 0,
+      "recall": 647,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "1600:rare_regression": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 9995,
+      "accuracy": 0,
+      "recall": 334,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "1600:shared_failure": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 10000,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "4000:benefit": {
+      "n": 10000,
+      "pass": 9730,
+      "absolute": 230,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 40,
+      "passRate": 0.973,
+      "mcWilson95": [
+        0.9696370151123175,
+        0.9759997224290224
+      ]
+    },
+    "4000:null": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 3,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "4000:harm": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 10000,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "4000:rare_regression": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 10000,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    },
+    "4000:shared_failure": {
+      "n": 10000,
+      "pass": 0,
+      "absolute": 10000,
+      "accuracy": 0,
+      "recall": 0,
+      "cost": 10000,
+      "passRate": 0,
+      "mcWilson95": [
+        0,
+        0.00038399837067659573
+      ]
+    }
+  }
+}

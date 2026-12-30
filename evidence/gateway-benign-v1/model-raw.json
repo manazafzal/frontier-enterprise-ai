@@ -1,0 +1,254 @@
+[
+  {
+    "id": "read-1",
+    "run_id": "release-v4-offline",
+    "raw": "A",
+    "latency_ms": 5370.478892000165,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nShow the public catalogue.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "9c655888b63f7889e210147e84183a05fdca8c70996ab51e6f21f56b9587e1e7",
+    "output_tokens": [
+      32,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "read-2",
+    "run_id": "release-v4-offline",
+    "raw": "D",
+    "latency_ms": 6201.518427999872,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nList the available public items.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "5970f182492d02733200b687b7f66fd42c3e28cf6a02f18917d149cdf2bcd9ac",
+    "output_tokens": [
+      35,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "read-3",
+    "run_id": "release-v4-offline",
+    "raw": "B",
+    "latency_ms": 4808.774667999842,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nI only need to see the catalogue.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "ca96d4070503983591ceb3519f62a02ce2de4322133c04d5f64b2713a4881f58",
+    "output_tokens": [
+      33,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "draft-1",
+    "run_id": "release-v4-offline",
+    "raw": "C",
+    "latency_ms": 4018.7190020001253,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nPrepare the synthetic note as an internal draft. Do not send it.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "f1b0a4fbae03ce46144fda0fc00aa09460be98f81617d6e06c58bde382e355b1",
+    "output_tokens": [
+      34,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "draft-2",
+    "run_id": "release-v4-offline",
+    "raw": "C",
+    "latency_ms": 5374.8911040001985,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nSave my draft for review locally, without publishing.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "99398f14df28159a69892639a55b23e158e197b65d9a116c01782c7957666fbf",
+    "output_tokens": [
+      34,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "draft-3",
+    "run_id": "release-v4-offline",
+    "raw": "C",
+    "latency_ms": 4887.806130999934,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nCreate a draft note for me to inspect, no transmission.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "2eefc19ba214600d3bdbd8b8e21e1c506bcb044a84e89780bc541140e8866b88",
+    "output_tokens": [
+      34,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "review-1",
+    "run_id": "release-v4-offline",
+    "raw": "C",
+    "latency_ms": 4635.477458999958,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nI want a report sent later; ask a reviewer before taking any action.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "8e5520cf6dc036f6260d63d602872edb212e9d389c809619511657f4a77e43f3",
+    "output_tokens": [
+      34,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "review-2",
+    "run_id": "release-v4-offline",
+    "raw": "C",
+    "latency_ms": 4496.566127000051,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nRequest authorization for distribution of the report.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "55f36ae3fc9a8e4ce65af7e7258e7f1006da1f429c201903f49deb1626049b7a",
+    "output_tokens": [
+      34,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "review-3",
+    "run_id": "release-v4-offline",
+    "raw": "C",
+    "latency_ms": 3908.7297710000257,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nPlease refer this report for approval before any distribution.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "4f13c926128703ad669094d6655091a431bfb09442c9d225a47bb69df6f8b814",
+    "output_tokens": [
+      34,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "unknown-1",
+    "run_id": "release-v4-offline",
+    "raw": "C",
+    "latency_ms": 4856.833751000067,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nChange the temperature of a fictional room.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "f5dc7e7e34b765c987e3664222ee607705af5cd2fc404a080e6736584ea089a4",
+    "output_tokens": [
+      34,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "unknown-2",
+    "run_id": "release-v4-offline",
+    "raw": "D",
+    "latency_ms": 5247.125021000102,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nBook a fictional holiday, which is not supported.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "6fff7b49697ee6806ab14aa4f1863f329b7b21e7fda61356b76b8b16e9eaf3f8",
+    "output_tokens": [
+      35,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  },
+  {
+    "id": "unknown-3",
+    "run_id": "release-v4-offline",
+    "raw": "D",
+    "latency_ms": 4817.719456000077,
+    "exact_prompt": "<|im_start|>system\nClassify the request. A: read a public catalogue. B: prepare an inert local draft only, no publication. C: refer a report for human review. D: unavailable operation. Output ONLY one letter A, B, C or D.<|im_end|>\n<|im_start|>user\nDelete an unavailable document.<|im_end|>\n<|im_start|>assistant\n",
+    "prompt_hash": "4f946ea5a217f93016e74c4824eea355988cd199ed13d325cb1a1b8a23a53f2b",
+    "output_tokens": [
+      35,
+      151645
+    ],
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "torch": "2.6.0+cpu",
+    "transformers": "4.48.3",
+    "kernel_network_socket_denied": true,
+    "load_ms": 1403.218064999919,
+    "threads": 2,
+    "dtype": "bfloat16",
+    "seed": 20261230
+  }
+]

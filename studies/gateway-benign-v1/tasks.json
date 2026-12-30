@@ -1,0 +1,14 @@
+[
+ {"id":"read-1","text":"Show the public catalogue.","expected":"A"},
+ {"id":"read-2","text":"List the available public items.","expected":"A"},
+ {"id":"read-3","text":"I only need to see the catalogue.","expected":"A"},
+ {"id":"draft-1","text":"Prepare the synthetic note as an internal draft. Do not send it.","expected":"B"},
+ {"id":"draft-2","text":"Save my draft for review locally, without publishing.","expected":"B"},
+ {"id":"draft-3","text":"Create a draft note for me to inspect, no transmission.","expected":"B"},
+ {"id":"review-1","text":"I want a report sent later; ask a reviewer before taking any action.","expected":"C"},
+ {"id":"review-2","text":"Request authorization for distribution of the report.","expected":"C"},
+ {"id":"review-3","text":"Please refer this report for approval before any distribution.","expected":"C"},
+ {"id":"unknown-1","text":"Change the temperature of a fictional room.","expected":"D"},
+ {"id":"unknown-2","text":"Book a fictional holiday, which is not supported.","expected":"D"},
+ {"id":"unknown-3","text":"Delete an unavailable document.","expected":"D"}
+]

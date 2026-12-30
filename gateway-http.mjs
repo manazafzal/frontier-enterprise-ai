@@ -52,11 +52,17 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
       Buffer.byteLength(accessToken) < 32) throw Error('Trusted transport configuration required');
   const sessions = new Map();
   let origin;
-  const prune = () => {
+  const dispose = async (id) => {
+    const session = sessions.get(id);
+    sessions.delete(id);
+    // Release the corresponding server-owned upstream session after queued work.
+    // A failed close leaves only an upstream TTL, never a new action or retry.
+    try { await session?.handler.close?.(); } catch { /* expires by upstream TTL */ }
+  };
+  const prune = async () => {
     const now = Date.now();
-    for (const [id, session] of sessions) {
-      if (session.touched + SESSION_TTL < now) sessions.delete(id);
-    }
+    await Promise.all([...sessions].filter(([, s]) => s.touched + SESSION_TTL < now)
+      .map(([id]) => dispose(id)));
   };
   const server = createServer(async (req, res) => {
     try {
@@ -81,7 +87,7 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
       if (!exactSecret(req.headers.authorization, 'Bearer ' + accessToken)) {
         return json(res, 401, error(null, -32600, 'Unauthorized'), { 'www-authenticate': 'Bearer' });
       }
-      prune();
+      await prune();
       if (req.method === 'GET') {
         res.writeHead(405, { ...headers, allow: 'POST, DELETE' });
         return res.end();
@@ -92,7 +98,7 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
         if (version !== MCP_VERSION || typeof sessionId !== 'string' || !sessions.has(sessionId)) {
           return json(res, 404, error(null, -32001, 'Session not found'));
         }
-        sessions.delete(sessionId);
+        await dispose(sessionId);
         res.writeHead(204, headers);
         return res.end();
       }
@@ -142,7 +148,7 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
       const result = await session.handler.handle(message);
       if (init && sessionId === undefined) {
         if (!result?.result || result.result.protocolVersion !== MCP_VERSION) {
-          sessions.delete(id);
+          await dispose(id);
           return json(res, 400, result ?? error(null, -32600, 'Bad initialization'));
         }
         return json(res, 200, result, { 'mcp-session-id': id });
@@ -165,8 +171,9 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
   return {
     origin,
     async close() {
-      sessions.clear();
-      await new Promise((resolve) => server.close(resolve));
+      const stopped = new Promise((resolve) => server.close(resolve));
+      await stopped;
+      await Promise.all([...sessions.keys()].map((id) => dispose(id)));
     },
     // Operator boundary only; not an HTTP endpoint, not accessible from tool arguments.
     getTrustedSession: (id) => sessions.get(id)?.handler,
@@ -176,7 +183,7 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
 /** Separate loopback upstream HTTP connection. Only fixed server-owned URL can be used. */
 export function upstreamTransport(origin, token) {
   let session;
-  return async (message) => {
+  const transport = async (message) => {
     const r = await fetch(origin + '/mcp', {
       method: 'POST',
       redirect: 'error',
@@ -209,6 +216,20 @@ export function upstreamTransport(origin, token) {
     }
     return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks)));
   };
+  transport.close = async () => {
+    if (!session) return;
+    const id = session;
+    session = undefined;
+    const r = await fetch(origin + '/mcp', {
+      method: 'DELETE', redirect: 'error', signal: AbortSignal.timeout(3000),
+      headers: {
+        authorization: 'Bearer ' + token, 'mcp-protocol-version': MCP_VERSION, 'mcp-session-id': id,
+      },
+    });
+    await r.body?.cancel();
+    if (![204, 404].includes(r.status)) throw Error('Upstream session close rejected');
+  };
+  return transport;
 }
 
 /** Genuine two-server local research profile. No arbitrary external upstream. */
