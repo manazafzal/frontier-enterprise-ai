@@ -32,3 +32,13 @@ Each compressed JSONL record shard contains complete actual output with expected
 This repository contains Agent Gateway, Release Gate and Decision Register case records.
 Verify with `(cd evidence/scenario-assurance && sha256sum -c SHA256SUMS)`.
 Other systems are in the corresponding public source repositories.
+
+## Browse the recorded case evidence
+
+- [Agent Gateway — 1,400 scenarios](gateway/README.md)
+- [Release Gate — 1,200 scenarios](release/README.md)
+- [Decision Register — 1,476 scenarios](register/README.md)
+
+[ProofWeave — 1,400 scenarios](https://github.com/manazafzal/last-review-slot/blob/main/v3/evidence/scenario-campaign/REPORT.md)
+
+[DataChronos and Incident Atlas records](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/evidence/scenario-assurance)
