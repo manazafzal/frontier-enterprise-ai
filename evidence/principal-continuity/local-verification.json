@@ -1,8 +1,53 @@
 {
   "scope": "Disposable local PostgreSQL 17.12, two independently credentialed single-principal HTTP gateways, synthetic fixture only; no hosted database or external effect.",
-  "unitTests": {"passed": 270, "failed": 0},
-  "httpPrincipalTest": {"reconnectRows": 1, "differentActorRows": 2, "parallelAttempts": 16, "parallelAccepted": 1, "parallelDenied": 15, "expiredRows": 0, "fixtureEffects": 3},
-  "postgresUniqueness": {"independentConnections": 16, "nonceRace": {"reserved": 1, "denied": 15}, "idempotencyRace": {"reserved": 1, "denied": 15}, "preCommitRollbackPassed": true, "expiryDuringLock": "EXPIRED; reservation deliberately consumed"},
-  "outage": {"clusterStops": 2, "sameClusterRestarts": 2, "lostAcknowledgementAfterNativeCommit": true, "ambiguousReservationCount": 1, "ambiguousFixtureEffects": 0, "automaticRetry": false},
-  "limits": "At-most-once dispatch opportunity, not exactly-once external effect; legacy randomly assigned actors are not migrated. A consumed uncertain reservation requires reconciliation."
+  "unitTests": {
+    "passed": 270,
+    "failed": 0
+  },
+  "httpPrincipalTest": {
+    "reconnectRows": 1,
+    "differentActorRows": 2,
+    "parallelAttempts": 16,
+    "parallelAccepted": 1,
+    "parallelDenied": 15,
+    "expiredRows": 0,
+    "fixtureEffects": 3
+  },
+  "postgresUniqueness": {
+    "independentConnections": 16,
+    "nonceRace": {
+      "reserved": 1,
+      "denied": 15
+    },
+    "idempotencyRace": {
+      "reserved": 1,
+      "denied": 15
+    },
+    "preCommitRollbackPassed": true,
+    "expiryDuringLock": "EXPIRED; reservation deliberately consumed"
+  },
+  "outage": {
+    "clusterStops": 2,
+    "sameClusterRestarts": 2,
+    "lostAcknowledgementAfterNativeCommit": true,
+    "ambiguousReservationCount": 1,
+    "ambiguousFixtureEffects": 0,
+    "automaticRetry": false
+  },
+  "limits": "At-most-once dispatch opportunity, not exactly-once external effect; legacy randomly assigned actors are not migrated. A consumed uncertain reservation requires reconciliation.",
+  "officialMcpHttpPostgresBrowser": {
+    "status": "PASS",
+    "sdk": "@modelcontextprotocol/sdk@1.32.3",
+    "httpServers": 2,
+    "toolsDiscovered": 5,
+    "reconnectDeduplication": "DENY",
+    "freshSessionOldApproval": "DENY",
+    "approvedDispatches": 1,
+    "parallelDenials": 15,
+    "databaseUnavailable": "DENY",
+    "browserReceiptVerified": true,
+    "oneCharacterTamperRejected": true,
+    "pageErrors": [],
+    "browserWidth": 390
+  }
 }
