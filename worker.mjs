@@ -1,7 +1,5 @@
 import { bridgeStore } from './bridge-store.mjs';
 import { execute, supabaseStore, memoryStore } from './server-core.mjs';
-import { run as patchproof } from './apps/patchproof.mjs';
-import { run as adversesignal } from './apps/adversesignal.mjs';
 import { run as filingverifier } from './apps/filingverifier.mjs';
 import { run as firewall } from './apps/mcp-firewall.mjs';
 import { run as evaldiff } from './apps/release-gate-review.mjs';
@@ -10,8 +8,6 @@ import { run as gridshift } from './apps/gridshift-live.mjs';
 import { run as ledgertrace } from './apps/ledgertrace.mjs';
 import { run as causalguard } from './apps/causalguard.mjs';
 const APPS = {
-  patchproof: patchproof,
-  adversesignal: adversesignal,
   filingverifier: filingverifier,
   'mcp-firewall': firewall,
   evaldiff: evaldiff,
@@ -123,7 +119,7 @@ export async function handle(request, env = {}, options = {}) {
   if (
     !options.local &&
     mode === 'live' &&
-    ['patchproof', 'filingverifier', 'adversesignal', 'gridshift-live'].includes(app)
+    ['filingverifier', 'gridshift-live'].includes(app)
   ) {
     if (!env.UPSTREAM_LIMITER)
       return json({ error: 'Live upstream rate limiter not configured' }, 503);

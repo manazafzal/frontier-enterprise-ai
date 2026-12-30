@@ -22,16 +22,13 @@ The corrected public source release passed 7,940 automated operator-style scenar
 | ContractOps | Contract amendments, renewal evidence and notice windows | [Lab source](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/contractops) |
 | RevenueReconcile | Exact AP reconciliation and exception evidence | [Lab source](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/revenue-reconcile) |
 | Dispute Trace | Versioned support-resolution evidence | [Lab source](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/dispute-trace) |
-| LedgerTrace | Usage billing, integer ledger and idempotency; MeterTrace predecessor retained | [Engine and method](docs/ledgertrace.md) |
-| GridShift Live | Public Victorian demand evidence and reserve-gate evaluation; earlier browser study retained | [Engine and method](docs/gridshift-live.md) |
+| LedgerTrace | Usage billing, integer ledger and idempotency | [Engine and method](docs/ledgertrace.md) |
+| GridShift Live | Public Victorian demand evidence and reserve-gate evaluation | [Engine and method](docs/gridshift-live.md) |
 | FilingVerifier | Public financial filing claim reconciliation | [Engine and method](docs/filingverifier.md) |
 | CausalGuard | Observational effect and overlap/balance checks | [Engine and method](docs/causalguard.md) |
 | LabelForge | Bounded browser-based reviewer agreement and labelling study | [Source](supporting-browser/layer-c.mjs) |
 
-## Research lineage and historical experiments
+## Implementation and evidence retention
 
-The [Lab](https://manazafzal.com.au/lab/#research-lineage) groups 10 related/earlier entries under their current featured systems (AgentProof, Aegis, MCP Firewall; Sentinel, EvalDiff; Chronicle, Decree, Lease Evidence; older DataChronos and Incident Atlas guest versions). The names identify historical relationships, not a claim that each prototype is physically integrated in the current backend.
-
-Thirteen smaller entries remain in the [historical archive](https://manazafzal.com.au/lab/#historical-archive): Aftermath, BlastRadius, Quorum, TemporalRAG, Covenant, Veritas, Veil, InferenceOps, FluxRoute, Lineage Guard, LinguaTrace, PatchProof and AdverseSignal. The remaining previously retired experimental routes and all source histories are preserved.
-
-Other documentation and research fixtures remain in the repositories for reproducibility; they are not additional featured products.
+Only the six featured systems and eight selected supporting studies are advertised.
+The predecessor implementation and frozen evidence described in [retention notes](docs/retention.md) are not separate portfolio entries. Prior revisions remain in Git history.

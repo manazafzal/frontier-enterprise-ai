@@ -10,7 +10,7 @@
 
 ## Start here
 
-**[Portfolio index: six featured systems, eight supporting studies and research lineage](PORTFOLIO.md)**
+**[Portfolio index: six featured systems, eight supporting studies](PORTFOLIO.md)**
 
 ## Three featured systems in this repository
 
@@ -73,20 +73,19 @@ npm run test:ledger-sqlite
 
 The local server uses an ephemeral cache. It will not connect to the production database or sign receipts unless separately configured with your own server secrets. The full cinematic artwork and site navigation are served from the hosted portfolio, not bundled here.
 
-## Research lineage and historical engines (not additional flagships)
+## Selected supporting studies
 
 | Product | Core engineering | Public application |
 |---|---|---|
-| PatchProof | CVE applicability, dependency closure and remediation gate; NVD and CISA KEV metadata | [Run](https://manazafzal.com.au/frontier/?app=patchproof) |
-| AdverseSignal | PRR/ROR, confidence intervals and stratified safety checks; OpenFDA authentication needed for live aggregate queries | [Run](https://manazafzal.com.au/frontier/?app=adversesignal) |
 | FilingVerifier | Multi-filing GAAP normalization, exact integer checks, SEC EDGAR provenance | [Run](https://manazafzal.com.au/frontier/?app=filingverifier) |
-| MCP-Firewall | Mock tool-call taint policy, HMAC-scoped approvals and replay tests | [Run](https://manazafzal.com.au/frontier/?app=mcp-firewall) |
-| EvalDiff | Independent absolute quality and intended coverage; unchanged paired Tango and cost uncertainty (local review workflow) | [Run](https://manazafzal.com.au/frontier/?app=evaldiff) |
-| Chronicle v2 | Bi-temporal access control, PostgreSQL pgvector, BM25/RRF and refusal; fictional seeded corpus | [Run](https://manazafzal.com.au/frontier/?app=chronicle-v2) |
 | GridShift Live | Historical VIC1 holdout, reserve tail risk and separately sourced NEMPulse/weather context | [Run](https://manazafzal.com.au/frontier/?app=gridshift-live) |
 | CausalGuard | Covariate balance, positivity, stratified average effect and paired difference-in-differences | [Run](https://manazafzal.com.au/frontier/?app=causalguard) |
 
-**Supporting upgrade:** [LedgerTrace](https://manazafzal.com.au/frontier/?app=ledgertrace) reconciles integer cents, append-only adjustments, idempotency and SHA-256 account journal links. PostgreSQL transactional append has been tested; public runs remain isolated per request. The other 16 supporting systems run as browser-adapted research implementations; their deeper server integration is ongoing. See the [supporting research catalog](https://manazafzal.com.au/frontier/).
+
+| LedgerTrace | Integer-cent reconciliation, idempotency and account journal links | [Run](https://manazafzal.com.au/frontier/?app=ledgertrace) |
+| LabelForge | Deterministic synthetic reviewer agreement and adjudication | [Run](https://manazafzal.com.au/run/?app=labelforge) |
+
+See [retention notes](docs/retention.md) for predecessor implementation and evidence files retained internally.
 
 ## Architecture and verified evidence
 
