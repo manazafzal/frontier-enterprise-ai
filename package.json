@@ -14,6 +14,7 @@
     "start:agent-gateway": "node agent-gateway-local.mjs",
     "test:agent-gateway-db": "bash tests/run-gateway-postgres.sh",
     "test:agent-gateway-http": "bash tests/run-gateway-http.sh",
+    "test:agent-gateway-principal": "bash tests/run-gateway-principal-postgres.sh",
     "test:chronicle-acl": "bash tests/run-chronicle-postgres.sh",
     "test:chronicle-budget": "bash tests/run-bge-m3-postgres.sh",
     "test:chronicle-worker": "bash tests/run-phase6-worker-postgres.sh",

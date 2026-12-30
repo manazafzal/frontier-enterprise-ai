@@ -212,17 +212,22 @@ export function upstreamTransport(origin, token) {
 }
 
 /** Genuine two-server local research profile. No arbitrary external upstream. */
-export async function startAgentGatewayHttp({ store, signer, approvalSecret, accessToken, port = 0 }) {
+export async function startAgentGatewayHttp({
+  store, signer, approvalSecret, accessToken, principalId = 'local-research-client', port = 0,
+}) {
   if (store?.kind !== 'POSTGRESQL_DURABLE') throw Error('Durable PostgreSQL store required');
   if (typeof signer?.sign !== 'function' || typeof signer?.publicKey !== 'function' ||
       typeof approvalSecret !== 'string' || Buffer.byteLength(approvalSecret) < 32 ||
       typeof accessToken !== 'string' || Buffer.byteLength(accessToken) < 32) {
     throw Error('Trusted signer and transport credentials required');
   }
+  if (typeof principalId !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(principalId)) {
+    throw Error('Trusted persistent principal ID required');
+  }
   // This loopback profile authenticates exactly one server-owned bearer credential.
   // Resolve it to a persistent principal, not a transport/session identifier.
   // Token rotation for the same principal must not reset the durable ledger.
-  const credential = Object.freeze({ token: accessToken, actor: 'local-research-client' });
+  const credential = Object.freeze({ token: accessToken, actor: principalId });
   const upstreamKey = secret();
   const fixtures = [];
   const upstream = await startMcpHttp({
