@@ -82,6 +82,7 @@ jobs:
         run: |
           npm run test:agent-gateway-db
           npm run test:agent-gateway-http
+          npm run test:agent-gateway-principal
           npm run test:artifact-provenance-db
           bash tests/run-typed-artifact-postgres.sh
           bash tests/run-typed-workflow-postgres.sh

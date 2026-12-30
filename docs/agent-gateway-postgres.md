@@ -12,7 +12,17 @@ trusted, parameterized PostgreSQL client or pool. Its `reserve` operation accept
 `{ tenant, actor, idempotencyKey, requestHash, nonce, expiresAt }`; nonce and
 expiry may both be null for requests not bearing an approval. Identity and
 canonical request hash must come from authenticated server context, not
-untrusted tool responses or JSON-RPC metadata. The local server's credential
+untrusted tool responses or JSON-RPC metadata. The single-bearer loopback HTTP
+profile maps its configured credential to one stable principal across transport
+sessions and token rotation. Approval tokens remain session-bound. Separate
+single-credential instances sharing a ledger must use distinct, trusted
+`principalId` values (launcher: `AGENT_GATEWAY_PRINCIPAL_ID`), selected by the
+server operator, never by a request. The default is only for a single local
+research principal; multi-user support is not claimed. Historical research reservations made under randomly minted actors
+are not automatically migrated; reconcile any real outstanding operations
+before moving this pattern to a shared deployment.
+
+The local server's credential
 is a dedicated backend login granted `agent_gateway_runtime` membership, not
 the database owner. Run the reservation as an **autocommit** statement or commit
 the transaction before forwarding any tool call. Do not dispatch from an
@@ -98,3 +108,19 @@ authentication is not production configuration. Deployment would require a
 private connection with TLS, restricted login credentials and connection
 timeouts, role membership review, backups, budget and monitoring. No external
 tool calls are made by these database tests.
+
+
+### HTTP principal continuity regression
+
+Run `npm run test:agent-gateway-principal` for a fresh disposable PostgreSQL
+cluster and two independently credentialed single-principal loopback gateways.
+The integration asserts durable row counts and synthetic effects after session
+reconnection, principal isolation, concurrent reservations and approval expiry.
+`npm run test:agent-gateway-db` verifies pre-commit rollback, uniqueness under
+independent TCP connections and expiry during a uniqueness wait.
+`bash tests/run-gateway-outage-postgres.sh` verifies an ambiguous committed
+reservation is retained across restart with no automatic retry and zero
+unconfirmed effects. An uncertain committed reservation is deliberately
+consumed, not released automatically. The ledger is not an outcome state machine;
+a real deployment would require operator reconciliation before retrying an
+uncertain external action.

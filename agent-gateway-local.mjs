@@ -25,7 +25,8 @@ try {
   const server = await startAgentGatewayHttp({
     store: createPostgresGatewayStore(pool),
     signer, approvalSecret: env.AGENT_GATEWAY_APPROVAL_SECRET,
-    accessToken: env.AGENT_GATEWAY_ACCESS_TOKEN, port: Number(env.AGENT_GATEWAY_PORT ?? 8790),
+    accessToken: env.AGENT_GATEWAY_ACCESS_TOKEN, principalId: env.AGENT_GATEWAY_PRINCIPAL_ID,
+    port: Number(env.AGENT_GATEWAY_PORT ?? 8790),
   });
   console.log('Local research MCP:', server.origin + '/mcp');
   console.log('Browser verifier:', server.origin + '/frontier/agent-gateway/verify/');
