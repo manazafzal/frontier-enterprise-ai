@@ -1,0 +1,66 @@
+{
+  "seed": "release-scenario-campaign-v1",
+  "count": 1200,
+  "sectors": [
+    [
+      "Banking",
+      "retail",
+      "account-protection"
+    ],
+    [
+      "Insurance",
+      "standard-claim",
+      "fraud-review"
+    ],
+    [
+      "Commercial property",
+      "routine-enquiry",
+      "lease-disclosure"
+    ],
+    [
+      "Healthcare administration (non-clinical)",
+      "routine-intake",
+      "urgent-routing"
+    ],
+    [
+      "Customer operations",
+      "standard-ticket",
+      "vulnerable-customer"
+    ],
+    [
+      "Energy operations",
+      "normal-demand",
+      "reserve-alert"
+    ],
+    [
+      "Procurement",
+      "standard-supplier",
+      "conflict-review"
+    ],
+    [
+      "Education administration",
+      "routine-enrolment",
+      "safeguarding-routing"
+    ]
+  ],
+  "profiles": [
+    "healthy-improvement",
+    "scarce-alert-regression",
+    "constant-comparator",
+    "constant-candidate",
+    "missing-predictions",
+    "declared-count-mismatch",
+    "mistyped-row",
+    "identical-strict-cost",
+    "rare-positive",
+    "invalid-policy",
+    "false-positive-surge",
+    "missing-entire-group",
+    "cost-loss-tradeoff",
+    "small-cohort",
+    "order-invariance"
+  ],
+  "variants": 10,
+  "oracle": "Expected workflow verdict/coverage set by scenario; confusion, accuracy, cost and exact CP independently checked.",
+  "scope": "Synthetic binary prediction tables; no inference, private facts, independent humans or production claims."
+}

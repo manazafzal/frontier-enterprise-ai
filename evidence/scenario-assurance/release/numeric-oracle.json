@@ -1,0 +1,29 @@
+{
+  "source": "case-results.jsonl",
+  "scipy": "1.17.0",
+  "records": 1200,
+  "tangoDistinctTables": 320,
+  "checks": {
+    "exactCP": {
+      "checks": 10394,
+      "maxAbsError": 8.382183835919932e-15
+    },
+    "mcnemar": {
+      "checks": 2640,
+      "maxAbsError": 2.275957200481571e-15
+    },
+    "lossEvent": {
+      "checks": 21120,
+      "maxAbsError": 2.6645352591003757e-15
+    },
+    "lossInterval": {
+      "checks": 5280,
+      "maxAbsError": 4.884981308350689e-14
+    },
+    "tango": {
+      "checks": 640,
+      "maxAbsError": 7.33656347479128e-10
+    }
+  },
+  "errors": []
+}

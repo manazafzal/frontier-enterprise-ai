@@ -1,0 +1,36 @@
+{
+  "source_commit": "57ec275d8078af65b7731c2a98be812d844a6d6b",
+  "original_rows": 3080,
+  "distinct_rows_matched": 360,
+  "groups": {
+    "priority": {
+      "categories": 4,
+      "original": 160,
+      "used": 160,
+      "remaining": 0,
+      "unspent_per_intent": {
+        "cash_withdrawal_charge": 0,
+        "cash_withdrawal_not_recognised": 0,
+        "direct_debit_payment_not_recognised": 0,
+        "transfer_fee_charged": 0
+      }
+    },
+    "standard": {
+      "categories": 8,
+      "original": 320,
+      "used": 200,
+      "remaining": 120,
+      "unspent_per_intent": {
+        "activate_my_card": 15,
+        "card_arrival": 15,
+        "card_delivery_estimate": 15,
+        "card_payment_not_recognised": 15,
+        "compromised_card": 15,
+        "lost_or_stolen_card": 15,
+        "lost_or_stolen_phone": 15,
+        "pending_card_payment": 15
+      }
+    }
+  },
+  "caution": "Remaining means unused in these two files only. Other exposure or near duplicates remain possible."
+}

@@ -1,0 +1,63 @@
+{
+  "word": {
+    "size_bytes": 22529,
+    "sha256": "043b2d3bd526badc9390e00855bf91463472ec221b23daf8990c2bd5478c9a85",
+    "cold_runs": [
+      {
+        "load_ms": 1734.4232659997942,
+        "inference_ms": 2.9842909998478717,
+        "label": 0,
+        "probability": 0.10085351661535452,
+        "max_rss_kb": 144016,
+        "wall_ms": 2126.9964600001003
+      },
+      {
+        "load_ms": 1924.444253999809,
+        "inference_ms": 4.710179000085191,
+        "label": 0,
+        "probability": 0.10085351661535452,
+        "max_rss_kb": 144000,
+        "wall_ms": 2249.2281710001407
+      },
+      {
+        "load_ms": 1735.2676179998525,
+        "inference_ms": 1.8009780001193576,
+        "label": 0,
+        "probability": 0.10085351661535452,
+        "max_rss_kb": 144004,
+        "wall_ms": 2067.8444210002453
+      }
+    ]
+  },
+  "char": {
+    "size_bytes": 198908,
+    "sha256": "e63f66715993e28e57d07739023c29908e5c394c86b8e8b1b0c4c8107c318221",
+    "cold_runs": [
+      {
+        "load_ms": 1972.5999209999827,
+        "inference_ms": 1.7288530002588232,
+        "label": 0,
+        "probability": 0.023585778606858693,
+        "max_rss_kb": 144948,
+        "wall_ms": 2316.545507999763
+      },
+      {
+        "load_ms": 1944.3811630003438,
+        "inference_ms": 1.4520459999403101,
+        "label": 0,
+        "probability": 0.023585778606858693,
+        "max_rss_kb": 144944,
+        "wall_ms": 2419.01084500023
+      },
+      {
+        "load_ms": 2014.1429459999927,
+        "inference_ms": 2.022802999817941,
+        "label": 0,
+        "probability": 0.023585778606858693,
+        "max_rss_kb": 144948,
+        "wall_ms": 2391.5254919998006
+      }
+    ]
+  },
+  "scope": "fresh processes; OS page cache not flushed; no model retraining or independent data"
+}

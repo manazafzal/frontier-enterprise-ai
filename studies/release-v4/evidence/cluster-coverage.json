@@ -1,0 +1,44 @@
+{
+  "seed": 20261230,
+  "repeats": 10000,
+  "scope": "constructed perfectly dependent repeated outcomes; illustrative paired mean CI, not release gate",
+  "results": [
+    {
+      "independent_clusters": 50,
+      "rows": 50,
+      "naive_coverage": 0.9415,
+      "cluster_coverage": 0.9415
+    },
+    {
+      "independent_clusters": 50,
+      "rows": 200,
+      "naive_coverage": 0.579,
+      "cluster_coverage": 0.9387
+    },
+    {
+      "independent_clusters": 100,
+      "rows": 100,
+      "naive_coverage": 0.9372,
+      "cluster_coverage": 0.9372
+    },
+    {
+      "independent_clusters": 100,
+      "rows": 400,
+      "naive_coverage": 0.6455,
+      "cluster_coverage": 0.935
+    },
+    {
+      "independent_clusters": 400,
+      "rows": 400,
+      "naive_coverage": 0.9475,
+      "cluster_coverage": 0.9475
+    },
+    {
+      "independent_clusters": 400,
+      "rows": 1600,
+      "naive_coverage": 0.6704,
+      "cluster_coverage": 0.9457
+    }
+  ],
+  "true_paired_mean": 0.039999999999999994
+}

@@ -1,0 +1,78 @@
+{
+  "method": "Constructed two equal groups, balanced truth. Exactly 95% in each class for baseline, 100% candidate. Frozen 240 policy applied at different counts.",
+  "limitation": "Illustrative deterministic controls. Not independent data, sample-size guidance or a power calculation.",
+  "results": [
+    {
+      "messagesPerGroup": 120,
+      "total": 240,
+      "absolute": "BLOCK",
+      "costUpper": 0.637459,
+      "paired": "BLOCK",
+      "combined": "BLOCK"
+    },
+    {
+      "messagesPerGroup": 240,
+      "total": 480,
+      "absolute": "PASS",
+      "costUpper": 0.293864,
+      "paired": "BLOCK",
+      "combined": "BLOCK"
+    },
+    {
+      "messagesPerGroup": 480,
+      "total": 960,
+      "absolute": "PASS",
+      "costUpper": 0.093132,
+      "paired": "BLOCK",
+      "combined": "BLOCK"
+    },
+    {
+      "messagesPerGroup": 800,
+      "total": 1600,
+      "absolute": "PASS",
+      "costUpper": -0.003121,
+      "paired": "PASS",
+      "combined": "PASS"
+    },
+    {
+      "messagesPerGroup": 1000,
+      "total": 2000,
+      "absolute": "PASS",
+      "costUpper": -0.035966,
+      "paired": "PASS",
+      "combined": "PASS"
+    },
+    {
+      "messagesPerGroup": 1600,
+      "total": 3200,
+      "absolute": "PASS",
+      "costUpper": -0.091674,
+      "paired": "PASS",
+      "combined": "PASS"
+    },
+    {
+      "messagesPerGroup": 2400,
+      "total": 4800,
+      "absolute": "PASS",
+      "costUpper": -0.128412,
+      "paired": "PASS",
+      "combined": "PASS"
+    },
+    {
+      "messagesPerGroup": 3200,
+      "total": 6400,
+      "absolute": "PASS",
+      "costUpper": -0.149618,
+      "paired": "PASS",
+      "combined": "PASS"
+    },
+    {
+      "messagesPerGroup": 4000,
+      "total": 8000,
+      "absolute": "PASS",
+      "costUpper": -0.1638,
+      "paired": "PASS",
+      "combined": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "cases": 1476,
+  "passed": 1476,
+  "families": {
+    "scope-exhaustive": 972,
+    "unreviewed": 12,
+    "self-review": 12,
+    "partial-review": 12,
+    "duplicate-review": 12,
+    "invalid-reviewer": 12,
+    "stale-source": 12,
+    "stale-confirmation": 12,
+    "duplicate-evidence": 12,
+    "conflicting-evidence": 12,
+    "exception-evidence": 12,
+    "windows-copy": 12,
+    "unicode-evidence": 12,
+    "notice-exact": 10,
+    "notice-paraphrase": 10,
+    "notice-amendment": 10,
+    "notice-multilingual": 10,
+    "notice-emoji": 10,
+    "notice-conditional": 10,
+    "notice-superseded": 10,
+    "notice-duplicate": 10,
+    "notice-conflict": 10,
+    "notice-reviewed-self": 10,
+    "notice-invalid-old-date": 10,
+    "notice-numeric-review": 10,
+    "workflow-review-return": 48,
+    "workflow-approved-then-edit": 48,
+    "workflow-stale-submit": 48,
+    "public-reference-missing-appEntity": 12,
+    "public-reference-missing-arranged": 12,
+    "public-reference-missing-personal": 12,
+    "public-reference-missing-significant": 12,
+    "public-reference-missing-role": 12,
+    "public-reference-missing-date": 12,
+    "public-reference-only": 24
+  },
+  "uncompressed_sha256": "d0890cae9c0e368185147efaf2e2017ea422a65cbc644059a3738f2de1313ef1",
+  "shards": [
+    {
+      "path": "register/cases-01.jsonl.gz",
+      "count": 300,
+      "sha256": "c041571275cd2d34def0c4e8665f34133e55f1f27183a47f787edee192749265",
+      "decompressed_sha256": "4752e0564bf617c7047388c31ea324e81a5b09b76ad6691893f2757bdf8e00cb"
+    },
+    {
+      "path": "register/cases-02.jsonl.gz",
+      "count": 300,
+      "sha256": "fc3a1e476a563f89db01b64399bd22afd5ed6be348339ba5a9809ad3585b311a",
+      "decompressed_sha256": "b0820cb986c3aba91510a41b2ed8c50d847069ed59f778dff235a457558488c3"
+    },
+    {
+      "path": "register/cases-03.jsonl.gz",
+      "count": 300,
+      "sha256": "91bb637cbb325e996b1ffbb12f69f0e0ff58d30de55c1a56656773698f58b5a9",
+      "decompressed_sha256": "18f570090f1ddc4ca4a19d08517e98a1f8d3c633ff9ba10cfaa9e41b790da539"
+    },
+    {
+      "path": "register/cases-04.jsonl.gz",
+      "count": 300,
+      "sha256": "79365931c120a66f6dc78bcb2c4e7ed29b6a42693cd1b9c49cca250ad05937bd",
+      "decompressed_sha256": "1278067c1fcd062b9d01eec6ac1822aefd20cc00bf48db60843e7a8e170a39c1"
+    },
+    {
+      "path": "register/cases-05.jsonl.gz",
+      "count": 276,
+      "sha256": "87eaaf902dd6a5504ba8be46a23c5c92f56eeb714deeef3b4f7fb97147bccf7d",
+      "decompressed_sha256": "48567e81dfaf52d48333c91052cbf4b0c72a4e38a19f58c28e3193c77f1af9ff"
+    }
+  ]
+}

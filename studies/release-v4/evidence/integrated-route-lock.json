@@ -1,0 +1,15 @@
+{
+  "threshold": 0.30000000000000004,
+  "halfwidth": 0.15000000000000002,
+  "selected_ids": [
+    "1010",
+    "1054",
+    "1071",
+    "120",
+    "127",
+    "7293",
+    "8878",
+    "9495"
+  ],
+  "scope": "performance repeat, exposed development"
+}

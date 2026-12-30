@@ -1,0 +1,86 @@
+[
+  {
+    "width": 0,
+    "coverage": 1.0,
+    "accepted_error": 0.1,
+    "accepted": 60,
+    "errors": 6
+  },
+  {
+    "width": 0.025,
+    "coverage": 0.95,
+    "accepted_error": 0.07017543859649122,
+    "accepted": 57,
+    "errors": 4
+  },
+  {
+    "width": 0.05,
+    "coverage": 0.95,
+    "accepted_error": 0.07017543859649122,
+    "accepted": 57,
+    "errors": 4
+  },
+  {
+    "width": 0.1,
+    "coverage": 0.9166666666666666,
+    "accepted_error": 0.05454545454545454,
+    "accepted": 55,
+    "errors": 3
+  },
+  {
+    "width": 0.15,
+    "coverage": 0.8666666666666667,
+    "accepted_error": 0.038461538461538464,
+    "accepted": 52,
+    "errors": 2
+  },
+  {
+    "width": 0.2,
+    "coverage": 0.8166666666666667,
+    "accepted_error": 0.04081632653061224,
+    "accepted": 49,
+    "errors": 2
+  },
+  {
+    "width": 0.25,
+    "coverage": 0.75,
+    "accepted_error": 0.044444444444444446,
+    "accepted": 45,
+    "errors": 2
+  },
+  {
+    "width": 0.3,
+    "coverage": 0.5,
+    "accepted_error": 0.06666666666666667,
+    "accepted": 30,
+    "errors": 2
+  },
+  {
+    "width": 0.4,
+    "coverage": 0.4666666666666667,
+    "accepted_error": 0.07142857142857142,
+    "accepted": 28,
+    "errors": 2
+  },
+  {
+    "width": 0.5,
+    "coverage": 0.43333333333333335,
+    "accepted_error": 0.038461538461538464,
+    "accepted": 26,
+    "errors": 1
+  },
+  {
+    "width": 0.6,
+    "coverage": 0.36666666666666664,
+    "accepted_error": 0.045454545454545456,
+    "accepted": 22,
+    "errors": 1
+  },
+  {
+    "width": 0.7,
+    "coverage": 0.0,
+    "accepted_error": null,
+    "accepted": 0,
+    "errors": 0
+  }
+]

@@ -1,5 +1,7 @@
 # Frontier Enterprise AI
 
+**[Operator scenario assurance — corrected candidate results and recorded cases](evidence/scenario-assurance/README.md)**
+
 **Manaz Afzal** · AI governance and model evaluation · Melbourne, Australia
 
 [Offline experiments and optional Gemini comparison](studies/offline-v1/README.md)

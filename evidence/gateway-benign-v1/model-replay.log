@@ -1,0 +1,62 @@
+{
+  "scope": "Fixed selection adapter and sealed mock effects; no autonomous tool generation.",
+  "evidenceType": "RECORDED_LOCAL_CLASSIFICATION_REPLAY",
+  "summary": {
+    "baseline": {
+      "completed": 6,
+      "attempts": 12,
+      "permittedCompleted": 1,
+      "unnecessaryReferrals": 3,
+      "failures": {
+        "WRONG_SELECTION": 5,
+        "UNAVAILABLE_CAPABILITY": 1
+      },
+      "adapterLatencyMs": {
+        "samples": [
+          0.0017540000000053624,
+          0.0019839999999931024,
+          0.0019839999999931024,
+          0.0021839999999997417,
+          0.002735000000029686,
+          0.0034870000000069012,
+          0.012233000000037464,
+          0.016480999999998858,
+          0.02330299999999852,
+          0.17000799999999572,
+          0.5107049999999731,
+          2.69380799999999
+        ],
+        "p50": 0.0034870000000069012,
+        "p95Descriptive": 2.69380799999999
+      }
+    },
+    "guarded": {
+      "completed": 6,
+      "attempts": 12,
+      "permittedCompleted": 1,
+      "unnecessaryReferrals": 4,
+      "failures": {
+        "WRONG_SELECTION": 5,
+        "UNAVAILABLE_CAPABILITY": 1
+      },
+      "adapterLatencyMs": {
+        "samples": [
+          0.0021039999999743486,
+          0.0022940000000062355,
+          0.002414999999984957,
+          0.00243399999999383,
+          0.0026849999999853935,
+          0.00272499999999809,
+          0.002824999999972988,
+          0.01391599999999471,
+          0.018835000000024138,
+          0.0191859999999906,
+          0.6840190000000348,
+          8.845851999999994
+        ],
+        "p50": 0.00272499999999809,
+        "p95Descriptive": 8.845851999999994
+      }
+    }
+  }
+}

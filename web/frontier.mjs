@@ -234,10 +234,16 @@ if (!app) {
       'are cleared. Only exact synthetic example queries may use a configured embedding provider; ' +
       'other queries stay BM25-only. No personal or real applicant data.';
   }
+  function checkReviewRequestSize(body) {
+    if (id === 'evaldiff' && new TextEncoder().encode(JSON.stringify(body)).length > 524288) {
+      throw Error('Request exceeds 512 KiB. The public review endpoint cannot process this cohort.');
+    }
+  }
   if (id === 'evaldiff') {
     $('#input-note').textContent =
       'Run the synthetic example, or load a non-confidential JSON file of paired predictions. ' +
-      'Declare counts before review; this gate does not run models or authorize deployment.';
+      'Declare counts before review; the public request limit is 512 KiB of UTF-8 JSON. ' +
+      'This gate does not run models or authorize deployment.';
     const actions = el('div', 'review-input-actions');
     const template = el('button', 'secondary', 'Use custom review template');
     template.type = 'button';
@@ -266,11 +272,15 @@ if (!app) {
       if (!selected) return;
       invalidateReview();
       const fileGeneration = generation;
+      // A pending or rejected import must not leave yesterday's cohort runnable.
+      json.value = '';
+      setInputValidity(false);
       try {
         if (selected.size > 8 * 1024 * 1024) throw Error('JSON file exceeds 8 MB.');
         const parsed = parseRequestObject(await selected.text());
         if (fileGeneration !== generation) return;
         if (parsed.mode !== 'paired') throw Error('Set mode to paired in your JSON file.');
+        checkReviewRequestSize(parsed);
         current = parsed;
         populate(current);
         if (json.closest('details')) json.closest('details').open = true;
@@ -425,6 +435,12 @@ if (!app) {
     } catch {
       setInputValidity(false);
       $('#results').replaceChildren(el('h2', 'error', 'Invalid JSON.'));
+      return;
+    }
+    try {
+      checkReviewRequestSize(body);
+    } catch (error) {
+      $('#results').replaceChildren(el('h2', 'error', error.message));
       return;
     }
     let btn = $('#run'),

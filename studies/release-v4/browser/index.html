@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release design preflight — local review</title><meta name="robots" content="noindex,nofollow">
+<script type="module" src="./app.mjs"></script></head><body><main>
+<h1>Test before inference</h1><p>Read-only local synthetic controls, not production authority.</p>
+<label for="case">Select review case</label>
+<select id="case"><option value="historical">Historical 240: impossible design</option>
+<option value="unknown">Unproved larger shape</option><option value="invalid-compare">Complete invalid comparator</option>
+<option value="candidate-fail">Valid comparator, failing candidate</option>
+<option value="missing">Missing intended case</option></select>
+<button id="run">Run local preflight</button><p id="kind" role="status"></p>
+<p id="explanation"></p></main></body></html>

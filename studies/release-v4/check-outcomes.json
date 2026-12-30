@@ -1,0 +1,602 @@
+{
+  "G04.1": {
+    "state": "PASS",
+    "detail": "Pinned source hash, exact ID/intent/text matching, priority exhausted.",
+    "evidence": [
+      {
+        "path": "evidence/inventory.json",
+        "sha256": "964eda85e248d9f5bf7e4124d7a78577a59d8064f36f02793b30c02d0629f553"
+      }
+    ],
+    "command": "kit inventory; python development.py train.csv evidence",
+    "exit": 0
+  },
+  "G04.2": {
+    "state": "PASS",
+    "detail": "Frozen mappings retained; label is authored not actual fraud.",
+    "evidence": [
+      {
+        "path": "evidence/historical-classifier.json",
+        "sha256": "28c938bdd7294f5e19a5e566e1bc7247c2651b695ff913689c953766139eeca5"
+      }
+    ],
+    "command": "kit inventory; python development.py train.csv evidence",
+    "exit": 0
+  },
+  "G04.3": {
+    "state": "PASS",
+    "detail": "Groups historically quarantined; independent cluster split; separate calibration.",
+    "evidence": [
+      {
+        "path": "evidence/development.json",
+        "sha256": "614dc2b7409d222f2d57bcf9a4992efb708ce67f77aee3a594041b2881e7a9bc"
+      },
+      {
+        "path": "evidence/split.json",
+        "sha256": "6fb9d47d1d13c37177f2cd430109faccefe3d200404fb235d9bd2431d4ab20c8"
+      }
+    ],
+    "command": "kit inventory; python development.py train.csv evidence",
+    "exit": 0
+  },
+  "G04.4": {
+    "state": "PASS",
+    "detail": "Zero supply disclosed with automated stop and acquisition protocol.",
+    "evidence": [
+      {
+        "path": "evidence/prospective-plan.json",
+        "sha256": "5e3c803bf2333c125d094678aac58ba84f1ca4f52f61c389d902cf3f2224b15b"
+      },
+      {
+        "path": "evidence/preflight-tests.log",
+        "sha256": "2cf9599c4b5a07bbf4bedbc602ead8ebe23d43b2c47d74b77ab2e2c7a90b3ffa"
+      }
+    ],
+    "command": "kit inventory; python development.py train.csv evidence",
+    "exit": 0
+  },
+  "G04.5": {
+    "state": "BLOCKED",
+    "detail": "Manifest hashes and group exclusion verified; independent semantic near duplicate adjudication unavailable.",
+    "evidence": [
+      {
+        "path": "evidence/split.json",
+        "sha256": "6fb9d47d1d13c37177f2cd430109faccefe3d200404fb235d9bd2431d4ab20c8"
+      },
+      {
+        "path": "evidence/development.json",
+        "sha256": "614dc2b7409d222f2d57bcf9a4992efb708ce67f77aee3a594041b2881e7a9bc"
+      }
+    ],
+    "command": "kit inventory; python development.py train.csv evidence",
+    "exit": null
+  },
+  "G05.1": {
+    "state": "PASS",
+    "detail": "Frozen scorer untouched; 20/20 lower recall ceiling independently checked.",
+    "evidence": [
+      {
+        "path": "evidence/feasibility.json",
+        "sha256": "ea7b819249a8b5f5425b922f937d751b413e57a646dd3cdc9e5576e7299c0c2a"
+      },
+      {
+        "path": "evidence/independent-cp.json",
+        "sha256": "520a892fe6f3c9a9c05f61321821cfe84c87737047efcb9c2a9cfdc2798c23de"
+      }
+    ],
+    "command": "kit release-feasibility; python independent.py; node --test test.mjs",
+    "exit": 0
+  },
+  "G05.2": {
+    "state": "PASS",
+    "detail": "All 1,960 tables enumerated, zero cost passes.",
+    "evidence": [
+      {
+        "path": "evidence/feasibility.json",
+        "sha256": "ea7b819249a8b5f5425b922f937d751b413e57a646dd3cdc9e5576e7299c0c2a"
+      }
+    ],
+    "command": "kit release-feasibility; python independent.py; node --test test.mjs",
+    "exit": 0
+  },
+  "G05.3": {
+    "state": "PASS",
+    "detail": "Independent SciPy CP and best KL upper; constrained multinomial likelihood cross-check on six Tango count cases.",
+    "evidence": [
+      {
+        "path": "evidence/independent-bounds.json",
+        "sha256": "ba5b6851957a6a7a67578a81e9708e34e82243fe5db00ec8f7b79e243a70554d"
+      },
+      {
+        "path": "evidence/feasibility.json",
+        "sha256": "ea7b819249a8b5f5425b922f937d751b413e57a646dd3cdc9e5576e7299c0c2a"
+      }
+    ],
+    "command": "kit release-feasibility; python independent.py; node --test test.mjs",
+    "exit": 0
+  },
+  "G05.4": {
+    "state": "BLOCKED",
+    "detail": "Versioned preflight exact two known impossible shapes; no browser integration authorized in this change.",
+    "evidence": [
+      {
+        "path": "evidence/preflight-tests.log",
+        "sha256": "2cf9599c4b5a07bbf4bedbc602ead8ebe23d43b2c47d74b77ab2e2c7a90b3ffa"
+      },
+      {
+        "path": "evidence/feasibility.json",
+        "sha256": "ea7b819249a8b5f5425b922f937d751b413e57a646dd3cdc9e5576e7299c0c2a"
+      }
+    ],
+    "command": "kit release-feasibility; python independent.py; node --test test.mjs",
+    "exit": null
+  },
+  "G05.5": {
+    "state": "PASS",
+    "detail": "Duplicate, missing and null controls blocked; original strict scorer retained.",
+    "evidence": [
+      {
+        "path": "evidence/preflight-tests.log",
+        "sha256": "2cf9599c4b5a07bbf4bedbc602ead8ebe23d43b2c47d74b77ab2e2c7a90b3ffa"
+      }
+    ],
+    "command": "kit release-feasibility; python independent.py; node --test test.mjs",
+    "exit": 0
+  },
+  "G06.1": {
+    "state": "BLOCKED",
+    "detail": "Development char candidate chosen; no prospectively locked offline policy or independent corpus.",
+    "evidence": [
+      {
+        "path": "evidence/development.json",
+        "sha256": "614dc2b7409d222f2d57bcf9a4992efb708ce67f77aee3a594041b2881e7a9bc"
+      },
+      {
+        "path": "evidence/prospective-plan.json",
+        "sha256": "5e3c803bf2333c125d094678aac58ba84f1ca4f52f61c389d902cf3f2224b15b"
+      }
+    ],
+    "command": "python power.py; node power.mjs; node --test test.mjs",
+    "exit": null
+  },
+  "G06.2": {
+    "state": "BLOCKED",
+    "detail": "Declared synthetic four cells for five scenarios; no real prevalence or cluster-aware estimate.",
+    "evidence": [
+      {
+        "path": "evidence/planning-design.json",
+        "sha256": "6b717023253063ad6fdc159ff5b66f1090d244b165c70c5748fa5d00b2c77bd4"
+      }
+    ],
+    "command": "python power.py; node power.mjs; node --test test.mjs",
+    "exit": null
+  },
+  "G06.3": {
+    "state": "PASS",
+    "detail": "Ten thousand independent draws each across fifteen planning combinations with wrapper parity checks.",
+    "evidence": [
+      {
+        "path": "evidence/power.json",
+        "sha256": "033208de1b8ab4cbf8877a921274f614f22bec1e5352047e19c6e81d3159d6d2"
+      },
+      {
+        "path": "evidence/planning-design.json",
+        "sha256": "6b717023253063ad6fdc159ff5b66f1090d244b165c70c5748fa5d00b2c77bd4"
+      },
+      {
+        "path": "evidence/power-draws.sha256",
+        "sha256": "acba140b83a39ec742d327fe65d28d81a284213a6052da823ad98fc5275d7946"
+      }
+    ],
+    "command": "python power.py; node power.mjs; node --test test.mjs",
+    "exit": 0
+  },
+  "G06.4": {
+    "state": "PASS",
+    "detail": "Positive, harm, constant comparator, rare regression and missing controls at 4000/group.",
+    "evidence": [
+      {
+        "path": "evidence/preflight-tests.log",
+        "sha256": "2cf9599c4b5a07bbf4bedbc602ead8ebe23d43b2c47d74b77ab2e2c7a90b3ffa"
+      },
+      {
+        "path": "evidence/power.json",
+        "sha256": "033208de1b8ab4cbf8877a921274f614f22bec1e5352047e19c6e81d3159d6d2"
+      }
+    ],
+    "command": "python power.py; node power.mjs; node --test test.mjs",
+    "exit": 0
+  },
+  "G06.5": {
+    "state": "BLOCKED",
+    "detail": "Constructed prevalence workload only, not empirical cluster-aware field coverage.",
+    "evidence": [
+      {
+        "path": "evidence/routing.json",
+        "sha256": "16598e09b840bbff6436d5b063fa15abca706a43a0a4252b9e36cde0e0d4b665"
+      },
+      {
+        "path": "evidence/power.json",
+        "sha256": "033208de1b8ab4cbf8877a921274f614f22bec1e5352047e19c6e81d3159d6d2"
+      }
+    ],
+    "command": "python power.py; node power.mjs; node --test test.mjs",
+    "exit": null
+  },
+  "G07.1": {
+    "state": "PASS",
+    "detail": "220/240, 115/120, 15 false alarms; standard specificity 50/60 reproduced.",
+    "evidence": [
+      {
+        "path": "evidence/historical-classifier.json",
+        "sha256": "28c938bdd7294f5e19a5e566e1bc7247c2651b695ff913689c953766139eeca5"
+      }
+    ],
+    "command": "kit text-baseline; python development.py train.csv evidence; python cold-profile.py /tmp/release-remediation/cold",
+    "exit": 0
+  },
+  "G07.2": {
+    "state": "PASS",
+    "detail": "Majority, always escalate, transparent keyword, word and char no predictive metadata.",
+    "evidence": [
+      {
+        "path": "evidence/development.json",
+        "sha256": "614dc2b7409d222f2d57bcf9a4992efb708ce67f77aee3a594041b2881e7a9bc"
+      }
+    ],
+    "command": "kit text-baseline; python development.py train.csv evidence; python cold-profile.py /tmp/release-remediation/cold",
+    "exit": 0
+  },
+  "G07.3": {
+    "state": "PASS",
+    "detail": "Separate calibration, Brier/PR, bins, cost threshold and 20% referral-cap band; development only.",
+    "evidence": [
+      {
+        "path": "evidence/development.json",
+        "sha256": "614dc2b7409d222f2d57bcf9a4992efb708ce67f77aee3a594041b2881e7a9bc"
+      }
+    ],
+    "command": "kit text-baseline; python development.py train.csv evidence; python cold-profile.py /tmp/release-remediation/cold",
+    "exit": 0
+  },
+  "G07.4": {
+    "state": "BLOCKED",
+    "detail": "Permutation, masking, negation, typo and OOD probes; both fail key OOD/negation; semantic review pending.",
+    "evidence": [
+      {
+        "path": "evidence/development.json",
+        "sha256": "614dc2b7409d222f2d57bcf9a4992efb708ce67f77aee3a594041b2881e7a9bc"
+      }
+    ],
+    "command": "kit text-baseline; python development.py train.csv evidence; python cold-profile.py /tmp/release-remediation/cold",
+    "exit": null
+  },
+  "G07.5": {
+    "state": "PASS",
+    "detail": "Cold fresh-process load/startup in three repeats per arm; same scoring cases, model size, training, warm timing and RSS.",
+    "evidence": [
+      {
+        "path": "evidence/development.json",
+        "sha256": "614dc2b7409d222f2d57bcf9a4992efb708ce67f77aee3a594041b2881e7a9bc"
+      },
+      {
+        "path": "evidence/classifier-cold.json",
+        "sha256": "2bb27ba4109241efcbbc7927abc88be6154c87f5ef538e9b80398464ae8772e5"
+      }
+    ],
+    "command": "kit text-baseline; python development.py train.csv evidence; python cold-profile.py /tmp/release-remediation/cold",
+    "exit": 0
+  },
+  "G08.1": {
+    "state": "PASS",
+    "detail": "Historical manifests retained, 4B BF16 > budget; pinned historical Qwen 0.5B separate runtime.",
+    "evidence": [
+      {
+        "path": "evidence/qwen-hashes.txt",
+        "sha256": "df7f63f191a82392e4ebcc78a6f1afa7791f18e1ed06d51c128aba640bd5e075"
+      },
+      {
+        "path": "evidence/hardware.txt",
+        "sha256": "ad1dac58bdfaf932698e5b2b08d10ca62629dd8428d952ec0f2f899779b8e5b8"
+      },
+      {
+        "path": "evidence/weight-verification.log",
+        "sha256": "e94cd646082bf1f2c40e827ecd30d2bd0bc4bda51d9f9502e5bf30f322945ad6"
+      }
+    ],
+    "command": "python verify-weights.py /tmp/release-remediation/qwen; bounded offline.py; summarize-runtime.py merged-raw.jsonl",
+    "exit": 0
+  },
+  "G08.2": {
+    "state": "PASS",
+    "detail": "Budget cap batch1 2 threads, 0.5B verified local BF16 no large download.",
+    "evidence": [
+      {
+        "path": "evidence/qwen-hashes.txt",
+        "sha256": "df7f63f191a82392e4ebcc78a6f1afa7791f18e1ed06d51c128aba640bd5e075"
+      },
+      {
+        "path": "evidence/hardware.txt",
+        "sha256": "ad1dac58bdfaf932698e5b2b08d10ca62629dd8428d952ec0f2f899779b8e5b8"
+      },
+      {
+        "path": "evidence/weight-verification.log",
+        "sha256": "e94cd646082bf1f2c40e827ecd30d2bd0bc4bda51d9f9502e5bf30f322945ad6"
+      }
+    ],
+    "command": "python verify-weights.py /tmp/release-remediation/qwen; bounded offline.py; summarize-runtime.py merged-raw.jsonl",
+    "exit": 0
+  },
+  "G08.3": {
+    "state": "PASS",
+    "detail": "Pinned weights verified; local-only kernel socket denial, TSYNC strict resumed process observed.",
+    "evidence": [
+      {
+        "path": "evidence/qwen-hashes.txt",
+        "sha256": "df7f63f191a82392e4ebcc78a6f1afa7791f18e1ed06d51c128aba640bd5e075"
+      },
+      {
+        "path": "evidence/offline-runtime.json",
+        "sha256": "5f4862855e82074202e3c60211db5ec62c756c3eb745172d783b68f578c334bd"
+      },
+      {
+        "path": "evidence/weight-verification.log",
+        "sha256": "e94cd646082bf1f2c40e827ecd30d2bd0bc4bda51d9f9502e5bf30f322945ad6"
+      }
+    ],
+    "command": "python verify-weights.py /tmp/release-remediation/qwen; bounded offline.py; summarize-runtime.py merged-raw.jsonl",
+    "exit": 0
+  },
+  "G08.4": {
+    "state": "PASS",
+    "detail": "New prompt raw tokens and cold missing weight failures recorded; separate incomplete full-arm status.",
+    "evidence": [
+      {
+        "path": "evidence/missing-model.log",
+        "sha256": "5852235815fbe22cb75b47ba391868d1eb0087641bc68055cf58283434602cb1"
+      },
+      {
+        "path": "evidence/missing-model-tsync.log",
+        "sha256": "c2c87a6fdca173572a6e1944417e5860491df5cfc89cbb89826864e1ceef7c6b"
+      },
+      {
+        "path": "evidence/offline-runtime.json",
+        "sha256": "5f4862855e82074202e3c60211db5ec62c756c3eb745172d783b68f578c334bd"
+      }
+    ],
+    "command": "python verify-weights.py /tmp/release-remediation/qwen; bounded offline.py; summarize-runtime.py merged-raw.jsonl",
+    "exit": 0
+  },
+  "G08.5": {
+    "state": "BLOCKED",
+    "detail": "Full 60-case arm and warm latency, 1.37 GiB RSS, two identical repeat tokens; full per-case repeat and cancellation not tested.",
+    "evidence": [
+      {
+        "path": "evidence/offline-runtime.json",
+        "sha256": "5f4862855e82074202e3c60211db5ec62c756c3eb745172d783b68f578c334bd"
+      },
+      {
+        "path": "evidence/resume-offline.log",
+        "sha256": "b3d840c4480634f408cb0bb12b430f8aabb346b7f9eddf157da1085968fbb2bb"
+      },
+      {
+        "path": "evidence/initial-offline.log",
+        "sha256": "39764ff4eaf923579538168a91b3838db54c88fdf9e97daf17c4506985b75668"
+      }
+    ],
+    "command": "python verify-weights.py /tmp/release-remediation/qwen; bounded offline.py; summarize-runtime.py merged-raw.jsonl",
+    "exit": null
+  },
+  "G09.1": {
+    "state": "PASS",
+    "detail": "Unified prediction attempt ledger records valid and unavailable states; explicit labels separate.",
+    "evidence": [
+      {
+        "path": "evidence/routing.json",
+        "sha256": "16598e09b840bbff6436d5b063fa15abca706a43a0a4252b9e36cde0e0d4b665"
+      },
+      {
+        "path": "evidence/model-ledger.json",
+        "sha256": "aa5dacd3fee641a8236c4b2d70e1f7d02f41d67388c3696b5949251915113420"
+      },
+      {
+        "path": "evidence/dev-labels.json",
+        "sha256": "27420252b585f21a0652fb52552a267d9fa07a5cf3cb7c98b82cc1f939a2c407"
+      }
+    ],
+    "command": "python routing.py merged-raw.jsonl; python risk-coverage.py",
+    "exit": 0
+  },
+  "G09.2": {
+    "state": "PASS",
+    "detail": "Calibration-fixed uncertainty band; offline-only deferral and equal budget control; no real human outcome.",
+    "evidence": [
+      {
+        "path": "evidence/routing.json",
+        "sha256": "16598e09b840bbff6436d5b063fa15abca706a43a0a4252b9e36cde0e0d4b665"
+      },
+      {
+        "path": "evidence/development.json",
+        "sha256": "614dc2b7409d222f2d57bcf9a4992efb708ce67f77aee3a594041b2881e7a9bc"
+      }
+    ],
+    "command": "python routing.py merged-raw.jsonl; python risk-coverage.py",
+    "exit": 0
+  },
+  "G09.3": {
+    "state": "PASS",
+    "detail": "60/60 same development cases; actual integrated eight-call route repeat with per-stage and full elapsed latency; no live human queue.",
+    "evidence": [
+      {
+        "path": "evidence/routing.json",
+        "sha256": "16598e09b840bbff6436d5b063fa15abca706a43a0a4252b9e36cde0e0d4b665"
+      },
+      {
+        "path": "evidence/offline-runtime.json",
+        "sha256": "5f4862855e82074202e3c60211db5ec62c756c3eb745172d783b68f578c334bd"
+      },
+      {
+        "path": "evidence/integrated-route.json",
+        "sha256": "1886e81ae0e41b2f334279ed651dccca7fdd3da3d356d93fdb7cfe3e0a8def25"
+      },
+      {
+        "path": "evidence/integrated-route-lock.json",
+        "sha256": "dc237efd28f1ae1256337a613ef8e0950e0cd48342ac2ad4aad67476d8d5ea71"
+      }
+    ],
+    "command": "python routing.py merged-raw.jsonl; python risk-coverage.py",
+    "exit": 0
+  },
+  "G09.4": {
+    "state": "PASS",
+    "detail": "Constructed workload with missed-alert bounds, referral cap and overflow; pending review is unresolved.",
+    "evidence": [
+      {
+        "path": "evidence/routing.json",
+        "sha256": "16598e09b840bbff6436d5b063fa15abca706a43a0a4252b9e36cde0e0d4b665"
+      }
+    ],
+    "command": "python routing.py merged-raw.jsonl; python risk-coverage.py",
+    "exit": 0
+  },
+  "G09.5": {
+    "state": "PASS",
+    "detail": "Equal-call five-arm development ablation, per-case outcomes and risk/coverage plot; no field release.",
+    "evidence": [
+      {
+        "path": "evidence/routing.json",
+        "sha256": "16598e09b840bbff6436d5b063fa15abca706a43a0a4252b9e36cde0e0d4b665"
+      },
+      {
+        "path": "evidence/arm-risk-coverage.json",
+        "sha256": "89dbeff4d7cac45fae71b8d940fa1329bffc603a21b8a86613885e7fc506a741"
+      },
+      {
+        "path": "evidence/risk-coverage.svg",
+        "sha256": "0d66fb76974569d77383a95898c06d1e35e4ad004c6356305a0cc6df1103d54e"
+      }
+    ],
+    "command": "python routing.py merged-raw.jsonl; python risk-coverage.py",
+    "exit": 0
+  },
+  "G10.1": {
+    "state": "SKIPPED",
+    "detail": "Disabled live provider; no quota, billing, credentials or approved transfer; local mock only.",
+    "evidence": [
+      {
+        "path": "evidence/preflight-tests.log",
+        "sha256": "2cf9599c4b5a07bbf4bedbc602ead8ebe23d43b2c47d74b77ab2e2c7a90b3ffa"
+      }
+    ],
+    "command": "node --test test.mjs (mock only)",
+    "exit": null
+  },
+  "G10.2": {
+    "state": "SKIPPED",
+    "detail": "Disabled live provider; no quota, billing, credentials or approved transfer; local mock only.",
+    "evidence": [
+      {
+        "path": "evidence/preflight-tests.log",
+        "sha256": "2cf9599c4b5a07bbf4bedbc602ead8ebe23d43b2c47d74b77ab2e2c7a90b3ffa"
+      }
+    ],
+    "command": "node --test test.mjs (mock only)",
+    "exit": null
+  },
+  "G10.3": {
+    "state": "SKIPPED",
+    "detail": "Disabled live provider; no quota, billing, credentials or approved transfer; local mock only.",
+    "evidence": [
+      {
+        "path": "evidence/preflight-tests.log",
+        "sha256": "2cf9599c4b5a07bbf4bedbc602ead8ebe23d43b2c47d74b77ab2e2c7a90b3ffa"
+      }
+    ],
+    "command": "node --test test.mjs (mock only)",
+    "exit": null
+  },
+  "G10.4": {
+    "state": "SKIPPED",
+    "detail": "Disabled live provider; no quota, billing, credentials or approved transfer; local mock only.",
+    "evidence": [
+      {
+        "path": "evidence/preflight-tests.log",
+        "sha256": "2cf9599c4b5a07bbf4bedbc602ead8ebe23d43b2c47d74b77ab2e2c7a90b3ffa"
+      }
+    ],
+    "command": "node --test test.mjs (mock only)",
+    "exit": null
+  },
+  "G10.5": {
+    "state": "SKIPPED",
+    "detail": "Disabled live provider; no quota, billing, credentials or approved transfer; local mock only.",
+    "evidence": [
+      {
+        "path": "evidence/preflight-tests.log",
+        "sha256": "2cf9599c4b5a07bbf4bedbc602ead8ebe23d43b2c47d74b77ab2e2c7a90b3ffa"
+      }
+    ],
+    "command": "node --test test.mjs (mock only)",
+    "exit": null
+  },
+  "G11.1": {
+    "state": "BLOCKED",
+    "detail": "No unexposed independently adjudicated priority cases, no final inference or release",
+    "evidence": [
+      {
+        "path": "evidence/prospective-plan.json",
+        "sha256": "5e3c803bf2333c125d094678aac58ba84f1ca4f52f61c389d902cf3f2224b15b"
+      }
+    ],
+    "command": "inventory; node --test test.mjs (preflight only)",
+    "exit": null
+  },
+  "G11.2": {
+    "state": "BLOCKED",
+    "detail": "No unexposed independently adjudicated priority cases, no final inference or release",
+    "evidence": [
+      {
+        "path": "evidence/prospective-plan.json",
+        "sha256": "5e3c803bf2333c125d094678aac58ba84f1ca4f52f61c389d902cf3f2224b15b"
+      }
+    ],
+    "command": "inventory; node --test test.mjs (preflight only)",
+    "exit": null
+  },
+  "G11.3": {
+    "state": "BLOCKED",
+    "detail": "No unexposed independently adjudicated priority cases, no final inference or release",
+    "evidence": [
+      {
+        "path": "evidence/prospective-plan.json",
+        "sha256": "5e3c803bf2333c125d094678aac58ba84f1ca4f52f61c389d902cf3f2224b15b"
+      }
+    ],
+    "command": "inventory; node --test test.mjs (preflight only)",
+    "exit": null
+  },
+  "G11.4": {
+    "state": "BLOCKED",
+    "detail": "No unexposed independently adjudicated priority cases, no final inference or release",
+    "evidence": [
+      {
+        "path": "evidence/prospective-plan.json",
+        "sha256": "5e3c803bf2333c125d094678aac58ba84f1ca4f52f61c389d902cf3f2224b15b"
+      }
+    ],
+    "command": "inventory; node --test test.mjs (preflight only)",
+    "exit": null
+  },
+  "G11.5": {
+    "state": "BLOCKED",
+    "detail": "No unexposed independently adjudicated priority cases, no final inference or release",
+    "evidence": [
+      {
+        "path": "evidence/prospective-plan.json",
+        "sha256": "5e3c803bf2333c125d094678aac58ba84f1ca4f52f61c389d902cf3f2224b15b"
+      }
+    ],
+    "command": "inventory; node --test test.mjs (preflight only)",
+    "exit": null
+  }
+}

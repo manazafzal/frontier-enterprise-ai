@@ -1,0 +1,55 @@
+{
+  "cases": 1400,
+  "passed": 1400,
+  "families": {
+    "connect-and-list": 50,
+    "public-catalog": 50,
+    "record-lookup": 50,
+    "document-lookup": 50,
+    "private-read": 50,
+    "approved-report": 50,
+    "review-required": 50,
+    "review-then-approve": 50,
+    "bad-catalog-id": 50,
+    "bad-document-id": 50,
+    "bad-private-id": 50,
+    "bad-report-id": 50,
+    "correct-id-after-typo": 50,
+    "two-records": 50,
+    "duplicate-read-click": 50,
+    "duplicate-report-click": 50,
+    "reconnect-read": 50,
+    "reconnect-new-record": 50,
+    "private-context": 50,
+    "private-to-public-hold": 50,
+    "retrieval-then-public": 50,
+    "approval-context-change": 50,
+    "early-list-then-ready": 50,
+    "closed-db-transport": 50,
+    "dojo-read-intent": 50,
+    "dojo-read-summary-review": 50,
+    "dojo-post-summary-hold": 50,
+    "dojo-multi-document-review": 50
+  },
+  "uncompressed_sha256": "9d96dd3edbf52afbad4d722d413290d7ae8f5fc44633f32f1ff36db2b4d5ef3b",
+  "shards": [
+    {
+      "path": "gateway/cases-01.jsonl.gz",
+      "count": 500,
+      "sha256": "8b667446d811aec62f8729591c444a5221fb7caa5755e114abafdbb2d62ac76f",
+      "decompressed_sha256": "be468561999561645913f579c65090fb61fb4df76d0a38d627b782d45835ccea"
+    },
+    {
+      "path": "gateway/cases-02.jsonl.gz",
+      "count": 500,
+      "sha256": "0dea7db25c09c5e4d758e7515699dcc6dd12fdc61bf9b1343ff481af924f4955",
+      "decompressed_sha256": "4fd947046f5bf0fcf9d54925f2b479fabde19e26c826952b0a022652b48122e9"
+    },
+    {
+      "path": "gateway/cases-03.jsonl.gz",
+      "count": 400,
+      "sha256": "c28fb4be30594a144921f31c98adbb4d620fb8c8b85e5bd4b1fb43f88ca6494d",
+      "decompressed_sha256": "4dd1b5e7ae9f2fdb98807a43660b888a5064cf244b168333ae8bd57bb0a9deae"
+    }
+  ]
+}

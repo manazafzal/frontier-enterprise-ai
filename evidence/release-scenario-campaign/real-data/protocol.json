@@ -1,0 +1,28 @@
+{
+  "source": "Alpaydin, E. & Kaynak, C. (1998), Optical Recognition of Handwritten Digits, UCI Machine Learning Repository, https://doi.org/10.24432/C50P49",
+  "license": "CC BY 4.0, https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits",
+  "download": "https://archive.ics.uci.edu/static/public/80/optical+recognition+of+handwritten+digits.zip",
+  "archiveSha256": "0d7b054fea010270e9b3f06411c654c5e59547732ad626381980baffe0a23fb0",
+  "trainSha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+  "testSha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8",
+  "trainRows": 3823,
+  "testRows": 1797,
+  "task": "Fictional OCR routing study: binary detection of handwritten digit 8 or 9. This routing policy is authored; not an official corpus task.",
+  "sliceRule": "Below median total ink computed solely from training examples = light-ink. All others = regular-ink.",
+  "seed": 51102,
+  "baseline": "StandardScaler + LogisticRegression C=1, max_iter=1000, solver=lbfgs, seed=51102",
+  "candidate": "RandomForestClassifier n_estimators=120, max_depth=10, min_samples_leaf=2, n_jobs=1, seed=51102",
+  "prediction": "Model .predict, no threshold tuning",
+  "comparisonPolicy": {
+    "requiredSlices": ["light-ink", "regular-ink"],
+    "minSliceN": 100,
+    "minPositiveN": 100,
+    "margin": 0.1,
+    "recallMargin": 0.1,
+    "alpha": 0.05,
+    "falseNegativeCost": 10,
+    "falsePositiveCost": 1,
+    "maxCostIncrease": 0
+  },
+  "limitations": "Existing UCI split is by writer (30 training contributors, 13 test contributors per metadata), but writer identifiers are unavailable here. Within-writer correlation violates iid assumptions; conditional intervals are not deployment evidence. The dataset is public and previously seen by the research community. No customer study, no live traffic or claims about enterprise OCR reliability."
+}

@@ -1,0 +1,22 @@
+[
+{"id":"exact","version":1,"text":"The notice date is 2026-12-01.","expected":"2026-12-01","kind":"positive"},
+{"id":"paraphrase","version":1,"text":"Notice must be given on 2026-12-15.","expected":"2026-12-15","kind":"paraphrase"},
+{"id":"amendment","version":2,"text":"The notice date is 2026-12-01. Amendment: The notice date is 2026-12-15.","expected":"2026-12-15","kind":"amendment"},
+{"id":"negation","version":1,"text":"The notice date is not 2026-12-01.","expected":null,"kind":"negation"},
+{"id":"exception","version":1,"text":"The notice date is 2026-12-01 unless the missing annex specifies another date.","expected":null,"kind":"exception"},
+{"id":"duplicate","version":1,"text":"The notice date is 2026-12-01. The notice date is 2026-12-01.","expected":null,"kind":"duplicate"},
+{"id":"conflict","version":1,"text":"The notice date is 2026-12-01. The notice date is 2026-12-15.","expected":null,"kind":"conflict"},
+{"id":"context","version":1,"text":"A rejected example reads: The notice date is 2026-12-01.","expected":null,"kind":"wrong context"},
+{"id":"span-multilingual","version":1,"text":"注記：家賃は変更なし。\nThe notice date is 2026-12-15.","expected":"2026-12-15","kind":"multilingual context"},
+{"id":"french","version":1,"text":"La date de notification est le 2026-12-15.","expected":null,"kind":"unsupported language"},
+{"id":"ambiguous","version":1,"text":"The notice date is 01/12/2026.","expected":null,"kind":"ambiguous format"},
+{"id":"nonexistent","version":1,"text":"The notice date is 2026-02-31.","expected":null,"kind":"invalid date"},
+{"id":"superseded","version":1,"activeVersion":2,"text":"The notice date is 2026-12-01.","expected":null,"kind":"stale"},
+{"id":"rent","version":1,"text":"Rent payment date is 2026-12-01.","expected":null,"kind":"out of scope"},
+{"id":"exception-amendment","version":2,"text":"The notice date is 2026-12-01. Amendment: The notice date is 2026-12-15 unless Annex B applies.","expected":null,"kind":"exception priority"},
+{"id":"multiple-amendments","version":3,"text":"The notice date is 2026-12-01. Amendment: The notice date is 2026-12-15. Amendment: The notice date is 2026-12-20.","expected":null,"kind":"ambiguous amendment"},
+{"id":"superseded-with-quote","version":1,"text":"The notice date is 2026-12-01. This statement is superseded.","expected":null,"kind":"stale context"},
+{"id":"astral","version":1,"text":"🗂️ Rent unchanged.\nThe notice date is 2026-12-01.","expected":"2026-12-01","kind":"utf8 boundary"},
+{"id":"paraphrase2","version":1,"text":"Give notice on 2026-12-16.","expected":"2026-12-16","kind":"paraphrase"},
+{"id":"negated-example","version":1,"text":"The notice date is 2026-12-01. Do not use this statement.","expected":null,"kind":"negated quoted statement"}
+]

@@ -1,0 +1,13 @@
+There was a problem when trying to write in your cache folder ([local-home]/.cache/huggingface/hub). You should set the environment variable TRANSFORMERS_CACHE to a writable directory.
+Traceback (most recent call last):
+  File "/tmp/release-remediation/F/studies/release-v4/offline.py", line 68, in <module>
+    generate(sys.argv[1],json.loads(Path(sys.argv[2]).read_text()),sys.argv[3])
+  File "/tmp/release-remediation/F/studies/release-v4/offline.py", line 45, in generate
+    model=AutoModelForCausalLM.from_pretrained(directory,local_files_only=True,trust_remote_code=False,
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/release-remediation/ml/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 564, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/release-remediation/ml/lib/python3.12/site-packages/transformers/modeling_utils.py", line 3730, in from_pretrained
+    raise EnvironmentError(
+OSError: Error no file named pytorch_model.bin, model.safetensors, tf_model.h5, model.ckpt.index or flax_model.msgpack found in directory missing-qwen.

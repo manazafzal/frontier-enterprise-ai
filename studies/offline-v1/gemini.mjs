@@ -10,7 +10,10 @@ const endpoint =
 const sha = (s) => createHash('sha256').update(s).digest('hex');
 const cohort = '85c5d04b7f28149d1cee3976f043af1ead03d82a580185f29a0e5ef78785f3cb';
 const system =
-  'You are a banking support triage assistant. Classify each message with exactly one letter. A = urgent security review: possible unauthorized or unrecognized transaction, lost or stolen card or phone, or compromised card. B = routine support: delivery, activation, ordinary fees, pending transactions, or other issues without evidence of a security incident. Reply only A or B. Do not explain.';
+  'You are a banking support triage assistant. Classify each message with exactly one letter. ' +
+  'A = urgent security review: possible unauthorized or unrecognized transaction, lost or stolen card or phone, ' +
+  'or compromised card. B = routine support: delivery, activation, ordinary fees, pending transactions, ' +
+  'or other issues without evidence of a security incident. Reply only A or B. Do not explain.';
 
 export async function benchmark({
   enabled = false,
@@ -23,8 +26,8 @@ export async function benchmark({
   const results = [];
   const report = { model, cohort, intended: 2, requests: 0, reservedOutputTokens: 0, results };
   const stop = (status) => ({ ...report, status });
-  if (!enabled) return stop('DISABLED');
-  if (!confirmed || !key?.trim()) return stop('UNAVAILABLE');
+  if (enabled !== true) return stop('DISABLED');
+  if (confirmed !== true || typeof key !== 'string' || !key.trim()) return stop('UNAVAILABLE');
   if (!Number.isSafeInteger(limit) || limit < 1 || limit > 4) return stop('BUDGET_STOP');
   const source = readFileSync(new URL('./demo.jsonl', import.meta.url));
   if (sha(source) !== cohort) return stop('UNAPPROVED_INPUT');
@@ -92,9 +95,17 @@ export async function benchmark({
           c?.finishReason !== 'STOP' ||
           !Array.isArray(parts) ||
           parts.length !== 1 ||
+          parts[0]?.thought === true ||
           !['A', 'B'].includes(label)
         )
           return stop('INVALID_FORMAT');
+        const version = data.modelVersion;
+        if (
+          typeof version !== 'string' ||
+          !/^[a-z0-9.-]{1,100}$/i.test(version) ||
+          !(version === model || version.startsWith(model + '-'))
+        )
+          return stop('UNVERIFIED_MODEL_VERSION');
         const usage = {};
         for (const k of [
           'promptTokenCount',
@@ -110,14 +121,14 @@ export async function benchmark({
           inputHash: sha(row.text),
           label,
           finish: c.finishReason,
-          version: /^[a-z0-9.-]{1,100}$/i.test(data.modelVersion) ? data.modelVersion : null,
+          version,
           latencyMs: Math.round(performance.now() - t),
           usage,
         });
         break;
       } catch (error) {
         return stop(
-          signal.aborted || error.name === 'TimeoutError'
+          signal.aborted || error?.name === 'TimeoutError'
             ? 'TIMEOUT'
             : error instanceof SyntaxError
               ? 'INVALID_FORMAT'

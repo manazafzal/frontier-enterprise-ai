@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fictional notice date proposal v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "field", "value", "source", "quote", "span"],
+  "properties": {
+    "schema": {"const": "notice-proposal-v1"},
+    "field": {"const": "notice_date"},
+    "value": {"oneOf": [{"const": "UNKNOWN"}, {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"}]},
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "version", "sha256"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]{1,60}$"},
+        "version": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "quote": {"type": ["string", "null"], "minLength": 1, "maxLength": 4096},
+    "span": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["byte_start", "byte_end", "offset_encoding", "end_exclusive"],
+          "properties": {
+            "byte_start": {"type": "integer", "minimum": 0},
+            "byte_end": {"type": "integer", "minimum": 1},
+            "offset_encoding": {"const": "UTF-8"},
+            "end_exclusive": {"const": true}
+          }
+        }
+      ]
+    },
+    "reason": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"value": {"const": "UNKNOWN"}}},
+      "then": {"properties": {"quote": {"type": "null"}, "span": {"type": "null"}}},
+      "else": {"properties": {"quote": {"type": "string"}, "span": {"type": "object"}}}
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+✔ fixed labelled semantic fixture: supported span and correct abstention (23.614149ms)
+✔ semantic support and byte boundaries cannot be replaced by literal substring (5.892629ms)
+✔ amended source invalidates a simulated independent review (3.530753ms)
+✔ all 9 Kleene K3 conjunction entries, unconfirmed negative and exception precedence (34.091491ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.475813

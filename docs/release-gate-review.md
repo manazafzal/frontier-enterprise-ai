@@ -43,7 +43,9 @@ node --test tests/release-gate-review.test.mjs
 ```
 This two-row input is a schema example only; it must BLOCK. Actual evaluations require the
 prespecified minimum counts and sufficient reference-class representation. The wrapper accepts
-at most 10,000 intended cases. It rejects malformed settings, unknown keys, duplicate IDs,
+at most 10,000 intended cases, and the public HTTP endpoint separately limits the UTF-8 JSON
+request to 512 KiB. Imports and pasted requests exceeding this limit are refused before submission.
+A failed import clears the prior runnable cohort; choose a valid file or reset explicitly. It rejects malformed settings, unknown keys, duplicate IDs,
 undeclared slices and missing/excess case counts. Missing output as null reduces completeness and
 cannot be treated as a routine prediction.
 

@@ -45,6 +45,16 @@ jobs:
                       raise SystemExit(f'{item}:{index} exceeds 120 characters')
           PY
       - run: npm test
+      - name: Offline release preflight and recorded evidence integrity
+        run: |
+          node --test studies/release-v4/test.mjs studies/release-v4/disposition.test.mjs
+          (cd studies/release-v4 && sha256sum -c MANIFEST.sha256)
+      - name: Decision Register reproducible operator scenario campaign
+        run: |
+          node studies/decision-register-v3/scenario-campaign/run.mjs --plan "$RUNNER_TEMP/register-plan.json"
+          node studies/decision-register-v3/scenario-campaign/run.mjs --run "$RUNNER_TEMP/register-plan.json" "$RUNNER_TEMP/register-results.jsonl"
+      - name: Release Gate simulated reviewer scenarios
+        run: node evidence/release-scenario-campaign/run-scenarios.mjs "$RUNNER_TEMP/release-scenarios"
       - run: npm run test:ledger-sqlite
       - name: Replay pinned AgentDojo-derived local evidence
         run: |
@@ -83,24 +93,31 @@ jobs:
           npm run test:agent-gateway-db
           npm run test:agent-gateway-http
           npm run test:agent-gateway-principal
+          GATEWAY_HUMAN_EVIDENCE="$RUNNER_TEMP/gateway-scenarios" bash tests/run-gateway-human-scenarios.sh
           npm run test:artifact-provenance-db
           bash tests/run-typed-artifact-postgres.sh
           bash tests/run-typed-workflow-postgres.sh
           bash tests/run-gateway-outage-postgres.sh
           bash tests/run-gateway-outbox-postgres.sh
-          node --test studies/decision-register-v3/tests/semantic.test.mjs
-          bash studies/decision-register-v3/tests/run-local.sh
           bash tests/run-mock-guest-host-postgres.sh
           npm run test:chronicle-acl
           npm run test:chronicle-budget
           npm run test:chronicle-worker
           npm run test:decision-register-db
+          node --test studies/decision-register-v3/tests/semantic.test.mjs
+          node --test studies/decision-register-v3/tests/human-style.test.mjs
+          bash studies/decision-register-v3/tests/run-local.sh
+          node --test studies/decision-register-v3/lease-study/notice.test.mjs
+          bash studies/decision-register-v3/lease-study/run-review-db.sh
+          python evidence/agentdojo-real/verify-evidence.py
           python tests/decision-register-demo-smoke.py
       - name: Browser regression checks
         run: |
           python tests/chronicle-ui-race.py "$CHROMIUM_BIN"
           python tests/phase2-browser.py "$CHROMIUM_BIN"
           python tests/release-gate-review-browser.py "$CHROMIUM_BIN"
+          python tests/release-file-safety-browser.py "$CHROMIUM_BIN"
           python tests/decision-register-replay-browser.py "$CHROMIUM_BIN"
           python tests/decision-register-classifier-browser.py "$CHROMIUM_BIN"
           python tests/decision-register-return-browser.py "$CHROMIUM_BIN"
+          python tests/gateway-verifier-browser-walkthrough.py "$CHROMIUM_BIN"

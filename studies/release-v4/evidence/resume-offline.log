@@ -1,0 +1,8 @@
+There was a problem when trying to write in your cache folder ([local-home]/.cache/huggingface/hub). You should set the environment variable TRANSFORMERS_CACHE to a writable directory.
+/tmp/release-remediation/ml/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:628: UserWarning: `do_sample` is set to `False`. However, `temperature` is set to `0.7` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `temperature`.
+  warnings.warn(
+/tmp/release-remediation/ml/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:633: UserWarning: `do_sample` is set to `False`. However, `top_p` is set to `0.8` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_p`.
+  warnings.warn(
+/tmp/release-remediation/ml/lib/python3.12/site-packages/transformers/generation/configuration_utils.py:650: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+{"model_id": "Qwen/Qwen2.5-0.5B-Instruct", "revision": "7ae557604adf67be50417f59c2c2f167def9a775", "torch": "2.6.0+cpu", "transformers": "4.48.3", "kernel_network_socket_denied": true, "seccomp_thread_sync": true, "load_ms": 681.360616999882, "threads": 2, "dtype": "bfloat16", "seed": 20261230, "peak_rss_kib": 1433676, "cases": 53}
