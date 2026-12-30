@@ -1,31 +1,5 @@
 export const products = [
   [
-    'patchproof',
-    'PatchProof',
-    'Cybersecurity',
-    'Prioritise vulnerabilities against your actual dependency inventory.',
-    'NVD + CISA KEV',
-    'assets/particle-v11/aegis.webp',
-    'CVE matching · dependency closure · remediation gate',
-    { mode: 'live', cve: 'CVE-2021-44228' },
-  ],
-  [
-    'adversesignal',
-    'AdverseSignal',
-    'Life sciences',
-    'Identify disproportionate adverse-event reporting without confusing association and causation.',
-    'OpenFDA',
-    'assets/particle-v11/sentinel.webp',
-    'PRR · ROR · confidence intervals · stratification',
-    {
-      mode: 'fixture',
-      drug: 'ASPIRIN',
-      reaction: 'HEADACHE',
-      start: '20240101',
-      end: '20241231',
-    },
-  ],
-  [
     'filingverifier',
     'FilingVerifier',
     'Financial assurance',
@@ -42,6 +16,30 @@ export const products = [
       unit: 'USD',
     },
   ],
+  [
+    'gridshift-live',
+    'GridShift Live',
+    'Energy intelligence',
+    'Stress-test the historical reserve gate and inspect recent battery and weather context.',
+    'AEMO research · NEMPulse · Open-Meteo',
+    'assets/particle-v11/gridshift.webp',
+    'Holdout gate · residual tail risk · live context',
+    { mode: 'live', region: 'VIC1' },
+  ],
+  [
+    'causalguard',
+    'CausalGuard',
+    'Decision intelligence',
+    'Test whether a claimed policy lift survives covariate and overlap checks.',
+    'Observational inputs',
+    'assets/particle-v11/metertrace.webp',
+    'SMD · stratified ATE · difference-in-differences',
+    { mode: 'fixture', method: 'ate' },
+  ],
+];
+
+// Internal predecessor workbenches for reproducible flagship evidence; not advertised.
+export const internalProducts = [
   [
     'mcp-firewall',
     'MCP-Firewall',
@@ -78,45 +76,11 @@ export const products = [
       knownAt: '2026-12-28',
     },
   ],
-  [
-    'gridshift-live',
-    'GridShift Live',
-    'Energy intelligence',
-    'Stress-test the historical reserve gate and inspect recent battery and weather context.',
-    'AEMO research · NEMPulse · Open-Meteo',
-    'assets/particle-v11/gridshift.webp',
-    'Holdout gate · residual tail risk · live context',
-    { mode: 'live', region: 'VIC1' },
-  ],
-  [
-    'causalguard',
-    'CausalGuard',
-    'Decision intelligence',
-    'Test whether a claimed policy lift survives covariate and overlap checks.',
-    'Observational inputs',
-    'assets/particle-v11/metertrace.webp',
-    'SMD · stratified ATE · difference-in-differences',
-    { mode: 'fixture', method: 'ate' },
-  ],
 ];
+
 export const core = [
-  ['aegis', 'Aegis', 'Policy and approval gate'],
   ['ledgertrace', 'LedgerTrace', 'Integer-cents reconciliation · server upgrade'],
-  ['aftermath', 'Aftermath', 'Incident recovery and forensics'],
-  ['redteamos', 'RedTeamOS', 'Adversarial control testing'],
-  ['lineage', 'Lineage Guard', 'Data-contract release gate'],
-  ['covenant', 'Covenant', 'Amendment-aware contract evidence'],
-  ['fluxroute', 'FluxRoute', 'Privacy and budget routing'],
-  ['veil', 'Veil', 'Synthetic data release screening'],
-  ['meridian', 'Meridian', 'Entity resolution'],
-  ['surface', 'Surface Signal', 'Industrial visual quality'],
-  ['constellation', 'Constellation', 'Graph-based fraud assurance'],
-  ['linguatrace', 'LinguaTrace', 'Multilingual quality checks'],
   ['labelforge', 'LabelForge', 'Annotation adjudication'],
-  ['harbor', 'Harbor', 'Warehouse decision support'],
-  ['inferenceops', 'InferenceOps', 'Inference scheduling'],
-  ['blastradius', 'BlastRadius', 'Workflow dependency assessment'],
-  ['quorum', 'Quorum', 'Human approval quorum'],
 ];
 
 export const ledger = [

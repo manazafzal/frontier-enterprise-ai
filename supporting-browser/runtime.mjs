@@ -1,11 +1,5 @@
 import { plain, plainResult } from './plain.mjs';
-import { apps as a } from './layer-a.mjs';
-import { apps as b } from './layer-b.mjs';
-import { apps as c } from './layer-c.mjs';
-import { apps as d } from './layer-d.mjs';
-import { apps as e } from './layer-e.mjs';
-import { apps as capstones } from './capstones.mjs';
-const apps = [...a, ...b, ...c, ...d, ...e, ...capstones];
+import { apps } from './layer-c.mjs';
 const $ = (id) => document.getElementById(id);
 const make = (tag, text) => {
   const n = document.createElement(tag);
@@ -17,84 +11,31 @@ const select = $('app-select'),
 let app,
   latest = null,
   runId = 0;
-const normalise = (id) => ({ lineage: 'lineage-guard', surface: 'surface-signal' })[id] || id;
 for (const item of apps) {
   const opt = make('option', (plain[item.id] || [item.title])[0]);
   opt.value = item.id;
   select.append(opt);
 }
-const flagship = new Set(['aegis', 'chronicle', 'sentinel', 'metertrace', 'gridshift']);
-const architecture = {
-  aegis: ['Action', 'Policy guard', 'Audit ledger'],
-  aftermath: ['Operation', 'Retry ledger', 'Commit / hold'],
-  blastradius: ['Task plan', 'Budget gate', 'Stop / allow'],
-  'mcp-firewall': ['Tool request', 'Access rules', 'Allow / deny'],
-  quorum: ['Request', 'Review quorum', 'Approval'],
-  chronicle: ['Query', 'Version + ACL', 'Citation'],
-  temporalrag: ['As-of date', 'Timeline', 'Valid record'],
-  covenant: ['Clauses', 'Amendments', 'Obligations'],
-  decree: ['Decision', 'Change review', 'Disclosure draft'],
-  veritas: ['Invoice', 'Reconciliation', 'Variance'],
-  sentinel: ['Model scores', 'Release gates', 'Block / review'],
-  veil: ['Dataset', 'Privacy checks', 'Review gate'],
-  redteamos: ['Mock case', 'Policy checks', 'Regression'],
-  labelforge: ['Labels', 'Agreement', 'Adjudication'],
-  constellation: ['Cases', 'Rank + budget', 'Review order'],
-  metertrace: ['Usage event', 'Deduplicate', 'Invoice'],
-  inferenceops: ['Workload', 'Scheduler', 'SLO / energy'],
-  fluxroute: ['Request', 'Routing gate', 'Fallback'],
-  gridshift: ['Forecast', 'Reserve gate', 'Coverage'],
-  finopsbrain: ['Task events', 'Cost ledger', 'Cost / success'],
-  'lineage-guard': ['Feed change', 'Lineage gate', 'Recovery'],
-  meridian: ['Record pair', 'Match scores', 'Merge / review'],
-  'surface-signal': ['Fixture image', 'Quality gate', 'Inspection'],
-  harbor: ['Orders', 'Capacity solver', 'Priorities'],
-  linguatrace: ['Text pair', 'Invariant check', 'Defects'],
-  'evaluation-lab': ['Test cases', 'Compare methods', 'Release gate'],
-  'transformation-simulator': ['Procurement', 'Two reviewers', 'Execute / hold'],
-  'adoption-intelligence': ['Matched tasks', 'Cost + quality', 'Pilot review'],
-};
+const architecture = { labelforge: ['Labels', 'Agreement', 'Adjudication'] };
 function setProject(item) {
   const [name, purpose] = (plain[item.id] || [item.title])[0].split(' — ');
   const h = $('project-name');
   h.replaceChildren(document.createTextNode(name), make('em', '.'));
   $('project-purpose').textContent = purpose || item.title;
   $('project-intro').textContent = (plain[item.id] || [null, item.description])[1];
-  $('project-category').textContent =
-    'EXECUTABLE RESEARCH / ' + (flagship.has(item.id) ? 'FLAGSHIP SYSTEM' : 'BROWSER LOCAL');
-  const isFlagship = flagship.has(item.id),
-    img = $('project-image'),
+  $('project-category').textContent = 'EXECUTABLE RESEARCH / BROWSER LOCAL';
+  const img = $('project-image'),
     diagram = $('project-diagram');
-  img.hidden = !isFlagship;
-  diagram.hidden = isFlagship;
-  if (isFlagship) {
-    img.src = '../assets/particle-v11/' + item.id + '.webp';
-    img.onerror = () => {
-      img.hidden = true;
-      diagram.hidden = false;
-    };
-  } else img.removeAttribute('src');
+  img.hidden = true;
+  img.removeAttribute('src');
+  diagram.hidden = false;
   const steps = architecture[item.id] || ['Input', 'Control engine', 'Outcome'];
   ['diag-1', 'diag-2', 'diag-3'].forEach((id, i) => ($(id).textContent = steps[i]));
   diagram.setAttribute('aria-label', steps.join(' to '));
   $('project-architecture').textContent = steps.join(' → ') + ' · Bounded browser adaptation';
-  const slug = { 'lineage-guard': 'lineage', 'surface-signal': 'surface' }[item.id] || item.id;
-  const home = flagship.has(item.id)
-    ? item.id === 'aegis'
-      ? 'selected'
-      : item.id
-    : 'systems';
-  $('project-return').href = '../#' + home;
-  const caseLink = $('project-case'),
-    capstone = [
-      'evaluation-lab',
-      'transformation-simulator',
-      'adoption-intelligence',
-    ].includes(item.id);
-  caseLink.href = capstone ? '../#systems' : '../systems/' + slug + '/';
-  caseLink.textContent = capstone
-    ? 'Explore research portfolio ↗'
-    : 'Read project case study ↗';
+  $('project-return').href = '../lab/';
+  $('project-case').href = '../lab/';
+  $('project-case').textContent = 'Explore supporting studies ↗';
   document.title = name + ' | Executable Research | Manaz Afzal';
 }
 const statusInfo = {
@@ -127,7 +68,18 @@ function setDiagnostics(events) {
 }
 function config(id) {
   runId++;
-  app = apps.find((x) => x.id === normalise(id)) || apps[0];
+  app = apps.find((x) => x.id === id);
+  if (!app) {
+    $('project-name').textContent = 'Study retired';
+    $('project-purpose').textContent = 'This standalone study is no longer published.';
+    $('project-intro').textContent = 'Return to the selected supporting studies.';
+    $('project-return').href = '../lab/';
+    $('project-case').href = '../lab/';
+    $('project-case').textContent = 'Explore supporting studies ↗';
+    document.querySelector('.run-bar').hidden = true;
+    document.querySelector('.run-layout').hidden = true;
+    return;
+  }
   select.value = app.id;
   latest = null;
   setProject(app);
@@ -267,4 +219,4 @@ $('download').addEventListener('click', () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
-config(new URLSearchParams(location.search).get('app') || 'aegis');
+config(new URLSearchParams(location.search).get('app') || 'labelforge');

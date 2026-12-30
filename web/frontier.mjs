@@ -1,4 +1,4 @@
-import { products, core, ledger } from './catalog.mjs';
+import { products, internalProducts, core, ledger } from './catalog.mjs';
 import { proof } from './architecture.mjs';
 import { formatMetric, parseRequestObject } from './metric-format.mjs';
 const $ = (s) => document.querySelector(s);
@@ -9,13 +9,10 @@ const el = (t, c, txt) => {
   return x;
 };
 const id = new URLSearchParams(location.search).get('app'),
-  app = [...products, ledger].find((p) => p[0] === id);
+  app = [...products, ...internalProducts, ledger].find((p) => p[0] === id);
 const names = {
   mode: 'Data source mode',
   demoRole: 'Fictional demo role (not authentication)',
-  cve: 'CVE identifier',
-  drug: 'Drug generic name',
-  reaction: 'Reported adverse reaction',
   start: 'Period start',
   end: 'Period end',
   asOf: 'Evidence available as of',
@@ -46,6 +43,9 @@ async function health() {
 }
 health();
 if (!app) {
+  if (id)
+    $('.lede').textContent =
+      'This application was retired. Explore the selected studies below.';
   if (!$('#products').children.length) {
     for (const [i, p] of products.entries()) {
       let a = el('a', 'product');
@@ -70,10 +70,13 @@ if (!app) {
       a.href = p[0] === 'ledgertrace' ? '?app=ledgertrace' : '/run/?app=' + p[0];
       let d = el('div');
       d.append(el('b', '', p[1]), el('small', '', p[2]));
-      a.append(el('code', '', String(i + 9).padStart(2, '0')), d, el('span', '', '↗'));
+      a.append(
+        el('code', '', String(i + products.length + 1).padStart(2, '0')),
+        d,
+        el('span', '', '↗'),
+      );
       let explain = el('a', 'core-explain', 'How it works ↗');
-      explain.href =
-        p[0] === 'ledgertrace' ? './technical/ledgertrace/' : '/systems/' + p[0] + '/';
+      explain.href = p[0] === 'ledgertrace' ? './technical/ledgertrace/' : '/lab/';
       row.append(a, explain);
       $('#core').append(row);
     }
@@ -159,13 +162,7 @@ if (!app) {
     mode:
       id === 'evaldiff'
         ? ['fixture', 'paired']
-        : [
-              'patchproof',
-              'adversesignal',
-              'filingverifier',
-              'gridshift-live',
-              'chronicle-v2',
-            ].includes(id)
+        : ['filingverifier', 'gridshift-live', 'chronicle-v2'].includes(id)
           ? ['fixture', 'live']
           : ['fixture'],
     demoRole: ['public', 'leasing', 'compliance'],
@@ -236,7 +233,9 @@ if (!app) {
   }
   function checkReviewRequestSize(body) {
     if (id === 'evaldiff' && new TextEncoder().encode(JSON.stringify(body)).length > 524288) {
-      throw Error('Request exceeds 512 KiB. The public review endpoint cannot process this cohort.');
+      throw Error(
+        'Request exceeds 512 KiB. The public review endpoint cannot process this cohort.',
+      );
     }
   }
   if (id === 'evaldiff') {
@@ -317,12 +316,7 @@ if (!app) {
       setInputValidity(false);
     }
   });
-  $('#source-note').textContent =
-    'SOURCE: ' +
-    app[4] +
-    (id === 'patchproof'
-      ? ' · This product uses data from the NVD API but is not endorsed or certified by the NVD.'
-      : '');
+  $('#source-note').textContent = 'SOURCE: ' + app[4];
   populate(current);
   $('#reset').onclick = () => {
     invalidateReview();

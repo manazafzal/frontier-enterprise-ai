@@ -24,8 +24,6 @@ const respond = (o: unknown, status = 200) =>
 const hashRE = /^[0-9a-f]{64}$/;
 const idRE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const apps = new Set([
-  'patchproof',
-  'adversesignal',
   'filingverifier',
   'mcp-firewall',
   'evaldiff',

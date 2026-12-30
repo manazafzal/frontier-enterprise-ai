@@ -17,40 +17,6 @@ export const proof = {
       'Connect authenticated billing workflows to the tested Postgres append, ' +
       'add signed checkpoints and real contract/rate validation.',
   },
-  patchproof: {
-    flow: [
-      'Public CVE ID + declared inventory',
-      'NVD / KEV allowlist',
-      'CPE + dependency graph',
-      'Remediation gate',
-    ],
-    evidenceScope: 'Source applicability and dependency-boundary evidence',
-    result:
-      'Observed NVD and official CISA mirror data. One direct match, one ' +
-      'dependent; ambiguous applicability remains unknown.',
-    security:
-      'Only declared logical component IDs; no scanning or exploit execution. Unsupported CPE branches fail to REVIEW.',
-    next:
-      'Complete CPE semantics and vendor applicability; validate runtime ' +
-      'dependency evidence and signed release approvals.',
-  },
-  adversesignal: {
-    flow: [
-      'Drug + adverse-event name',
-      'FDA aggregate counts',
-      'PRR / ROR + slice checks',
-      'Review or withhold',
-    ],
-    evidenceScope: 'Source aggregate-signal and slice evidence',
-    result:
-      'Fictional demonstration: 11,000 reports, PRR 2 and ROR 2.25. Compound live API returned authentication error.',
-    security:
-      'Aggregate date buckets only; no patient records. Zero-count errors, ' +
-      'inconsistent version or sparse cells do not become evidence.',
-    next:
-      'Configure free FDA key, independently reproduce signal, adjust for ' +
-      'duplicate reporting and confounding; regulated validation.',
-  },
   filingverifier: {
     flow: [
       'Issuer CIK + exact periods',
