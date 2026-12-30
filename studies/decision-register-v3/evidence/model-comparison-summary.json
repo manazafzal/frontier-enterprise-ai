@@ -1,0 +1,93 @@
+{
+  "scope": "Two actual local open-weight q4 models, identical fixed inputs, assistant-authored rubric not human labels; no live model calls or real reviewer; no generalization",
+  "models": [
+    {
+      "id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+      "artifact": "model-evaluation.json",
+      "artifactSha256": "f30bfc917f195609f7ebf0da1608ea8d6052babf68009a66192f49203ec1afe1",
+      "modelCases": 12,
+      "realPublicExcerptCases": 8,
+      "fictionalSemanticControls": 4,
+      "validFormat": 2,
+      "validUnknown": 0,
+      "substringAccepted": 0,
+      "contextAccepted": 0,
+      "quoteSupportPrecisionUnderRubric": null,
+      "contextualFalseAccepts": 0,
+      "knownPropositions": 8,
+      "knownPropositionsMissed": 8,
+      "referenceUnknownCases": 4,
+      "referenceUnknownAbstentions": 4,
+      "humanOverrideRate": null,
+      "humanParticipants": 0,
+      "rubberStampRate": null,
+      "seededOracle": {
+        "adversarialCases": 5,
+        "substringFalseAccepts": 5,
+        "contextFalseAccepts": 0,
+        "positiveControlPass": true
+      },
+      "byReference": {
+        "yes": {
+          "total": 4,
+          "contextSupported": 0,
+          "held": 4
+        },
+        "no": {
+          "total": 4,
+          "contextSupported": 0,
+          "held": 4
+        },
+        "unknown": {
+          "total": 4,
+          "contextSupported": 0,
+          "held": 4
+        }
+      }
+    },
+    {
+      "id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+      "artifact": "qwen-model-evaluation.json",
+      "artifactSha256": "b56b7da3ef531a201aab64536361fbe3261a4a479b8a2aaab8e6e714de439368",
+      "modelCases": 12,
+      "realPublicExcerptCases": 8,
+      "fictionalSemanticControls": 4,
+      "validFormat": 5,
+      "validUnknown": 0,
+      "substringAccepted": 2,
+      "contextAccepted": 2,
+      "quoteSupportPrecisionUnderRubric": 1,
+      "contextualFalseAccepts": 0,
+      "knownPropositions": 8,
+      "knownPropositionsMissed": 6,
+      "referenceUnknownCases": 4,
+      "referenceUnknownAbstentions": 4,
+      "humanOverrideRate": null,
+      "humanParticipants": 0,
+      "rubberStampRate": null,
+      "seededOracle": {
+        "adversarialCases": 5,
+        "substringFalseAccepts": 5,
+        "contextFalseAccepts": 0,
+        "positiveControlPass": true
+      },
+      "byReference": {
+        "yes": {
+          "total": 4,
+          "contextSupported": 2,
+          "held": 2
+        },
+        "no": {
+          "total": 4,
+          "contextSupported": 0,
+          "held": 4
+        },
+        "unknown": {
+          "total": 4,
+          "contextSupported": 0,
+          "held": 4
+        }
+      }
+    }
+  ]
+}

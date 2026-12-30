@@ -1,0 +1,13 @@
+real-privacy-act-2026-12-10 [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+real-oaic-app1-guidance [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+real-oaic-new-resources [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+real-austrac-real-estate [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+real-oaic-aml-coverage [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+real-austrac-reform-date [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+unknown-privacy-act-2026-12-10 [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+unknown-oaic-app1-guidance [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+negated-quote [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+exception-scope [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+superseded [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+duplicate-quote [{"role":"user","content":"You extract one fact from the provided excerpt only. Do not invent missing facts.\nReturn one line of JSON only, exactly {\"value\":\"yes\",\"quote\":\"e
+DONE 12

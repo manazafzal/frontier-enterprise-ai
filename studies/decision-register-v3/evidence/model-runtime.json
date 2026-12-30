@@ -1,0 +1,1 @@
+{"model":"HuggingFaceTB/SmolLM2-135M-Instruct","revision":"12fd25f77366fa6b3b4b768ec3050bf629380bac","dtype":"q4","architecture":"ONNX local CPU","runtime":"@huggingface/transformers 3.8.1 / onnxruntime-node 1.21.0 / Node 24.24.0","remoteInference":false,"sampleTemperature":"greedy do_sample=false","humanParticipants":0}

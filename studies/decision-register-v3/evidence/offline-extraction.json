@@ -1,0 +1,24 @@
+{
+  "scope": "ASSISTANT_AUTHORED_FICTIONAL_RUBRIC; not independent human labels or real NLP benchmark",
+  "evaluated": 72,
+  "matched": 70,
+  "mismatches": [
+    {
+      "id": "paraphrased-role",
+      "version": 1,
+      "field": "role",
+      "expected": "substantial",
+      "proposed": "unknown"
+    },
+    {
+      "id": "paraphrased-data",
+      "version": 1,
+      "field": "personal",
+      "expected": "no",
+      "proposed": "unknown"
+    }
+  ],
+  "documents": 12,
+  "officialExcerpts": 6,
+  "legalCertification": false
+}

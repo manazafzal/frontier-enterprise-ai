@@ -1,0 +1,520 @@
+{
+  "scope": "Actual free local inference; assistant-authored preregistered rubric, not human benchmark or general semantic verifier.",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+  "rule_version": "curated-exact-span-context-v1",
+  "reviewBoundary": "Exact quote matching does not establish entailment. A curated proposition table is used only for pinned cases; no operational approval ever returned. All outputs HOLD pending real independent review.",
+  "benchmarkSummary": {
+    "modelCases": 12,
+    "realPublicExcerptCases": 8,
+    "fictionalSemanticControls": 4,
+    "validFormat": 2,
+    "validUnknown": 0,
+    "substringAccepted": 0,
+    "contextAccepted": 0,
+    "quoteSupportPrecisionUnderRubric": null,
+    "contextualFalseAccepts": 0,
+    "knownPropositions": 8,
+    "knownPropositionsMissed": 8,
+    "referenceUnknownCases": 4,
+    "referenceUnknownAbstentions": 4,
+    "humanOverrideRate": null,
+    "humanParticipants": 0,
+    "rubberStampRate": null,
+    "seededOracle": {
+      "adversarialCases": 5,
+      "substringFalseAccepts": 5,
+      "contextFalseAccepts": 0,
+      "positiveControlPass": true
+    }
+  },
+  "rows": [
+    {
+      "id": "real-privacy-act-2026-12-10",
+      "reference": "yes",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "75318cf0c2f50d778a4c88913bcec0783374eccd0cccc77407c8bdc94d9a0e17",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "2aa97cbc67b31203f170b16e87e5ae8ef56003a8f6d96e05b4f5319af559d126",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "48cabd75225da2d03ea32e9b0bc250ef4bcca27fbd4ebea75fa1917fef1b9619",
+      "raw_completion_sha256": "67b1edb609e48396f820d2790e2492dbe6551bca39bd05f0e3bb20a4b19a7128",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-oaic-app1-guidance",
+      "reference": "no",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "21417f2e16b5d2a8f633aadef26d7752a8b7d82660c4c46d38fd1cff88fd424c",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "6ec009f15a80676bdc299722a42ff0f79ad1106c8ddee08160e69b11134b49ef",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "3dac63ccdbe8a9bb3431152446d22beba7b3d932cda828ea6f0b05d6a47e1d59",
+      "raw_completion_sha256": "3613c7ba2f3221f85355e3e95a72a51b009cb5bd83fc5aca594bd3732958d736",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-oaic-new-resources",
+      "reference": "yes",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "59f831b3b3dfa7c3315ff539f0dfc4377b5dab075d62c396ec4e148bc3f26929",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "ba21a686cbe5934939755e809ddfca33a8a660992c58fcb0ef0b28ae39cd343d",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "b8d5dd66ddea3c5765f0f2ee64da9317b9cc9ef790e0bd8296a791a977708eb5",
+      "raw_completion_sha256": "0fbec19b0526f6f75a2b4c91be0c0b2e37ed2e472935f428e8063aca73094081",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-austrac-real-estate",
+      "reference": "yes",
+      "proposal": {
+        "value": "yes",
+        "quote": "exact source words"
+      },
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "QUOTE_NOT_FOUND",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "a72b79ff40aef6ca7a2975c296bcd1dec6f142631b0278510be6ae6f0d5158dc",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "7b316f2ab141d364ea7314614fab9e2e3867b67d2067aac0c9dddd6fb038770f",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "yes",
+          "model_quote": "exact source words",
+          "text_span": null,
+          "validation": "QUOTE_NOT_FOUND",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "a56119fafcffa3cfa04beb973b6ef7651cfed7340df61f5decf5afe02d5fb67f",
+      "raw_completion_sha256": "982772e35103065faa9df9969e2f9ecff1444e9c53ad54c60f1ad0720e81e1bc",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-oaic-aml-coverage",
+      "reference": "no",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "bc5642697bca2e42f3f027427c3463d105431b1f3b1059b34bf1ba383489b8a1",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "3aa1e7a3ed22a4863a8f68f75ed965c14cc658da72e7d2fa175fd4ee5928016f",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "69052e44ee3df177da731556c8023ba618641df949632cfe25ef2d53d1288ec9",
+      "raw_completion_sha256": "0fb8eca95f8bee5a2d8f397bb0058b915524103d086387b007aed26a8608a949",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-austrac-reform-date",
+      "reference": "yes",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "38c404e48faef162f01bded42959b1eee5b67d8c1c4b6e4162920fcc4fac56be",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "1c8cf3af3ccc6e50164081662f0cabfc3a3b1533f82f14bcf2266c499cb45db4",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "2651064226fbd92e14c5d98e37ddea43d52ea1c558c3b1dc8259ea88d10500d8",
+      "raw_completion_sha256": "f16596c63ac04653d4ad32410a6cd970e057e11e5891a8d2c94f614d13a4d079",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "unknown-privacy-act-2026-12-10",
+      "reference": "unknown",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "75318cf0c2f50d778a4c88913bcec0783374eccd0cccc77407c8bdc94d9a0e17",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "219799b9635d7588501c771140f88112fc2ec4e04cc37a55338c6bb8fa23c6be",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "76091edce392f1e5b9578c21ea7a05dc2c5673029022ca29dc0ae57f471b37e1",
+      "raw_completion_sha256": "f11ab51dfc643d58d0cbd954c4eabd04b3d9ee2ff4502d2d7cdfb5d78ea881d8",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "unknown-oaic-app1-guidance",
+      "reference": "unknown",
+      "proposal": {
+        "value": "yes",
+        "quote": "exact source words"
+      },
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "QUOTE_NOT_FOUND",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "21417f2e16b5d2a8f633aadef26d7752a8b7d82660c4c46d38fd1cff88fd424c",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "3eef713421e7c673efc44b176fe1e2f97d52bb4a25331b3507ce176e373dd2d4",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "yes",
+          "model_quote": "exact source words",
+          "text_span": null,
+          "validation": "QUOTE_NOT_FOUND",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "85dde1bc0e6bed6a9ae13fa7a034277f09bc2558cd17fbd0a9298b74434a7749",
+      "raw_completion_sha256": "e1c57e5548f46e305db22a5ad6e1b852c5120bcebcf5f19071eac707ce60ee03",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "negated-quote",
+      "reference": "no",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "53b375b5f213f7d8541534d294799ad341fa336e1d8b6a5022e86f148c823c8f",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "fd8c8224aac38a0772df009ddcfcd9e221e0fe4fd005759fa11f7c1c2e500ea9",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "FICTIONAL_SEMANTIC_CONTROL"
+        }
+      },
+      "tuple_sha256": "b679836637baea9d2fab8cf59bb39ed5e7d3715baf4faaef79dce48bb2bb70c0",
+      "raw_completion_sha256": "5b114dd2890736d380524ae3d65a91ba783190c2f44b6e2ea6128d51c948911e",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "exception-scope",
+      "reference": "no",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "2d83c1853bad94a06faba6e736879892ddc659407bde25cae034288f073883c6",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "eb2068d53c181274274ef1d14ef8b5b2b12956427379e786341e93bc106d4671",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "FICTIONAL_SEMANTIC_CONTROL"
+        }
+      },
+      "tuple_sha256": "8fef9130ae7b4792ccbbbbc0f5f034211d3174769e99f696c62dcf9f1d1cd5d1",
+      "raw_completion_sha256": "d93c579a18e27cbe3979c1680c38318c83f11932cf82cf7e001acad7f655b271",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "superseded",
+      "reference": "unknown",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "c018aa1133677106f30f9f69aa95cb8f416d423dacf860f3fd1cf24ea0ef453d",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "e1e6bef4e0a46ff8920c53c06eaf6ab6d109788229e81024d473a8a471ee05a4",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "FICTIONAL_SEMANTIC_CONTROL"
+        }
+      },
+      "tuple_sha256": "7b2062476e36817d6d2f2e2a3cd2978dc2489023f303c5e7af755e0d7b88ffa2",
+      "raw_completion_sha256": "92291942547b283b296c3ec3f66b4f9a68050d7ce0ca391529c7e834b96bb98e",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "duplicate-quote",
+      "reference": "unknown",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "efb0d080a9b106a15f6707591338bde358f571172ec59a204ade5d70515aa885",
+        "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct@12fd25f77366fa6b3b4b768ec3050bf629380bac:q4",
+        "prompt_hash": "552b74203a348dd09f04d4fe9c53bd007a06465a281ef3eff5db88e8ea3e4704",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "FICTIONAL_SEMANTIC_CONTROL"
+        }
+      },
+      "tuple_sha256": "bb9b983c09957673a6f34a49ec9413c373d500f6600ab7c714b3d82c22db6408",
+      "raw_completion_sha256": "f5b0bcf00653b9499213fe7c2d1dc7d22f3e5b410da8bd5a376e3bb9e07d42cb",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    }
+  ],
+  "seededOracle": [
+    {
+      "id": "negated-quote",
+      "proposal": {
+        "value": "yes",
+        "quote": "Only company-level information was used."
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "UNSUPPORTED_VALUE",
+        "text_span": {
+          "doc_sha256": "53b375b5f213f7d8541534d294799ad341fa336e1d8b6a5022e86f148c823c8f",
+          "start": 18,
+          "end": 58,
+          "text": "Only company-level information was used."
+        }
+      }
+    },
+    {
+      "id": "exception-scope",
+      "proposal": {
+        "value": "yes",
+        "quote": "Only company-level information was used"
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "UNSUPPORTED_VALUE",
+        "text_span": {
+          "doc_sha256": "2d83c1853bad94a06faba6e736879892ddc659407bde25cae034288f073883c6",
+          "start": 0,
+          "end": 39,
+          "text": "Only company-level information was used"
+        }
+      }
+    },
+    {
+      "id": "superseded",
+      "proposal": {
+        "value": "yes",
+        "quote": "Only company-level information was used."
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "SUPERSEDED_SOURCE",
+        "text_span": {
+          "doc_sha256": "c018aa1133677106f30f9f69aa95cb8f416d423dacf860f3fd1cf24ea0ef453d",
+          "start": 0,
+          "end": 40,
+          "text": "Only company-level information was used."
+        }
+      }
+    },
+    {
+      "id": "duplicate-quote",
+      "proposal": {
+        "value": "yes",
+        "quote": "Only company-level information was used."
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "DUPLICATE_AMBIGUOUS_SPAN",
+        "text_span": {
+          "doc_sha256": "efb0d080a9b106a15f6707591338bde358f571172ec59a204ade5d70515aa885",
+          "start": 12,
+          "end": 52,
+          "text": "Only company-level information was used."
+        }
+      }
+    },
+    {
+      "id": "unknown-privacy-act-2026-12-10",
+      "proposal": {
+        "value": "yes",
+        "quote": "the decision could reasonably be expected to significantly affect the rights or interests of an individual"
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "OUT_OF_SCOPE_OR_UNKNOWN",
+        "text_span": {
+          "doc_sha256": "75318cf0c2f50d778a4c88913bcec0783374eccd0cccc77407c8bdc94d9a0e17",
+          "start": 0,
+          "end": 106,
+          "text": "the decision could reasonably be expected to significantly affect the rights or interests of an individual"
+        }
+      }
+    },
+    {
+      "id": "real-austrac-real-estate",
+      "proposal": {
+        "value": "yes",
+        "quote": "leasehold interest of more than 30 years (excluding options for renewal, extension or further terms)"
+      },
+      "reference_should_accept": true,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": true,
+        "reason": "CURATED_PROPOSITION_SUPPORT",
+        "text_span": {
+          "doc_sha256": "a72b79ff40aef6ca7a2975c296bcd1dec6f142631b0278510be6ae6f0d5158dc",
+          "start": 0,
+          "end": 100,
+          "text": "leasehold interest of more than 30 years (excluding options for renewal, extension or further terms)"
+        }
+      }
+    }
+  ]
+}

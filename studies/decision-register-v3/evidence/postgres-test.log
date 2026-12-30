@@ -1,0 +1,18 @@
+CREATE DATABASE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE SCHEMA
+CREATE FUNCTION
+GRANT
+DATABASE PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+PASS public 11 HOLD; anchors 6; actual rows created, actor ACL, 1-of-2 concurrency, stale source HOLD, refresh, new review
+✔ real PostgreSQL evidence workflow, ACL, stale source and CAS review (98.901997ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 211.358122

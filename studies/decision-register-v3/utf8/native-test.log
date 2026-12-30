@@ -1,0 +1,17 @@
+CREATE DATABASE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE SCHEMA
+CREATE FUNCTION
+GRANT
+12/12 seeded manifests and future multilingual insertion verified; exact half-open byte offsets; duplicate phrase abstains; explicit timestamp deterministic; amendment HOLD.
+✔ native PostgreSQL UTF-8 backfill, future insert and locale parity (54.456275ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 189.843991
