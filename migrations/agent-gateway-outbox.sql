@@ -1,7 +1,8 @@
 -- Local synthetic gateway outcome journal, additive to agent-gateway.sql.
 -- This migration does not release or retry any existing reservation.
 BEGIN;
-CREATE ROLE agent_gateway_receipt_worker NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+CREATE ROLE agent_gateway_receipt_worker
+ NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
 GRANT USAGE ON SCHEMA agent_gateway_private TO agent_gateway_receipt_worker;
 
 -- Provision public keys administratively. Private key material stays in the signer.
@@ -151,7 +152,9 @@ BEGIN
  stamp:=clock_timestamp();
  -- Explicit canonical frame: ordered scalar JSON, no whitespace, ASCII
  -- bounded identifiers/hashes and UTC timestamps; no client JSON accepted.
- wire:=format('{"action":%s,"actor":%s,"authorizedAt":%s,"idempotencyKey":%s,"keyValidFrom":%s,"kid":%s,"outcome":%s,"purpose":"gateway-outcome","recordedAt":%s,"requestHash":%s,"resultHash":%s,"tenant":%s,"v":2}',
+ wire:=format('{"action":%s,"actor":%s,"authorizedAt":%s,"idempotencyKey":%s,"keyValidFrom":%s,' ||
+  '"kid":%s,"outcome":%s,"purpose":"gateway-outcome","recordedAt":%s,' ||
+  '"requestHash":%s,"resultHash":%s,"tenant":%s,"v":2}',
   to_json(op.action),to_json(op.actor),
   to_json(to_char(op.authorized_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')),
   to_json(op.idempotency_key),
@@ -176,7 +179,8 @@ BEGIN
   WHERE tenant=p_tenant AND actor=p_actor AND idempotency_key=p_key;
  IF NOT FOUND THEN RETURN jsonb_build_object('status','MISSING'); END IF;
  IF op.request_hash IS DISTINCT FROM p_hash THEN RETURN jsonb_build_object('status','IDEMPOTENCY_CONFLICT'); END IF;
- SELECT * INTO ob FROM agent_gateway_private.outcome_outbox WHERE tenant=p_tenant AND actor=p_actor AND idempotency_key=p_key;
+ SELECT * INTO ob FROM agent_gateway_private.outcome_outbox
+  WHERE tenant=p_tenant AND actor=p_actor AND idempotency_key=p_key;
  IF NOT FOUND THEN RETURN jsonb_build_object('status','RECONCILING'); END IF;
  SELECT * INTO k FROM agent_gateway_private.outcome_keys WHERE kid=ob.kid;
  IF ob.signature IS NULL THEN
@@ -232,11 +236,13 @@ BEGIN
  RETURN n=1;
 END $fn$;
 
-ALTER FUNCTION agent_gateway_private.reserve_outcome(text,text,text,text,text,bigint,text,text) OWNER TO agent_gateway_owner;
+ALTER FUNCTION agent_gateway_private.reserve_outcome(text,text,text,text,text,bigint,text,text)
+ OWNER TO agent_gateway_owner;
 ALTER FUNCTION agent_gateway_private.record_outcome(text,text,text,text,text,text) OWNER TO agent_gateway_owner;
 ALTER FUNCTION agent_gateway_private.read_outcome(text,text,text,text) OWNER TO agent_gateway_owner;
 ALTER FUNCTION agent_gateway_private.claim_receipt(text,text,integer) OWNER TO agent_gateway_owner;
-ALTER FUNCTION agent_gateway_private.finalize_receipt(text,text,text,text,text,bigint,text,text) OWNER TO agent_gateway_owner;
+ALTER FUNCTION agent_gateway_private.finalize_receipt(text,text,text,text,text,bigint,text,text)
+ OWNER TO agent_gateway_owner;
 REVOKE ALL ON FUNCTION agent_gateway_private.reserve_outcome(text,text,text,text,text,bigint,text,text),
  agent_gateway_private.record_outcome(text,text,text,text,text,text),
  agent_gateway_private.read_outcome(text,text,text,text),

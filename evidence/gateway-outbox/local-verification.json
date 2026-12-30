@@ -5,11 +5,11 @@
     "apps/agent-gateway.mjs": "9d142b496c667361e815a04fe3d7f76ab11b37823cf7a838cc48651ad4a3c662",
     "gateway-http.mjs": "7ea01a5fd1fa7a474b2ef8920a8530defad489eb7de0bd8249245f09dc6d1c3c",
     "gateway-outbox-postgres.mjs": "eac322fe5b36a9ba58f17beff8b482bec6194dca27fcc37894388c1da2f81eee",
-    "migrations/agent-gateway-outbox.sql": "89aeef0a46b94542fd7332c568376832c16204e66bea3d5d44b9fe21af917107",
-    "tests/gateway-outbox.integration.mjs": "419c6f1c26c11b8ac3b609a944561cb895759ba04d4049274308f03b61276783",
+    "migrations/agent-gateway-outbox.sql": "c41be6b495b813769c9f6f4db3fec2d44a55cbb0ce2c8e2f3c3a9251c269fa88",
+    "tests/gateway-outbox.integration.mjs": "9b7e9cbcf2c6dbb7af580219b274452514dc1e25b84847db23889f14abf312d9",
     "tests/gateway-outbox-crash-worker.mjs": "7ba79e5d2f1be7ff4d985f4c9e4c66c21acd68f0834d40134e5abc5272678cd9",
     "tests/gateway-outbox-red.mjs": "7e800792c0976c381582d548c497eda918022a8a816ab083a6079e33bf6553e1",
-    "tests/run-gateway-outbox-postgres.sh": "d022714f5b2963ef244f272f139bdef8e9740a8ee49422a2b32db200ae5b1ad7",
+    "tests/run-gateway-outbox-postgres.sh": "06e732f76b4c3880627c1b0ddddeebd9d6831a397640ce3da71bf1933c393a30",
     "docs/agent-gateway-outbox.md": "d38613272375720f494a33e87f2afd8afc7e8c0bc042a6f46deaff4c745c72ed"
   },
   "baseline_red": {
@@ -55,7 +55,17 @@
       "parallel_denied": 15,
       "expired_rows": 0
     },
-    "original_postgres_reservation_regression": "PASS: 16 independent connections, nonce and idempotency reservations, expiry and privilege checks"
+    "original_postgres_reservation_regression": "PASS: 16 independent connections, nonce and idempotency reservations, expiry and privilege checks",
+    "max_executable_line_lengths": {
+      "apps/agent-gateway.mjs": 95,
+      "gateway-http.mjs": 106,
+      "gateway-outbox-postgres.mjs": 95,
+      "migrations/agent-gateway-outbox.sql": 116,
+      "tests/gateway-outbox.integration.mjs": 115,
+      "tests/gateway-outbox-crash-worker.mjs": 80,
+      "tests/gateway-outbox-red.mjs": 94,
+      "tests/run-gateway-outbox-postgres.sh": 120
+    }
   },
   "limits": [
     "At most one persisted signature, not exactly-once signing or external side effect.",

@@ -160,7 +160,8 @@ test('actual PostgreSQL: additive outcome journal, fencing, replay and canonical
   const counts = async (op) =>
     (
       await admin.query(
-        'SELECT count(*)::int AS n FROM agent_gateway_private.outcome_outbox WHERE tenant=$1 AND actor=$2 AND idempotency_key=$3',
+        'SELECT count(*)::int AS n FROM agent_gateway_private.outcome_outbox ' +
+          'WHERE tenant=$1 AND actor=$2 AND idempotency_key=$3',
         [op.tenant, op.actor, op.idempotencyKey],
       )
     ).rows[0].n;
@@ -217,7 +218,8 @@ test('actual PostgreSQL: additive outcome journal, fencing, replay and canonical
       idempotencyKey: fixtureKey,
       requestHash: (
         await admin.query(
-          'SELECT request_hash FROM agent_gateway_private.outcome_operations WHERE tenant=$1 AND actor=$2 AND idempotency_key=$3',
+          'SELECT request_hash FROM agent_gateway_private.outcome_operations ' +
+            'WHERE tenant=$1 AND actor=$2 AND idempotency_key=$3',
           [tenant, actor, fixtureKey],
         )
       ).rows[0].request_hash,
@@ -380,7 +382,8 @@ test('actual PostgreSQL: additive outcome journal, fencing, replay and canonical
     }
     const oracleRows = (
       await admin.query(
-        "SELECT idempotency_key,outcome,result_hash,signature FROM agent_gateway_private.outcome_outbox WHERE idempotency_key LIKE 'oracle-v1-%'",
+        'SELECT idempotency_key,outcome,result_hash,signature FROM agent_gateway_private.outcome_outbox ' +
+          "WHERE idempotency_key LIKE 'oracle-v1-%'",
       )
     ).rows;
     assert.equal(oracleRows.length, seedFinal);
