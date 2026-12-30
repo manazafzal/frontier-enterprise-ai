@@ -12,7 +12,15 @@ trusted, parameterized PostgreSQL client or pool. Its `reserve` operation accept
 `{ tenant, actor, idempotencyKey, requestHash, nonce, expiresAt }`; nonce and
 expiry may both be null for requests not bearing an approval. Identity and
 canonical request hash must come from authenticated server context, not
-untrusted tool responses or JSON-RPC metadata. The local server's credential
+untrusted tool responses or JSON-RPC metadata. The single-bearer loopback HTTP
+profile maps its configured credential to one stable principal across transport
+sessions and token rotation. Approval tokens remain session-bound. A multi-user
+deployment must map independently authenticated credentials to stable distinct
+principals. Historical research reservations made under randomly minted actors
+are not automatically migrated; reconcile any real outstanding operations
+before moving this pattern to a shared deployment.
+
+The local server's credential
 is a dedicated backend login granted `agent_gateway_runtime` membership, not
 the database owner. Run the reservation as an **autocommit** statement or commit
 the transaction before forwarding any tool call. Do not dispatch from an

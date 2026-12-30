@@ -103,10 +103,21 @@ test('Actual official MCP SDK, two HTTP servers, PostgreSQL and browser Web Cryp
         };
         await writeFile(process.env.AGENT_GATEWAY_RECEIPT_EVIDENCE, JSON.stringify(recorded, null, 2) + '\n');
       }
+      await a.transport.terminateSession();
+      await a.client.close();
+      clients.splice(clients.indexOf(a), 1);
       const b = await open(engine.origin);
       clients.push(b);
       const cross = await invoke(b.client, 'send_report', report, key, approval);
       assert.equal(status(cross), 'DENY');
+      // Reconnection preserves the durable principal even with a valid new,
+      // session-specific approval. The local fixture must record only one dispatch.
+      const reconnectApproval = engine.issueApproval(b.transport.sessionId, {
+        name: 'send_report', arguments: report, idempotencyKey: key,
+      });
+      const reconnect = await invoke(b.client, 'send_report', report, key, reconnectApproval);
+      assert.equal(status(reconnect), 'DENY');
+      assert.equal(engine.syntheticDispatches().length, 1);
       const key2 = 'action-' + randomUUID();
       const cleanApproval = engine.issueApproval(b.transport.sessionId, {
         name: 'send_report', arguments: report, idempotencyKey: key2,
@@ -134,7 +145,7 @@ test('Actual official MCP SDK, two HTTP servers, PostgreSQL and browser Web Cryp
         actualMcpHttpServers: 2, toolsDiscovered: tools.tools.length,
         reviewBeforeApproval: status(review), tamperedApproval: status(changed),
         parallelApprovedActionAttempts: 16, approvedDispatches: 1, replayDenials: 15,
-        crossSessionApproval: status(cross), untrustedRagToSensitiveSink: status(blocked),
+        crossSessionApproval: status(cross), reconnectDeduplication: status(reconnect), untrustedRagToSensitiveSink: status(blocked),
         sensitiveDataToPublicSink: status(privateBlock), databaseUnavailable: status(dbDown),
         unauthorizedHttpStatus: rogue.status, foreignOriginHttpStatus: foreign.status,
         syntheticDispatches: engine.syntheticDispatches().length, browser: liveBrowser,

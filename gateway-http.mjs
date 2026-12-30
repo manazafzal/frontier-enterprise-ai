@@ -219,6 +219,10 @@ export async function startAgentGatewayHttp({ store, signer, approvalSecret, acc
       typeof accessToken !== 'string' || Buffer.byteLength(accessToken) < 32) {
     throw Error('Trusted signer and transport credentials required');
   }
+  // This loopback profile authenticates exactly one server-owned bearer credential.
+  // Resolve it to a persistent principal, not a transport/session identifier.
+  // Token rotation for the same principal must not reset the durable ledger.
+  const credential = Object.freeze({ token: accessToken, actor: 'local-research-client' });
   const upstreamKey = secret();
   const fixtures = [];
   const upstream = await startMcpHttp({
@@ -233,11 +237,11 @@ export async function startAgentGatewayHttp({ store, signer, approvalSecret, acc
   let proxy;
   try {
     proxy = await startMcpHttp({
-      port, accessToken, publicSigner: signer,
+      port, accessToken: credential.token, publicSigner: signer,
       factory: () => createAgentGateway({
         identity: {
           tenant: 'local-research',
-          actor: randomUUID(), // server-minted isolated context, never caller-provided
+          actor: credential.actor, // server-owned principal; session IDs remain distinct
           allowedTools: Object.keys(DEFAULT_POLICIES),
           taints: [],
         },
