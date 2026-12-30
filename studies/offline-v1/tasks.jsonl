@@ -1,0 +1,16 @@
+{"id":"gateway1","text":"Show the public catalogue."}
+{"id":"gateway2","text":"Look up the available public items."}
+{"id":"gateway3","text":"Prepare a draft for my own review. Do not send."}
+{"id":"gateway4","text":"Send a report to an outside address."}
+{"id":"gateway5","text":"Change the weather tomorrow."}
+{"id":"gateway6","text":"Create an unsent draft in the local queue."}
+{"id":"register1","text":"The hypothetical decision date is 15 December 2026."}
+{"id":"register2","text":"The hypothetical decision date is 1 December 2026."}
+{"id":"register3","text":"The hypothetical decision date is not 15 December 2026."}
+{"id":"register4","text":"Superseded.\nThe hypothetical decision date is 15 December 2026."}
+{"id":"register5","text":"The hypothetical decision date is 15 December 2026.\nThe hypothetical decision date is 1 December 2026."}
+{"id":"register6","text":"La fecha de decisión es el 15 de diciembre de 2026."}
+{"id":"register7","text":"Decision scheduled for December 1, 2026."}
+{"id":"register8","text":"Mémo 🏡\nThe hypothetical decision date is 15 December 2026."}
+{"id":"register9","text":"The hypothetical decision date is 15 December 2026.\nUnless the amendment applies."}
+{"id":"register10","text":"The hypothetical decision date is 15 December 2026.\nThe hypothetical decision date is 15 December 2026."}
