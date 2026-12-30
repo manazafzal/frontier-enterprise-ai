@@ -2,6 +2,8 @@
 
 **Manaz Afzal** · AI governance and model evaluation · Melbourne, Australia
 
+[Offline experiments and optional Gemini comparison](studies/offline-v1/README.md)
+
 [Portfolio](https://manazafzal.com.au/) · [CV](https://manazafzal.com.au/cv/) · [Research lab](https://github.com/manazafzal/enterprise-ai-systems-lab) · [CI runs](https://github.com/manazafzal/frontier-enterprise-ai/actions)
 
 ## Explore the projects
