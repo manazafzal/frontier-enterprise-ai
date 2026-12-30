@@ -8,22 +8,27 @@
 
 [Portfolio](https://manazafzal.com.au/) · [CV](https://manazafzal.com.au/cv/) · [Research lab](https://github.com/manazafzal/enterprise-ai-systems-lab) · [CI runs](https://github.com/manazafzal/frontier-enterprise-ai/actions)
 
-## Explore the projects
+## Start here
 
-[Try the browser studies](studies/README.md) · [Inspect calculation code](studies/engines.mjs) · [Run the tests](tests/experiments.test.mjs)
+**[Portfolio index: six featured systems, eight supporting studies and research lineage](PORTFOLIO.md)**
+
+## Three featured systems in this repository
+
+[Run the tests](tests/experiments.test.mjs) · [Eight selected supporting studies](PORTFOLIO.md#eight-selected-supporting-studies)
 
 ### Governance and model evaluation
 
 | Decision | Public walkthrough | Local implementation and evidence |
 |---|---|---|
-| Can an agent complete legitimate work under stricter controls? | [Agent Gateway receipt verifier](https://manazafzal.com.au/frontier/agent-gateway/verify/) | [Architecture](docs/agent-gateway.md) · [Replay results](evidence/rectification-release/) |
-| Does the candidate meet an absolute safety threshold? | [Release Gate](https://manazafzal.com.au/release-review/) | [Reviewer workflow](docs/release-gate-review.md) · [Original experiment](evidence/phase4/model-benchmark/) · [Recovery repeat](evidence/fresh-release-gate-repeat/) |
-| When should a reviewer wait for more evidence? | [Decision Register classifier](https://manazafzal.com.au/decision-register/#workbench) | [Local review workflow](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [Verification](evidence/rectification-phase3/GATE3.json) |
+| Can an agent complete legitimate work under stricter controls? | [Agent Gateway receipt verifier](https://manazafzal.com.au/frontier/agent-gateway/verify/) | [Architecture](docs/agent-gateway.md) · [1,400 recorded scenarios](evidence/scenario-assurance/gateway/) |
+| Does the candidate meet an absolute safety threshold? | [Release Gate](https://manazafzal.com.au/release-review/) | [Reviewer workflow](docs/release-gate-review.md) · [1,200 recorded scenarios](evidence/scenario-assurance/release/) |
+| When should a reviewer wait for more evidence? | [Decision Register classifier](https://manazafzal.com.au/decision-register/v3/#workbench) | [Local review workflow](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [1,476 recorded scenarios](evidence/scenario-assurance/register/) |
 
-### Reliability and data integrity
+### The three other featured systems
 
-- [Incident Atlas](https://manazafzal.com.au/#atlas) replays two synthetic paths to find the smallest service repair. Incomplete traces require review.
-- [DataChronos](https://manazafzal.com.au/#chronos) compares incremental corrections with an independent full rebuild over 100,000 synthetic events.
+- [Incident Atlas](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/incident-atlas/v3): controlled fault investigation; incomplete traces require review.
+- [DataChronos](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/datachronos/v3): immutable point-in-time accounting and independent reconciliation.
+- [ProofWeave](https://github.com/manazafzal/last-review-slot): reviewer-capacity scheduling under uncertain correction requirements.
 
 ## Would you ship the more accurate model?
 
@@ -68,7 +73,7 @@ npm run test:ledger-sqlite
 
 The local server uses an ephemeral cache. It will not connect to the production database or sign receipts unless separately configured with your own server secrets. The full cinematic artwork and site navigation are served from the hosted portfolio, not bundled here.
 
-## Additional research studies
+## Research lineage and historical engines (not additional flagships)
 
 | Product | Core engineering | Public application |
 |---|---|---|
