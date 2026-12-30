@@ -9,6 +9,7 @@ export const META = Object.freeze({
   approval: 'io.manaz.gateway/approval',
   decision: 'io.manaz.gateway/decision',
   receipt: 'io.manaz.gateway/receipt',
+  outcome: 'io.manaz.gateway/outcomeJournal',
   artifactHandle: 'io.manaz.gateway/artifactHandle',
   artifact: 'io.manaz.gateway/artifact',
 });
@@ -387,6 +388,12 @@ export function createAgentGateway({
   if (artifactPolicy !== null && !isArtifactPolicy(artifactPolicy)) {
     throw new Error('invalid trusted artifact policy');
   }
+  const durableOutcome = store.kind === 'POSTGRESQL_DURABLE_OUTBOX';
+  if (
+    durableOutcome &&
+    (typeof store.recordOutcome !== 'function' || typeof store.readOutcome !== 'function')
+  )
+    throw Error('Incomplete durable outcome store');
   const pins = pinPolicies(policies);
   const tenant = identity.tenant,
     actor = identity.actor;
@@ -613,25 +620,90 @@ export function createAgentGateway({
         return denied(id, name, reqHash, key, 'Invalid, expired or mismatched approval');
       }
     }
-    // Preflight signing to avoid dispatch under unavailable receipt signer.
+    const op = {
+      tenant,
+      actor,
+      idempotencyKey: key,
+      requestHash: reqHash,
+      action: name,
+      nonce,
+      expiresAt,
+    };
+    // In the opt-in outbox profile, a terminal event is committed before any
+    // receipt can be issued. No result is replayed; only a verified receipt.
+    const observe = async (outcome, resultHash = null) => {
+      try {
+        await store.recordOutcome(op, outcome, resultHash);
+        return await store.readOutcome(op);
+      } catch {
+        return { status: 'RECONCILING' };
+      }
+    };
+    const withheld = async (reason) => {
+      if (!durableOutcome) return denied(id, name, reqHash, key, reason);
+      const journal = await observe('WITHHELD');
+      return rpc(id, {
+        content: [{ type: 'text', text: reason }],
+        isError: true,
+        _meta: {
+          [META.decision]: {
+            decision: 'DENY',
+            reason,
+            dispatched: false,
+            idempotencyKey: key,
+          },
+          [META.outcome]: journal,
+        },
+      });
+    };
+    // Legacy preflight is never emitted as proof in durable outcome mode.
+    // The separate outbox issuer signs only committed events.
     let before;
     try {
-      before = await receipt(name, reqHash, 'ALLOW', key, nonce);
+      if (!durableOutcome) before = await receipt(name, reqHash, 'ALLOW', key, nonce);
     } catch {
       return rpcError(id, -32603, 'Receipt signer unavailable; dispatch withheld', {
         decision: 'DENY',
       });
     }
     try {
-      const reservation = await store.reserve({
-        tenant,
-        actor,
-        nonce,
-        idempotencyKey: key,
-        requestHash: reqHash,
-        expiresAt,
-      });
+      const reservation = await store.reserve(op);
       if (reservation?.accepted !== true) {
+        if (durableOutcome) {
+          let journal = {
+            status:
+              reservation?.reason === 'IDEMPOTENCY_CONFLICT'
+                ? 'IDEMPOTENCY_CONFLICT'
+                : 'NOT_RESERVED',
+          };
+          if (
+            reservation?.reason === 'IDEMPOTENCY_REPLAY' ||
+            reservation?.reason === 'STORE_UNAVAILABLE'
+          ) {
+            try {
+              journal = await store.readOutcome(op);
+              if (reservation?.reason === 'STORE_UNAVAILABLE' && journal.status === 'MISSING')
+                journal = { status: 'RECONCILING' };
+            } catch {
+              journal = { status: 'RECONCILING' };
+            }
+          }
+          // JSON-RPC result is explicitly non-dispatched. The only replayed
+          // receipt can be a byte-for-byte verified finalized outcome.
+          return rpc(id, {
+            content: [{ type: 'text', text: 'Reservation not granted; no dispatch' }],
+            isError: true,
+            _meta: {
+              [META.decision]: {
+                decision: 'DENY',
+                dispatched: false,
+                idempotencyKey: key,
+                reason: reservation?.reason || 'STORE_UNAVAILABLE',
+              },
+              [META.outcome]: journal,
+            },
+          });
+        }
         return denied(
           id,
           name,
@@ -644,6 +716,13 @@ export function createAgentGateway({
         );
       }
     } catch {
+      if (durableOutcome)
+        return rpcError(id, -32603, 'Reservation unavailable; do not retry automatically', {
+          decision: 'DENY',
+          dispatched: false,
+          outcome: 'RECONCILING',
+          idempotencyKey: key,
+        });
       return denied(id, name, reqHash, key, 'Durable reservation unavailable; no dispatch');
     }
     // Trusted provenance may be added by an outer middleware while signing or
@@ -655,22 +734,10 @@ export function createAgentGateway({
       (pin.sink === 'SENSITIVE_SINK' && latestTaints.includes('UNTRUSTED_RAG')) ||
       (pin.sink === 'PUBLIC_READ' && latestTaints.includes('SENSITIVE_DATA'))
     ) {
-      return denied(
-        id,
-        name,
-        reqHash,
-        key,
-        'Cumulative taint changed before dispatch; reservation consumed',
-      );
+      return withheld('Cumulative taint changed before dispatch; reservation consumed');
     }
     if (now() >= expiresAt) {
-      return denied(
-        id,
-        name,
-        reqHash,
-        key,
-        'Authorization expired before dispatch; reservation consumed',
-      );
+      return withheld('Authorization expired before dispatch; reservation consumed');
     }
     try {
       // Reconstruct validated arguments. No approval token, caller context or
@@ -679,7 +746,24 @@ export function createAgentGateway({
       const result = toolResult(raw, pin);
       ingest(pin.source);
       const artifact = artifactPolicy?.recordResult(name, args, pin.source, result, permit);
-      const final = await receipt(name, reqHash, 'ALLOW', key, nonce, result);
+      const journal = durableOutcome ? await observe('RESULT_RECORDED', hash(result)) : null;
+      if (durableOutcome && !['PENDING', 'FINAL'].includes(journal.status)) {
+        return rpcError(
+          id,
+          -32603,
+          'Outcome journal unavailable; do not retry automatically',
+          {
+            decision: 'ALLOW',
+            dispatched: true,
+            outcome: 'RECONCILING',
+            journalStatus: journal.status,
+            idempotencyKey: key,
+          },
+        );
+      }
+      const final = durableOutcome
+        ? null
+        : await receipt(name, reqHash, 'ALLOW', key, nonce, result);
       return rpc(id, {
         ...result,
         _meta: {
@@ -691,7 +775,7 @@ export function createAgentGateway({
             idempotencyKey: key,
             ...(permit ? { artifactAuthorization: permit.evidence } : {}),
           },
-          [META.receipt]: final,
+          ...(durableOutcome ? { [META.outcome]: journal } : { [META.receipt]: final }),
           ...(artifact ? { [META.artifact]: artifact } : {}),
         },
       });
@@ -704,7 +788,9 @@ export function createAgentGateway({
         decision: 'ALLOW',
         dispatched: true,
         outcome: 'UNKNOWN_OR_REJECTED',
-        receipt: before,
+        ...(durableOutcome
+          ? { journal: await observe('OUTCOME_UNKNOWN') }
+          : { receipt: before }),
         idempotencyKey: key,
       });
     }
