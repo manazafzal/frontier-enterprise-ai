@@ -215,7 +215,8 @@ export function upstreamTransport(origin, token) {
 export async function startAgentGatewayHttp({
   store, signer, approvalSecret, accessToken, principalId = 'local-research-client', port = 0,
 }) {
-  if (store?.kind !== 'POSTGRESQL_DURABLE') throw Error('Durable PostgreSQL store required');
+  if (!['POSTGRESQL_DURABLE','POSTGRESQL_DURABLE_OUTBOX'].includes(store?.kind))
+    throw Error('Durable PostgreSQL store required');
   if (typeof signer?.sign !== 'function' || typeof signer?.publicKey !== 'function' ||
       typeof approvalSecret !== 'string' || Buffer.byteLength(approvalSecret) < 32 ||
       typeof accessToken !== 'string' || Buffer.byteLength(accessToken) < 32) {

@@ -1,0 +1,67 @@
+{
+  "scope": "Local opt-in research profile; synthetic owned operations only; no hosted migration, production deployment, public verifier, or external effect claims.",
+  "base_commit": "5b900ccfffcfd7efddd8cb78f5b25f7e64464598",
+  "source_sha256": {
+    "apps/agent-gateway.mjs": "9d142b496c667361e815a04fe3d7f76ab11b37823cf7a838cc48651ad4a3c662",
+    "gateway-http.mjs": "7ea01a5fd1fa7a474b2ef8920a8530defad489eb7de0bd8249245f09dc6d1c3c",
+    "gateway-outbox-postgres.mjs": "eac322fe5b36a9ba58f17beff8b482bec6194dca27fcc37894388c1da2f81eee",
+    "migrations/agent-gateway-outbox.sql": "89aeef0a46b94542fd7332c568376832c16204e66bea3d5d44b9fe21af917107",
+    "tests/gateway-outbox.integration.mjs": "419c6f1c26c11b8ac3b609a944561cb895759ba04d4049274308f03b61276783",
+    "tests/gateway-outbox-crash-worker.mjs": "7ba79e5d2f1be7ff4d985f4c9e4c66c21acd68f0834d40134e5abc5272678cd9",
+    "tests/gateway-outbox-red.mjs": "7e800792c0976c381582d548c497eda918022a8a816ab083a6079e33bf6553e1",
+    "tests/run-gateway-outbox-postgres.sh": "d022714f5b2963ef244f272f139bdef8e9740a8ee49422a2b32db200ae5b1ad7",
+    "docs/agent-gateway-outbox.md": "d38613272375720f494a33e87f2afd8afc7e8c0bc042a6f46deaff4c745c72ed"
+  },
+  "baseline_red": {
+    "status": "EXPECTED_FAIL",
+    "reason": "Prior reservation/receipt path had no persisted outcome outbox."
+  },
+  "verification": {
+    "lint": "PASS",
+    "unit_tests": {
+      "passed": 270,
+      "failed": 0
+    },
+    "database": "PostgreSQL 17.12 disposable loopback",
+    "integration": {
+      "passed": 1,
+      "failed": 0,
+      "assertions": [
+        "runtime/issuer separation",
+        "rollback without committed observation or receipt",
+        "real isolated issuer SIGKILL after commit and claim; restart higher fence and stale finalizer rejection",
+        "same scope/hash returns verified persisted receipt without redispatch or cached action contents",
+        "different digest conflict",
+        "unknown remains burned and reconciling",
+        "one concurrent issuer claim",
+        "simulated fixture uncertainty never redispatches",
+        "retired-key drain and active rotation, revoked finalization refusal"
+      ],
+      "seeded_oracle": {
+        "seed": "0x5eed",
+        "cases": 24,
+        "rolled_back": 10,
+        "finalized": 14,
+        "unknown": 7,
+        "duplicate_finalization_races": 14
+      },
+      "total_finalized_receipts": 18
+    },
+    "original_replay_regression": {
+      "reconnect_rows": 1,
+      "different_actor_rows": 2,
+      "parallel_attempts": 16,
+      "parallel_accepted": 1,
+      "parallel_denied": 15,
+      "expired_rows": 0
+    },
+    "original_postgres_reservation_regression": "PASS: 16 independent connections, nonce and idempotency reservations, expiry and privilege checks"
+  },
+  "limits": [
+    "At most one persisted signature, not exactly-once signing or external side effect.",
+    "Existing defaults remain V1.",
+    "Unknown effect requires explicit trusted reconciliation; no redispatch.",
+    "Trusted database/runtime/issuer and independently pinned keys are necessary; no hosted public query transport."
+  ],
+  "reproduction": "npm run lint && npm test; PG_BIN_DIR=/path/to/postgresql/17/bin PG_SHARE_DIR=/path/to/postgresql/17/share bash tests/run-gateway-outbox-postgres.sh"
+}
