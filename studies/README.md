@@ -1,6 +1,6 @@
-# Five runnable AI assurance studies
+# Interactive AI assurance studies
 
-[Open the portfolio](https://manazafzal.com.au/) and choose a numbered project. Each decision is calculated in the browser. Change an input to recalculate it, then choose **Save result** for a JSON record of inputs, revisions, and evidence. Closing a study discards its session.
+[Open the portfolio](https://manazafzal.com.au/) and select a project by name. Each decision is calculated in the browser. Change an input to recalculate it, then choose **Save result** for a JSON record of inputs, revisions, and evidence. Reopening a study on the same page restores its inputs. Choose **Reset** to start again.
 
 These modules implement small experiments with explicit boundaries. The deeper local services and separate hosted demos have their own dependencies and verification suites.
 

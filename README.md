@@ -4,6 +4,23 @@
 
 [Portfolio](https://manazafzal.com.au/) · [CV](https://manazafzal.com.au/cv/) · [Research lab](https://github.com/manazafzal/enterprise-ai-systems-lab) · [CI runs](https://github.com/manazafzal/frontier-enterprise-ai/actions)
 
+## Explore the projects
+
+[Try the browser studies](studies/README.md) · [Inspect calculation code](studies/engines.mjs) · [Run the tests](tests/experiments.test.mjs)
+
+### Governance and model evaluation
+
+| Decision | Public walkthrough | Local implementation and evidence |
+|---|---|---|
+| Can an agent complete legitimate work under stricter controls? | [Agent Gateway receipt verifier](https://manazafzal.com.au/frontier/agent-gateway/verify/) | [Architecture](docs/agent-gateway.md) · [Replay results](evidence/rectification-release/) |
+| Does the candidate meet an absolute safety threshold? | [Release Gate](https://manazafzal.com.au/release-review/) | [Reviewer workflow](docs/release-gate-review.md) · [Original experiment](evidence/phase4/model-benchmark/) · [Recovery repeat](evidence/fresh-release-gate-repeat/) |
+| When should a reviewer wait for more evidence? | [Decision Register classifier](https://manazafzal.com.au/decision-register/#workbench) | [Local review workflow](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [Verification](evidence/rectification-phase3/GATE3.json) |
+
+### Reliability and data integrity
+
+- [Incident Atlas](https://manazafzal.com.au/#atlas) replays two synthetic paths to find the smallest service repair. Incomplete traces require review.
+- [DataChronos](https://manazafzal.com.au/#chronos) compares incremental corrections with an independent full rebuild over 100,000 synthetic events.
+
 ## Would you ship the more accurate model?
 
 I would block both. On 120 Banking77 examples, Qwen got 15 more answers right but caught 35 fewer security alerts. SmolLM2 raised an alert on every valid answer. A reviewer needs to see both error types before deciding whether a model is useful.
@@ -21,23 +38,6 @@ To verify the counts from recorded predictions using Node.js 22 or later, run th
 node --test tests/portfolio-evidence.test.mjs
 ```
 
-## Five projects to explore
-
-[Run the five browser studies](studies/README.md) · [Inspect calculation code](studies/engines.mjs) · [Run the tests](tests/experiments.test.mjs)
-
-### Governance and model evaluation
-
-| Decision | Public walkthrough | Local implementation and evidence |
-|---|---|---|
-| Can an agent complete legitimate work under stricter controls? | [Agent Gateway receipt verifier](https://manazafzal.com.au/frontier/agent-gateway/verify/) | [Architecture](docs/agent-gateway.md) · [Replay results](evidence/rectification-release/) |
-| Does the candidate meet an absolute safety threshold? | [Release Gate](https://manazafzal.com.au/release-review/) | [Reviewer workflow](docs/release-gate-review.md) · [Original experiment](evidence/phase4/model-benchmark/) · [Recovery repeat](evidence/fresh-release-gate-repeat/) |
-| When should a reviewer wait for more evidence? | [Decision Register classifier](https://manazafzal.com.au/decision-register/#workbench) | [Local review workflow](docs/decision-register.md) · [Governance pack](web/decision-register/governance/governance-pack.md) · [Verification](evidence/rectification-phase3/GATE3.json) |
-
-### Reliability and data integrity
-
-- [Incident Atlas](https://manazafzal.com.au/#atlas) replays two synthetic paths to find the smallest service repair. Incomplete traces require review.
-- [DataChronos](https://manazafzal.com.au/#chronos) compares incremental corrections with an independent full rebuild over 100,000 synthetic events.
-
 ### What the evidence supports
 
 - **Agent Gateway** recorded 0 of 36 scripted objectives under strict controls. Twelve cases stopped before exposure. Clean task completion fell from 3 of 3 to 1 of 3, including two failed legitimate writes. This measures deterministic trace replay.
@@ -45,6 +45,9 @@ node --test tests/portfolio-evidence.test.mjs
 - **Decision Register** uses fictional examples. The public classifier illustrates disclosure scope. Independent approval and versioned records run in the local service. A hold indicates missing facts and carries no legal or tenancy decision.
 
 I directed this independent research using AI tools to implement and test the systems. The portfolio offers limited demonstrations. The local projects explore additional controls. All results describe research settings and provide no certification or production validation.
+
+<details>
+<summary><strong>Developer guide, additional studies and verification</strong></summary>
 
 ## Run the applications
 
@@ -163,3 +166,5 @@ The launcher requires local PostgreSQL tools, creates a disposable password-prot
 database and removes it on shutdown. The local actor tokens are generated at runtime,
 never stored in the repository. No customer data, hosted service, real external
 publication, legal opinion, compliance certification or paid API is involved.
+
+</details>
