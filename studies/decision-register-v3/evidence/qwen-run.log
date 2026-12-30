@@ -1,0 +1,13 @@
+real-privacy-act-2026-12-10 {"value":"yes","quote":"the decision could reasonably be expected to significantly affect the rights or interests of an individual"}
+real-oaic-app1-guidance {"value":"unknown","quote":"The question is incomplete and lacks specific details about the nature of the decisions made by the program."}
+real-oaic-new-resources {"value":"unknown","quote":"On 10 December 2026, APP entities must include information in their privacy policy"}
+real-austrac-real-estate {"value":"yes","quote":"The excerpt does include leaseholds of more than 30 years excluding renewal options."}
+real-oaic-aml-coverage {"value":"unknown","quote":"The excerpt does not provide enough context to determine if it requires disclosure of unrelated non-AML/CTF handling activities."}
+real-austrac-reform-date {"value":"yes","quote":"Businesses that provide these services will be regulated by us from 1 July 2026."}
+unknown-privacy-act-2026-12-10 {"value":"unknown","quote":"the excerpt does not provide enough information to determine if it establishes that a named fictional landlord is an APP entity."}
+unknown-oaic-app1-guidance {"value":"unknown","quote":"The excerpt does not provide enough context to determine whether it establishes that a specific fictional rental application used personal information."
+negated-quote {"value":"yes","quote":"The vendor claims that only company-level information was used."}
+exception-scope {"value":"yes","quote":"Only company-level information was used for the reviewed lease."}
+superseded {"value":"unknown","quote":"The question is incomplete and does not provide enough context to determine if it directly answers the question asked."}
+duplicate-quote {"value":"unknown","quote":"The question does not provide enough context to determine whether the source establishes which workflow applies."}
+DONE 12

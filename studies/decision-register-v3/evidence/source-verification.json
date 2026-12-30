@@ -1,0 +1,48 @@
+[
+  {
+    "id": "privacy-act-2026-12-10",
+    "url": "https://www.legislation.gov.au/C2004A03712/2026-12-10/2026-12-10/text/original/epub/OEBPS/document_1/document_1.html",
+    "locator": "APP 1.7(b), compilation in force 10 Dec 2026",
+    "method": "Observed exact quote in official primary-source web result",
+    "excerptSha256": "75318cf0c2f50d778a4c88913bcec0783374eccd0cccc77407c8bdc94d9a0e17"
+  },
+  {
+    "id": "oaic-app1-guidance",
+    "url": "https://www.oaic.gov.au/privacy/australian-privacy-principles/australian-privacy-principles-guidelines/chapter-1-app-1-open-and-transparent-management-of-personal-information",
+    "locator": "Paragraph 1.54",
+    "method": "Direct fetched HTML normalized text exact quote match plus official web result",
+    "excerptSha256": "21417f2e16b5d2a8f633aadef26d7752a8b7d82660c4c46d38fd1cff88fd424c",
+    "rawHtmlSha256": "1e229e0d0f6f7d4b7adf484e3f8bcc6a1479bc82dfcadd7a49e9086831b8586e",
+    "sourceBytes": 128836
+  },
+  {
+    "id": "oaic-new-resources",
+    "url": "https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making",
+    "locator": "Published 30 September 2026, opening paragraph",
+    "method": "Observed exact quote in official primary-source web result",
+    "excerptSha256": "59f831b3b3dfa7c3315ff539f0dfc4377b5dab075d62c396ec4e148bc3f26929"
+  },
+  {
+    "id": "austrac-real-estate",
+    "url": "https://www.austrac.gov.au/new-austrac/designated-services-newly-regulated-entities/real-estate-designated-services",
+    "locator": "Defining real estate, leasehold inclusion",
+    "method": "Observed exact quote in official primary-source web result",
+    "excerptSha256": "a72b79ff40aef6ca7a2975c296bcd1dec6f142631b0278510be6ae6f0d5158dc"
+  },
+  {
+    "id": "oaic-aml-coverage",
+    "url": "https://www.oaic.gov.au/privacy/privacy-guidance-for-organisations-and-government-agencies/organisations/privacy-guidance-for-reporting-entities-under-the-anti-money-laundering-and-counter-terrorism-financing-act",
+    "locator": "APP privacy policy and otherwise-exempt reporting entity discussion",
+    "method": "Direct fetched HTML normalized text exact quote match plus official web result",
+    "excerptSha256": "bc5642697bca2e42f3f027427c3463d105431b1f3b1059b34bf1ba383489b8a1",
+    "rawHtmlSha256": "aea3b2ffe2e7504405114715cdda2d8c4d6a7e487fbeef5e6c7a920ed5a60913",
+    "sourceBytes": 218381
+  },
+  {
+    "id": "austrac-reform-date",
+    "url": "https://www.austrac.gov.au/industry-and-business/about-amlctf-reforms/about-reforms",
+    "locator": "Key changes \u2014 Regulation of high-risk services",
+    "method": "Observed exact quote in official primary-source web result",
+    "excerptSha256": "38c404e48faef162f01bded42959b1eee5b67d8c1c4b6e4162920fcc4fac56be"
+  }
+]

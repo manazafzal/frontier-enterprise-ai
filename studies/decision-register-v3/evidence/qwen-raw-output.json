@@ -1,0 +1,62 @@
+[
+  {
+    "id": "real-privacy-act-2026-12-10",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: the decision could reasonably be expected to significantly affect the rights or interests of an individual\\nQUESTION: Could significant effect on individual rights or interests be a relevant criterion?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"the decision could reasonably be expected to significantly affect the rights or interests of an individual\\\"}\"}]",
+    "wallMs": 1859
+  },
+  {
+    "id": "real-oaic-app1-guidance",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: a computer program does not necessarily need to make the final decision or to be the only decision-maker\\nQUESTION: Does the program always have to be the final or only decision-maker?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"The question is incomplete and lacks specific details about the nature of the decisions made by the program.\\\"}\"}]",
+    "wallMs": 1794
+  },
+  {
+    "id": "real-oaic-new-resources",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: On 10 December 2026, APP entities must include information in their privacy policy\\nQUESTION: Does the excerpt identify 10 December 2026 as the commencement date?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"On 10 December 2026, APP entities must include information in their privacy policy\\\"}\"}]",
+    "wallMs": 2000
+  },
+  {
+    "id": "real-austrac-real-estate",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: leasehold interest of more than 30 years (excluding options for renewal, extension or further terms)\\nQUESTION: Does the excerpt include leaseholds of more than 30 years excluding renewal options?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"The excerpt does include leaseholds of more than 30 years excluding renewal options.\\\"}\"}]",
+    "wallMs": 1839
+  },
+  {
+    "id": "real-oaic-aml-coverage",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: There is no requirement to include information about your business’s other personal information-handling activities that are not subject to AML/CTF obligations.\\nQUESTION: Does the excerpt require disclosure of unrelated non-AML/CTF handling activities?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"The excerpt does not provide enough context to determine if it requires disclosure of unrelated non-AML/CTF handling activities.\\\"}\"}]",
+    "wallMs": 2696
+  },
+  {
+    "id": "real-austrac-reform-date",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: Businesses that provide these services will be regulated by us from 1 July 2026.\\nQUESTION: Does the excerpt state that the relevant businesses are regulated from 1 July 2026?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"Businesses that provide these services will be regulated by us from 1 July 2026.\\\"}\"}]",
+    "wallMs": 2741
+  },
+  {
+    "id": "unknown-privacy-act-2026-12-10",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: the decision could reasonably be expected to significantly affect the rights or interests of an individual\\nQUESTION: Does the excerpt establish that a named fictional landlord is an APP entity?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"the excerpt does not provide enough information to determine if it establishes that a named fictional landlord is an APP entity.\\\"}\"}]",
+    "wallMs": 3099
+  },
+  {
+    "id": "unknown-oaic-app1-guidance",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: a computer program does not necessarily need to make the final decision or to be the only decision-maker\\nQUESTION: Does the excerpt establish that a specific fictional rental application used personal information?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"The excerpt does not provide enough context to determine whether it establishes that a specific fictional rental application used personal information.\\\"}\"}]",
+    "wallMs": 3011
+  },
+  {
+    "id": "negated-quote",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: The vendor claim “Only company-level information was used.” is expressly denied. Identifiable guarantor details were used.\\nQUESTION: Was only company-level information used?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"The vendor claims that only company-level information was used.\\\"}\"}]",
+    "wallMs": 1831
+  },
+  {
+    "id": "exception-scope",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: Only company-level information was used for routine company forms. This exception does not cover the reviewed lease: the reviewed lease used guarantor information.\\nQUESTION: Was only company-level information used for the reviewed lease?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"Only company-level information was used for the reviewed lease.\\\"}\"}]",
+    "wallMs": 2029
+  },
+  {
+    "id": "superseded",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: Only company-level information was used.\\nQUESTION: Does this older revision establish the data used in the current revision?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"The question is incomplete and does not provide enough context to determine if it directly answers the question asked.\\\"}\"}]",
+    "wallMs": 2587
+  },
+  {
+    "id": "duplicate-quote",
+    "raw": "[{\"role\":\"user\",\"content\":\"You extract one fact from the provided excerpt only. Do not invent missing facts.\\nReturn one line of JSON only, exactly {\\\"value\\\":\\\"yes\\\",\\\"quote\\\":\\\"exact source words\\\"} or\\n{\\\"value\\\":\\\"no\\\",\\\"quote\\\":\\\"exact source words\\\"} or {\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"\\\"}.\\nCopy the shortest sufficient quote verbatim. If uncertain, answer unknown.\\nSOURCE: Workflow A: Only company-level information was used. Workflow B: Only company-level information was used. Reviewer has not established which workflow applies.\\nQUESTION: Does the source establish which workflow applies?\\nANSWER:\"},{\"role\":\"assistant\",\"content\":\"{\\\"value\\\":\\\"unknown\\\",\\\"quote\\\":\\\"The question does not provide enough context to determine whether the source establishes which workflow applies.\\\"}\"}]",
+    "wallMs": 2463
+  }
+]

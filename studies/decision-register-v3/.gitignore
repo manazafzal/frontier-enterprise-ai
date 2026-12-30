@@ -1,0 +1,5 @@
+model-run/model/
+model-run/qwen/
+model-run/node_modules/
+model-run/install.log
+model-run/*-api.json

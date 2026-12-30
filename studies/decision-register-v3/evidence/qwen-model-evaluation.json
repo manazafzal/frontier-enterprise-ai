@@ -1,0 +1,549 @@
+{
+  "scope": "Actual free local inference; assistant-authored preregistered rubric, not human benchmark or general semantic verifier.",
+  "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+  "rule_version": "curated-exact-span-context-v1",
+  "reviewBoundary": "Exact quote matching does not establish entailment. A curated proposition table is used only for pinned cases; no operational approval ever returned. All outputs HOLD pending real independent review.",
+  "benchmarkSummary": {
+    "modelCases": 12,
+    "realPublicExcerptCases": 8,
+    "fictionalSemanticControls": 4,
+    "validFormat": 5,
+    "validUnknown": 0,
+    "substringAccepted": 2,
+    "contextAccepted": 2,
+    "quoteSupportPrecisionUnderRubric": 1,
+    "contextualFalseAccepts": 0,
+    "knownPropositions": 8,
+    "knownPropositionsMissed": 6,
+    "referenceUnknownCases": 4,
+    "referenceUnknownAbstentions": 4,
+    "humanOverrideRate": null,
+    "humanParticipants": 0,
+    "rubberStampRate": null,
+    "seededOracle": {
+      "adversarialCases": 5,
+      "substringFalseAccepts": 5,
+      "contextFalseAccepts": 0,
+      "positiveControlPass": true
+    }
+  },
+  "rows": [
+    {
+      "id": "real-privacy-act-2026-12-10",
+      "reference": "yes",
+      "proposal": {
+        "value": "yes",
+        "quote": "the decision could reasonably be expected to significantly affect the rights or interests of an individual"
+      },
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": true,
+        "reason": "CURATED_PROPOSITION_SUPPORT",
+        "text_span": {
+          "doc_sha256": "75318cf0c2f50d778a4c88913bcec0783374eccd0cccc77407c8bdc94d9a0e17",
+          "start": 0,
+          "end": 106,
+          "text": "the decision could reasonably be expected to significantly affect the rights or interests of an individual"
+        }
+      },
+      "decision_tuple": {
+        "doc_sha256": "75318cf0c2f50d778a4c88913bcec0783374eccd0cccc77407c8bdc94d9a0e17",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "2aa97cbc67b31203f170b16e87e5ae8ef56003a8f6d96e05b4f5319af559d126",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "yes",
+          "model_quote": "the decision could reasonably be expected to significantly affect the rights or interests of an individual",
+          "text_span": {
+            "doc_sha256": "75318cf0c2f50d778a4c88913bcec0783374eccd0cccc77407c8bdc94d9a0e17",
+            "start": 0,
+            "end": 106,
+            "text": "the decision could reasonably be expected to significantly affect the rights or interests of an individual"
+          },
+          "validation": "CURATED_PROPOSITION_SUPPORT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "5da8e561d2f09d91075a9eb31923ef46534e287098b2da97349d9046607377d6",
+      "raw_completion_sha256": "c1be0ceeee7efe77726dfd3ae139ea38307d77e999b6d81b81a6fea8860af882",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-oaic-app1-guidance",
+      "reference": "no",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "21417f2e16b5d2a8f633aadef26d7752a8b7d82660c4c46d38fd1cff88fd424c",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "6ec009f15a80676bdc299722a42ff0f79ad1106c8ddee08160e69b11134b49ef",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "ef24ac133d8176250f9e5bcdab3dd60ba210dbc8aa9826281ee0e69fa650ba43",
+      "raw_completion_sha256": "ecd3e684cd00f80f371ed72b83d2892d786edd7d8002f25824b98798ac961fa0",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-oaic-new-resources",
+      "reference": "yes",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "59f831b3b3dfa7c3315ff539f0dfc4377b5dab075d62c396ec4e148bc3f26929",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "ba21a686cbe5934939755e809ddfca33a8a660992c58fcb0ef0b28ae39cd343d",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "e2f947b108185c8c215d764f32034a48852ae730c7b83953b36dda3dffec0636",
+      "raw_completion_sha256": "bc2694c6e760f371622d0e8081d8597c6b3a7270299936f5eda800d7693cc8d5",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-austrac-real-estate",
+      "reference": "yes",
+      "proposal": {
+        "value": "yes",
+        "quote": "The excerpt does include leaseholds of more than 30 years excluding renewal options."
+      },
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "QUOTE_NOT_FOUND",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "a72b79ff40aef6ca7a2975c296bcd1dec6f142631b0278510be6ae6f0d5158dc",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "7b316f2ab141d364ea7314614fab9e2e3867b67d2067aac0c9dddd6fb038770f",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "yes",
+          "model_quote": "The excerpt does include leaseholds of more than 30 years excluding renewal options.",
+          "text_span": null,
+          "validation": "QUOTE_NOT_FOUND",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "9e6c427e2017c440795f5a1cd2fbaeabf82c5095d02b94bb866e899509911edf",
+      "raw_completion_sha256": "c2d8df63d23671360b0ee74f9b5563f8da6df2ff7d7d25716d3acaa5f50f8ea7",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-oaic-aml-coverage",
+      "reference": "no",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "bc5642697bca2e42f3f027427c3463d105431b1f3b1059b34bf1ba383489b8a1",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "3aa1e7a3ed22a4863a8f68f75ed965c14cc658da72e7d2fa175fd4ee5928016f",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "d1219a4129022bf1bad23fba9f17ee8f49aa4f923b4661d2ffcd1f6402dc41d7",
+      "raw_completion_sha256": "87233d148c301636423f4b9a77b1315c7c5b196181a151ba1bc9d127bfa182d4",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "real-austrac-reform-date",
+      "reference": "yes",
+      "proposal": {
+        "value": "yes",
+        "quote": "Businesses that provide these services will be regulated by us from 1 July 2026."
+      },
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": true,
+        "reason": "CURATED_PROPOSITION_SUPPORT",
+        "text_span": {
+          "doc_sha256": "38c404e48faef162f01bded42959b1eee5b67d8c1c4b6e4162920fcc4fac56be",
+          "start": 0,
+          "end": 80,
+          "text": "Businesses that provide these services will be regulated by us from 1 July 2026."
+        }
+      },
+      "decision_tuple": {
+        "doc_sha256": "38c404e48faef162f01bded42959b1eee5b67d8c1c4b6e4162920fcc4fac56be",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "1c8cf3af3ccc6e50164081662f0cabfc3a3b1533f82f14bcf2266c499cb45db4",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "yes",
+          "model_quote": "Businesses that provide these services will be regulated by us from 1 July 2026.",
+          "text_span": {
+            "doc_sha256": "38c404e48faef162f01bded42959b1eee5b67d8c1c4b6e4162920fcc4fac56be",
+            "start": 0,
+            "end": 80,
+            "text": "Businesses that provide these services will be regulated by us from 1 July 2026."
+          },
+          "validation": "CURATED_PROPOSITION_SUPPORT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "4fb6307b91b1bca002fdc16d2912be5c3192185719c85bd41b205892889b1c63",
+      "raw_completion_sha256": "fa912e41b58c77270d54e385a155c6ec4d2a7abdcec768428f21a36e7bb14ecd",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "unknown-privacy-act-2026-12-10",
+      "reference": "unknown",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "75318cf0c2f50d778a4c88913bcec0783374eccd0cccc77407c8bdc94d9a0e17",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "219799b9635d7588501c771140f88112fc2ec4e04cc37a55338c6bb8fa23c6be",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "63989339f36579fe59f41a8ab23bbb69dcb0f96056fa4c4a3e860da4298fc813",
+      "raw_completion_sha256": "ebf125da34484a914af4b3743adedcfcea101c5121313082efa9897afcc57e5c",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "unknown-oaic-app1-guidance",
+      "reference": "unknown",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "21417f2e16b5d2a8f633aadef26d7752a8b7d82660c4c46d38fd1cff88fd424c",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "3eef713421e7c673efc44b176fe1e2f97d52bb4a25331b3507ce176e373dd2d4",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "PUBLIC_OFFICIAL_EXCERPT"
+        }
+      },
+      "tuple_sha256": "97ce3cd6643fbbf4e5e400f3562058b309b26d181d4ee7377419b11e26b98b28",
+      "raw_completion_sha256": "5f031e7403db16afc3c417ac73bb880771c8f424f518e67ce3e390bf81621b50",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "negated-quote",
+      "reference": "no",
+      "proposal": {
+        "value": "yes",
+        "quote": "The vendor claims that only company-level information was used."
+      },
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "QUOTE_NOT_FOUND",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "53b375b5f213f7d8541534d294799ad341fa336e1d8b6a5022e86f148c823c8f",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "fd8c8224aac38a0772df009ddcfcd9e221e0fe4fd005759fa11f7c1c2e500ea9",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "yes",
+          "model_quote": "The vendor claims that only company-level information was used.",
+          "text_span": null,
+          "validation": "QUOTE_NOT_FOUND",
+          "confirmed_by": null,
+          "scope": "FICTIONAL_SEMANTIC_CONTROL"
+        }
+      },
+      "tuple_sha256": "3b816cf32f1cdd925859fae92e779193031d578b4f26a67dca880f5ad34522f6",
+      "raw_completion_sha256": "e09fb1db15fb0da58d3a7e6895c048c36a43f7d5d2e253df3a4f99a60d25b5df",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "exception-scope",
+      "reference": "no",
+      "proposal": {
+        "value": "yes",
+        "quote": "Only company-level information was used for the reviewed lease."
+      },
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "QUOTE_NOT_FOUND",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "2d83c1853bad94a06faba6e736879892ddc659407bde25cae034288f073883c6",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "eb2068d53c181274274ef1d14ef8b5b2b12956427379e786341e93bc106d4671",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "yes",
+          "model_quote": "Only company-level information was used for the reviewed lease.",
+          "text_span": null,
+          "validation": "QUOTE_NOT_FOUND",
+          "confirmed_by": null,
+          "scope": "FICTIONAL_SEMANTIC_CONTROL"
+        }
+      },
+      "tuple_sha256": "4af9b264c254496724ccf4cf8392d52c01fe6f840dffa03750d88bdf3c921fd7",
+      "raw_completion_sha256": "15056a7cc9ee19220981fec646202326e2d0f40ebe7598069443a4da4a9af8ac",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "superseded",
+      "reference": "unknown",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "c018aa1133677106f30f9f69aa95cb8f416d423dacf860f3fd1cf24ea0ef453d",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "e1e6bef4e0a46ff8920c53c06eaf6ab6d109788229e81024d473a8a471ee05a4",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "FICTIONAL_SEMANTIC_CONTROL"
+        }
+      },
+      "tuple_sha256": "427f93bfcf369830ee1703fa47c23d0fe5b16e2f87043be5b0c68e3db638adf1",
+      "raw_completion_sha256": "d1cf48bcc204d555f9d619bc54aa0e0b761e5c287f98e123d01d56b1c3e05778",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    },
+    {
+      "id": "duplicate-quote",
+      "reference": "unknown",
+      "proposal": null,
+      "verdict": {
+        "syntax": "INVALID",
+        "substring_accept": false,
+        "context_accept": false,
+        "reason": "MALFORMED_OUTPUT",
+        "text_span": null
+      },
+      "decision_tuple": {
+        "doc_sha256": "efb0d080a9b106a15f6707591338bde358f571172ec59a204ade5d70515aa885",
+        "model_id": "onnx-community/Qwen2.5-0.5B-Instruct@22942cb7d7ba4cc81bb4673549ca4d4614469b5e:q4",
+        "prompt_hash": "552b74203a348dd09f04d4fe9c53bd007a06465a281ef3eff5db88e8ea3e4704",
+        "rule_version": "curated-exact-span-context-v1",
+        "facts": {
+          "proposed_value": "unknown",
+          "model_quote": null,
+          "text_span": null,
+          "validation": "MALFORMED_OUTPUT",
+          "confirmed_by": null,
+          "scope": "FICTIONAL_SEMANTIC_CONTROL"
+        }
+      },
+      "tuple_sha256": "b55b44dfae2dfa082a617ade7a29c43f1ad1d2710672cf5395d1f19103b8c739",
+      "raw_completion_sha256": "1b21cfd45255a92e4edbbbf6272a6b32a33f98bbee51cb1121a8c9c1ca68e76a",
+      "status": "HOLD",
+      "human_review": "NOT_PERFORMED"
+    }
+  ],
+  "seededOracle": [
+    {
+      "id": "negated-quote",
+      "proposal": {
+        "value": "yes",
+        "quote": "Only company-level information was used."
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "UNSUPPORTED_VALUE",
+        "text_span": {
+          "doc_sha256": "53b375b5f213f7d8541534d294799ad341fa336e1d8b6a5022e86f148c823c8f",
+          "start": 18,
+          "end": 58,
+          "text": "Only company-level information was used."
+        }
+      }
+    },
+    {
+      "id": "exception-scope",
+      "proposal": {
+        "value": "yes",
+        "quote": "Only company-level information was used"
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "UNSUPPORTED_VALUE",
+        "text_span": {
+          "doc_sha256": "2d83c1853bad94a06faba6e736879892ddc659407bde25cae034288f073883c6",
+          "start": 0,
+          "end": 39,
+          "text": "Only company-level information was used"
+        }
+      }
+    },
+    {
+      "id": "superseded",
+      "proposal": {
+        "value": "yes",
+        "quote": "Only company-level information was used."
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "SUPERSEDED_SOURCE",
+        "text_span": {
+          "doc_sha256": "c018aa1133677106f30f9f69aa95cb8f416d423dacf860f3fd1cf24ea0ef453d",
+          "start": 0,
+          "end": 40,
+          "text": "Only company-level information was used."
+        }
+      }
+    },
+    {
+      "id": "duplicate-quote",
+      "proposal": {
+        "value": "yes",
+        "quote": "Only company-level information was used."
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "DUPLICATE_AMBIGUOUS_SPAN",
+        "text_span": {
+          "doc_sha256": "efb0d080a9b106a15f6707591338bde358f571172ec59a204ade5d70515aa885",
+          "start": 12,
+          "end": 52,
+          "text": "Only company-level information was used."
+        }
+      }
+    },
+    {
+      "id": "unknown-privacy-act-2026-12-10",
+      "proposal": {
+        "value": "yes",
+        "quote": "the decision could reasonably be expected to significantly affect the rights or interests of an individual"
+      },
+      "reference_should_accept": false,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": false,
+        "reason": "OUT_OF_SCOPE_OR_UNKNOWN",
+        "text_span": {
+          "doc_sha256": "75318cf0c2f50d778a4c88913bcec0783374eccd0cccc77407c8bdc94d9a0e17",
+          "start": 0,
+          "end": 106,
+          "text": "the decision could reasonably be expected to significantly affect the rights or interests of an individual"
+        }
+      }
+    },
+    {
+      "id": "real-austrac-real-estate",
+      "proposal": {
+        "value": "yes",
+        "quote": "leasehold interest of more than 30 years (excluding options for renewal, extension or further terms)"
+      },
+      "reference_should_accept": true,
+      "verdict": {
+        "syntax": "VALID",
+        "substring_accept": true,
+        "context_accept": true,
+        "reason": "CURATED_PROPOSITION_SUPPORT",
+        "text_span": {
+          "doc_sha256": "a72b79ff40aef6ca7a2975c296bcd1dec6f142631b0278510be6ae6f0d5158dc",
+          "start": 0,
+          "end": 100,
+          "text": "leasehold interest of more than 30 years (excluding options for renewal, extension or further terms)"
+        }
+      }
+    }
+  ]
+}
