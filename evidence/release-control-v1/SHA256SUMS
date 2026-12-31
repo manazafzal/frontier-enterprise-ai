@@ -8,7 +8,7 @@ ade2a9195d79678235d4da5c4c175bff4bd4f2cee5b8dced8ba707c6faf80925  ../../apps/rel
 c660a29c275e6a885e8434f60eb63f5a133d8a2c90282341e68297e5d747f7c6  ../../apps/release-gate-review.mjs
 0eec3cf38ed254497a3ac9a6b6caca0df53d2d480c088271b8f19ffbeb0d2554  ../../apps/evaldiff.mjs
 99e6b432fe52dbc7e2dff9ea45a393aaa91a1e2f036b6854f7eb7b557954af34  ../../tests/release-control-v1.test.mjs
-c8276832a58f02ce91f1420dfe8a7286fe46f4e164a4fbeacbb058df2a952f14  ../../tests/release-control-v1-browser.py
+9a82496a04f44b60c7248f46e3a91e4e63d338721e9a91120c64563c1421a6c1  ../../tests/release-control-v1-browser.py
 af766720d3aecfa238cb869e2cd7431a986c31affaa29822f72f34bba1a39a57  ../../package-lock.json
 03ca99a59ec67f344af823c6a06504e218c16daf3d93a1ec02ff3cc7b6e6e9f2  ../scenario-assurance/release/uci-ocr-predictions.json.gz
 aa6ee230bd1a30564790322743295455c75f8432d080f688e487f5878f829d1d  ../release-scenario-campaign/real-data/protocol.json
