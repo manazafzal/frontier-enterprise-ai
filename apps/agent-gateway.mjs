@@ -357,6 +357,7 @@ export function createAgentGateway({
   policies = DEFAULT_POLICIES,
   timeoutMs = 3000,
   artifactPolicy = null,
+  diagnostics = (event) => console.warn(JSON.stringify(event)),
 }) {
   if (
     !obj(identity) ||
@@ -373,6 +374,7 @@ export function createAgentGateway({
     throw new Error('trusted identity required');
   }
   if (
+    typeof diagnostics !== 'function' ||
     typeof upstream !== 'function' ||
     typeof store?.reserve !== 'function' ||
     typeof signer?.sign !== 'function' ||
@@ -394,6 +396,15 @@ export function createAgentGateway({
     (typeof store.recordOutcome !== 'function' || typeof store.readOutcome !== 'function')
   )
     throw Error('Incomplete durable outcome store');
+  // Fixed event codes only: no raw errors, arguments, request IDs, receipts,
+  // identity, approval material or transport credentials enter diagnostics.
+  function report(code) {
+    try {
+      Promise.resolve(diagnostics(Object.freeze({ component: 'agent-gateway', code }))).catch(() => undefined);
+    } catch {
+      // Observability must not change a fail-closed decision.
+    }
+  }
   const pins = pinPolicies(policies);
   const tenant = identity.tenant,
     actor = identity.actor;
@@ -426,13 +437,18 @@ export function createAgentGateway({
       method,
       ...(params ? { params } : {}),
     };
+    const controller = new AbortController();
     let timer;
     try {
       const timeout = new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error('upstream deadline exceeded')), timeoutMs);
+        timer = setTimeout(() => {
+          report('UPSTREAM_DEADLINE');
+          controller.abort();
+          reject(new Error('upstream deadline exceeded'));
+        }, timeoutMs);
       });
       const response = await Promise.race([
-        Promise.resolve().then(() => upstream(clone(req))),
+        Promise.resolve().then(() => upstream(clone(req), { signal: controller.signal })),
         timeout,
       ]);
       if (notification) {
@@ -441,6 +457,9 @@ export function createAgentGateway({
         return null;
       }
       return upstreamResponse(response, id);
+    } catch (error) {
+      if (!controller.signal.aborted) report('UPSTREAM_EXCHANGE_FAILED');
+      throw error;
     } finally {
       clearTimeout(timer);
     }
@@ -537,6 +556,7 @@ export function createAgentGateway({
         },
       });
     } catch {
+      report('SIGNER_UNAVAILABLE');
       return rpcError(id, -32603, 'Receipt signer unavailable; dispatch withheld', {
         decision: 'DENY',
       });
@@ -617,6 +637,7 @@ export function createAgentGateway({
         nonce = c.nonce;
         expiresAt = c.exp;
       } catch {
+        report('APPROVAL_REJECTED');
         return denied(id, name, reqHash, key, 'Invalid, expired or mismatched approval');
       }
     }
@@ -636,6 +657,7 @@ export function createAgentGateway({
         await store.recordOutcome(op, outcome, resultHash);
         return await store.readOutcome(op);
       } catch {
+        report('OUTCOME_STORE_UNAVAILABLE');
         return { status: 'RECONCILING' };
       }
     };
@@ -662,6 +684,7 @@ export function createAgentGateway({
     try {
       if (!durableOutcome) before = await receipt(name, reqHash, 'ALLOW', key, nonce);
     } catch {
+      report('SIGNER_UNAVAILABLE');
       return rpcError(id, -32603, 'Receipt signer unavailable; dispatch withheld', {
         decision: 'DENY',
       });
@@ -685,6 +708,7 @@ export function createAgentGateway({
               if (reservation?.reason === 'STORE_UNAVAILABLE' && journal.status === 'MISSING')
                 journal = { status: 'RECONCILING' };
             } catch {
+              report('OUTCOME_READ_UNAVAILABLE');
               journal = { status: 'RECONCILING' };
             }
           }
@@ -716,6 +740,7 @@ export function createAgentGateway({
         );
       }
     } catch {
+      report('RESERVATION_UNAVAILABLE');
       if (durableOutcome)
         return rpcError(id, -32603, 'Reservation unavailable; do not retry automatically', {
           decision: 'DENY',
@@ -780,6 +805,7 @@ export function createAgentGateway({
         },
       });
     } catch {
+      report('OUTCOME_UNKNOWN_RECONCILE');
       // Reservation remains consumed. Do not claim no effect after forwarding.
       // Upstream may have observed the request before timeout or result rejection.
       // Accumulate configured provenance conservatively and require reconciliation.
@@ -847,6 +873,7 @@ export function createAgentGateway({
             }
             state = 'READY';
           } catch {
+            report('UPSTREAM_INITIALIZED_FAILED');
             state = 'FAILED';
           }
         }
@@ -891,6 +918,7 @@ export function createAgentGateway({
             serverInfo: { name: 'Agent Gateway', version: '2.0.0' },
           });
         } catch {
+          report('UPSTREAM_INITIALIZATION_FAILED');
           state = 'FAILED';
           return rpcError(id, -32603, 'Upstream initialization failed');
         }
@@ -904,6 +932,7 @@ export function createAgentGateway({
       if (method === 'tools/call') return await callTool(id, params);
       return rpcError(id, -32601, 'Method not found');
     } catch {
+      report('GATEWAY_VALIDATION_FAILED');
       return rpcError(id, -32603, 'Gateway validation failed; dispatch withheld');
     }
   }
@@ -911,7 +940,7 @@ export function createAgentGateway({
     // Serialize one policy context. Never permit parallel reads to race a
     // sensitive dispatch around the cumulative taint update.
     const run = queue.then(() => handleOne(message));
-    queue = run.catch(() => {});
+    queue = run.catch(() => { report('GATEWAY_QUEUE_FAILED'); });
     return run;
   }
   return {

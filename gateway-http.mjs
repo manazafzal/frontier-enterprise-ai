@@ -47,9 +47,16 @@ async function body(req) {
  * Bound to loopback only; bearer key is server-configured and never rendered.
  * Session Map tracks transport lifecycle, not execution deduplication or nonces.
  */
-export async function startMcpHttp({ factory, accessToken, port = 0, publicSigner }) {
-  if (typeof factory !== 'function' || typeof accessToken !== 'string' ||
+export async function startMcpHttp({
+  factory, accessToken, port = 0, publicSigner,
+  diagnostics = (event) => console.warn(JSON.stringify(event)),
+}) {
+  if (typeof diagnostics !== 'function' || typeof factory !== 'function' || typeof accessToken !== 'string' ||
       Buffer.byteLength(accessToken) < 32) throw Error('Trusted transport configuration required');
+  function report(code) {
+    try { Promise.resolve(diagnostics(Object.freeze({ component: 'gateway-http', code }))).catch(() => undefined); }
+    catch { /* Diagnostic sink failures never change the protocol outcome. */ }
+  }
   const sessions = new Map();
   let origin;
   const dispose = async (id) => {
@@ -57,7 +64,7 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
     sessions.delete(id);
     // Release the corresponding server-owned upstream session after queued work.
     // A failed close leaves only an upstream TTL, never a new action or retry.
-    try { await session?.handler.close?.(); } catch { /* expires by upstream TTL */ }
+    try { await session?.handler.close?.(); } catch { report('UPSTREAM_SESSION_CLOSE_FAILED'); /* expires by upstream TTL */ }
   };
   const prune = async () => {
     const now = Date.now();
@@ -159,6 +166,7 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
       }
       return json(res, 200, result);
     } catch {
+      report('TRANSPORT_UNAVAILABLE');
       if (!res.headersSent) return json(res, 500, error(null, -32603, 'Transport unavailable'));
       return res.end();
     }
@@ -183,11 +191,11 @@ export async function startMcpHttp({ factory, accessToken, port = 0, publicSigne
 /** Separate loopback upstream HTTP connection. Only fixed server-owned URL can be used. */
 export function upstreamTransport(origin, token) {
   let session;
-  const transport = async (message) => {
+  const transport = async (message, { signal } = {}) => {
     const r = await fetch(origin + '/mcp', {
       method: 'POST',
       redirect: 'error',
-      signal: AbortSignal.timeout(3000),
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(3000)]) : AbortSignal.timeout(3000),
       headers: {
         authorization: 'Bearer ' + token, 'content-type': 'application/json',
         accept: 'application/json, text/event-stream', 'mcp-protocol-version': MCP_VERSION,

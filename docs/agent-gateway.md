@@ -120,3 +120,18 @@ This Streamable HTTP profile is pinned to 2025-11-25, not the newer stateless MC
 It returns JSON responses, no SSE subscriptions; GET /mcp returns 405, notification POST returns
 202, session IDs are server-minted and expired. The production hosting/auth/egress architecture
 and wider MCP feature support are deliberately not claimed. No external action is performed.
+
+### Local transport operational diagnostics
+
+The server-owned diagnostic sink receives fixed component and event codes only.
+It never receives request bodies, credentials, user or session identifiers, raw
+exception messages, results, receipts, or idempotency keys. Sink failures do not
+change the gate's decision. The default emits JSON warning events on stderr;
+operators can inject their own controlled sink in local use.
+
+Upstream exchange deadlines now signal cancellation to cooperative adapters.
+The loopback HTTP adapter propagates this signal to fetch, while keeping its
+own independent deadline. This cannot guarantee interrupted server-side work:
+an already-dispatched operation may have been accepted before the connection
+was closed. Unknown outcomes must remain reserved and subject to reconciliation;
+the gateway does not automatically retry them.
