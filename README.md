@@ -1,20 +1,22 @@
 # Frontier Enterprise AI
 
-How can an organisation let AI assist with important work without approving unsafe actions, releasing a worse model, or making decisions on missing evidence?
+**Would you release a model that gets more answers right but catches fewer alerts?**
 
-**Manaz Afzal** · Independent AI-assisted engineering portfolio · Melbourne, Australia
+I blocked both models in an offline study of 120 messages. Qwen answered 15 more correctly, yet caught 35 fewer alerts. My next experiment tested a supervised classifier and asked what happens when a limited team has to review the flags.
 
-[Portfolio](https://manazafzal.com.au/) · [CV](https://manazafzal.com.au/cv/) · [Complete portfolio index](PORTFOLIO.md) · [CI runs](https://github.com/manazafzal/frontier-enterprise-ai/actions)
+[Replay the original study](https://manazafzal.com.au/release-review/) · [Follow-up classifier and predictions](studies/alert-triage/) · [Architecture](controls/architecture.md) · [Verification runs](https://github.com/manazafzal/frontier-enterprise-ai/actions)
 
-## Start here
+**Manaz Afzal** · Melbourne · [Portfolio](https://manazafzal.com.au/) · [CV](https://manazafzal.com.au/cv/) · [All systems and studies](PORTFOLIO.md)
 
-[Architecture overview](controls/architecture.md) · [Enterprise Control Contract](controls/README.md) · [Operational failure case](controls/technical-note.md)
+## Review the implementation
 
-The portfolio contains **six featured systems and eight supporting studies across three repositories**. This repository contains three featured systems and five supporting studies; the [Systems Lab](https://github.com/manazafzal/enterprise-ai-systems-lab) contains two featured systems and the other three supporting studies. [ProofWeave](https://github.com/manazafzal/last-review-slot) is the sixth featured system.
+[Shared controls](controls/README.md) · [Operational failure](controls/technical-note.md) · [Comparison across projects](controls/failure-matrix.md) · [Offline experiments](studies/offline-v1/README.md)
 
-[Operational review cases across all 14 systems](controls/architecture.md#named-operational-review-cards) show the input, decision, evidence, failure behavior and what remains unverified. [Comparative failure-injection matrix](controls/failure-matrix.md).
+Run the comparison from the repository root with Node 22 or later. The script reads recorded results and calls the original release reviewer. No API key is required.
 
-[Offline experiments and optional Gemini comparison](studies/offline-v1/README.md)
+```sh
+node studies/alert-triage/review.mjs
+```
 
 ## Three featured systems in this repository
 
@@ -34,9 +36,9 @@ The portfolio contains **six featured systems and eight supporting studies acros
 - [DataChronos](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/datachronos/v3): immutable point-in-time accounting and independent reconciliation.
 - [ProofWeave](https://github.com/manazafzal/last-review-slot): reviewer-capacity scheduling under uncertain correction requirements.
 
-## Would you ship the more accurate model?
+## The original 120-message study
 
-I would block both. On 120 Banking77 examples, Qwen got 15 more answers right but caught 35 fewer security alerts. SmolLM2 raised an alert on every valid answer. A reviewer needs to see both error types before deciding whether a model is useful.
+SmolLM2 escalated every valid message. Qwen missed 40 of the 60 messages labelled as alerts. These are study-defined categories drawn from Banking77.
 
 | Recorded run | Correct out of 120 | Alerts caught out of 60 | False alarms | Invalid responses |
 |---|---:|---:|---:|---:|

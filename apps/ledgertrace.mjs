@@ -216,7 +216,17 @@ export function fixture() {
 }
 export async function run(input = {}) {
   try {
-    const bundled = input.events === undefined;
+    if (
+      input === null ||
+      typeof input !== 'object' ||
+      ![Object.prototype, null].includes(Object.getPrototypeOf(input)) ||
+      Object.keys(input).some((key) => !['mode', 'events', 'invoices'].includes(key))
+    )
+      throw Error('Expected an object with billing data or a demo request');
+    const supplied = Object.hasOwn(input, 'events') || Object.hasOwn(input, 'invoices');
+    const bundled = !supplied && (input.mode === undefined || input.mode === 'fixture');
+    if (!bundled && (input.mode === 'fixture' || !Array.isArray(input.events)))
+      throw Error('Supply billing events or request a separate demo without caller data');
     const { events, invoices = [] } = bundled ? fixture() : input;
     if (
       !Array.isArray(events) ||
@@ -323,7 +333,7 @@ export async function run(input = {}) {
       decision: 'BLOCK',
       summary: 'Invalid or unsupported billing evidence.',
       metrics: {},
-      details: { reason: e.message },
+      details: { code: 'VALIDATION_FAILED', reason: e.message },
       limitations: ['No live ledger changes were made.'],
     };
   }

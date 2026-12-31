@@ -1,0 +1,83 @@
+{
+  "scope": "Historical and development results only. Hindsight depends on known labels.",
+  "development": {
+    "locked": {
+      "caught": 30,
+      "alerts": 30,
+      "falseAlarms": 2,
+      "correct": 58,
+      "n": 60
+    },
+    "individualRecallLower95": 0.9049661471446958,
+    "hindsightFullRecall": {
+      "caught": 30,
+      "alerts": 30,
+      "falseAlarms": 2,
+      "correct": 58,
+      "n": 60
+    },
+    "hindsightCutoff": 0.00563045612261126,
+    "zeroErrorsObserved": false
+  },
+  "original": {
+    "locked": {
+      "caught": 59,
+      "alerts": 60,
+      "falseAlarms": 3,
+      "correct": 116,
+      "n": 120
+    },
+    "individualRecallLower95": 0.9233600050654955,
+    "hindsightFullRecall": {
+      "caught": 60,
+      "alerts": 60,
+      "falseAlarms": 4,
+      "correct": 116,
+      "n": 120
+    },
+    "hindsightCutoff": -0.3936597286555503,
+    "zeroErrorsObserved": false
+  },
+  "repeat": {
+    "locked": {
+      "caught": 120,
+      "alerts": 120,
+      "falseAlarms": 7,
+      "correct": 233,
+      "n": 240
+    },
+    "individualRecallLower95": 0.9753445989443436,
+    "hindsightFullRecall": {
+      "caught": 120,
+      "alerts": 120,
+      "falseAlarms": 6,
+      "correct": 234,
+      "n": 240
+    },
+    "hindsightCutoff": 0.025129889925849636,
+    "zeroErrorsObserved": false
+  },
+  "pooledHistory": {
+    "locked": {
+      "caught": 179,
+      "alerts": 180,
+      "falseAlarms": 10,
+      "correct": 349,
+      "n": 360
+    },
+    "individualRecallLower95": 0.973917696671139,
+    "hindsightFullRecall": {
+      "caught": 180,
+      "alerts": 180,
+      "falseAlarms": 12,
+      "correct": 348,
+      "n": 360
+    },
+    "hindsightCutoff": -0.3936597286555503,
+    "zeroErrorsObserved": false
+  },
+  "pairedDevelopmentDecision": "BLOCK",
+  "pairedDevelopmentReason": "Comparator rejected. Candidate deployment must not be inferred from relative improvement.",
+  "release": "BLOCK",
+  "reason": "No untouched, independent confirmation set."
+}

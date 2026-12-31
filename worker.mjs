@@ -1,3 +1,4 @@
+import { boundedJson } from './controls/assurance-core/http.mjs';
 import { bridgeStore } from './bridge-store.mjs';
 import { execute, supabaseStore, memoryStore } from './server-core.mjs';
 import { run as filingverifier } from './apps/filingverifier.mjs';
@@ -28,7 +29,7 @@ function edgeStore(origin, cache) {
     kind: 'EDGE CACHE (temporary; Supabase not connected)',
     async get(k) {
       const r = await cache.match(origin + '/api/frontier/cache/' + k);
-      return r ? await r.json() : null;
+      return r ? await boundedJson(r) : null;
     },
     async put(k, v) {
       await cache.put(

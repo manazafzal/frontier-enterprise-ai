@@ -168,10 +168,9 @@ async function checkToken(token, request, ctx, now) {
     )
       return 'expired or invalid approval';
     if (typeof ctx.consumeNonce !== 'function') return 'durable replay store unavailable';
-    if (
-      (await ctx.consumeNonce({ tenant: c.tenant, nonce: c.nonce, expiresAt: c.exp })) !== true
-    )
-      return 'replayed or replay store rejected';
+    const used = await ctx.consumeNonce({ tenant: c.tenant, nonce: c.nonce, expiresAt: c.exp });
+    if (used?.reason === 'STORE_UNAVAILABLE') return 'durable replay store unavailable';
+    if (used !== true) return 'replayed or replay store rejected';
     return null;
   } catch {
     return 'approval verification unavailable';

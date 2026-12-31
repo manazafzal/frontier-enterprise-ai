@@ -5,71 +5,13 @@ import {
   createBindingBudgetStore,
   createKvEmbeddingCache,
 } from './bge-m3.mjs';
-const MAX_BODY = 8 * 1024 * 1024;
-const SOURCES = {
-  nvd: (u) =>
-    u.origin === 'https://services.nvd.nist.gov' && u.pathname === '/rest/json/cves/2.0',
-  'cisa-kev': (u) =>
-    (u.origin === 'https://www.cisa.gov' &&
-      u.pathname === '/sites/default/files/feeds/known_exploited_vulnerabilities.json') ||
-    (u.origin === 'https://raw.githubusercontent.com' &&
-      u.pathname === '/cisagov/kev-data/develop/known_exploited_vulnerabilities.json'),
-  openfda: (u) => u.origin === 'https://api.fda.gov' && u.pathname === '/drug/event.json',
-  'sec-edgar': (u) =>
-    u.origin === 'https://data.sec.gov' &&
-    /^\/api\/xbrl\/companyfacts\/CIK\d{10}\.json$/.test(u.pathname),
-  nempulse: (u) =>
-    u.origin === 'https://nempulse.com.au' &&
-    /^\/api\/v1\/public\/(fleet|congestion|duids)$/.test(u.pathname),
-  'open-meteo': (u) =>
-    ['https://api.open-meteo.com', 'https://archive-api.open-meteo.com'].includes(u.origin) &&
-    ['/v1/forecast', '/v1/archive'].includes(u.pathname),
-};
+import { canonical } from './controls/assurance-core/canonical.mjs';
+import { MAX_BODY, sourceURL, boundedJson } from './controls/assurance-core/http.mjs';
+import { claimNonce, unavailable } from './controls/assurance-core/nonce.mjs';
+import { provenance } from './controls/assurance-core/provenance.mjs';
+import { upstreamCode } from './controls/assurance-core/errors.mjs';
+export { canonical, sourceURL };
 const hash = (x) => createHash('sha256').update(x).digest('hex');
-export function canonical(x) {
-  if (x === null || typeof x !== 'object') return JSON.stringify(x);
-  if (Array.isArray(x)) return '[' + x.map((v) => canonical(v ?? null)).join(',') + ']';
-  return (
-    '{' +
-    Object.keys(x)
-      .filter((k) => x[k] !== undefined)
-      .sort()
-      .map((k) => JSON.stringify(k) + ':' + canonical(x[k]))
-      .join(',') +
-    '}'
-  );
-}
-export function sourceURL(source, url) {
-  const id = source.toLowerCase().replaceAll('_', '-');
-  const u = new URL(url);
-  if (u.username || u.password || u.hash || !SOURCES[id]?.(u))
-    throw Error('Source not allowed');
-  return { id, u };
-}
-async function boundedJson(response, max = MAX_BODY) {
-  const reader = response.body?.getReader();
-  if (!reader) throw Error('No response body');
-  let n = 0,
-    chunks = [];
-  try {
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      n += value.byteLength;
-      if (n > max) throw Error('Response exceeds limit');
-      chunks.push(value);
-    }
-  } finally {
-    await reader.cancel().catch(() => {});
-  }
-  const bytes = new Uint8Array(n);
-  let off = 0;
-  for (const c of chunks) {
-    bytes.set(c, off);
-    off += c.length;
-  }
-  return JSON.parse(new TextDecoder().decode(bytes));
-}
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export function supabaseStore(env, transport = fetch) {
   const base = env.SUPABASE_URL,
@@ -90,7 +32,7 @@ export function supabaseStore(env, transport = fetch) {
       redirect: 'error',
       signal: AbortSignal.timeout(8000),
     });
-    if (!resp.ok) throw Error('Database request failed ' + resp.status);
+    if (!resp.ok) throw Object.assign(Error('Database request failed'), {status: resp.status});
     return resp.status === 204 ? null : boundedJson(resp);
   }
   return {
@@ -131,30 +73,45 @@ export function supabaseStore(env, transport = fetch) {
           body: JSON.stringify({ nonce }),
         });
         return true;
-      } catch {
-        return false;
+       } catch (error) {
+        return error.status === 409 ? {accepted: false, reason: 'REPLAY_DETECTED'} : unavailable();
       }
     },
   };
 }
-export function memoryStore() {
+export function memoryStore({ limit = 4096, ttlMs = 300000, now = Date.now } = {}) {
+  if (!Number.isSafeInteger(limit) || limit < 1 || !Number.isSafeInteger(ttlMs) || ttlMs < 1)
+    throw Error('Invalid store limits');
   let records = new Map(),
-    nonces = new Set(),
+    nonces = new Map(),
     receipts = [];
   return {
     kind: 'LOCAL EPHEMERAL',
     async get(k) {
-      return records.get(k);
+      const row = records.get(k);
+      if (!row) return;
+      records.delete(k);
+      if (row.until <= now()) return;
+      records.set(k, row);
+      return row.data;
     },
     async put(k, v) {
-      records.set(k, v);
+      records.delete(k);
+      if (records.size >= limit) records.delete(records.keys().next().value);
+      records.set(k, { data: v, until: now() + ttlMs });
     },
     async receipt(r) {
+      if (receipts.length >= limit) receipts.shift();
       receipts.push(r);
     },
-    async consumeNonce(n) {
+    async consumeNonce(n, expiresAt) {
+      const t = now(), until = expiresAt === undefined ? t + ttlMs : expiresAt * 1000;
+      if (!Number.isSafeInteger(until) || until <= t) return unavailable();
+      for (const [key, expiry] of nonces) if (expiry <= t) nonces.delete(key);
       if (nonces.has(n)) return false;
-      nonces.add(n);
+      // Never discard a still-valid record to make space.
+      if (nonces.size >= limit) return unavailable();
+      nonces.set(n, until);
       return true;
     },
     receipts,
@@ -212,7 +169,7 @@ export function makeAdapter({
     };
     if (id === 'openfda' && env.FDA_API_KEY) u.searchParams.set('api_key', env.FDA_API_KEY);
     if (id === 'nvd' && env.NVD_API_KEY) headers.apiKey = env.NVD_API_KEY;
-    let lastError = 'Source unavailable';
+    let lastError = 'Source unavailable', code = 'UPSTREAM_UNAVAILABLE', status;
     for (let attempt = 0; attempt < 3; attempt++) {
       if (++count > maxRequests) {
         lastError = 'Source budget exceeded';
@@ -237,6 +194,8 @@ export function makeAdapter({
           }
         }
         if (!res.ok) {
+          code = 'UPSTREAM_HTTP';
+          status = res.status;
           lastError = 'Upstream HTTP ' + res.status;
           break;
         }
@@ -259,6 +218,7 @@ export function makeAdapter({
         if (id === 'openfda') u.searchParams.delete('api_key');
         return result(data, 'LIVE API', now);
       } catch (e) {
+        code = upstreamCode(e);
         lastError =
           e.message === 'Upstream requested extended backoff'
             ? e.message
@@ -275,7 +235,7 @@ export function makeAdapter({
       });
     if (options.fixture !== undefined)
       return result(options.fixture, 'BUNDLED FIXTURE', null, { reason: lastError });
-    throw Error(lastError);
+    throw Object.assign(Error(lastError), {code, status});
   };
   return { fetchJson, seen };
 }
@@ -329,10 +289,11 @@ export async function execute(app, run, input, env = {}, opts = {}) {
         }
       : {}),
     consumeNonce: store
-      ? async ({ tenant, nonce }) => store.consumeNonce(tenant + ':' + nonce)
+      ? async (record) => claimNonce(store, record)
       : undefined,
   });
   const evidence = {
+    ...(env.AUDIT_HMAC_KEY && env.AUDIT_KID ? {kid: env.AUDIT_KID} : {}),
     id,
     app,
     at: new Date().toISOString(),
@@ -359,13 +320,15 @@ export async function execute(app, run, input, env = {}, opts = {}) {
       persistenceStatus = 'STORE_WRITE_UNAVAILABLE';
     }
   }
+  const receipt = { ...evidence, signature, persisted, persistenceStatus };
   return {
     app,
+    provenance: provenance(app, input, output, adapter.seen, receipt, store),
     execution: 'SERVER',
     durationMs: Date.now() - start,
     storage: store?.kind ?? 'NOT CONFIGURED',
     sources: adapter.seen,
     result: output,
-    receipt: { ...evidence, signature, persisted, persistenceStatus },
+    receipt,
   };
 }

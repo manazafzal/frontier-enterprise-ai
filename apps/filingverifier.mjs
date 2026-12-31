@@ -1,3 +1,4 @@
+import { upstreamCode } from '../controls/assurance-core/errors.mjs';
 // FilingVerifier: deterministic audit of SEC standard US GAAP company-level facts.
 const FORM = /^(10-K|10-Q)(\/A)?$/;
 const ACC = /^\d{10}-\d{2}-\d{6}$/;
@@ -146,7 +147,7 @@ export function evaluate(data, input = {}) {
   if (!data?.facts?.['us-gaap'] || typeof data.facts['us-gaap'] !== 'object')
     throw new Error('Missing standard US GAAP companyfacts');
   if (p.mode === 'live' && String(data.cik).padStart(10, '0') !== p.cik)
-    throw new Error('Issuer CIK mismatch: refusing evidence');
+    throw Object.assign(Error('Issuer CIK mismatch: refusing evidence'), {code: 'CIK_MISMATCH'});
   const taxonomy = data.facts['us-gaap'];
   for (const tag of TAGS) {
     const units = taxonomy[tag]?.units;
@@ -430,7 +431,10 @@ export async function run(input = {}, ctx = {}) {
         'SEC evidence unavailable or invalid; no live claim verdict. Select ' +
         'fixture mode to explore the synthetic case.',
       metrics: { facts: 0, filings: 0, reviewItems: 0, matched: 0, abstained: 1 },
-      details: { cik: p.cik, source: url, reason: 'SEC fetch or validation failed' },
+      details: {
+        cik: p.cik, source: url, reason: 'SEC fetch or validation failed',
+        code: e?.code === 'CIK_MISMATCH' ? e.code : upstreamCode(e),
+      },
       limitations,
       provenance: { status: 'UNAVAILABLE', source: url },
     };

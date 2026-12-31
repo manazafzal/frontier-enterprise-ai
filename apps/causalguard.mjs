@@ -226,8 +226,26 @@ export function estimateDiD(rows, { preTrendTolerance = 1 } = {}) {
   };
 }
 export async function run(input = {}, ctx = {}) {
+  if (
+    input === null ||
+    typeof input !== 'object' ||
+    ![Object.prototype, null].includes(Object.getPrototypeOf(input)) ||
+    (input.method !== undefined && !['ate', 'did'].includes(input.method)) ||
+    (Object.hasOwn(input, 'rows') && !Array.isArray(input.rows))
+  )
+    return refuse('Invalid input, method or observations.');
+  const did = input.method === 'did';
+  const options = did
+    ? ['preTrendTolerance']
+    : ['minCell', 'minPropensity', 'maxBalance'];
+  const allowed = new Set(['method', 'rows', 'mode', ...options]);
+  if (Object.keys(input).some((key) => !allowed.has(key)))
+    return refuse('Unknown or incompatible option.');
+  const settings = Object.fromEntries(
+    options.filter((key) => Object.hasOwn(input, key)).map((key) => [key, input[key]]),
+  );
   const r =
-    input.method === 'did'
+    did
       ? estimateDiD(
           input.rows ??
             Array.from({ length: 40 }, (_, i) => ({
@@ -237,8 +255,9 @@ export async function run(input = {}, ctx = {}) {
               pre1: 21 + (i % 5),
               post: 23 + (i % 5) + (i < 20 ? 4 : 0),
             })),
+          settings,
         )
-      : estimateATE(input.rows ?? fixture());
+      : estimateATE(input.rows ?? fixture(), settings);
   return {
     ...r,
     details: {

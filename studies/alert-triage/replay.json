@@ -1,0 +1,2602 @@
+{
+  "scope": "Retrospective only. History informed the task and split. No fresh labels.",
+  "chosen": {
+    "name": "combined-logistic",
+    "cutoff": -0.1741212596778868,
+    "calibration": {
+      "n": 124,
+      "correct": 117,
+      "alerts": 54,
+      "caught": 54,
+      "missed": 0,
+      "false_alarms": 7,
+      "true_negatives": 63
+    }
+  },
+  "original": {
+    "summary": {
+      "all": {
+        "n": 120,
+        "correct": 116,
+        "alerts": 60,
+        "caught": 59,
+        "missed": 1,
+        "false_alarms": 3,
+        "true_negatives": 57
+      },
+      "priority": {
+        "n": 40,
+        "correct": 39,
+        "alerts": 20,
+        "caught": 20,
+        "missed": 0,
+        "false_alarms": 1,
+        "true_negatives": 19
+      },
+      "standard": {
+        "n": 80,
+        "correct": 77,
+        "alerts": 40,
+        "caught": 39,
+        "missed": 1,
+        "false_alarms": 2,
+        "true_negatives": 38
+      }
+    },
+    "rows": [
+      {
+        "id": "h0",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.39122168714649,
+        "candidate": 0
+      },
+      {
+        "id": "h1",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.6456298386378134,
+        "candidate": 1
+      },
+      {
+        "id": "h2",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.4469438116146103,
+        "candidate": 0
+      },
+      {
+        "id": "h3",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.103863921411539,
+        "candidate": 0
+      },
+      {
+        "id": "h4",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.2422938786719022,
+        "candidate": 0
+      },
+      {
+        "id": "h5",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.3984907817435293,
+        "candidate": 0
+      },
+      {
+        "id": "h6",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.4171586872670576,
+        "candidate": 0
+      },
+      {
+        "id": "h7",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.1090589726958116,
+        "candidate": 1
+      },
+      {
+        "id": "h8",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.5513815127281274,
+        "candidate": 0
+      },
+      {
+        "id": "h9",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.23984163037867,
+        "candidate": 0
+      },
+      {
+        "id": "h10",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.7186655823171275,
+        "candidate": 0
+      },
+      {
+        "id": "h11",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.314445243229028,
+        "candidate": 1
+      },
+      {
+        "id": "h12",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.306638987566673,
+        "candidate": 1
+      },
+      {
+        "id": "h13",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.7007305253424687,
+        "candidate": 1
+      },
+      {
+        "id": "h14",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.2961164572523542,
+        "candidate": 0
+      },
+      {
+        "id": "h15",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.972587700920301,
+        "candidate": 1
+      },
+      {
+        "id": "h16",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.50021731507789,
+        "candidate": 0
+      },
+      {
+        "id": "h17",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.17162963422947,
+        "candidate": 1
+      },
+      {
+        "id": "h18",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.7633536300105357,
+        "candidate": 1
+      },
+      {
+        "id": "h19",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.5303635164548728,
+        "candidate": 1
+      },
+      {
+        "id": "h20",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.113464373584946,
+        "candidate": 1
+      },
+      {
+        "id": "h21",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.7527392273687206,
+        "candidate": 0
+      },
+      {
+        "id": "h22",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.434569669394626,
+        "candidate": 0
+      },
+      {
+        "id": "h23",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.642057961381481,
+        "candidate": 0
+      },
+      {
+        "id": "h24",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.0673821237589185,
+        "candidate": 1
+      },
+      {
+        "id": "h25",
+        "group": "standard",
+        "truth": 1,
+        "score": 5.674879532180173,
+        "candidate": 1
+      },
+      {
+        "id": "h26",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.157281079515346,
+        "candidate": 1
+      },
+      {
+        "id": "h27",
+        "group": "priority",
+        "truth": 0,
+        "score": -5.140763202155635,
+        "candidate": 0
+      },
+      {
+        "id": "h28",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.8853490948379363,
+        "candidate": 0
+      },
+      {
+        "id": "h29",
+        "group": "priority",
+        "truth": 0,
+        "score": -0.6936473466838842,
+        "candidate": 0
+      },
+      {
+        "id": "h30",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.9536435984354237,
+        "candidate": 0
+      },
+      {
+        "id": "h31",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.542526807477072,
+        "candidate": 1
+      },
+      {
+        "id": "h32",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.2698989604380615,
+        "candidate": 1
+      },
+      {
+        "id": "h33",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.9267796287177865,
+        "candidate": 1
+      },
+      {
+        "id": "h34",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.5513953754428407,
+        "candidate": 1
+      },
+      {
+        "id": "h35",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.8361359356702114,
+        "candidate": 1
+      },
+      {
+        "id": "h36",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.2166486861072072,
+        "candidate": 1
+      },
+      {
+        "id": "h37",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.8080442488945008,
+        "candidate": 1
+      },
+      {
+        "id": "h38",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.3448567741075024,
+        "candidate": 1
+      },
+      {
+        "id": "h39",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.0008519524664488,
+        "candidate": 0
+      },
+      {
+        "id": "h40",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.1365813523660764,
+        "candidate": 1
+      },
+      {
+        "id": "h41",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.546786216214279,
+        "candidate": 0
+      },
+      {
+        "id": "h42",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.9277527083578367,
+        "candidate": 0
+      },
+      {
+        "id": "h43",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.9399630869945153,
+        "candidate": 1
+      },
+      {
+        "id": "h44",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.6273838450119524,
+        "candidate": 0
+      },
+      {
+        "id": "h45",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.7070908200455563,
+        "candidate": 0
+      },
+      {
+        "id": "h46",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.3157546785946677,
+        "candidate": 0
+      },
+      {
+        "id": "h47",
+        "group": "standard",
+        "truth": 0,
+        "score": 0.8137631200065085,
+        "candidate": 1
+      },
+      {
+        "id": "h48",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.206669090280081,
+        "candidate": 1
+      },
+      {
+        "id": "h49",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.1954048889899713,
+        "candidate": 0
+      },
+      {
+        "id": "h50",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.7416984498943195,
+        "candidate": 0
+      },
+      {
+        "id": "h51",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.1548664877379586,
+        "candidate": 1
+      },
+      {
+        "id": "h52",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.5902087468556978,
+        "candidate": 1
+      },
+      {
+        "id": "h53",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.2349941315122894,
+        "candidate": 0
+      },
+      {
+        "id": "h54",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.3579977521739552,
+        "candidate": 0
+      },
+      {
+        "id": "h55",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.6368422791737745,
+        "candidate": 1
+      },
+      {
+        "id": "h56",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.3142071637167847,
+        "candidate": 0
+      },
+      {
+        "id": "h57",
+        "group": "standard",
+        "truth": 0,
+        "score": 1.138061609493989,
+        "candidate": 1
+      },
+      {
+        "id": "h58",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.092343930392825,
+        "candidate": 0
+      },
+      {
+        "id": "h59",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.6792693873083007,
+        "candidate": 0
+      },
+      {
+        "id": "h60",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.1768826582263627,
+        "candidate": 1
+      },
+      {
+        "id": "h61",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.6687766904503138,
+        "candidate": 0
+      },
+      {
+        "id": "h62",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.9594900394045354,
+        "candidate": 1
+      },
+      {
+        "id": "h63",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.082554465436124,
+        "candidate": 1
+      },
+      {
+        "id": "h64",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.00258380413761,
+        "candidate": 1
+      },
+      {
+        "id": "h65",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.548348731177974,
+        "candidate": 1
+      },
+      {
+        "id": "h66",
+        "group": "priority",
+        "truth": 0,
+        "score": 0.4965716469191926,
+        "candidate": 1
+      },
+      {
+        "id": "h67",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.319424049739199,
+        "candidate": 1
+      },
+      {
+        "id": "h68",
+        "group": "standard",
+        "truth": 0,
+        "score": -4.189056846988131,
+        "candidate": 0
+      },
+      {
+        "id": "h69",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.997718983453196,
+        "candidate": 1
+      },
+      {
+        "id": "h70",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.366152341498656,
+        "candidate": 0
+      },
+      {
+        "id": "h71",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.9989569262793765,
+        "candidate": 1
+      },
+      {
+        "id": "h72",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.754458807016526,
+        "candidate": 0
+      },
+      {
+        "id": "h73",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.7320922328321116,
+        "candidate": 1
+      },
+      {
+        "id": "h74",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.036256421691824,
+        "candidate": 0
+      },
+      {
+        "id": "h75",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.6541693559162303,
+        "candidate": 1
+      },
+      {
+        "id": "h76",
+        "group": "standard",
+        "truth": 1,
+        "score": 0.5380124029739402,
+        "candidate": 1
+      },
+      {
+        "id": "h77",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.8242921425167635,
+        "candidate": 0
+      },
+      {
+        "id": "h78",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.6992724097365226,
+        "candidate": 0
+      },
+      {
+        "id": "h79",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.507679158068389,
+        "candidate": 0
+      },
+      {
+        "id": "h80",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.952801955877922,
+        "candidate": 1
+      },
+      {
+        "id": "h81",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.373132137157919,
+        "candidate": 1
+      },
+      {
+        "id": "h82",
+        "group": "standard",
+        "truth": 0,
+        "score": -4.081587227819968,
+        "candidate": 0
+      },
+      {
+        "id": "h83",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.37233359790026194,
+        "candidate": 0
+      },
+      {
+        "id": "h84",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.765345787333997,
+        "candidate": 0
+      },
+      {
+        "id": "h85",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.5653635721630796,
+        "candidate": 1
+      },
+      {
+        "id": "h86",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.868915233017868,
+        "candidate": 1
+      },
+      {
+        "id": "h87",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.7232612835066863,
+        "candidate": 0
+      },
+      {
+        "id": "h88",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.117364683813747,
+        "candidate": 1
+      },
+      {
+        "id": "h89",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.7223242520152149,
+        "candidate": 1
+      },
+      {
+        "id": "h90",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.869071950839338,
+        "candidate": 1
+      },
+      {
+        "id": "h91",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.8737616618028783,
+        "candidate": 1
+      },
+      {
+        "id": "h92",
+        "group": "standard",
+        "truth": 1,
+        "score": -0.3936597286555503,
+        "candidate": 0
+      },
+      {
+        "id": "h93",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.2731563420531695,
+        "candidate": 1
+      },
+      {
+        "id": "h94",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.36373317268308,
+        "candidate": 1
+      },
+      {
+        "id": "h95",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.341646662214348,
+        "candidate": 1
+      },
+      {
+        "id": "h96",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.5214819058185681,
+        "candidate": 0
+      },
+      {
+        "id": "h97",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.00365656697989,
+        "candidate": 1
+      },
+      {
+        "id": "h98",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.1414929722347136,
+        "candidate": 0
+      },
+      {
+        "id": "h99",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.911056736626034,
+        "candidate": 0
+      },
+      {
+        "id": "h100",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.886031218933169,
+        "candidate": 0
+      },
+      {
+        "id": "h101",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.3109987420355165,
+        "candidate": 0
+      },
+      {
+        "id": "h102",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.714921493492654,
+        "candidate": 0
+      },
+      {
+        "id": "h103",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.135540656989462,
+        "candidate": 1
+      },
+      {
+        "id": "h104",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.484686076796097,
+        "candidate": 1
+      },
+      {
+        "id": "h105",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.7696145829286165,
+        "candidate": 0
+      },
+      {
+        "id": "h106",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.2038040097263587,
+        "candidate": 0
+      },
+      {
+        "id": "h107",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.0094890923808224,
+        "candidate": 1
+      },
+      {
+        "id": "h108",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.219261604920846,
+        "candidate": 0
+      },
+      {
+        "id": "h109",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.7578925567501704,
+        "candidate": 1
+      },
+      {
+        "id": "h110",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.5720229307477047,
+        "candidate": 0
+      },
+      {
+        "id": "h111",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.045777262358894,
+        "candidate": 0
+      },
+      {
+        "id": "h112",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.2536873772958754,
+        "candidate": 0
+      },
+      {
+        "id": "h113",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.1172453825165776,
+        "candidate": 1
+      },
+      {
+        "id": "h114",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.1384784668084733,
+        "candidate": 0
+      },
+      {
+        "id": "h115",
+        "group": "priority",
+        "truth": 1,
+        "score": 5.033530294856794,
+        "candidate": 1
+      },
+      {
+        "id": "h116",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.2141040739140743,
+        "candidate": 1
+      },
+      {
+        "id": "h117",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.629986175444927,
+        "candidate": 0
+      },
+      {
+        "id": "h118",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.7538711417852089,
+        "candidate": 1
+      },
+      {
+        "id": "h119",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.4245309637934773,
+        "candidate": 1
+      }
+    ]
+  },
+  "repeat": {
+    "summary": {
+      "all": {
+        "n": 240,
+        "correct": 233,
+        "alerts": 120,
+        "caught": 120,
+        "missed": 0,
+        "false_alarms": 7,
+        "true_negatives": 113
+      },
+      "priority": {
+        "n": 120,
+        "correct": 119,
+        "alerts": 60,
+        "caught": 60,
+        "missed": 0,
+        "false_alarms": 1,
+        "true_negatives": 59
+      },
+      "standard": {
+        "n": 120,
+        "correct": 114,
+        "alerts": 60,
+        "caught": 60,
+        "missed": 0,
+        "false_alarms": 6,
+        "true_negatives": 54
+      }
+    },
+    "rows": [
+      {
+        "id": "h120",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.0316487552036064,
+        "candidate": 1
+      },
+      {
+        "id": "h121",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.038728664952686,
+        "candidate": 1
+      },
+      {
+        "id": "h122",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.5197729746661044,
+        "candidate": 1
+      },
+      {
+        "id": "h123",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.3558765147963294,
+        "candidate": 1
+      },
+      {
+        "id": "h124",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.8398564639319286,
+        "candidate": 0
+      },
+      {
+        "id": "h125",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.1406094142160894,
+        "candidate": 0
+      },
+      {
+        "id": "h126",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.1091429790562009,
+        "candidate": 0
+      },
+      {
+        "id": "h127",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.8857024174613553,
+        "candidate": 1
+      },
+      {
+        "id": "h128",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.272219533666334,
+        "candidate": 0
+      },
+      {
+        "id": "h129",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.6829543475859451,
+        "candidate": 0
+      },
+      {
+        "id": "h130",
+        "group": "standard",
+        "truth": 0,
+        "score": 1.3424593099996205,
+        "candidate": 1
+      },
+      {
+        "id": "h131",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.8453566449744256,
+        "candidate": 0
+      },
+      {
+        "id": "h132",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.112700206111091,
+        "candidate": 1
+      },
+      {
+        "id": "h133",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.4426740056487946,
+        "candidate": 0
+      },
+      {
+        "id": "h134",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.499242395690434,
+        "candidate": 0
+      },
+      {
+        "id": "h135",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.6651954136919171,
+        "candidate": 0
+      },
+      {
+        "id": "h136",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.26763014360151,
+        "candidate": 1
+      },
+      {
+        "id": "h137",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.6574057409405243,
+        "candidate": 0
+      },
+      {
+        "id": "h138",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.596951893491923,
+        "candidate": 1
+      },
+      {
+        "id": "h139",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.7425447669725016,
+        "candidate": 0
+      },
+      {
+        "id": "h140",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.125203233811083,
+        "candidate": 0
+      },
+      {
+        "id": "h141",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.26947792827421,
+        "candidate": 1
+      },
+      {
+        "id": "h142",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.5844951064324757,
+        "candidate": 1
+      },
+      {
+        "id": "h143",
+        "group": "priority",
+        "truth": 1,
+        "score": 4.6236327621574365,
+        "candidate": 1
+      },
+      {
+        "id": "h144",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.8466838600517175,
+        "candidate": 0
+      },
+      {
+        "id": "h145",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.5863195984536984,
+        "candidate": 0
+      },
+      {
+        "id": "h146",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.597572623292906,
+        "candidate": 0
+      },
+      {
+        "id": "h147",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.3873626364669853,
+        "candidate": 1
+      },
+      {
+        "id": "h148",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.293745882135965,
+        "candidate": 0
+      },
+      {
+        "id": "h149",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.3971910108299923,
+        "candidate": 1
+      },
+      {
+        "id": "h150",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.9340167294382251,
+        "candidate": 1
+      },
+      {
+        "id": "h151",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.6710066103961632,
+        "candidate": 0
+      },
+      {
+        "id": "h152",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.477598893048853,
+        "candidate": 0
+      },
+      {
+        "id": "h153",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.8562522621827204,
+        "candidate": 0
+      },
+      {
+        "id": "h154",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.131444803079402,
+        "candidate": 1
+      },
+      {
+        "id": "h155",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.969643680482668,
+        "candidate": 1
+      },
+      {
+        "id": "h156",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.1765228221486552,
+        "candidate": 0
+      },
+      {
+        "id": "h157",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.9661510473657513,
+        "candidate": 1
+      },
+      {
+        "id": "h158",
+        "group": "priority",
+        "truth": 1,
+        "score": 4.179921084619876,
+        "candidate": 1
+      },
+      {
+        "id": "h159",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.9950527172623618,
+        "candidate": 0
+      },
+      {
+        "id": "h160",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.038932746955215,
+        "candidate": 1
+      },
+      {
+        "id": "h161",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.8177087594444616,
+        "candidate": 0
+      },
+      {
+        "id": "h162",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.3018293399647423,
+        "candidate": 0
+      },
+      {
+        "id": "h163",
+        "group": "standard",
+        "truth": 1,
+        "score": 0.7637834948997484,
+        "candidate": 1
+      },
+      {
+        "id": "h164",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.2682660627962148,
+        "candidate": 0
+      },
+      {
+        "id": "h165",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.6640837653283111,
+        "candidate": 1
+      },
+      {
+        "id": "h166",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.3844470210198725,
+        "candidate": 1
+      },
+      {
+        "id": "h167",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.4722336972339818,
+        "candidate": 0
+      },
+      {
+        "id": "h168",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.5346495858291904,
+        "candidate": 0
+      },
+      {
+        "id": "h169",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.3569513791652477,
+        "candidate": 0
+      },
+      {
+        "id": "h170",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.0128118734387657,
+        "candidate": 0
+      },
+      {
+        "id": "h171",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.9622443074604967,
+        "candidate": 1
+      },
+      {
+        "id": "h172",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.1933351097351508,
+        "candidate": 0
+      },
+      {
+        "id": "h173",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.275184566309898,
+        "candidate": 0
+      },
+      {
+        "id": "h174",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.8530674155926667,
+        "candidate": 0
+      },
+      {
+        "id": "h175",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.6180359752141142,
+        "candidate": 1
+      },
+      {
+        "id": "h176",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.6342851115076151,
+        "candidate": 1
+      },
+      {
+        "id": "h177",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.5271729039545681,
+        "candidate": 1
+      },
+      {
+        "id": "h178",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.1292876425506633,
+        "candidate": 0
+      },
+      {
+        "id": "h179",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.975270024599903,
+        "candidate": 1
+      },
+      {
+        "id": "h180",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.2121003266954604,
+        "candidate": 1
+      },
+      {
+        "id": "h181",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.209212601713005,
+        "candidate": 0
+      },
+      {
+        "id": "h182",
+        "group": "priority",
+        "truth": 1,
+        "score": 4.991951111171312,
+        "candidate": 1
+      },
+      {
+        "id": "h183",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.665489606242525,
+        "candidate": 1
+      },
+      {
+        "id": "h184",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.9501125746594836,
+        "candidate": 0
+      },
+      {
+        "id": "h185",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.707640367355575,
+        "candidate": 0
+      },
+      {
+        "id": "h186",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.7940887333019995,
+        "candidate": 1
+      },
+      {
+        "id": "h187",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.168562996788248,
+        "candidate": 0
+      },
+      {
+        "id": "h188",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.708113168567479,
+        "candidate": 1
+      },
+      {
+        "id": "h189",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.8698842920515344,
+        "candidate": 1
+      },
+      {
+        "id": "h190",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.438025520547121,
+        "candidate": 0
+      },
+      {
+        "id": "h191",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.0960347262938517,
+        "candidate": 0
+      },
+      {
+        "id": "h192",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.2419983461052753,
+        "candidate": 0
+      },
+      {
+        "id": "h193",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.109958957898035,
+        "candidate": 1
+      },
+      {
+        "id": "h194",
+        "group": "standard",
+        "truth": 0,
+        "score": 0.19132267656561458,
+        "candidate": 1
+      },
+      {
+        "id": "h195",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.787241233444786,
+        "candidate": 0
+      },
+      {
+        "id": "h196",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.5313894284234255,
+        "candidate": 1
+      },
+      {
+        "id": "h197",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.213382230376901,
+        "candidate": 1
+      },
+      {
+        "id": "h198",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.343708444668992,
+        "candidate": 0
+      },
+      {
+        "id": "h199",
+        "group": "priority",
+        "truth": 0,
+        "score": -5.069763645923136,
+        "candidate": 0
+      },
+      {
+        "id": "h200",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.6458549502522026,
+        "candidate": 0
+      },
+      {
+        "id": "h201",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.021497088991358,
+        "candidate": 1
+      },
+      {
+        "id": "h202",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.771118402198921,
+        "candidate": 0
+      },
+      {
+        "id": "h203",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.5066830220888368,
+        "candidate": 1
+      },
+      {
+        "id": "h204",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.5433243019304164,
+        "candidate": 0
+      },
+      {
+        "id": "h205",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.1955997219228522,
+        "candidate": 1
+      },
+      {
+        "id": "h206",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.476957044507758,
+        "candidate": 1
+      },
+      {
+        "id": "h207",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.8048761581091637,
+        "candidate": 0
+      },
+      {
+        "id": "h208",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.298655712135981,
+        "candidate": 0
+      },
+      {
+        "id": "h209",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.8501458605224905,
+        "candidate": 0
+      },
+      {
+        "id": "h210",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.6715786932956145,
+        "candidate": 0
+      },
+      {
+        "id": "h211",
+        "group": "standard",
+        "truth": 0,
+        "score": -4.070215989156038,
+        "candidate": 0
+      },
+      {
+        "id": "h212",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.4195331931696042,
+        "candidate": 0
+      },
+      {
+        "id": "h213",
+        "group": "standard",
+        "truth": 1,
+        "score": 0.6151622978085594,
+        "candidate": 1
+      },
+      {
+        "id": "h214",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.970159823966223,
+        "candidate": 0
+      },
+      {
+        "id": "h215",
+        "group": "priority",
+        "truth": 1,
+        "score": 4.424574505491139,
+        "candidate": 1
+      },
+      {
+        "id": "h216",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.72583363253231,
+        "candidate": 1
+      },
+      {
+        "id": "h217",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.633401723277501,
+        "candidate": 1
+      },
+      {
+        "id": "h218",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.8848187454039205,
+        "candidate": 1
+      },
+      {
+        "id": "h219",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.216971566937686,
+        "candidate": 0
+      },
+      {
+        "id": "h220",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.611709264873316,
+        "candidate": 1
+      },
+      {
+        "id": "h221",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.873814946463965,
+        "candidate": 0
+      },
+      {
+        "id": "h222",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.822082889344577,
+        "candidate": 0
+      },
+      {
+        "id": "h223",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.698844659108002,
+        "candidate": 0
+      },
+      {
+        "id": "h224",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.4729017901379877,
+        "candidate": 1
+      },
+      {
+        "id": "h225",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.2122081241181717,
+        "candidate": 1
+      },
+      {
+        "id": "h226",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.0707565882955756,
+        "candidate": 1
+      },
+      {
+        "id": "h227",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.511298542442472,
+        "candidate": 0
+      },
+      {
+        "id": "h228",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.3006202806151235,
+        "candidate": 0
+      },
+      {
+        "id": "h229",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.1705645784935,
+        "candidate": 1
+      },
+      {
+        "id": "h230",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.5577003129615508,
+        "candidate": 0
+      },
+      {
+        "id": "h231",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.244499415715252,
+        "candidate": 0
+      },
+      {
+        "id": "h232",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.003221240413917,
+        "candidate": 1
+      },
+      {
+        "id": "h233",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.7906679803498409,
+        "candidate": 1
+      },
+      {
+        "id": "h234",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.655498444893119,
+        "candidate": 0
+      },
+      {
+        "id": "h235",
+        "group": "priority",
+        "truth": 1,
+        "score": 4.757757344323719,
+        "candidate": 1
+      },
+      {
+        "id": "h236",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.7936601083451196,
+        "candidate": 1
+      },
+      {
+        "id": "h237",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.7066814235507659,
+        "candidate": 1
+      },
+      {
+        "id": "h238",
+        "group": "priority",
+        "truth": 0,
+        "score": -0.9093306198116995,
+        "candidate": 0
+      },
+      {
+        "id": "h239",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.5890734843802188,
+        "candidate": 0
+      },
+      {
+        "id": "h240",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.7991215337510231,
+        "candidate": 0
+      },
+      {
+        "id": "h241",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.8983973979993465,
+        "candidate": 0
+      },
+      {
+        "id": "h242",
+        "group": "standard",
+        "truth": 1,
+        "score": 0.025129889925849636,
+        "candidate": 1
+      },
+      {
+        "id": "h243",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.973718013123723,
+        "candidate": 1
+      },
+      {
+        "id": "h244",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.0712155249542112,
+        "candidate": 1
+      },
+      {
+        "id": "h245",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.1854519826103185,
+        "candidate": 1
+      },
+      {
+        "id": "h246",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.49629226006561483,
+        "candidate": 1
+      },
+      {
+        "id": "h247",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.1523580446912356,
+        "candidate": 0
+      },
+      {
+        "id": "h248",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.8281515123256624,
+        "candidate": 1
+      },
+      {
+        "id": "h249",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.3873527214924302,
+        "candidate": 1
+      },
+      {
+        "id": "h250",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.6920137006654168,
+        "candidate": 1
+      },
+      {
+        "id": "h251",
+        "group": "standard",
+        "truth": 0,
+        "score": 1.082102388557587,
+        "candidate": 1
+      },
+      {
+        "id": "h252",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.3178561776911137,
+        "candidate": 0
+      },
+      {
+        "id": "h253",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.2676831774255763,
+        "candidate": 0
+      },
+      {
+        "id": "h254",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.5148607972476194,
+        "candidate": 0
+      },
+      {
+        "id": "h255",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.7228464579574596,
+        "candidate": 0
+      },
+      {
+        "id": "h256",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.712116827542779,
+        "candidate": 0
+      },
+      {
+        "id": "h257",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.2640622026195625,
+        "candidate": 0
+      },
+      {
+        "id": "h258",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.4449856004362016,
+        "candidate": 1
+      },
+      {
+        "id": "h259",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.6101777870108822,
+        "candidate": 0
+      },
+      {
+        "id": "h260",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.5280107125131273,
+        "candidate": 0
+      },
+      {
+        "id": "h261",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.1613579973041819,
+        "candidate": 1
+      },
+      {
+        "id": "h262",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.221427502840975,
+        "candidate": 0
+      },
+      {
+        "id": "h263",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.1658774433206642,
+        "candidate": 1
+      },
+      {
+        "id": "h264",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.3932716152400357,
+        "candidate": 1
+      },
+      {
+        "id": "h265",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.261737913854564,
+        "candidate": 0
+      },
+      {
+        "id": "h266",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.8233011878407561,
+        "candidate": 0
+      },
+      {
+        "id": "h267",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.6545582434981445,
+        "candidate": 0
+      },
+      {
+        "id": "h268",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.6883502269679522,
+        "candidate": 1
+      },
+      {
+        "id": "h269",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.4429244282613443,
+        "candidate": 1
+      },
+      {
+        "id": "h270",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.115579583391068,
+        "candidate": 1
+      },
+      {
+        "id": "h271",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.263098776536164,
+        "candidate": 0
+      },
+      {
+        "id": "h272",
+        "group": "priority",
+        "truth": 0,
+        "score": 0.49214177002769127,
+        "candidate": 1
+      },
+      {
+        "id": "h273",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.7171066044923895,
+        "candidate": 1
+      },
+      {
+        "id": "h274",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.9550970103550247,
+        "candidate": 1
+      },
+      {
+        "id": "h275",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.7021814509492157,
+        "candidate": 1
+      },
+      {
+        "id": "h276",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.8025404819778665,
+        "candidate": 0
+      },
+      {
+        "id": "h277",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.569000988420841,
+        "candidate": 1
+      },
+      {
+        "id": "h278",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.3603505129604736,
+        "candidate": 0
+      },
+      {
+        "id": "h279",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.38362401682273356,
+        "candidate": 1
+      },
+      {
+        "id": "h280",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.606500625287456,
+        "candidate": 0
+      },
+      {
+        "id": "h281",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.3660752426199274,
+        "candidate": 1
+      },
+      {
+        "id": "h282",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.7337463784698435,
+        "candidate": 0
+      },
+      {
+        "id": "h283",
+        "group": "standard",
+        "truth": 0,
+        "score": 1.1405981154836617,
+        "candidate": 1
+      },
+      {
+        "id": "h284",
+        "group": "priority",
+        "truth": 0,
+        "score": -6.058714571776009,
+        "candidate": 0
+      },
+      {
+        "id": "h285",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.714007825251341,
+        "candidate": 0
+      },
+      {
+        "id": "h286",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.184580177620008,
+        "candidate": 0
+      },
+      {
+        "id": "h287",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.2866302644224508,
+        "candidate": 1
+      },
+      {
+        "id": "h288",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.7883011436628053,
+        "candidate": 1
+      },
+      {
+        "id": "h289",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.6952840216215237,
+        "candidate": 1
+      },
+      {
+        "id": "h290",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.5032511673733313,
+        "candidate": 1
+      },
+      {
+        "id": "h291",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.1623230229127626,
+        "candidate": 1
+      },
+      {
+        "id": "h292",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.3499828409813026,
+        "candidate": 0
+      },
+      {
+        "id": "h293",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.2086891526053742,
+        "candidate": 0
+      },
+      {
+        "id": "h294",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.848001875189072,
+        "candidate": 1
+      },
+      {
+        "id": "h295",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.864071799024594,
+        "candidate": 1
+      },
+      {
+        "id": "h296",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.7060159039999436,
+        "candidate": 0
+      },
+      {
+        "id": "h297",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.271081300598664,
+        "candidate": 1
+      },
+      {
+        "id": "h298",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.9447093770702533,
+        "candidate": 1
+      },
+      {
+        "id": "h299",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.325527792905408,
+        "candidate": 1
+      },
+      {
+        "id": "h300",
+        "group": "priority",
+        "truth": 0,
+        "score": -0.7785509580997112,
+        "candidate": 0
+      },
+      {
+        "id": "h301",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.054429481146098635,
+        "candidate": 1
+      },
+      {
+        "id": "h302",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.3598838972573024,
+        "candidate": 1
+      },
+      {
+        "id": "h303",
+        "group": "priority",
+        "truth": 1,
+        "score": 5.753328606677854,
+        "candidate": 1
+      },
+      {
+        "id": "h304",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.62581414703286,
+        "candidate": 0
+      },
+      {
+        "id": "h305",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.9830213257763352,
+        "candidate": 0
+      },
+      {
+        "id": "h306",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.9708221704359303,
+        "candidate": 1
+      },
+      {
+        "id": "h307",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.1107619302026093,
+        "candidate": 1
+      },
+      {
+        "id": "h308",
+        "group": "priority",
+        "truth": 0,
+        "score": -5.098991194438683,
+        "candidate": 0
+      },
+      {
+        "id": "h309",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.243973541089478,
+        "candidate": 0
+      },
+      {
+        "id": "h310",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.0239826780330405,
+        "candidate": 1
+      },
+      {
+        "id": "h311",
+        "group": "priority",
+        "truth": 0,
+        "score": -1.9198685882175466,
+        "candidate": 0
+      },
+      {
+        "id": "h312",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.46382769108809,
+        "candidate": 1
+      },
+      {
+        "id": "h313",
+        "group": "priority",
+        "truth": 0,
+        "score": -2.422019748158952,
+        "candidate": 0
+      },
+      {
+        "id": "h314",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.5846739949728494,
+        "candidate": 0
+      },
+      {
+        "id": "h315",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.5328943847872116,
+        "candidate": 0
+      },
+      {
+        "id": "h316",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.368085517490278,
+        "candidate": 1
+      },
+      {
+        "id": "h317",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.2657557766029486,
+        "candidate": 1
+      },
+      {
+        "id": "h318",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.8403656191256434,
+        "candidate": 1
+      },
+      {
+        "id": "h319",
+        "group": "standard",
+        "truth": 1,
+        "score": 4.590917698894121,
+        "candidate": 1
+      },
+      {
+        "id": "h320",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.1328195735653757,
+        "candidate": 1
+      },
+      {
+        "id": "h321",
+        "group": "standard",
+        "truth": 1,
+        "score": 1.7023093260955824,
+        "candidate": 1
+      },
+      {
+        "id": "h322",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.48659677469036317,
+        "candidate": 1
+      },
+      {
+        "id": "h323",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.7188152315044167,
+        "candidate": 1
+      },
+      {
+        "id": "h324",
+        "group": "standard",
+        "truth": 0,
+        "score": 0.8862285855251129,
+        "candidate": 1
+      },
+      {
+        "id": "h325",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.3251669621738067,
+        "candidate": 1
+      },
+      {
+        "id": "h326",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.70437199222403,
+        "candidate": 1
+      },
+      {
+        "id": "h327",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.056923499904024,
+        "candidate": 1
+      },
+      {
+        "id": "h328",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.2388934741133698,
+        "candidate": 1
+      },
+      {
+        "id": "h329",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.7251652856209472,
+        "candidate": 0
+      },
+      {
+        "id": "h330",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.169052169426362,
+        "candidate": 0
+      },
+      {
+        "id": "h331",
+        "group": "priority",
+        "truth": 1,
+        "score": 2.444676852799094,
+        "candidate": 1
+      },
+      {
+        "id": "h332",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.113847222962911,
+        "candidate": 1
+      },
+      {
+        "id": "h333",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.427794556294087,
+        "candidate": 1
+      },
+      {
+        "id": "h334",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.6608033532570872,
+        "candidate": 0
+      },
+      {
+        "id": "h335",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.246358797684306,
+        "candidate": 1
+      },
+      {
+        "id": "h336",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.7532028864334757,
+        "candidate": 0
+      },
+      {
+        "id": "h337",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.2613576815862855,
+        "candidate": 1
+      },
+      {
+        "id": "h338",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.8884689586244159,
+        "candidate": 1
+      },
+      {
+        "id": "h339",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.1837008187441813,
+        "candidate": 1
+      },
+      {
+        "id": "h340",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.2380363013777598,
+        "candidate": 0
+      },
+      {
+        "id": "h341",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.000323058995243,
+        "candidate": 1
+      },
+      {
+        "id": "h342",
+        "group": "standard",
+        "truth": 1,
+        "score": 2.002252830331845,
+        "candidate": 1
+      },
+      {
+        "id": "h343",
+        "group": "priority",
+        "truth": 0,
+        "score": -4.312144912391817,
+        "candidate": 0
+      },
+      {
+        "id": "h344",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.335889689498041,
+        "candidate": 1
+      },
+      {
+        "id": "h345",
+        "group": "standard",
+        "truth": 0,
+        "score": -0.2463287565845098,
+        "candidate": 0
+      },
+      {
+        "id": "h346",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.4619307028685082,
+        "candidate": 1
+      },
+      {
+        "id": "h347",
+        "group": "standard",
+        "truth": 0,
+        "score": -2.436922000048009,
+        "candidate": 0
+      },
+      {
+        "id": "h348",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.9634540618581737,
+        "candidate": 0
+      },
+      {
+        "id": "h349",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.8633910728222847,
+        "candidate": 1
+      },
+      {
+        "id": "h350",
+        "group": "standard",
+        "truth": 1,
+        "score": 3.2757631385560435,
+        "candidate": 1
+      },
+      {
+        "id": "h351",
+        "group": "standard",
+        "truth": 0,
+        "score": -3.5749939952763783,
+        "candidate": 0
+      },
+      {
+        "id": "h352",
+        "group": "priority",
+        "truth": 0,
+        "score": -0.6220016728788067,
+        "candidate": 0
+      },
+      {
+        "id": "h353",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.2678899314943544,
+        "candidate": 0
+      },
+      {
+        "id": "h354",
+        "group": "priority",
+        "truth": 1,
+        "score": 1.7390841164385895,
+        "candidate": 1
+      },
+      {
+        "id": "h355",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.903387680769488,
+        "candidate": 0
+      },
+      {
+        "id": "h356",
+        "group": "standard",
+        "truth": 0,
+        "score": -1.4213297475323408,
+        "candidate": 0
+      },
+      {
+        "id": "h357",
+        "group": "priority",
+        "truth": 1,
+        "score": 3.608348771873194,
+        "candidate": 1
+      },
+      {
+        "id": "h358",
+        "group": "priority",
+        "truth": 0,
+        "score": -3.2358044533496995,
+        "candidate": 0
+      },
+      {
+        "id": "h359",
+        "group": "priority",
+        "truth": 1,
+        "score": 0.12389742200915849,
+        "candidate": 1
+      }
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+import { upstreamCode } from '../controls/assurance-core/errors.mjs';
 // Derived historical evidence only; raw AEMO rows not bundled.
 import benchmark from '../fixtures/gridshift-benchmark.json' with { type: 'json' };
 const NEM = 'https://nempulse.com.au/api/v1/public/';
@@ -300,6 +301,18 @@ function dateUTC(now, days) {
   return new Date(+now + days * 86400000).toISOString().slice(0, 10);
 }
 export async function run(input = {}, ctx = {}) {
+  if (
+    input === null ||
+    typeof input !== 'object' ||
+    ![Object.prototype, null].includes(Object.getPrototypeOf(input))
+  )
+    return {
+      decision: 'BLOCK',
+      summary: 'Supply a valid request object.',
+      metrics: {},
+      details: { code: 'VALIDATION_FAILED' },
+      limitations: ['No source was queried.'],
+    };
   if (input.region !== undefined && input.region !== 'VIC1')
     throw Error('Only VIC1 historical gate is supported');
   const now = new Date();
@@ -334,6 +347,9 @@ export async function run(input = {}, ctx = {}) {
           name,
           url,
           available: false,
+          code: upstreamCode(e),
+          ...(Number.isInteger(e?.status) && e.status >= 400 && e.status <= 599
+            ? {httpStatus: e.status} : {}),
           error: 'Upstream unavailable or response not valid; no live value reported',
           provenance: { status: 'UNAVAILABLE' },
         };

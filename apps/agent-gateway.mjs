@@ -1,3 +1,4 @@
+import { canonical } from '../controls/assurance-core/canonical.mjs';
 import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { isArtifactPolicy } from './artifact-provenance.mjs';
 
@@ -40,25 +41,7 @@ function validId(id) {
   );
 }
 export function canonicalGatewayJSON(value, depth = 0) {
-  if (depth > 24) throw new Error('maximum depth exceeded');
-  if (value === null || typeof value === 'boolean' || typeof value === 'string') {
-    return JSON.stringify(value);
-  }
-  if (typeof value === 'number' && Number.isFinite(value)) return JSON.stringify(value);
-  if (Array.isArray(value)) {
-    return '[' + value.map((x) => canonicalGatewayJSON(x, depth + 1)).join(',') + ']';
-  }
-  if (obj(value)) {
-    return (
-      '{' +
-      Object.keys(value)
-        .sort()
-        .map((k) => JSON.stringify(k) + ':' + canonicalGatewayJSON(value[k], depth + 1))
-        .join(',') +
-      '}'
-    );
-  }
-  throw new Error('not bounded JSON');
+  return canonical(value, {strict: true, depth});
 }
 function canonicalBounded(value) {
   const out = canonicalGatewayJSON(value);
@@ -419,6 +402,8 @@ export function createAgentGateway({
   // This set tracks MCP request IDs in the current session, NEVER action replay.
   // Durable store.reserve() is called for each authorized tool dispatch.
   const protocolIds = new Set();
+  // Compact sequential numeric IDs without forgetting earlier requests.
+  let first = null, last = null;
   const now = () => {
     const t = clock();
     if (!Number.isSafeInteger(t) || t <= 0) throw new Error('invalid trusted clock');
@@ -882,10 +867,20 @@ export function createAgentGateway({
         if (!validId(message.id)) return rpcError(null, -32600, 'Invalid Request ID');
         id = message.id;
         const key = typeof id + ':' + String(id);
-        if (protocolIds.has(key) || protocolIds.size >= MAX_IDS) {
+        const numeric = typeof id === 'number';
+        const seen = numeric && first !== null && id >= first && id <= last;
+        if (seen || protocolIds.has(key)) {
           return rpcError(id, -32600, 'Duplicate or exhausted MCP session request ID');
         }
-        protocolIds.add(key);
+        if (numeric && (first === null || id === last + 1 || id === first - 1)) {
+          first = first === null ? id : Math.min(id, first);
+          last = last === null ? id : Math.max(id, last);
+          while (protocolIds.delete('number:' + (last + 1))) last++;
+          while (protocolIds.delete('number:' + (first - 1))) first--;
+        } else {
+          if (protocolIds.size >= MAX_IDS) return rpcError(id, -32600, 'Start a new MCP session');
+          protocolIds.add(key);
+        }
       }
       const { method, params = {} } = message;
       if (params._meta !== undefined && !obj(params._meta)) {

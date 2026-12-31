@@ -1,3 +1,5 @@
+import { boundedJson } from './controls/assurance-core/http.mjs';
+import { unavailable } from './controls/assurance-core/nonce.mjs';
 export function bridgeStore(env, transport = fetch) {
   if (!env.FRONTIER_DB_BRIDGE || !env.FRONTIER_BRIDGE_TOKEN) return null;
   const base = new URL(env.FRONTIER_DB_BRIDGE);
@@ -24,7 +26,7 @@ export function bridgeStore(env, transport = fetch) {
       signal: AbortSignal.timeout(15000),
     });
     if (!r.ok) throw Error('Database bridge unavailable ' + r.status);
-    return r.json();
+    return boundedJson(r);
   }
   return {
     kind: 'SUPABASE POSTGRES (server bridge)',
@@ -44,7 +46,15 @@ export function bridgeStore(env, transport = fetch) {
       if (!(await call({ op: 'receipt', record })).ok) throw Error('Receipt not persisted');
     },
     async consumeNonce(nonce) {
-      return (await call({ op: 'consume', nonce })).accepted === true;
+      try {
+        const result = await call({op: 'consume', nonce});
+        if (result?.accepted === true) return true;
+        if (result?.accepted === false && result?.reason !== 'STORE_UNAVAILABLE')
+          return {accepted: false, reason: 'REPLAY_DETECTED'};
+        return unavailable();
+      } catch {
+        return unavailable();
+      }
     },
   };
 }

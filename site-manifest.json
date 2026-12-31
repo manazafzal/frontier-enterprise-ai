@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "scope": "Recorded local scenarios across six systems. These counts exclude the supporting studies.",
+  "featured": [
+    {"id":"release-gate","name":"Release Gate","path":"/release-review/","anchor":"sentinel","cases":1200},
+    {"id":"proofweave","name":"ProofWeave","path":"/experiment/","anchor":"last-review-slot","cases":1400},
+    {"id":"datachronos","name":"DataChronos","path":"/apps/datachronos/v3/","anchor":"chronos","cases":1200},
+    {"id":"decision-register","name":"Decision Register","path":"/decision-register/v3/","anchor":"chronicle","cases":1476},
+    {"id":"agent-gateway","name":"Agent Gateway","path":"/frontier/agent-gateway/verify/","anchor":"gateway","cases":1400},
+    {"id":"incident-atlas","name":"Incident Atlas","path":"/apps/incident-atlas/v3/","anchor":"atlas","cases":1264}
+  ],
+  "studies": [
+    {"id":"ledgertrace","name":"LedgerTrace","path":"/frontier/?app=ledgertrace"},
+    {"id":"gridshift-live","name":"GridShift Live","path":"/frontier/?app=gridshift-live"},
+    {"id":"filingverifier","name":"FilingVerifier","path":"/frontier/?app=filingverifier"},
+    {"id":"causalguard","name":"CausalGuard","path":"/frontier/?app=causalguard"},
+    {"id":"contractops","name":"ContractOps","path":"/apps/contractops/"},
+    {"id":"revenue-reconcile","name":"RevenueReconcile","path":"/apps/revenue-reconcile/"},
+    {"id":"dispute-trace","name":"Dispute Trace","path":"/apps/dispute-trace/"},
+    {"id":"labelforge","name":"LabelForge","path":"/run/?app=labelforge"}
+  ]
+}
