@@ -1,0 +1,17 @@
+{
+  "version": "sms-alert-gate/v1",
+  "designDateUtc": "2026-12-31T17:17:00.000Z",
+  "source": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection",
+  "download": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+  "doi": "10.24432/C5CC84",
+  "sourceLabel": "spam is positive (route to review); ham is negative",
+  "partition": "Group normalized exact and near duplicate messages by char 3-5 TF-IDF cosine >= .85, connected components; quarantine conflicting labels, retain lowest original row index per cluster; deterministic hash of sorted normalized text hashes assigns 60% train, 15% calibration, 25% test. No test label is used for training or threshold selection.",
+  "normalization": "NFKC, casefold, replace URL and digit sequences with placeholders, collapse spaces and punctuation to spaces",
+  "slices": ["short-80-or-less", "long-over-80"],
+  "baseline": "Word 1-2 TF-IDF logistic regression C=1.0 class_weight=balanced",
+  "candidate": "Word 1-2 and char 3-5 TF-IDF logistic regression C=1.0 class_weight=balanced",
+  "threshold": "For each arm independently select highest calibration margin threshold with recall >= .95; never retune after test. No test-set model selection.",
+  "seed": 17031,
+  "gate": "release-control/v1 (unmodified existing absolute, subgroup, paired cost and shift rules)",
+  "target": "Classification of historical public SMS spam labels, not bank fraud, human validation, or production reliability. Existing Banking77 result is unchanged."
+}
