@@ -1,0 +1,547 @@
+{
+  "scope": "local deterministic/synthetic and historical public-source replay; not production certification",
+  "started_utc": "2026-12-31T17:37:57.478299+00:00",
+  "revisions": {
+    "frontier": "eccc24b9b10cf44adbd5b0ad87942c175943a744",
+    "lab": "c5a0329268d345204b82a4ac2b7dd7ce048d85c1",
+    "proof": "75b3efcf609b7ebf8ff0386ae3f19931995f3b2b"
+  },
+  "commands": [
+    {
+      "name": "frontier-controls-integrity",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "controls",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "abf8d39ed0b1a2726c0886cec3f8552556820204bf4a730d51bbd143eb518f7f",
+      "wall_seconds": 0.008
+    },
+    {
+      "name": "lab-source-integrity",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "lab",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "c58bf901f8edfe57037dc3857faae5186e9364ed1ffe7af7805844b82b939e23",
+      "wall_seconds": 0.008
+    },
+    {
+      "name": "proof-source-integrity",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "v3",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "f92486d3d740415328a93ab92b52518a46b1a0809a5ca61a5e01f84dbf3c3586",
+      "wall_seconds": 0.008
+    },
+    {
+      "name": "sms-heldout-integrity",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "sms-alert-gate",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "478815db3437ded95436e73c8876aef42c5d84623c078bbb20ed9687dec2a115",
+      "wall_seconds": 0.008
+    },
+    {
+      "name": "frontier-campaign-integrity",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "scenario-assurance",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "5da53490e0514b682b6e95fc3f48200fcacd1ee5ea8ad5ca3b22a54d8a17d4db",
+      "wall_seconds": 0.004
+    },
+    {
+      "name": "lab-campaign-integrity",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "scenario-assurance",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "eebab9f7be0c162c63761b8df57085db12a78535d4db6e941859fe5b91a15b7c",
+      "wall_seconds": 0.004
+    },
+    {
+      "name": "proof-campaign-integrity",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "SHA256SUMS"
+      ],
+      "cwd": "scenario-campaign",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "e5923a3227d31d75907ff6a24906edd7cdf568f438c128330c90c0d52b8a49db",
+      "wall_seconds": 0.004
+    },
+    {
+      "name": "master-comparison-unit",
+      "argv": [
+        "python",
+        "scripts/test-verify-portfolio-master.py"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "c6b9b1f09add0403cc07e90bfdf272129b1ddfa2f8f7675ea8218862f2516371",
+      "wall_seconds": 0.114
+    },
+    {
+      "name": "historical-master-evidence-integrity",
+      "argv": [
+        "sha256sum",
+        "-c",
+        "2026-12-31.sha256"
+      ],
+      "cwd": "master-closure",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "162eb63f9fda6ac1a0b6d128fb193904f532c0ea93d730e8995ffbc19d206a7d",
+      "wall_seconds": 0.004
+    },
+    {
+      "name": "dependency-contract",
+      "argv": [
+        "node",
+        "scripts/verify-dependency-contract.mjs",
+        "frontier-enterprise-ai=<ROOT>/frontier",
+        "enterprise-ai-systems-lab=<ROOT>/lab",
+        "last-review-slot=<ROOT>/proof"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "ebf2540bae1d0dbe39985539b0d3ec0aab1b7e918e1e25f52538bd705b83c21e",
+      "wall_seconds": 0.114
+    },
+    {
+      "name": "frontier-unit",
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "a22387fdbf5e508462a8998a68ed574ecf16dd621fecb16ef58f343e5087a669",
+      "wall_seconds": 1.68
+    },
+    {
+      "name": "frontier-lint",
+      "argv": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "9a88634f1f6ae63df7034857204c8405779ba5fe6302369dc1ee3c5dea099d72",
+      "wall_seconds": 1.381
+    },
+    {
+      "name": "proof-unit",
+      "argv": [
+        "npm",
+        "test"
+      ],
+      "cwd": "v3",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "fa9a9c4cf332853dd0abd60cf222257b1afc6e4ee331bb145cc798546b1b7b84",
+      "wall_seconds": 1.019
+    },
+    {
+      "name": "proof-restore",
+      "argv": [
+        "bash",
+        "tests/run-restore.sh"
+      ],
+      "cwd": "v3",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "9d50db48bd946a91149bdc293af26cc7ca03103264216d236e5fbb25996cd727",
+      "wall_seconds": 0.766
+    },
+    {
+      "name": "sms-heldout-focused-tests",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "studies/sms-alert-gate",
+        "-p",
+        "test_*.py"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "62cfbeb2911bb226088bfb0918eb4b05008ea70b20bce854ee2ca8a564bd37a5",
+      "wall_seconds": 0.57
+    },
+    {
+      "name": "sms-heldout-evidence-replay",
+      "argv": [
+        "node",
+        "studies/sms-alert-gate/review.mjs"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "d4cc5a61147a9fb287f56592f2bf9f9f1289c6d07d4c63b59843b1c3bba1a89d",
+      "wall_seconds": 0.281
+    },
+    {
+      "name": "shared-control-contract",
+      "argv": [
+        "python",
+        "controls/verify_all.py",
+        "--root",
+        "<ROOT>",
+        "--output",
+        "<ROOT>/<OUTPUT>/controls.json"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "bd2333ae30f309d2ce019c9d7fa300741236406673599e9c5a17bc1825fa80b0",
+      "wall_seconds": 20.78
+    },
+    {
+      "name": "gateway",
+      "argv": [
+        "bash",
+        "tests/run-gateway-human-scenarios.sh"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "6ac8b65e8e8aefd01bae3e4640aa9e9238d8b16ccd5be0592f1c6bec3105552c",
+      "wall_seconds": 5.84
+    },
+    {
+      "name": "register-plan",
+      "argv": [
+        "node",
+        "studies/decision-register-v3/scenario-campaign/run.mjs",
+        "--plan",
+        "<ROOT>/<OUTPUT>/register/plan.json"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "a87b693268c1d54aacb796d416467e2727d9783f4ae5af4d735064daa6cc27ed",
+      "wall_seconds": 0.067
+    },
+    {
+      "name": "register",
+      "argv": [
+        "node",
+        "studies/decision-register-v3/scenario-campaign/run.mjs",
+        "--run",
+        "<ROOT>/<OUTPUT>/register/plan.json",
+        "<ROOT>/<OUTPUT>/register/results.jsonl"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "92c10f0cb6e81b209830ee52841d5b3d3174ee2beb1d99315342f4e5395e009d",
+      "wall_seconds": 0.719
+    },
+    {
+      "name": "release",
+      "argv": [
+        "node",
+        "evidence/release-scenario-campaign/run-scenarios.mjs",
+        "<ROOT>/<OUTPUT>/release"
+      ],
+      "cwd": "frontier",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "3fb2ccf44f230f0e6a62f3b2ee6fc1d149bda0d85e32eb98b7cea89fa9911218",
+      "wall_seconds": 4.577
+    },
+    {
+      "name": "datachronos",
+      "argv": [
+        "bash",
+        "products-stage/datachronos/v3/test-scenario-campaign.sh",
+        "--output",
+        "<ROOT>/<OUTPUT>/datachronos/cases.jsonl"
+      ],
+      "cwd": "lab",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "15f152b7bad8a5d775647d2001c6a8851ac216d66457bbaceddbe12dd7eb6861",
+      "wall_seconds": 4.681
+    },
+    {
+      "name": "atlas",
+      "argv": [
+        "python",
+        "tests/scenario_campaign.py",
+        "--output",
+        "<ROOT>/<OUTPUT>/atlas/cases.jsonl"
+      ],
+      "cwd": "v3",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "d7b35ec2bb0f31824d87472fc44283fa19ab6a43cd01209ff6ddd5aaab8edfab",
+      "wall_seconds": 1.988
+    },
+    {
+      "name": "proofweave",
+      "argv": [
+        "npm",
+        "run",
+        "test:campaign"
+      ],
+      "cwd": "v3",
+      "exit_code": 0,
+      "status": "PASS",
+      "log_sha256": "0f0b6fc8e563dfad00107c058de59da1818920e74b87219f833a8ac20bd2c2f0",
+      "wall_seconds": 2.27
+    }
+  ],
+  "campaigns": {
+    "gateway": {
+      "status": "PASS",
+      "count": 1400,
+      "changed_case_ids": [],
+      "stable_output_sha256": "dfdab1bd45b35828f87f936c0437c13ee6f49add9caa8c046c782459de1b0063",
+      "historical_bytes_sha256": "9d96dd3edbf52afbad4d722d413290d7ae8f5fc44633f32f1ff36db2b4d5ef3b",
+      "fresh_bytes_sha256": "6be77da4c9b8a5dd849c407e005cbe6046b44ecba48406cfa007b8ee8c2966b3",
+      "excluded_dynamic_fields": [
+        "durationMs"
+      ]
+    },
+    "register": {
+      "status": "PASS",
+      "count": 1476,
+      "changed_case_ids": [],
+      "stable_output_sha256": "9830d091ca14aa7f179d686d71f508606c55a1d9110fa54887a9dd566ae38dd1",
+      "historical_bytes_sha256": "d0890cae9c0e368185147efaf2e2017ea422a65cbc644059a3738f2de1313ef1",
+      "fresh_bytes_sha256": "d0890cae9c0e368185147efaf2e2017ea422a65cbc644059a3738f2de1313ef1",
+      "excluded_dynamic_fields": []
+    },
+    "release": {
+      "status": "PASS",
+      "count": 1200,
+      "changed_case_ids": [],
+      "stable_output_sha256": "028fd778ad25bd614b02542cd87db87c37ed52a56457cd63db632c552021c907",
+      "historical_bytes_sha256": "aebeb8b58060536f44175da339c4c96a9e0f3aa22da10e5070f01de033e3feaa",
+      "fresh_bytes_sha256": "f459d6cd1fb12118127d056322905815d61ebdbba8eecdf8bbd5bd09f157f734",
+      "excluded_dynamic_fields": [
+        "elapsedMs"
+      ]
+    },
+    "datachronos": {
+      "status": "PASS",
+      "count": 1200,
+      "changed_case_ids": [],
+      "stable_output_sha256": "306287e3b5d446f18a5f16a5b4816639dc824ab5ac8a060ec26c2239a9571c88",
+      "historical_bytes_sha256": "a885b522c297938c7bf25e7da511718af5c03dbe39eca4db9bd4054d4f2eeb60",
+      "fresh_bytes_sha256": "26fff282cfda868838f51181a09df170c67e2dd562b85de33449e557f2a9a530",
+      "excluded_dynamic_fields": [
+        "elapsed_ms"
+      ]
+    },
+    "atlas": {
+      "status": "PASS",
+      "count": 1264,
+      "changed_case_ids": [],
+      "stable_output_sha256": "2144d36820fe1aa1cbbabb88efa0dcba449ecde02090535b13fa7584bfaf375a",
+      "historical_bytes_sha256": "64621af01ba3848237b2b740604408c487178462c57b39aab2efcdfffddc88af",
+      "fresh_bytes_sha256": "a9c6b9921518cd963ac073e971b3d68cbb5c4de687fd0c4a9d44b2d19313d47f",
+      "excluded_dynamic_fields": [
+        "elapsed_ms",
+        "observed_evidence"
+      ]
+    },
+    "proof-synthetic": {
+      "status": "PASS",
+      "count": 1200,
+      "changed_case_ids": [],
+      "stable_output_sha256": "41eee87485ee42ef9db6c0928a17cdd97feb3e039c91a452238e0d55eef819bd",
+      "historical_bytes_sha256": "1c3a3d6c8159d6ac25e7b6b9dd31ad470e1473e58129384f955f8366dcf12be0",
+      "fresh_bytes_sha256": "d54ba7b8fd02760ee91b8ac88c786d6b1189981f0a844a9067eabb7360b46bc4",
+      "excluded_dynamic_fields": [
+        "latencyMs"
+      ]
+    },
+    "proof-public-metadata": {
+      "status": "PASS",
+      "count": 200,
+      "changed_case_ids": [],
+      "stable_output_sha256": "13067c974bae51c1aca8ec95390d88aa2dde5127d33cd949e5cf97e9e63e5036",
+      "historical_bytes_sha256": "dbca43f4681b0b439549b9afa48a796927a29adc7353fde01724e30724cad7cc",
+      "fresh_bytes_sha256": "8a109739f2774b41b12a825c05d96940ecca45398dcf9f43394a60bfeec08b13",
+      "excluded_dynamic_fields": [
+        "latencyMs"
+      ]
+    }
+  },
+  "status": "PASS",
+  "verification_scope": {
+    "runtime": "LOCAL_ONLY",
+    "publication": "SEPARATE_GATE_NOT_RUN",
+    "dependency_contract": "LOCAL_DECLARATION_AND_LOCK_CHECK",
+    "dependency_vulnerability_audit": "SEPARATE_GATE_NOT_RUN",
+    "timing": "local wall clock, not a service-level objective"
+  },
+  "excluded": [
+    "independent human assessment",
+    "production SLA",
+    "hosted availability",
+    "prospective AI accuracy"
+  ],
+  "runtimes": {
+    "python": "3.12.16",
+    "node": "v24.24.0",
+    "npm": "11.21.3",
+    "postgres": "postgres (PostgreSQL) 17.12 (Debian 17.12-0+deb13u1)"
+  },
+  "pinned_dependency_sha256": {
+    "frontier": {
+      "package-lock.json": "af766720d3aecfa238cb869e2cd7431a986c31affaa29822f72f34bba1a39a57",
+      "studies/release-v4/requirements.txt": "1ad4e75c36bed14f0639a64e2581dd28baadef79bb035e641261f404f7067ba4"
+    },
+    "proof": {
+      "v3/package-lock.json": "37d18cc2ddcd4a5953e236dafab28fae3228ede6eec4782f417e2e5f3a1336ca"
+    },
+    "lab": {
+      "architecture/three-plane-reference/package-lock.json": "52e2fbd926b7719dcf7e997a529c94a1563102ecb84e09df0c4eaf3ab645df33",
+      "products-host-stage/requirements.txt": "f2872d684d500097760266c5eb6598e21c65178b1afe15bf3443d4bc31f37c03",
+      "products-stage/incident-atlas/v3/requirements.txt": "72fa30944fac295a76756c389b2873063e26aa784e8cbcbd36b5e31fb7c09343"
+    }
+  },
+  "matched_primary_scenarios": 7940,
+  "independent_public_dataset": {
+    "scope": "frozen grouped UCI SMS holdout evidence replay, not newly trained or independently adjudicated",
+    "assessment_sha256": "95e76c082c26b18ba00952b3bab883e4eb6b87a5859cfe0f2e5ba96ba11187cc",
+    "decision": "BLOCK",
+    "baseline_confusion": {
+      "tp": 102,
+      "tn": 1043,
+      "fp": 42,
+      "fn": 6,
+      "invalidPositive": 0,
+      "invalidNegative": 0
+    },
+    "candidate_confusion": {
+      "tp": 102,
+      "tn": 1030,
+      "fp": 55,
+      "fn": 6,
+      "invalidPositive": 0,
+      "invalidNegative": 0
+    },
+    "receipt_hash": "e729f7824497d223cbbb1e03d017037f01fd8f6217998873eb601cb850776a66",
+    "historical_primary_scenarios_added": 0
+  },
+  "proofweave_restore": {
+    "status": "PASS",
+    "postgres": "PostgreSQL 17.12 (Debian 17.12-0+deb13u1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "tablesCompared": 11,
+    "signedEventsVerified": 2,
+    "reservations": 1,
+    "activeSlots": 0,
+    "backupBytes": 59550,
+    "observedBackupRestoreMs": 73.229,
+    "scope": "One disposable native PostgreSQL cluster, synthetic reserve/cancel, logical backup/restore; not hosted DR or SLA."
+  },
+  "dependency_contract": {
+    "scope": "Declared direct pins, lock integrity metadata and licence inventory; not security certification",
+    "result": "PASS",
+    "repositories": [
+      "frontier-enterprise-ai",
+      "enterprise-ai-systems-lab",
+      "last-review-slot"
+    ],
+    "npm_locked_entries": 298,
+    "python_direct_pins": 18,
+    "python_transitive_lock": "NOT_ESTABLISHED"
+  },
+  "shared_control_report_sha256": "748a7d36ae0f6cca5a1cc2e1203390bcb1da0c28628e7343c1db9cb7e702560c",
+  "finished_utc": "2026-12-31T17:38:45.327149+00:00",
+  "original_master_report_sha256": "3332f505942cf660f8bd77d910782584ccbc782ecb1a963adb03270d2082d092",
+  "tested_frontier_tree": "cd77b2e16dfaf7949877cb85a1d360cca2bd57be",
+  "frontier_candidate_base": "f5a198dbb29ba316fd9c7bfff9f81e4190cdca7d",
+  "frontier_report_revision_note": "Tested harness code tree excludes report/checksum and the CI wrapper step that checks their checksum. Remote reviewed code tree was byte-identical before this metadata-only addition; final CI verifies the whole PR candidate including the added evidence checksum.",
+  "counts": {
+    "frontier_unit_pass": 350,
+    "proofweave_unit_pass": 42,
+    "master_comparator_pass": 6,
+    "sms_focused_unit_pass": 6,
+    "required_commands_pass": 24,
+    "shared_contracts_pass": 14,
+    "exact_shared_replay_artifacts_pass": 6,
+    "shared_failure_matrix": {
+      "PASS": 64,
+      "FAIL": 0,
+      "N/A": 6
+    },
+    "historical_primary_scenarios_pass": 7940,
+    "independent_sms_holdout_cases": 1193,
+    "gateway_receipts_verified": 2050,
+    "gateway_local_dispatches": 1250
+  },
+  "prior_pg16_verification": {
+    "run_id": 53007799181,
+    "artifact_id": 18346984775,
+    "artifact_sha256": "93627df97e1820c2316698b190e4e1b54effcb78241d59c0c5ca50109f0c9214",
+    "artifact_expiry_utc": "2027-01-07T17:25:05Z",
+    "status": "PASS",
+    "scope": "Earlier immutable companion revisions for PR 19; not the new final runner."
+  },
+  "current_final_pg16_status": "PENDING_CI_AT_EVIDENCE_ASSEMBLY",
+  "related_changes": {
+    "cv_publication_verification": "https://github.com/manazafzal/frontier-enterprise-ai/pull/18",
+    "master_pipeline": "https://github.com/manazafzal/frontier-enterprise-ai/pull/19",
+    "key_lifecycle": "https://github.com/manazafzal/frontier-enterprise-ai/pull/20",
+    "independent_sms_holdout": "https://github.com/manazafzal/frontier-enterprise-ai/pull/21",
+    "historical_permanent_evidence": "https://github.com/manazafzal/frontier-enterprise-ai/pull/22",
+    "original_defect_and_dependency_contract": "https://github.com/manazafzal/frontier-enterprise-ai/pull/23",
+    "proofweave_restore": "https://github.com/manazafzal/last-review-slot/pull/5",
+    "lab_rights_and_dependencies": "https://github.com/manazafzal/enterprise-ai-systems-lab/pull/9",
+    "proofweave_rights_and_dependencies": "https://github.com/manazafzal/last-review-slot/pull/6"
+  },
+  "limitations": [
+    "Historical campaigns remain bounded synthetic or retrospective public-source replay, not human participants or independent customer validation.",
+    "The SMS public grouped holdout is a separate offline frozen-result replay, not newly trained by this master, real spam/fraud deployment, or prospective operational validation.",
+    "The native restoration drill uses a disposable local database, not hosted disaster recovery or an uptime SLA.",
+    "Local wall durations do not establish production performance objectives.",
+    "Dependency declaration checks do not establish a transitive Python lock, legal clearance, or security certification.",
+    "Guest-server hosting, public website and search indexing, CV publication, external review and live production controls have separate verification scopes."
+  ],
+  "sanitization": "Local path prefixes replaced by <ROOT>/<OUTPUT> and Python executable normalized. All original input/output digests retained. No raw logs, source SMS text or credentials.",
+  "remote_frontier_reviewed_code_commit": "003344d3f350a3e303c03da43f8fcca756ab0384",
+  "remote_frontier_reviewed_code_tree": "cd77b2e16dfaf7949877cb85a1d360cca2bd57be",
+  "remote_frontier_tree_match": true
+}
