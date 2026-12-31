@@ -1,0 +1,60 @@
+name: Portfolio master verification
+
+"on":
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/verify-portfolio-master.py'
+      - 'scripts/test-verify-portfolio-master.py'
+      - '.github/workflows/portfolio-master.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: frontier
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: manazafzal/enterprise-ai-systems-lab
+          ref: 4106131ba941dad92dd340a87fe8dfb8b489976f
+          path: lab
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: manazafzal/last-review-slot
+          ref: 6c3d0ef86d78a12a9720a6991a22a7d4f760f2d3
+          path: proof
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned dependencies and disposable PostgreSQL
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-16
+          echo "PG_BIN_DIR=/usr/lib/postgresql/16/bin" >> "$GITHUB_ENV"
+          echo "PG_SHARE_DIR=/usr/share/postgresql/16" >> "$GITHUB_ENV"
+          (cd frontier && npm ci)
+          (cd proof/v3 && npm ci)
+          (cd lab/architecture/three-plane-reference && npm ci)
+          python -m pip install -r lab/products-host-stage/requirements.txt
+          python -m pip install -r lab/products-stage/incident-atlas/v3/requirements.txt
+      - name: Execute all primary scenario campaigns and shared controls
+        run: python frontier/scripts/verify-portfolio-master.py --root . --output "$RUNNER_TEMP/portfolio-review"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: local-portfolio-master-evidence
+          path: ${{ runner.temp }}/portfolio-review/
+          if-no-files-found: warn
+          retention-days: 7
