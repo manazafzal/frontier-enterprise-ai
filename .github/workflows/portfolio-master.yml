@@ -50,6 +50,8 @@ jobs:
           python -m pip install -r frontier/studies/release-v4/requirements.txt
           python -m pip install -r lab/products-host-stage/requirements.txt
           python -m pip install -r lab/products-stage/incident-atlas/v3/requirements.txt
+      - name: Verify permanent final closure evidence checksum
+        run: (cd frontier/evidence/master-closure && sha256sum -c 2026-12-31-final.sha256)
       - name: Execute all primary scenario campaigns and shared controls
         run: python frontier/scripts/verify-portfolio-master.py --root . --output "$RUNNER_TEMP/portfolio-review"
       - uses: actions/upload-artifact@v4
