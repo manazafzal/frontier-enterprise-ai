@@ -1,0 +1,146 @@
+{
+  "system": "causalguard",
+  "repository": "frontier",
+  "title": "CausalGuard",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Estimate a bounded observational ATE/DiD only under declared overlap and balance conditions.",
+  "forbidden": "Assert identified causal effect absent assumptions or implement policy.",
+  "required_evidence": "Typed unit rows, bounded finite thresholds and populated overlapping strata.",
+  "incomplete_evidence": "Nonfinite/out-of-range thresholds, malformed cells or missing unit row.",
+  "fail_closed": "REFUSE on invalid thresholds, rows, insufficient overlap or failed balance gate.",
+  "resource_bound": "10–10,000 units, abs numeric <=1e9, integer minCell 2–5000, propensity (0,.5], balance [0,1].",
+  "receipt_scope": "Deterministic result and frozen fixture replay; no independently signed causal receipt. Shared server can issue HMAC input/output/source digests if configured; this local test does not establish persistence.",
+  "engineering_decision": "Validate gate parameters before evaluating estimators, reject invalid inputs explicitly.",
+  "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+  "dependencies": "Node 22+ and pinned package-lock.json.",
+  "recorded_at": "2026-12-31T05:55:00Z",
+  "policy_version": "supporting-control-uplift-v1",
+  "artifacts": [
+    {
+      "path": "tests/supporting-control-causal.test.mjs",
+      "role": "input"
+    },
+    {
+      "path": "evidence/supporting-controls/causalguard.json",
+      "role": "output"
+    }
+  ],
+  "cases": [
+    {
+      "name": "predeclared valid thresholds preserve exact 10-unit stratified estimate",
+      "input": "predeclared valid thresholds preserve exact 10-unit stratified estimate",
+      "decision": "ESTIMATE",
+      "why": "Exercises the CausalGuard decision boundary: predeclared valid thresholds preserve exact 10-unit stratified estimate.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-causal.test.mjs",
+        "evidence/supporting-controls/causalguard.json"
+      ]
+    },
+    {
+      "name": "NaN/Infinity support threshold never silently disables positivity control",
+      "input": "NaN/Infinity support threshold never silently disables positivity control",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: NaN/Infinity support threshold never silently disables positivity control.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-causal.test.mjs",
+        "evidence/supporting-controls/causalguard.json"
+      ]
+    },
+    {
+      "name": "fractional/boolean minimum-cell threshold refused",
+      "input": "fractional/boolean minimum-cell threshold refused",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: fractional/boolean minimum-cell threshold refused.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-causal.test.mjs",
+        "evidence/supporting-controls/causalguard.json"
+      ]
+    },
+    {
+      "name": "NaN or out-of-range balance threshold refused instead of admitting unbalanced rows",
+      "input": "NaN or out-of-range balance threshold refused instead of admitting unbalanced rows",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: NaN or out-of-range balance threshold refused instead of admitting unbalanced rows.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-causal.test.mjs",
+        "evidence/supporting-controls/causalguard.json"
+      ]
+    },
+    {
+      "name": "malformed ATE unit row is structured refusal not TypeError",
+      "input": "malformed ATE unit row is structured refusal not TypeError",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: malformed ATE unit row is structured refusal not TypeError.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-causal.test.mjs",
+        "evidence/supporting-controls/causalguard.json"
+      ]
+    },
+    {
+      "name": "malformed DiD unit row is structured refusal not TypeError",
+      "input": "malformed DiD unit row is structured refusal not TypeError",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: malformed DiD unit row is structured refusal not TypeError.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-causal.test.mjs",
+        "evidence/supporting-controls/causalguard.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/supporting-control-causal.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "evidence/supporting-controls/causalguard.json",
+        "format": "tap"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  }
+}

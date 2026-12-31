@@ -1,0 +1,37 @@
+{
+  "system": "agent-gateway",
+  "scope": "Actual local bounded gateway; synthetic upstream; durable-store contract double; no external actions",
+  "baseline": {
+    "decision": "ALLOW",
+    "dispatches": 1
+  },
+  "cases": {
+    "missing_field": {
+      "decision": "DENY",
+      "dispatches": 0,
+      "reservations": 0
+    },
+    "schema_drift": {
+      "decision": "DENY",
+      "outcome": "WITHHELD",
+      "session": "FAILED",
+      "dispatches": 0,
+      "reservations": 1
+    },
+    "conflicting_evidence": {
+      "first": "ALLOW",
+      "second": "DENY",
+      "reason": "IDEMPOTENCY_CONFLICT",
+      "dispatches": 1,
+      "reservations": 1
+    },
+    "late_data": {
+      "status": "N/A",
+      "reason": "No ordered batch ingestion in this single-request RPC profile"
+    },
+    "capacity_exhaustion": {
+      "status": "N/A",
+      "reason": "Gateway does not admit a capacity count on this operation input; transport quotas have separate tests"
+    }
+  }
+}

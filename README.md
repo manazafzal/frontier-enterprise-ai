@@ -8,9 +8,11 @@ How can an organisation let AI assist with important work without approving unsa
 
 ## Start here
 
+[Architecture overview](controls/architecture.md) · [Enterprise Control Contract](controls/README.md) · [Operational failure case](controls/technical-note.md)
+
 The portfolio contains **six featured systems and eight supporting studies across three repositories**. This repository contains three featured systems and five supporting studies; the [Systems Lab](https://github.com/manazafzal/enterprise-ai-systems-lab) contains two featured systems and the other three supporting studies. [ProofWeave](https://github.com/manazafzal/last-review-slot) is the sixth featured system.
 
-**4,076 recorded scenarios** across the three featured systems here, part of the 7,940-case cross-repository automated verification campaign. See the [recorded results and provenance](evidence/scenario-assurance/README.md). These are automated public-data-derived and simulated scenarios, not independent human validation or customer deployments.
+[Operational review cases across all 14 systems](controls/architecture.md#named-operational-review-cards) show the input, decision, evidence, failure behavior and what remains unverified. [Comparative failure-injection matrix](controls/failure-matrix.md).
 
 [Offline experiments and optional Gemini comparison](studies/offline-v1/README.md)
 
@@ -88,6 +90,8 @@ The local server uses an ephemeral cache. It will not connect to the production 
 See [retention notes](docs/retention.md) for predecessor implementation and evidence files retained internally.
 
 ## Architecture and verified evidence
+
+**4,076 recorded scenarios** across the three featured systems here, part of the 7,940-case cross-repository automated verification campaign. See the [recorded results and provenance](evidence/scenario-assurance/README.md). These are automated public-data-derived and simulated scenarios, not independent human validation or customer deployments.
 
 ```
 Browser -> Cloudflare Worker (bounded validated input)

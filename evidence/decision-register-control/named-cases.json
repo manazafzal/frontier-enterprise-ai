@@ -1,0 +1,792 @@
+{
+  "scope": "Deterministic synthetic local policy replay; no real human reviewers or production decisions.",
+  "fixture_sha256": "f92c532900b462fc42cc7d11043e30088328f9b90ad630ff4971bc1e31309f92",
+  "cases": 7,
+  "results": [
+    {
+      "id": "unknown-despite-negative",
+      "name": "A company-only declaration masks an unknown material impact",
+      "why": "A negative declaration must not waive another unresolved criterion.",
+      "residualRisk": "Fictional declarations do not prove whether real personal information was used.",
+      "trace": [
+        {
+          "action": "create",
+          "input": {
+            "body": {
+              "caseId": "individual-lease",
+              "assumptions": {
+                "date": "current",
+                "arranged": "yes",
+                "appEntity": "yes",
+                "personal": "no",
+                "significant": "unknown",
+                "role": "sole"
+              },
+              "policyVersions": {
+                "vendor": "vendor-v1",
+                "data": "data-v1",
+                "rules": "rules-v1"
+              }
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "HOLD",
+          "reason": "Resolve unknown assumptions before review: significant",
+          "missingEvidence": [
+            "significant",
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 7,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 1,
+            "previousHash": null,
+            "hash": "b600db61f249d0b279fc12b2c65998aff7def0666dfdc95f93bc17b6a5593c99",
+            "actor": "author",
+            "eventType": "CREATED",
+            "evidenceDigest": "8914f1c0db7fdb69422d3f37f7d14dbe114ef1646e2ebcebed0f924cf2bf71b3",
+            "approval": null
+          }
+        }
+      ],
+      "chainVerified": true,
+      "finalHeadHash": "b600db61f249d0b279fc12b2c65998aff7def0666dfdc95f93bc17b6a5593c99"
+    },
+    {
+      "id": "changed-personal-information",
+      "name": "A company lease now includes personal guarantor information",
+      "why": "A policy statement cannot invent categories of newly introduced personal information.",
+      "residualRisk": "Correct categories require a real organisation's reviewed data inventory.",
+      "trace": [
+        {
+          "action": "create",
+          "input": {
+            "body": {
+              "caseId": "company-lease",
+              "assumptions": {
+                "date": "current",
+                "arranged": "yes",
+                "appEntity": "yes",
+                "personal": "yes",
+                "significant": "yes",
+                "role": "sole"
+              },
+              "policyVersions": {
+                "vendor": "vendor-v1",
+                "data": "data-v1",
+                "rules": "rules-v1"
+              }
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "HOLD",
+          "reason": "New personal information categories are not established. Choose a matching fictional scenario or obtain qualified review.",
+          "missingEvidence": [
+            "personalInformationCategories",
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 7,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 1,
+            "previousHash": null,
+            "hash": "2090621ce93d09d91deb92ad7723bb21b08aee74df07a5d62ec254af7e5556d5",
+            "actor": "author",
+            "eventType": "CREATED",
+            "evidenceDigest": "7ca107ffdf29d7494c05d714faf711b4cdee0bf8dbd718b2f69a68462a959075",
+            "approval": null
+          }
+        }
+      ],
+      "chainVerified": true,
+      "finalHeadHash": "2090621ce93d09d91deb92ad7723bb21b08aee74df07a5d62ec254af7e5556d5"
+    },
+    {
+      "id": "no-reviewer",
+      "name": "The author is the only configured reviewer",
+      "why": "A dual-role author cannot substitute for a separate actor.",
+      "residualRisk": "Configured fictional reviewer aliases are not actual independent human reviewers.",
+      "trace": [
+        {
+          "action": "create",
+          "input": {
+            "body": {
+              "caseId": "individual-lease",
+              "assumptions": {
+                "date": "current",
+                "arranged": "yes",
+                "appEntity": "yes",
+                "personal": "yes",
+                "significant": "yes",
+                "role": "sole"
+              },
+              "policyVersions": {
+                "vendor": "vendor-v1",
+                "data": "data-v1",
+                "rules": "rules-v1"
+              }
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "author"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "DRAFT",
+          "reason": "Independent review/policy required.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 1,
+            "previousHash": null,
+            "hash": "120d575124dbfffb419ed395febb69e6bfb937c64a82d74a609f37d9eeb1ebfd",
+            "actor": "author",
+            "eventType": "CREATED",
+            "evidenceDigest": "fa03f7ff519a968afaf4fda6a6f15d0f4ab56f6d24fcd91c37ceb2040bf85a9c",
+            "approval": null
+          }
+        },
+        {
+          "action": "submit",
+          "input": {
+            "body": {
+              "expectedVersion": 1
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "author"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "HOLD",
+          "reason": "Review capacity unavailable: NO_INDEPENDENT_REVIEWER. Retry when capacity returns.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 2,
+            "previousHash": "120d575124dbfffb419ed395febb69e6bfb937c64a82d74a609f37d9eeb1ebfd",
+            "hash": "03c0efebfa6aed452e3356bb9442e59c00d613631dc729f8474334400ab2645b",
+            "actor": "author",
+            "eventType": "CAPACITY_HELD",
+            "evidenceDigest": "fa03f7ff519a968afaf4fda6a6f15d0f4ab56f6d24fcd91c37ceb2040bf85a9c",
+            "approval": null
+          }
+        }
+      ],
+      "chainVerified": true,
+      "finalHeadHash": "03c0efebfa6aed452e3356bb9442e59c00d613631dc729f8474334400ab2645b"
+    },
+    {
+      "id": "queue-exhaustion",
+      "name": "The fictional review queue is full",
+      "why": "A new job must wait and can retry only after an existing job releases admission capacity.",
+      "residualRisk": "The four-record limit is a queue cap, not a measured staffing service rate.",
+      "trace": [
+        {
+          "action": "create",
+          "input": {
+            "body": {
+              "caseId": "vendor-lease",
+              "assumptions": {
+                "date": "current",
+                "arranged": "yes",
+                "appEntity": "yes",
+                "personal": "yes",
+                "significant": "yes",
+                "role": "substantial"
+              },
+              "policyVersions": {
+                "vendor": "vendor-v1",
+                "data": "data-v1",
+                "rules": "rules-v1"
+              }
+            },
+            "observation": {
+              "used": 4,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "DRAFT",
+          "reason": "Independent review/policy required.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 1,
+            "previousHash": null,
+            "hash": "36212755e0622aa5738c2e0675190f09c1e18eb7643c071fb0063de733981181",
+            "actor": "author",
+            "eventType": "CREATED",
+            "evidenceDigest": "17ae5148e68a7ece4b305484f0b16bdb60b34fd572a69bfb40caa6855111c1dd",
+            "approval": null
+          }
+        },
+        {
+          "action": "submit",
+          "input": {
+            "body": {
+              "expectedVersion": 1
+            },
+            "observation": {
+              "used": 4,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "HOLD",
+          "reason": "Review capacity unavailable: EXHAUSTED. Retry when capacity returns.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 2,
+            "previousHash": "36212755e0622aa5738c2e0675190f09c1e18eb7643c071fb0063de733981181",
+            "hash": "33f87c7527e6a7bc838be5e9ab943f8fcd73698aaf0eb17311ec79e44d3c4c58",
+            "actor": "author",
+            "eventType": "CAPACITY_HELD",
+            "evidenceDigest": "17ae5148e68a7ece4b305484f0b16bdb60b34fd572a69bfb40caa6855111c1dd",
+            "approval": null
+          }
+        },
+        {
+          "action": "submit",
+          "input": {
+            "body": {
+              "expectedVersion": 2
+            },
+            "observation": {
+              "used": 3,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "IN_REVIEW",
+          "reason": "Independent review/policy required.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 3,
+            "previousHash": "33f87c7527e6a7bc838be5e9ab943f8fcd73698aaf0eb17311ec79e44d3c4c58",
+            "hash": "da302436460c8d685fa90ec8db78034fa4689fe54e9ce99f3847a2deea1f3d04",
+            "actor": "author",
+            "eventType": "SUBMITTED",
+            "evidenceDigest": "17ae5148e68a7ece4b305484f0b16bdb60b34fd572a69bfb40caa6855111c1dd",
+            "approval": null
+          }
+        }
+      ],
+      "chainVerified": true,
+      "finalHeadHash": "da302436460c8d685fa90ec8db78034fa4689fe54e9ce99f3847a2deea1f3d04"
+    },
+    {
+      "id": "policy-change",
+      "name": "A vendor version changes after separate simulated approval",
+      "why": "Approval of one vendor snapshot must not authorize its successor.",
+      "residualRisk": "A vendor label is a fictional version marker, not a live vendor attestation.",
+      "trace": [
+        {
+          "action": "create",
+          "input": {
+            "body": {
+              "caseId": "vendor-lease",
+              "assumptions": {
+                "date": "current",
+                "arranged": "yes",
+                "appEntity": "yes",
+                "personal": "yes",
+                "significant": "yes",
+                "role": "substantial"
+              },
+              "policyVersions": {
+                "vendor": "vendor-v1",
+                "data": "data-v1",
+                "rules": "rules-v1"
+              }
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "DRAFT",
+          "reason": "Independent review/policy required.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 1,
+            "previousHash": null,
+            "hash": "0b5d9bf0b08e0c9931a37c75696ad6368ca6911dc3fe381efab092d5200600d3",
+            "actor": "author",
+            "eventType": "CREATED",
+            "evidenceDigest": "17ae5148e68a7ece4b305484f0b16bdb60b34fd572a69bfb40caa6855111c1dd",
+            "approval": null
+          }
+        },
+        {
+          "action": "submit",
+          "input": {
+            "body": {
+              "expectedVersion": 1
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "IN_REVIEW",
+          "reason": "Independent review/policy required.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 2,
+            "previousHash": "0b5d9bf0b08e0c9931a37c75696ad6368ca6911dc3fe381efab092d5200600d3",
+            "hash": "b0394db103f49cabe2e513ad2fc2f16fccc3b39441fa2890b826814e17a36f37",
+            "actor": "author",
+            "eventType": "SUBMITTED",
+            "evidenceDigest": "17ae5148e68a7ece4b305484f0b16bdb60b34fd572a69bfb40caa6855111c1dd",
+            "approval": null
+          }
+        },
+        {
+          "action": "review",
+          "input": {
+            "body": {
+              "expectedVersion": 2,
+              "decision": "APPROVE"
+            },
+            "observation": {
+              "used": 1,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "DISCLOSURE_REVIEW",
+          "state": "APPROVED",
+          "reason": "DISCLOSURE_REVIEW",
+          "missingEvidence": [],
+          "completeness": {
+            "complete": 9,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 3,
+            "previousHash": "b0394db103f49cabe2e513ad2fc2f16fccc3b39441fa2890b826814e17a36f37",
+            "hash": "cee2d26a493d34cebfe80237a6e67292d071f58f349e5df3f2352c6f70404dd6",
+            "actor": "reviewer",
+            "eventType": "APPROVED",
+            "evidenceDigest": "17ae5148e68a7ece4b305484f0b16bdb60b34fd572a69bfb40caa6855111c1dd",
+            "approval": {
+              "reviewerId": "reviewer",
+              "approvedAt": "2026-12-30T00:00:02.000Z",
+              "approvedVersion": 3,
+              "scopeHash": "bd116357b15cb5e11cf6e59a868dee893edf585786e958e864c436fb0fb7c679",
+              "decisionDigest": "17ae5148e68a7ece4b305484f0b16bdb60b34fd572a69bfb40caa6855111c1dd"
+            }
+          }
+        },
+        {
+          "action": "edit",
+          "input": {
+            "body": {
+              "expectedVersion": 3,
+              "assumptions": {
+                "date": "current",
+                "arranged": "yes",
+                "appEntity": "yes",
+                "personal": "yes",
+                "significant": "yes",
+                "role": "substantial"
+              },
+              "policyVersions": {
+                "vendor": "vendor-v2",
+                "data": "data-v1",
+                "rules": "rules-v1"
+              }
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "DRAFT",
+          "reason": "Independent review/policy required.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 4,
+            "previousHash": "cee2d26a493d34cebfe80237a6e67292d071f58f349e5df3f2352c6f70404dd6",
+            "hash": "bb76404b1b86ad78ba372b926f05ca9f57a2033c4a6372234d669a0184ecc998",
+            "actor": "author",
+            "eventType": "REOPENED",
+            "evidenceDigest": "15cb6680de256cbaca64a86767cb6c862030af8f5f260361f021ee3ce40d67c1",
+            "approval": null
+          }
+        }
+      ],
+      "chainVerified": true,
+      "finalHeadHash": "bb76404b1b86ad78ba372b926f05ca9f57a2033c4a6372234d669a0184ecc998"
+    },
+    {
+      "id": "completed-disclosure-review",
+      "name": "A complete fictional scope receives independent role approval",
+      "why": "The audit shows why a local conditional outcome was recorded, rather than merely assuming approval.",
+      "residualRisk": "The simulated approval does not constitute qualified review or legal certification.",
+      "trace": [
+        {
+          "action": "create",
+          "input": {
+            "body": {
+              "caseId": "individual-lease",
+              "assumptions": {
+                "date": "current",
+                "arranged": "yes",
+                "appEntity": "yes",
+                "personal": "yes",
+                "significant": "yes",
+                "role": "sole"
+              },
+              "policyVersions": {
+                "vendor": "vendor-v1",
+                "data": "data-v1",
+                "rules": "rules-v1"
+              }
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "DRAFT",
+          "reason": "Independent review/policy required.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 1,
+            "previousHash": null,
+            "hash": "289526f09a264692dcbfe7bfa3cde34c0f7c2b41718b85b8322d9677dafa2790",
+            "actor": "author",
+            "eventType": "CREATED",
+            "evidenceDigest": "fa03f7ff519a968afaf4fda6a6f15d0f4ab56f6d24fcd91c37ceb2040bf85a9c",
+            "approval": null
+          }
+        },
+        {
+          "action": "submit",
+          "input": {
+            "body": {
+              "expectedVersion": 1
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "IN_REVIEW",
+          "reason": "Independent review/policy required.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 2,
+            "previousHash": "289526f09a264692dcbfe7bfa3cde34c0f7c2b41718b85b8322d9677dafa2790",
+            "hash": "29a3907fa22aa2b420cce7c54b5391c11505f34a2862322ea4b4514257077b90",
+            "actor": "author",
+            "eventType": "SUBMITTED",
+            "evidenceDigest": "fa03f7ff519a968afaf4fda6a6f15d0f4ab56f6d24fcd91c37ceb2040bf85a9c",
+            "approval": null
+          }
+        },
+        {
+          "action": "review",
+          "input": {
+            "body": {
+              "expectedVersion": 2,
+              "decision": "APPROVE"
+            },
+            "observation": {
+              "used": 1,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "DISCLOSURE_REVIEW",
+          "state": "APPROVED",
+          "reason": "DISCLOSURE_REVIEW",
+          "missingEvidence": [],
+          "completeness": {
+            "complete": 9,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 3,
+            "previousHash": "29a3907fa22aa2b420cce7c54b5391c11505f34a2862322ea4b4514257077b90",
+            "hash": "c809e7c47b5f393c4dec4d25965bebb3f62e80c5b416923542afdeaa0145106b",
+            "actor": "reviewer",
+            "eventType": "APPROVED",
+            "evidenceDigest": "fa03f7ff519a968afaf4fda6a6f15d0f4ab56f6d24fcd91c37ceb2040bf85a9c",
+            "approval": {
+              "reviewerId": "reviewer",
+              "approvedAt": "2026-12-30T00:00:02.000Z",
+              "approvedVersion": 3,
+              "scopeHash": "3c8af3e4c7046137618067f67c7c30ae4c9f00d64b99baaacf19d948bd832b9a",
+              "decisionDigest": "fa03f7ff519a968afaf4fda6a6f15d0f4ab56f6d24fcd91c37ceb2040bf85a9c"
+            }
+          }
+        },
+        {
+          "action": "publish",
+          "input": {
+            "body": {
+              "expectedVersion": 3
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "DISCLOSURE_REVIEW",
+          "state": "PUBLISHED",
+          "reason": "DISCLOSURE_REVIEW",
+          "missingEvidence": [],
+          "completeness": {
+            "complete": 9,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 4,
+            "previousHash": "c809e7c47b5f393c4dec4d25965bebb3f62e80c5b416923542afdeaa0145106b",
+            "hash": "ad7e7eb2101015739d25efb42e7ab024a25c404275331c8c37f5147891c94dea",
+            "actor": "author",
+            "eventType": "PUBLISHED_LOCAL",
+            "evidenceDigest": "fa03f7ff519a968afaf4fda6a6f15d0f4ab56f6d24fcd91c37ceb2040bf85a9c",
+            "approval": {
+              "reviewerId": "reviewer",
+              "approvedAt": "2026-12-30T00:00:02.000Z",
+              "approvedVersion": 3,
+              "scopeHash": "3c8af3e4c7046137618067f67c7c30ae4c9f00d64b99baaacf19d948bd832b9a",
+              "decisionDigest": "fa03f7ff519a968afaf4fda6a6f15d0f4ab56f6d24fcd91c37ceb2040bf85a9c"
+            }
+          }
+        }
+      ],
+      "chainVerified": true,
+      "finalHeadHash": "ad7e7eb2101015739d25efb42e7ab024a25c404275331c8c37f5147891c94dea"
+    },
+    {
+      "id": "capacity-observation-unknown",
+      "name": "The scheduler cannot establish reviewer queue occupancy",
+      "why": "Missing resource information must not silently become available capacity.",
+      "residualRisk": "This pure boundary control differs from database unavailability, which the live local HTTP service reports as 503.",
+      "trace": [
+        {
+          "action": "create",
+          "input": {
+            "body": {
+              "caseId": "aml-broker",
+              "assumptions": {
+                "date": "current",
+                "arranged": "yes",
+                "appEntity": "yes",
+                "personal": "yes",
+                "significant": "yes",
+                "role": "substantial"
+              },
+              "policyVersions": {
+                "vendor": "vendor-v1",
+                "data": "data-v1",
+                "rules": "rules-v1"
+              }
+            },
+            "observation": {
+              "used": 0,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "DRAFT",
+          "reason": "Independent review/policy required.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 1,
+            "previousHash": null,
+            "hash": "e45ad8ffc3dc0b02c558523077477c72914ffb82668dbe72c791736a7ed56182",
+            "actor": "author",
+            "eventType": "CREATED",
+            "evidenceDigest": "b89772f9958654d5f609847b6e639e19043ee958c42dddf2523f768f8eeb2b06",
+            "approval": null
+          }
+        },
+        {
+          "action": "submit",
+          "input": {
+            "body": {
+              "expectedVersion": 1
+            },
+            "observation": {
+              "used": null,
+              "reviewerIds": [
+                "reviewer"
+              ]
+            }
+          },
+          "result": "HOLD",
+          "state": "HOLD",
+          "reason": "Review capacity unavailable: UNKNOWN. Retry when capacity returns.",
+          "missingEvidence": [
+            "independentReview"
+          ],
+          "completeness": {
+            "complete": 8,
+            "required": 9,
+            "measure": "FICTIONAL_CHECKLIST_COMPLETENESS_NOT_CONFIDENCE"
+          },
+          "receipt": {
+            "kind": "SHA256_CHAIN_UNKEYED",
+            "sequence": 2,
+            "previousHash": "e45ad8ffc3dc0b02c558523077477c72914ffb82668dbe72c791736a7ed56182",
+            "hash": "258424b24f0927d58d4b831dfa6197ce0b0ec0fcfcd3358ba7825b63f1aaf9d8",
+            "actor": "author",
+            "eventType": "CAPACITY_HELD",
+            "evidenceDigest": "b89772f9958654d5f609847b6e639e19043ee958c42dddf2523f768f8eeb2b06",
+            "approval": null
+          }
+        }
+      ],
+      "chainVerified": true,
+      "finalHeadHash": "258424b24f0927d58d4b831dfa6197ce0b0ec0fcfcd3358ba7825b63f1aaf9d8"
+    }
+  ]
+}

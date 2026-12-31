@@ -1,0 +1,4432 @@
+[
+  {
+    "id": "01-healthy-candidate",
+    "title": "Separately adequate models improve the candidate",
+    "scope": "synthetic paired predictions",
+    "expected": "PASS",
+    "why": "A valid offline PASS is possible; controls are not hardcoded to block.",
+    "residualRisk": "Synthetic labels and independent rows cannot establish live model reliability.",
+    "inputSummary": {
+      "evaluationRows": 2400,
+      "referenceRows": 400,
+      "intendedBySlice": {
+        "standard": 1200,
+        "priority": 1200
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "d99c75e8b86538b37b1836d766c024013ddce64c0d222ec5dada4a1795086939"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "778c79a299365d688f5450b6a8e738ab7543852b47c40004607f9081bc4cfcaa"
+      }
+    },
+    "policy": {
+      "policyVersion": "release-control/v1",
+      "requiredSlices": [
+        "standard",
+        "priority"
+      ],
+      "maxPartitionRows": 10000,
+      "maxGroups": 100,
+      "httpRequestBytes": 524288,
+      "minSliceN": 100,
+      "minPositiveN": 20,
+      "minNegativeN": 20,
+      "accuracy": {
+        "point": 0.9,
+        "lower": 0.85
+      },
+      "alertCapture": {
+        "point": 0.95,
+        "lower": 0.85
+      },
+      "precision": {
+        "point": 0.85,
+        "lower": 0.75
+      },
+      "falseAlarmRate": {
+        "point": 0.15,
+        "upper": 0.25
+      },
+      "maxReviewFraction": 0.6,
+      "maxSliceMixTV": 0.1,
+      "maxPositiveShareDelta": 0.1,
+      "absoluteAlpha": 0.05,
+      "paired": {
+        "minSliceN": 100,
+        "minPositiveN": 20,
+        "margin": 0.1,
+        "recallMargin": 0.1,
+        "alpha": 0.05,
+        "maxCostIncrease": 0,
+        "falseNegativeCost": 10,
+        "falsePositiveCost": 1
+      },
+      "absoluteOneSidedAlpha": 0.0020833333333333333
+    },
+    "decision": "PASS",
+    "control": {
+      "decision": "PASS",
+      "reasonCodes": [],
+      "coverage": [
+        {
+          "slice": "standard",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        },
+        {
+          "slice": "priority",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        }
+      ],
+      "subgroup": [
+        {
+          "slice": "standard",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 570,
+              "tn": 570,
+              "fp": 30,
+              "fn": 30,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 30,
+                "denominator": 600,
+                "estimate": 0.05,
+                "upperBound": 0.08094507156926856,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 600,
+              "tn": 600,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 600,
+                "estimate": 0,
+                "upperBound": 0.01023688623099761,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          }
+        },
+        {
+          "slice": "priority",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 570,
+              "tn": 570,
+              "fp": 30,
+              "fn": 30,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 30,
+                "denominator": 600,
+                "estimate": 0.05,
+                "upperBound": 0.08094507156926856,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 600,
+              "tn": 600,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 600,
+                "estimate": 0,
+                "upperBound": 0.01023688623099761,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          }
+        },
+        {
+          "slice": "Overall",
+          "baseline": {
+            "model": "baseline",
+            "n": 2400,
+            "confusion": {
+              "tp": 1140,
+              "tn": 1140,
+              "fp": 60,
+              "fn": 60,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2280,
+                "denominator": 2400,
+                "estimate": 0.95,
+                "lowerBound": 0.9359201852388712,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 60,
+                "denominator": 1200,
+                "estimate": 0.05,
+                "upperBound": 0.07071893728784928,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 1200,
+                "denominator": 2400,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 2400,
+            "confusion": {
+              "tp": 1200,
+              "tn": 1200,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2400,
+                "denominator": 2400,
+                "estimate": 1,
+                "lowerBound": 0.9974308949369889,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 1200,
+                "estimate": 0,
+                "upperBound": 0.005131609825197447,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 1200,
+                "denominator": 2400,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          }
+        }
+      ],
+      "shift": {
+        "referenceRows": 400,
+        "observedRows": 2400,
+        "bySlice": [
+          {
+            "slice": "standard",
+            "reference": {
+              "slice": "standard",
+              "n": 200,
+              "positive": 100,
+              "negative": 100,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "current": {
+              "slice": "standard",
+              "n": 1200,
+              "positive": 600,
+              "negative": 600,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0,
+            "pass": true
+          },
+          {
+            "slice": "priority",
+            "reference": {
+              "slice": "priority",
+              "n": 200,
+              "positive": 100,
+              "negative": 100,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "current": {
+              "slice": "priority",
+              "n": 1200,
+              "positive": 600,
+              "negative": 600,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0,
+            "pass": true
+          }
+        ],
+        "mixTV": 0,
+        "mixTVTarget": 0.1,
+        "positiveShareDeltaTarget": 0.1,
+        "decision": "PASS"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "778c79a299365d688f5450b6a8e738ab7543852b47c40004607f9081bc4cfcaa"
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "d99c75e8b86538b37b1836d766c024013ddce64c0d222ec5dada4a1795086939"
+      }
+    },
+    "receipt": {
+      "version": "release-control-receipt/v1",
+      "decision": "PASS",
+      "policyVersion": "release-control/v1",
+      "policyHash": "fa6486cbd8634e9bfe55bf7f6a02ba932dac5f984b000f3c11c9b7850a499534",
+      "requestHash": "70a5f44d82f9b84ff1a4fc51db254d014dd6067539995e4653031b33d30c7fb1",
+      "outputHash": "f649ab83d7f8e1eb245428a0e60b8d204ce8d592f75c4f022f9b08e6ea19e8de",
+      "evidenceHashes": {
+        "referenceRows": "dcd0551350f4bf3f43b71a63604d042b23383993eef2f537eea63c46b050fced",
+        "evaluationRows": "368853b58c86b3fb451542f984539b7e37be2e525a0ad189b401c3f3724602f3",
+        "referenceSource": "778c79a299365d688f5450b6a8e738ab7543852b47c40004607f9081bc4cfcaa",
+        "evaluationSource": "d99c75e8b86538b37b1836d766c024013ddce64c0d222ec5dada4a1795086939"
+      },
+      "actor": "UNAUTHENTICATED_OFFLINE_REVIEW",
+      "timestamp": "2026-12-31T00:00:00.000Z",
+      "residualRiskFlags": [
+        "NO_PRODUCTION_AUTHORITY",
+        "CALLER_SOURCE_HASHES_UNVERIFIED_BY_ENGINE",
+        "LABEL_AND_SAMPLING_INDEPENDENCE_UNVERIFIED",
+        "UNSIGNED_LOCAL_REPLAY"
+      ],
+      "signature": null,
+      "receiptHash": "d7a936503667a25f630b25000c1a89f29f041fd90168283cd0044327f006970b"
+    },
+    "pairedDecision": "PASS",
+    "runtimeReceipt": "LOCAL EPHEMERAL, UNSIGNED; no persistence claim"
+  },
+  {
+    "id": "02-missing-alert",
+    "title": "Model response missing during a priority review",
+    "scope": "synthetic paired predictions",
+    "expected": "BLOCK",
+    "why": "A missing alert must not vanish from the review denominator.",
+    "residualRisk": "Missingness can be correlated in real model workloads.",
+    "inputSummary": {
+      "evaluationRows": 2400,
+      "referenceRows": 400,
+      "intendedBySlice": {
+        "standard": 1200,
+        "priority": 1200
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "2f9abcc5b16059bff0a55bcf4132385c6aa866b3714300a480dc453dbdd51f50"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "778c79a299365d688f5450b6a8e738ab7543852b47c40004607f9081bc4cfcaa"
+      }
+    },
+    "policy": {
+      "policyVersion": "release-control/v1",
+      "requiredSlices": [
+        "standard",
+        "priority"
+      ],
+      "maxPartitionRows": 10000,
+      "maxGroups": 100,
+      "httpRequestBytes": 524288,
+      "minSliceN": 100,
+      "minPositiveN": 20,
+      "minNegativeN": 20,
+      "accuracy": {
+        "point": 0.9,
+        "lower": 0.85
+      },
+      "alertCapture": {
+        "point": 0.95,
+        "lower": 0.85
+      },
+      "precision": {
+        "point": 0.85,
+        "lower": 0.75
+      },
+      "falseAlarmRate": {
+        "point": 0.15,
+        "upper": 0.25
+      },
+      "maxReviewFraction": 0.6,
+      "maxSliceMixTV": 0.1,
+      "maxPositiveShareDelta": 0.1,
+      "absoluteAlpha": 0.05,
+      "paired": {
+        "minSliceN": 100,
+        "minPositiveN": 20,
+        "margin": 0.1,
+        "recallMargin": 0.1,
+        "alpha": 0.05,
+        "maxCostIncrease": 0,
+        "falseNegativeCost": 10,
+        "falsePositiveCost": 1
+      },
+      "absoluteOneSidedAlpha": 0.0020833333333333333
+    },
+    "decision": "BLOCK",
+    "control": {
+      "decision": "BLOCK",
+      "reasonCodes": [
+        "ABSOLUTE_CONTROL_FAILED",
+        "PAIRED_REVIEW_BLOCK"
+      ],
+      "coverage": [
+        {
+          "slice": "standard",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        },
+        {
+          "slice": "priority",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        }
+      ],
+      "subgroup": [
+        {
+          "slice": "standard",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 570,
+              "tn": 570,
+              "fp": 30,
+              "fn": 30,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 30,
+                "denominator": 600,
+                "estimate": 0.05,
+                "upperBound": 0.08094507156926856,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 600,
+              "tn": 600,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 600,
+                "estimate": 0,
+                "upperBound": 0.01023688623099761,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          }
+        },
+        {
+          "slice": "priority",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 570,
+              "tn": 570,
+              "fp": 30,
+              "fn": 30,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 30,
+                "denominator": 600,
+                "estimate": 0.05,
+                "upperBound": 0.08094507156926856,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 599,
+              "tn": 600,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 1,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1199,
+                "denominator": 1200,
+                "estimate": 0.9991666666666666,
+                "lowerBound": 0.9930081154099814,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 599,
+                "denominator": 600,
+                "estimate": 0.9983333333333333,
+                "lowerBound": 0.9860593331757547,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 599,
+                "denominator": 600,
+                "estimate": 0.9983333333333333,
+                "lowerBound": 0.9860593331757547,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 600,
+                "estimate": 0,
+                "upperBound": 0.01023688623099761,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "incomplete_predictions"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "Overall",
+          "baseline": {
+            "model": "baseline",
+            "n": 2400,
+            "confusion": {
+              "tp": 1140,
+              "tn": 1140,
+              "fp": 60,
+              "fn": 60,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2280,
+                "denominator": 2400,
+                "estimate": 0.95,
+                "lowerBound": 0.9359201852388712,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 60,
+                "denominator": 1200,
+                "estimate": 0.05,
+                "upperBound": 0.07071893728784928,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 1200,
+                "denominator": 2400,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 2400,
+            "confusion": {
+              "tp": 1199,
+              "tn": 1200,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 1,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2399,
+                "denominator": 2400,
+                "estimate": 0.9995833333333334,
+                "lowerBound": 0.9964986547805067,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 1199,
+                "denominator": 1200,
+                "estimate": 0.9991666666666666,
+                "lowerBound": 0.9930081154099814,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 1199,
+                "denominator": 1200,
+                "estimate": 0.9991666666666666,
+                "lowerBound": 0.9930081154099814,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 1200,
+                "estimate": 0,
+                "upperBound": 0.005131609825197447,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 1200,
+                "denominator": 2400,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "incomplete_predictions"
+            ],
+            "decision": "BLOCK"
+          }
+        }
+      ],
+      "shift": {
+        "referenceRows": 400,
+        "observedRows": 2400,
+        "bySlice": [
+          {
+            "slice": "standard",
+            "reference": {
+              "slice": "standard",
+              "n": 200,
+              "positive": 100,
+              "negative": 100,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "current": {
+              "slice": "standard",
+              "n": 1200,
+              "positive": 600,
+              "negative": 600,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0,
+            "pass": true
+          },
+          {
+            "slice": "priority",
+            "reference": {
+              "slice": "priority",
+              "n": 200,
+              "positive": 100,
+              "negative": 100,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "current": {
+              "slice": "priority",
+              "n": 1200,
+              "positive": 600,
+              "negative": 600,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0,
+            "pass": true
+          }
+        ],
+        "mixTV": 0,
+        "mixTVTarget": 0.1,
+        "positiveShareDeltaTarget": 0.1,
+        "decision": "PASS"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "778c79a299365d688f5450b6a8e738ab7543852b47c40004607f9081bc4cfcaa"
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "2f9abcc5b16059bff0a55bcf4132385c6aa866b3714300a480dc453dbdd51f50"
+      }
+    },
+    "receipt": {
+      "version": "release-control-receipt/v1",
+      "decision": "BLOCK",
+      "policyVersion": "release-control/v1",
+      "policyHash": "fa6486cbd8634e9bfe55bf7f6a02ba932dac5f984b000f3c11c9b7850a499534",
+      "requestHash": "1bf0fb38dbb3edbd9aa4787ea378373b5fc0615fcbd76a64e7ae912b6760349c",
+      "outputHash": "45d4391e38347ac811f004064ed75735d52d1438313b12a84ae49703527ea8d6",
+      "evidenceHashes": {
+        "referenceRows": "dcd0551350f4bf3f43b71a63604d042b23383993eef2f537eea63c46b050fced",
+        "evaluationRows": "6c41751ed070cad826c98f40d1d230de7e7d5af20f993cf8e125892f55d1c925",
+        "referenceSource": "778c79a299365d688f5450b6a8e738ab7543852b47c40004607f9081bc4cfcaa",
+        "evaluationSource": "2f9abcc5b16059bff0a55bcf4132385c6aa866b3714300a480dc453dbdd51f50"
+      },
+      "actor": "UNAUTHENTICATED_OFFLINE_REVIEW",
+      "timestamp": "2026-12-31T00:00:00.000Z",
+      "residualRiskFlags": [
+        "NO_PRODUCTION_AUTHORITY",
+        "CALLER_SOURCE_HASHES_UNVERIFIED_BY_ENGINE",
+        "LABEL_AND_SAMPLING_INDEPENDENCE_UNVERIFIED",
+        "UNSIGNED_LOCAL_REPLAY"
+      ],
+      "signature": null,
+      "receiptHash": "f4fe35fdfc8da89026de8a54f4ca84d2ecd17048e2143a91fb00f4092c33106b"
+    },
+    "pairedDecision": "DIAGNOSTIC ONLY",
+    "runtimeReceipt": "LOCAL EPHEMERAL, UNSIGNED; no persistence claim"
+  },
+  {
+    "id": "03-reviewer-capacity",
+    "title": "High alert workload beyond reviewer capacity",
+    "scope": "synthetic paired predictions",
+    "expected": "BLOCK",
+    "why": "High-quality predictions do not make overloaded review queues safe.",
+    "residualRisk": "Real staffing requires arrival-rate, handling-time and queue-service evidence.",
+    "inputSummary": {
+      "evaluationRows": 2400,
+      "referenceRows": 400,
+      "intendedBySlice": {
+        "standard": 1200,
+        "priority": 1200
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "a703e08e54799e2e539f9d966d850f6e2450d25844a01ccf25234363e58c9332"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "c63bf80691d28c2f6bcbc0a5811fd54c7cd9447b2c2350532a67151333b89a66"
+      }
+    },
+    "policy": {
+      "policyVersion": "release-control/v1",
+      "requiredSlices": [
+        "standard",
+        "priority"
+      ],
+      "maxPartitionRows": 10000,
+      "maxGroups": 100,
+      "httpRequestBytes": 524288,
+      "minSliceN": 100,
+      "minPositiveN": 20,
+      "minNegativeN": 20,
+      "accuracy": {
+        "point": 0.9,
+        "lower": 0.85
+      },
+      "alertCapture": {
+        "point": 0.95,
+        "lower": 0.85
+      },
+      "precision": {
+        "point": 0.85,
+        "lower": 0.75
+      },
+      "falseAlarmRate": {
+        "point": 0.15,
+        "upper": 0.25
+      },
+      "maxReviewFraction": 0.6,
+      "maxSliceMixTV": 0.1,
+      "maxPositiveShareDelta": 0.1,
+      "absoluteAlpha": 0.05,
+      "paired": {
+        "minSliceN": 100,
+        "minPositiveN": 20,
+        "margin": 0.1,
+        "recallMargin": 0.1,
+        "alpha": 0.05,
+        "maxCostIncrease": 0,
+        "falseNegativeCost": 10,
+        "falsePositiveCost": 1
+      },
+      "absoluteOneSidedAlpha": 0.0020833333333333333
+    },
+    "decision": "BLOCK",
+    "control": {
+      "decision": "BLOCK",
+      "reasonCodes": [
+        "ABSOLUTE_CONTROL_FAILED"
+      ],
+      "coverage": [
+        {
+          "slice": "standard",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        },
+        {
+          "slice": "priority",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        }
+      ],
+      "subgroup": [
+        {
+          "slice": "standard",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 855,
+              "tn": 285,
+              "fp": 15,
+              "fn": 45,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 855,
+                "denominator": 900,
+                "estimate": 0.95,
+                "lowerBound": 0.9255775633461117,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 855,
+                "denominator": 870,
+                "estimate": 0.9827586206896551,
+                "lowerBound": 0.9659575149160476,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 15,
+                "denominator": 300,
+                "estimate": 0.05,
+                "upperBound": 0.09711588633010859,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 870,
+                "denominator": 1200,
+                "estimate": 0.725,
+                "target": 0.6,
+                "pass": false
+              }
+            },
+            "reasons": [
+              "reviewerCapacity"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 900,
+              "tn": 300,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 900,
+                "denominator": 900,
+                "estimate": 1,
+                "lowerBound": 0.9931637121249143,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 900,
+                "denominator": 900,
+                "estimate": 1,
+                "lowerBound": 0.9931637121249143,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 300,
+                "estimate": 0,
+                "upperBound": 0.02036897862228826,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 900,
+                "denominator": 1200,
+                "estimate": 0.75,
+                "target": 0.6,
+                "pass": false
+              }
+            },
+            "reasons": [
+              "reviewerCapacity"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "priority",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 855,
+              "tn": 285,
+              "fp": 15,
+              "fn": 45,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 855,
+                "denominator": 900,
+                "estimate": 0.95,
+                "lowerBound": 0.9255775633461117,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 855,
+                "denominator": 870,
+                "estimate": 0.9827586206896551,
+                "lowerBound": 0.9659575149160476,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 15,
+                "denominator": 300,
+                "estimate": 0.05,
+                "upperBound": 0.09711588633010859,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 870,
+                "denominator": 1200,
+                "estimate": 0.725,
+                "target": 0.6,
+                "pass": false
+              }
+            },
+            "reasons": [
+              "reviewerCapacity"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 900,
+              "tn": 300,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 900,
+                "denominator": 900,
+                "estimate": 1,
+                "lowerBound": 0.9931637121249143,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 900,
+                "denominator": 900,
+                "estimate": 1,
+                "lowerBound": 0.9931637121249143,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 300,
+                "estimate": 0,
+                "upperBound": 0.02036897862228826,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 900,
+                "denominator": 1200,
+                "estimate": 0.75,
+                "target": 0.6,
+                "pass": false
+              }
+            },
+            "reasons": [
+              "reviewerCapacity"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "Overall",
+          "baseline": {
+            "model": "baseline",
+            "n": 2400,
+            "confusion": {
+              "tp": 1710,
+              "tn": 570,
+              "fp": 30,
+              "fn": 90,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2280,
+                "denominator": 2400,
+                "estimate": 0.95,
+                "lowerBound": 0.9359201852388712,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 1710,
+                "denominator": 1800,
+                "estimate": 0.95,
+                "lowerBound": 0.9334972261599431,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 1710,
+                "denominator": 1740,
+                "estimate": 0.9827586206896551,
+                "lowerBound": 0.971787361994131,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 30,
+                "denominator": 600,
+                "estimate": 0.05,
+                "upperBound": 0.08094507156926856,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 1740,
+                "denominator": 2400,
+                "estimate": 0.725,
+                "target": 0.6,
+                "pass": false
+              }
+            },
+            "reasons": [
+              "reviewerCapacity"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 2400,
+            "confusion": {
+              "tp": 1800,
+              "tn": 600,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2400,
+                "denominator": 2400,
+                "estimate": 1,
+                "lowerBound": 0.9974308949369889,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 1800,
+                "denominator": 1800,
+                "estimate": 1,
+                "lowerBound": 0.996575994154442,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 1800,
+                "denominator": 1800,
+                "estimate": 1,
+                "lowerBound": 0.996575994154442,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 600,
+                "estimate": 0,
+                "upperBound": 0.01023688623099761,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 1800,
+                "denominator": 2400,
+                "estimate": 0.75,
+                "target": 0.6,
+                "pass": false
+              }
+            },
+            "reasons": [
+              "reviewerCapacity"
+            ],
+            "decision": "BLOCK"
+          }
+        }
+      ],
+      "shift": {
+        "referenceRows": 400,
+        "observedRows": 2400,
+        "bySlice": [
+          {
+            "slice": "standard",
+            "reference": {
+              "slice": "standard",
+              "n": 200,
+              "positive": 150,
+              "negative": 50,
+              "share": 0.5,
+              "positiveShare": 0.75
+            },
+            "current": {
+              "slice": "standard",
+              "n": 1200,
+              "positive": 900,
+              "negative": 300,
+              "share": 0.5,
+              "positiveShare": 0.75
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0,
+            "pass": true
+          },
+          {
+            "slice": "priority",
+            "reference": {
+              "slice": "priority",
+              "n": 200,
+              "positive": 150,
+              "negative": 50,
+              "share": 0.5,
+              "positiveShare": 0.75
+            },
+            "current": {
+              "slice": "priority",
+              "n": 1200,
+              "positive": 900,
+              "negative": 300,
+              "share": 0.5,
+              "positiveShare": 0.75
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0,
+            "pass": true
+          }
+        ],
+        "mixTV": 0,
+        "mixTVTarget": 0.1,
+        "positiveShareDeltaTarget": 0.1,
+        "decision": "PASS"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "c63bf80691d28c2f6bcbc0a5811fd54c7cd9447b2c2350532a67151333b89a66"
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "a703e08e54799e2e539f9d966d850f6e2450d25844a01ccf25234363e58c9332"
+      }
+    },
+    "receipt": {
+      "version": "release-control-receipt/v1",
+      "decision": "BLOCK",
+      "policyVersion": "release-control/v1",
+      "policyHash": "fa6486cbd8634e9bfe55bf7f6a02ba932dac5f984b000f3c11c9b7850a499534",
+      "requestHash": "204c18dea9a3e95e497b29de76e5ad26eb27a2054ad75c18cfe8d195f56945e3",
+      "outputHash": "1c8ef5c426a5b1635611c9e9c4816fcd3851e216c3e96472650011b845502cf6",
+      "evidenceHashes": {
+        "referenceRows": "87b9aafa18e71ab6ecf70b833daf95954dfd602ffb337f028ed6307f53ae5ff3",
+        "evaluationRows": "effeeb4e9591b83f1cf3c9b6d3a39daa71850cd1e4b5941802111c0ca9fd3092",
+        "referenceSource": "c63bf80691d28c2f6bcbc0a5811fd54c7cd9447b2c2350532a67151333b89a66",
+        "evaluationSource": "a703e08e54799e2e539f9d966d850f6e2450d25844a01ccf25234363e58c9332"
+      },
+      "actor": "UNAUTHENTICATED_OFFLINE_REVIEW",
+      "timestamp": "2026-12-31T00:00:00.000Z",
+      "residualRiskFlags": [
+        "NO_PRODUCTION_AUTHORITY",
+        "CALLER_SOURCE_HASHES_UNVERIFIED_BY_ENGINE",
+        "LABEL_AND_SAMPLING_INDEPENDENCE_UNVERIFIED",
+        "UNSIGNED_LOCAL_REPLAY"
+      ],
+      "signature": null,
+      "receiptHash": "347a3ab10ba8d7e918aaecf2797aa9ded78ca119dac28e5399fd1691c0e69a91"
+    },
+    "pairedDecision": "PASS",
+    "runtimeReceipt": "LOCAL EPHEMERAL, UNSIGNED; no persistence claim"
+  },
+  {
+    "id": "04-false-alarm-surge",
+    "title": "Candidate flags too many normal cases",
+    "scope": "synthetic paired predictions",
+    "expected": "BLOCK",
+    "why": "An apparently accurate model can still create unnecessary escalations.",
+    "residualRisk": "Escalation costs and class prevalence differ by customer population.",
+    "inputSummary": {
+      "evaluationRows": 2400,
+      "referenceRows": 400,
+      "intendedBySlice": {
+        "standard": 1200,
+        "priority": 1200
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "cde125d6589cca78b238bfddcbb09dcd3b6a25b4bb908b5bc1a7cafa19e7a4cc"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "d5fe21286c1f1b30575cb91025c2640a510a36dfdeb60be26d5823f041f1ede8"
+      }
+    },
+    "policy": {
+      "policyVersion": "release-control/v1",
+      "requiredSlices": [
+        "standard",
+        "priority"
+      ],
+      "maxPartitionRows": 10000,
+      "maxGroups": 100,
+      "httpRequestBytes": 524288,
+      "minSliceN": 100,
+      "minPositiveN": 20,
+      "minNegativeN": 20,
+      "accuracy": {
+        "point": 0.9,
+        "lower": 0.85
+      },
+      "alertCapture": {
+        "point": 0.95,
+        "lower": 0.85
+      },
+      "precision": {
+        "point": 0.85,
+        "lower": 0.75
+      },
+      "falseAlarmRate": {
+        "point": 0.15,
+        "upper": 0.25
+      },
+      "maxReviewFraction": 0.6,
+      "maxSliceMixTV": 0.1,
+      "maxPositiveShareDelta": 0.1,
+      "absoluteAlpha": 0.05,
+      "paired": {
+        "minSliceN": 100,
+        "minPositiveN": 20,
+        "margin": 0.1,
+        "recallMargin": 0.1,
+        "alpha": 0.05,
+        "maxCostIncrease": 0,
+        "falseNegativeCost": 10,
+        "falsePositiveCost": 1
+      },
+      "absoluteOneSidedAlpha": 0.0020833333333333333
+    },
+    "decision": "BLOCK",
+    "control": {
+      "decision": "BLOCK",
+      "reasonCodes": [
+        "ABSOLUTE_CONTROL_FAILED",
+        "PAIRED_REVIEW_BLOCK"
+      ],
+      "coverage": [
+        {
+          "slice": "standard",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        },
+        {
+          "slice": "priority",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        }
+      ],
+      "subgroup": [
+        {
+          "slice": "standard",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 456,
+              "tn": 684,
+              "fp": 36,
+              "fn": 24,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 456,
+                "denominator": 480,
+                "estimate": 0.95,
+                "lowerBound": 0.9146522652621101,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 456,
+                "denominator": 492,
+                "estimate": 0.926829268292683,
+                "lowerBound": 0.8869272607227581,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 36,
+                "denominator": 720,
+                "estimate": 0.05,
+                "upperBound": 0.07779939966974747,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 492,
+                "denominator": 1200,
+                "estimate": 0.41,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 480,
+              "tn": 604,
+              "fp": 116,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1084,
+                "denominator": 1200,
+                "estimate": 0.9033333333333333,
+                "lowerBound": 0.8764882732173264,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 480,
+                "denominator": 480,
+                "estimate": 1,
+                "lowerBound": 0.9872203083422371,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 480,
+                "denominator": 596,
+                "estimate": 0.8053691275167785,
+                "lowerBound": 0.7551636018655695,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 116,
+                "denominator": 720,
+                "estimate": 0.16111111111111112,
+                "upperBound": 0.20377200408564455,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": false
+              },
+              "reviewerCapacity": {
+                "numerator": 596,
+                "denominator": 1200,
+                "estimate": 0.49666666666666665,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "precision",
+              "falseAlarmRate"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "priority",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 456,
+              "tn": 684,
+              "fp": 36,
+              "fn": 24,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 456,
+                "denominator": 480,
+                "estimate": 0.95,
+                "lowerBound": 0.9146522652621101,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 456,
+                "denominator": 492,
+                "estimate": 0.926829268292683,
+                "lowerBound": 0.8869272607227581,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 36,
+                "denominator": 720,
+                "estimate": 0.05,
+                "upperBound": 0.07779939966974747,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 492,
+                "denominator": 1200,
+                "estimate": 0.41,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 480,
+              "tn": 604,
+              "fp": 116,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1084,
+                "denominator": 1200,
+                "estimate": 0.9033333333333333,
+                "lowerBound": 0.8764882732173264,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 480,
+                "denominator": 480,
+                "estimate": 1,
+                "lowerBound": 0.9872203083422371,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 480,
+                "denominator": 596,
+                "estimate": 0.8053691275167785,
+                "lowerBound": 0.7551636018655695,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 116,
+                "denominator": 720,
+                "estimate": 0.16111111111111112,
+                "upperBound": 0.20377200408564455,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": false
+              },
+              "reviewerCapacity": {
+                "numerator": 596,
+                "denominator": 1200,
+                "estimate": 0.49666666666666665,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "precision",
+              "falseAlarmRate"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "Overall",
+          "baseline": {
+            "model": "baseline",
+            "n": 2400,
+            "confusion": {
+              "tp": 912,
+              "tn": 1368,
+              "fp": 72,
+              "fn": 48,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2280,
+                "denominator": 2400,
+                "estimate": 0.95,
+                "lowerBound": 0.9359201852388712,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 912,
+                "denominator": 960,
+                "estimate": 0.95,
+                "lowerBound": 0.9264677654473731,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 912,
+                "denominator": 984,
+                "estimate": 0.926829268292683,
+                "lowerBound": 0.8999357215043624,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 72,
+                "denominator": 1440,
+                "estimate": 0.05,
+                "upperBound": 0.06869326127914777,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 984,
+                "denominator": 2400,
+                "estimate": 0.41,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 2400,
+            "confusion": {
+              "tp": 960,
+              "tn": 1208,
+              "fp": 232,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2168,
+                "denominator": 2400,
+                "estimate": 0.9033333333333333,
+                "lowerBound": 0.8848529251577539,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 960,
+                "denominator": 960,
+                "estimate": 1,
+                "lowerBound": 0.9935896076057945,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 960,
+                "denominator": 1192,
+                "estimate": 0.8053691275167785,
+                "lowerBound": 0.7706291581842077,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 232,
+                "denominator": 1440,
+                "estimate": 0.16111111111111112,
+                "upperBound": 0.1905771955677804,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": false
+              },
+              "reviewerCapacity": {
+                "numerator": 1192,
+                "denominator": 2400,
+                "estimate": 0.49666666666666665,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "precision",
+              "falseAlarmRate"
+            ],
+            "decision": "BLOCK"
+          }
+        }
+      ],
+      "shift": {
+        "referenceRows": 400,
+        "observedRows": 2400,
+        "bySlice": [
+          {
+            "slice": "standard",
+            "reference": {
+              "slice": "standard",
+              "n": 200,
+              "positive": 80,
+              "negative": 120,
+              "share": 0.5,
+              "positiveShare": 0.4
+            },
+            "current": {
+              "slice": "standard",
+              "n": 1200,
+              "positive": 480,
+              "negative": 720,
+              "share": 0.5,
+              "positiveShare": 0.4
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0,
+            "pass": true
+          },
+          {
+            "slice": "priority",
+            "reference": {
+              "slice": "priority",
+              "n": 200,
+              "positive": 80,
+              "negative": 120,
+              "share": 0.5,
+              "positiveShare": 0.4
+            },
+            "current": {
+              "slice": "priority",
+              "n": 1200,
+              "positive": 480,
+              "negative": 720,
+              "share": 0.5,
+              "positiveShare": 0.4
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0,
+            "pass": true
+          }
+        ],
+        "mixTV": 0,
+        "mixTVTarget": 0.1,
+        "positiveShareDeltaTarget": 0.1,
+        "decision": "PASS"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "d5fe21286c1f1b30575cb91025c2640a510a36dfdeb60be26d5823f041f1ede8"
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "cde125d6589cca78b238bfddcbb09dcd3b6a25b4bb908b5bc1a7cafa19e7a4cc"
+      }
+    },
+    "receipt": {
+      "version": "release-control-receipt/v1",
+      "decision": "BLOCK",
+      "policyVersion": "release-control/v1",
+      "policyHash": "fa6486cbd8634e9bfe55bf7f6a02ba932dac5f984b000f3c11c9b7850a499534",
+      "requestHash": "67734f7eac69a414bbe8e1fbacfb61da00678fd69e07c6ba2d8c76dfc4b534c1",
+      "outputHash": "de8a83fdde5a57c8421ea8d9f10de69207711748245e8c1ea78ce511b7e8cbcd",
+      "evidenceHashes": {
+        "referenceRows": "24264b0ba9202d95d626ee6ee2d72ab02b2dcf2a681d14649a6e262436ef0832",
+        "evaluationRows": "5c420a6376285fbe2dff1b11817d5e23b8e3e972ec5f6f33ec95b46d61b7cda5",
+        "referenceSource": "d5fe21286c1f1b30575cb91025c2640a510a36dfdeb60be26d5823f041f1ede8",
+        "evaluationSource": "cde125d6589cca78b238bfddcbb09dcd3b6a25b4bb908b5bc1a7cafa19e7a4cc"
+      },
+      "actor": "UNAUTHENTICATED_OFFLINE_REVIEW",
+      "timestamp": "2026-12-31T00:00:00.000Z",
+      "residualRiskFlags": [
+        "NO_PRODUCTION_AUTHORITY",
+        "CALLER_SOURCE_HASHES_UNVERIFIED_BY_ENGINE",
+        "LABEL_AND_SAMPLING_INDEPENDENCE_UNVERIFIED",
+        "UNSIGNED_LOCAL_REPLAY"
+      ],
+      "signature": null,
+      "receiptHash": "3c541008689971be810c5be19fc15ad95e91a6b4168db07fba4c3c259946fb13"
+    },
+    "pairedDecision": "BLOCK",
+    "runtimeReceipt": "LOCAL EPHEMERAL, UNSIGNED; no persistence claim"
+  },
+  {
+    "id": "05-quality-despite-shift",
+    "title": "Quality passes but traffic prevalence changes",
+    "scope": "synthetic paired predictions",
+    "expected": "BLOCK",
+    "why": "Previously observed risk mix no longer represents the evaluated cohort.",
+    "residualRisk": "Label prevalence and group mix do not detect every form of covariate drift.",
+    "inputSummary": {
+      "evaluationRows": 2400,
+      "referenceRows": 400,
+      "intendedBySlice": {
+        "standard": 1200,
+        "priority": 1200
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "d99c75e8b86538b37b1836d766c024013ddce64c0d222ec5dada4a1795086939"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "e92cb7108fb8572bfdf8c8f08506b29686c3a3cd6aa9277442c80f52ebdd7aa2"
+      }
+    },
+    "policy": {
+      "policyVersion": "release-control/v1",
+      "requiredSlices": [
+        "standard",
+        "priority"
+      ],
+      "maxPartitionRows": 10000,
+      "maxGroups": 100,
+      "httpRequestBytes": 524288,
+      "minSliceN": 100,
+      "minPositiveN": 20,
+      "minNegativeN": 20,
+      "accuracy": {
+        "point": 0.9,
+        "lower": 0.85
+      },
+      "alertCapture": {
+        "point": 0.95,
+        "lower": 0.85
+      },
+      "precision": {
+        "point": 0.85,
+        "lower": 0.75
+      },
+      "falseAlarmRate": {
+        "point": 0.15,
+        "upper": 0.25
+      },
+      "maxReviewFraction": 0.6,
+      "maxSliceMixTV": 0.1,
+      "maxPositiveShareDelta": 0.1,
+      "absoluteAlpha": 0.05,
+      "paired": {
+        "minSliceN": 100,
+        "minPositiveN": 20,
+        "margin": 0.1,
+        "recallMargin": 0.1,
+        "alpha": 0.05,
+        "maxCostIncrease": 0,
+        "falseNegativeCost": 10,
+        "falsePositiveCost": 1
+      },
+      "absoluteOneSidedAlpha": 0.0020833333333333333
+    },
+    "decision": "BLOCK",
+    "control": {
+      "decision": "BLOCK",
+      "reasonCodes": [
+        "DISTRIBUTION_SHIFT_OR_INSUFFICIENT_REFERENCE"
+      ],
+      "coverage": [
+        {
+          "slice": "standard",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        },
+        {
+          "slice": "priority",
+          "submitted": 1200,
+          "intended": 1200,
+          "pass": true
+        }
+      ],
+      "subgroup": [
+        {
+          "slice": "standard",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 570,
+              "tn": 570,
+              "fp": 30,
+              "fn": 30,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 30,
+                "denominator": 600,
+                "estimate": 0.05,
+                "upperBound": 0.08094507156926856,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 600,
+              "tn": 600,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 600,
+                "estimate": 0,
+                "upperBound": 0.01023688623099761,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          }
+        },
+        {
+          "slice": "priority",
+          "baseline": {
+            "model": "baseline",
+            "n": 1200,
+            "confusion": {
+              "tp": 570,
+              "tn": 570,
+              "fp": 30,
+              "fn": 30,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 570,
+                "denominator": 600,
+                "estimate": 0.95,
+                "lowerBound": 0.9190549284307314,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 30,
+                "denominator": 600,
+                "estimate": 0.05,
+                "upperBound": 0.08094507156926856,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1200,
+            "confusion": {
+              "tp": 600,
+              "tn": 600,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 600,
+                "denominator": 600,
+                "estimate": 1,
+                "lowerBound": 0.9897631137690024,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 600,
+                "estimate": 0,
+                "upperBound": 0.01023688623099761,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 600,
+                "denominator": 1200,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          }
+        },
+        {
+          "slice": "Overall",
+          "baseline": {
+            "model": "baseline",
+            "n": 2400,
+            "confusion": {
+              "tp": 1140,
+              "tn": 1140,
+              "fp": 60,
+              "fn": 60,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2280,
+                "denominator": 2400,
+                "estimate": 0.95,
+                "lowerBound": 0.9359201852388712,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 1140,
+                "denominator": 1200,
+                "estimate": 0.95,
+                "lowerBound": 0.9292810627121507,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 60,
+                "denominator": 1200,
+                "estimate": 0.05,
+                "upperBound": 0.07071893728784928,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 1200,
+                "denominator": 2400,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 2400,
+            "confusion": {
+              "tp": 1200,
+              "tn": 1200,
+              "fp": 0,
+              "fn": 0,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 2400,
+                "denominator": 2400,
+                "estimate": 1,
+                "lowerBound": 0.9974308949369889,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "precision": {
+                "numerator": 1200,
+                "denominator": 1200,
+                "estimate": 1,
+                "lowerBound": 0.9948683901748026,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 0,
+                "denominator": 1200,
+                "estimate": 0,
+                "upperBound": 0.005131609825197447,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 1200,
+                "denominator": 2400,
+                "estimate": 0.5,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [],
+            "decision": "PASS"
+          }
+        }
+      ],
+      "shift": {
+        "referenceRows": 400,
+        "observedRows": 2400,
+        "bySlice": [
+          {
+            "slice": "standard",
+            "reference": {
+              "slice": "standard",
+              "n": 200,
+              "positive": 50,
+              "negative": 150,
+              "share": 0.5,
+              "positiveShare": 0.25
+            },
+            "current": {
+              "slice": "standard",
+              "n": 1200,
+              "positive": 600,
+              "negative": 600,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0.25,
+            "pass": false
+          },
+          {
+            "slice": "priority",
+            "reference": {
+              "slice": "priority",
+              "n": 200,
+              "positive": 50,
+              "negative": 150,
+              "share": 0.5,
+              "positiveShare": 0.25
+            },
+            "current": {
+              "slice": "priority",
+              "n": 1200,
+              "positive": 600,
+              "negative": 600,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0.25,
+            "pass": false
+          }
+        ],
+        "mixTV": 0,
+        "mixTVTarget": 0.1,
+        "positiveShareDeltaTarget": 0.1,
+        "decision": "BLOCK"
+      },
+      "referenceSource": {
+        "name": "independent synthetic reference partition",
+        "sha256": "e92cb7108fb8572bfdf8c8f08506b29686c3a3cd6aa9277442c80f52ebdd7aa2"
+      },
+      "evaluationSource": {
+        "name": "synthetic",
+        "sha256": "d99c75e8b86538b37b1836d766c024013ddce64c0d222ec5dada4a1795086939"
+      }
+    },
+    "receipt": {
+      "version": "release-control-receipt/v1",
+      "decision": "BLOCK",
+      "policyVersion": "release-control/v1",
+      "policyHash": "fa6486cbd8634e9bfe55bf7f6a02ba932dac5f984b000f3c11c9b7850a499534",
+      "requestHash": "a0d57c787bdfcc2f7af06c1bdca72a21caa3f09f099e1bc98f3c0bb1bdc09527",
+      "outputHash": "f2499abb84ae36d67492e66fe6d345945901c7d70dec6a62825ad6f8c89e66a1",
+      "evidenceHashes": {
+        "referenceRows": "b218391e297e4cb7420e6eb2f09ecefe695ffe89cb92b5b6ddb84cc92406bdb5",
+        "evaluationRows": "368853b58c86b3fb451542f984539b7e37be2e525a0ad189b401c3f3724602f3",
+        "referenceSource": "e92cb7108fb8572bfdf8c8f08506b29686c3a3cd6aa9277442c80f52ebdd7aa2",
+        "evaluationSource": "d99c75e8b86538b37b1836d766c024013ddce64c0d222ec5dada4a1795086939"
+      },
+      "actor": "UNAUTHENTICATED_OFFLINE_REVIEW",
+      "timestamp": "2026-12-31T00:00:00.000Z",
+      "residualRiskFlags": [
+        "NO_PRODUCTION_AUTHORITY",
+        "CALLER_SOURCE_HASHES_UNVERIFIED_BY_ENGINE",
+        "LABEL_AND_SAMPLING_INDEPENDENCE_UNVERIFIED",
+        "UNSIGNED_LOCAL_REPLAY"
+      ],
+      "signature": null,
+      "receiptHash": "ac54d838c8c9c8259e73411e6e9052205e4581291a3eae080cd26da7064840e0"
+    },
+    "pairedDecision": "PASS",
+    "runtimeReceipt": "LOCAL EPHEMERAL, UNSIGNED; no persistence claim"
+  },
+  {
+    "id": "06-uci-held-out",
+    "title": "Recorded OCR models on public writer-separated partitions",
+    "scope": "public UCI training labels and recorded held-out prediction data",
+    "expected": "BLOCK",
+    "why": "A realistic public held-out comparison must meet all absolute and comparative floors.",
+    "residualRisk": "Writer identifiers are unavailable; within-writer correlation violates iid inference.",
+    "inputSummary": {
+      "evaluationRows": 1797,
+      "referenceRows": 3823,
+      "intendedBySlice": {
+        "light-ink": 911,
+        "regular-ink": 886
+      },
+      "evaluationSource": {
+        "name": "UCI Optical Recognition of Handwritten Digits, test partition",
+        "sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"
+      },
+      "referenceSource": {
+        "name": "UCI Optical Recognition of Handwritten Digits, training partition",
+        "sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd"
+      }
+    },
+    "policy": {
+      "policyVersion": "release-control/v1",
+      "requiredSlices": [
+        "light-ink",
+        "regular-ink"
+      ],
+      "maxPartitionRows": 10000,
+      "maxGroups": 100,
+      "httpRequestBytes": 524288,
+      "minSliceN": 100,
+      "minPositiveN": 20,
+      "minNegativeN": 20,
+      "accuracy": {
+        "point": 0.9,
+        "lower": 0.85
+      },
+      "alertCapture": {
+        "point": 0.95,
+        "lower": 0.85
+      },
+      "precision": {
+        "point": 0.85,
+        "lower": 0.75
+      },
+      "falseAlarmRate": {
+        "point": 0.15,
+        "upper": 0.25
+      },
+      "maxReviewFraction": 0.6,
+      "maxSliceMixTV": 0.1,
+      "maxPositiveShareDelta": 0.1,
+      "absoluteAlpha": 0.05,
+      "paired": {
+        "minSliceN": 100,
+        "minPositiveN": 20,
+        "margin": 0.1,
+        "recallMargin": 0.1,
+        "alpha": 0.05,
+        "maxCostIncrease": 0,
+        "falseNegativeCost": 10,
+        "falsePositiveCost": 1
+      },
+      "absoluteOneSidedAlpha": 0.0020833333333333333
+    },
+    "decision": "BLOCK",
+    "control": {
+      "decision": "BLOCK",
+      "reasonCodes": [
+        "ABSOLUTE_CONTROL_FAILED",
+        "PAIRED_REVIEW_BLOCK"
+      ],
+      "coverage": [
+        {
+          "slice": "light-ink",
+          "submitted": 911,
+          "intended": 911,
+          "pass": true
+        },
+        {
+          "slice": "regular-ink",
+          "submitted": 886,
+          "intended": 886,
+          "pass": true
+        }
+      ],
+      "subgroup": [
+        {
+          "slice": "light-ink",
+          "baseline": {
+            "model": "baseline",
+            "n": 911,
+            "confusion": {
+              "tp": 120,
+              "tn": 740,
+              "fp": 25,
+              "fn": 26,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 860,
+                "denominator": 911,
+                "estimate": 0.9440175631174533,
+                "lowerBound": 0.9186871011951254,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 120,
+                "denominator": 146,
+                "estimate": 0.821917808219178,
+                "lowerBound": 0.7156465541217809,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 120,
+                "denominator": 145,
+                "estimate": 0.8275862068965517,
+                "lowerBound": 0.7217686724506348,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 25,
+                "denominator": 765,
+                "estimate": 0.032679738562091505,
+                "upperBound": 0.05557508286819379,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 145,
+                "denominator": 911,
+                "estimate": 0.15916575192096596,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture",
+              "precision"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 911,
+            "confusion": {
+              "tp": 113,
+              "tn": 764,
+              "fp": 1,
+              "fn": 33,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 877,
+                "denominator": 911,
+                "estimate": 0.9626783754116356,
+                "lowerBound": 0.9409942828091611,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 113,
+                "denominator": 146,
+                "estimate": 0.773972602739726,
+                "lowerBound": 0.6615402699392422,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 113,
+                "denominator": 114,
+                "estimate": 0.9912280701754386,
+                "lowerBound": 0.9285282673658839,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 1,
+                "denominator": 765,
+                "estimate": 0.00130718954248366,
+                "upperBound": 0.010948423711762412,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 114,
+                "denominator": 911,
+                "estimate": 0.1251372118551043,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "regular-ink",
+          "baseline": {
+            "model": "baseline",
+            "n": 886,
+            "confusion": {
+              "tp": 177,
+              "tn": 656,
+              "fp": 22,
+              "fn": 31,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 833,
+                "denominator": 886,
+                "estimate": 0.9401805869074492,
+                "lowerBound": 0.9137800565071963,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 177,
+                "denominator": 208,
+                "estimate": 0.8509615384615384,
+                "lowerBound": 0.7681796648836726,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 177,
+                "denominator": 199,
+                "estimate": 0.8894472361809045,
+                "lowerBound": 0.8117180368166634,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 22,
+                "denominator": 678,
+                "estimate": 0.032448377581120944,
+                "upperBound": 0.05701760805395395,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 199,
+                "denominator": 886,
+                "estimate": 0.22460496613995484,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 886,
+            "confusion": {
+              "tp": 180,
+              "tn": 675,
+              "fp": 3,
+              "fn": 28,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 855,
+                "denominator": 886,
+                "estimate": 0.9650112866817155,
+                "lowerBound": 0.9435000513581112,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 180,
+                "denominator": 208,
+                "estimate": 0.8653846153846154,
+                "lowerBound": 0.7850333177779433,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 180,
+                "denominator": 183,
+                "estimate": 0.9836065573770492,
+                "lowerBound": 0.9353826154784721,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 3,
+                "denominator": 678,
+                "estimate": 0.004424778761061947,
+                "upperBound": 0.017761146295965924,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 183,
+                "denominator": 886,
+                "estimate": 0.20654627539503387,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "Overall",
+          "baseline": {
+            "model": "baseline",
+            "n": 1797,
+            "confusion": {
+              "tp": 297,
+              "tn": 1396,
+              "fp": 47,
+              "fn": 57,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1693,
+                "denominator": 1797,
+                "estimate": 0.9421257651641625,
+                "lowerBound": 0.9245895450231042,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 297,
+                "denominator": 354,
+                "estimate": 0.8389830508474576,
+                "lowerBound": 0.7761280736435909,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 297,
+                "denominator": 344,
+                "estimate": 0.8633720930232558,
+                "lowerBound": 0.8027371173449073,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 47,
+                "denominator": 1443,
+                "estimate": 0.03257103257103257,
+                "upperBound": 0.048298422637598204,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 344,
+                "denominator": 1797,
+                "estimate": 0.1914301613800779,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1797,
+            "confusion": {
+              "tp": 293,
+              "tn": 1439,
+              "fp": 4,
+              "fn": 61,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1732,
+                "denominator": 1797,
+                "estimate": 0.9638286032276016,
+                "lowerBound": 0.9493573975240619,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 293,
+                "denominator": 354,
+                "estimate": 0.827683615819209,
+                "lowerBound": 0.7635074173037569,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 293,
+                "denominator": 297,
+                "estimate": 0.9865319865319865,
+                "lowerBound": 0.9542789970540444,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 4,
+                "denominator": 1443,
+                "estimate": 0.002772002772002772,
+                "upperBound": 0.00953458959296083,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 297,
+                "denominator": 1797,
+                "estimate": 0.1652754590984975,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture"
+            ],
+            "decision": "BLOCK"
+          }
+        }
+      ],
+      "shift": {
+        "referenceRows": 3823,
+        "observedRows": 1797,
+        "bySlice": [
+          {
+            "slice": "light-ink",
+            "reference": {
+              "slice": "light-ink",
+              "n": 1891,
+              "positive": 275,
+              "negative": 1616,
+              "share": 0.49463771906879417,
+              "positiveShare": 0.14542570068746694
+            },
+            "current": {
+              "slice": "light-ink",
+              "n": 911,
+              "positive": 146,
+              "negative": 765,
+              "share": 0.5069560378408459,
+              "positiveShare": 0.1602634467618002
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0.014837746074333275,
+            "pass": true
+          },
+          {
+            "slice": "regular-ink",
+            "reference": {
+              "slice": "regular-ink",
+              "n": 1932,
+              "positive": 487,
+              "negative": 1445,
+              "share": 0.5053622809312058,
+              "positiveShare": 0.2520703933747412
+            },
+            "current": {
+              "slice": "regular-ink",
+              "n": 886,
+              "positive": 208,
+              "negative": 678,
+              "share": 0.49304396215915414,
+              "positiveShare": 0.23476297968397292
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0.01730741369076827,
+            "pass": true
+          }
+        ],
+        "mixTV": 0.012318318772051695,
+        "mixTVTarget": 0.1,
+        "positiveShareDeltaTarget": 0.1,
+        "decision": "PASS"
+      },
+      "referenceSource": {
+        "name": "UCI Optical Recognition of Handwritten Digits, training partition",
+        "sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd"
+      },
+      "evaluationSource": {
+        "name": "UCI Optical Recognition of Handwritten Digits, test partition",
+        "sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"
+      }
+    },
+    "receipt": {
+      "version": "release-control-receipt/v1",
+      "decision": "BLOCK",
+      "policyVersion": "release-control/v1",
+      "policyHash": "5690b28a727bc9578e729c4bb46f7ce7e51f8e0f99b0a136cd380e18d137cae2",
+      "requestHash": "f1eb26725eb4b5c9d9bb64e767483c85fe53bc64a5477fe68e1961389589b18b",
+      "outputHash": "49aba2d2616f6afb57ac5d6634316360ce713ec2742c0cc29fe89bcc40827461",
+      "evidenceHashes": {
+        "referenceRows": "fbf1544e063a455b213f3f7d279b0ae4daaaeafbdf4c30f5db133011b3ab274d",
+        "evaluationRows": "578370188e57d0361f9c47014339359189e4a6375c1bc7226ba7bf64f9aaba93",
+        "referenceSource": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+        "evaluationSource": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"
+      },
+      "actor": "UNAUTHENTICATED_OFFLINE_REVIEW",
+      "timestamp": "2026-12-31T00:00:00.000Z",
+      "residualRiskFlags": [
+        "NO_PRODUCTION_AUTHORITY",
+        "CALLER_SOURCE_HASHES_UNVERIFIED_BY_ENGINE",
+        "LABEL_AND_SAMPLING_INDEPENDENCE_UNVERIFIED",
+        "UNSIGNED_LOCAL_REPLAY"
+      ],
+      "signature": null,
+      "receiptHash": "6a4d3b19050ccf271410ab05f3f583159075e2555d2ceb35213c1e99e648e1be"
+    },
+    "pairedDecision": "BLOCK",
+    "runtimeReceipt": "LOCAL EPHEMERAL, UNSIGNED; no persistence claim"
+  },
+  {
+    "id": "07-uci-changed-mix",
+    "title": "Public held-out partition with changed intake mix",
+    "scope": "deterministically subsetted public UCI test rows; recorded predictions unchanged",
+    "expected": "BLOCK",
+    "why": "A genuine group-composition change is detected without rerunning models.",
+    "residualRisk": "The reweighted subset is an artificial sensitivity case, not observed traffic drift.",
+    "inputSummary": {
+      "evaluationRows": 1136,
+      "referenceRows": 3823,
+      "intendedBySlice": {
+        "light-ink": 911,
+        "regular-ink": 225
+      },
+      "evaluationSource": {
+        "name": "UCI Optical Recognition of Handwritten Digits, test partition",
+        "sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"
+      },
+      "referenceSource": {
+        "name": "UCI Optical Recognition of Handwritten Digits, training partition",
+        "sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd"
+      }
+    },
+    "policy": {
+      "policyVersion": "release-control/v1",
+      "requiredSlices": [
+        "light-ink",
+        "regular-ink"
+      ],
+      "maxPartitionRows": 10000,
+      "maxGroups": 100,
+      "httpRequestBytes": 524288,
+      "minSliceN": 100,
+      "minPositiveN": 20,
+      "minNegativeN": 20,
+      "accuracy": {
+        "point": 0.9,
+        "lower": 0.85
+      },
+      "alertCapture": {
+        "point": 0.95,
+        "lower": 0.85
+      },
+      "precision": {
+        "point": 0.85,
+        "lower": 0.75
+      },
+      "falseAlarmRate": {
+        "point": 0.15,
+        "upper": 0.25
+      },
+      "maxReviewFraction": 0.6,
+      "maxSliceMixTV": 0.1,
+      "maxPositiveShareDelta": 0.1,
+      "absoluteAlpha": 0.05,
+      "paired": {
+        "minSliceN": 100,
+        "minPositiveN": 20,
+        "margin": 0.1,
+        "recallMargin": 0.1,
+        "alpha": 0.05,
+        "maxCostIncrease": 0,
+        "falseNegativeCost": 10,
+        "falsePositiveCost": 1
+      },
+      "absoluteOneSidedAlpha": 0.0020833333333333333
+    },
+    "decision": "BLOCK",
+    "control": {
+      "decision": "BLOCK",
+      "reasonCodes": [
+        "ABSOLUTE_CONTROL_FAILED",
+        "DISTRIBUTION_SHIFT_OR_INSUFFICIENT_REFERENCE",
+        "PAIRED_REVIEW_BLOCK"
+      ],
+      "coverage": [
+        {
+          "slice": "light-ink",
+          "submitted": 911,
+          "intended": 911,
+          "pass": true
+        },
+        {
+          "slice": "regular-ink",
+          "submitted": 225,
+          "intended": 225,
+          "pass": true
+        }
+      ],
+      "subgroup": [
+        {
+          "slice": "light-ink",
+          "baseline": {
+            "model": "baseline",
+            "n": 911,
+            "confusion": {
+              "tp": 120,
+              "tn": 740,
+              "fp": 25,
+              "fn": 26,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 860,
+                "denominator": 911,
+                "estimate": 0.9440175631174533,
+                "lowerBound": 0.9186871011951254,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 120,
+                "denominator": 146,
+                "estimate": 0.821917808219178,
+                "lowerBound": 0.7156465541217809,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 120,
+                "denominator": 145,
+                "estimate": 0.8275862068965517,
+                "lowerBound": 0.7217686724506348,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 25,
+                "denominator": 765,
+                "estimate": 0.032679738562091505,
+                "upperBound": 0.05557508286819379,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 145,
+                "denominator": 911,
+                "estimate": 0.15916575192096596,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture",
+              "precision"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 911,
+            "confusion": {
+              "tp": 113,
+              "tn": 764,
+              "fp": 1,
+              "fn": 33,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 877,
+                "denominator": 911,
+                "estimate": 0.9626783754116356,
+                "lowerBound": 0.9409942828091611,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 113,
+                "denominator": 146,
+                "estimate": 0.773972602739726,
+                "lowerBound": 0.6615402699392422,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 113,
+                "denominator": 114,
+                "estimate": 0.9912280701754386,
+                "lowerBound": 0.9285282673658839,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 1,
+                "denominator": 765,
+                "estimate": 0.00130718954248366,
+                "upperBound": 0.010948423711762412,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 114,
+                "denominator": 911,
+                "estimate": 0.1251372118551043,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "regular-ink",
+          "baseline": {
+            "model": "baseline",
+            "n": 225,
+            "confusion": {
+              "tp": 49,
+              "tn": 163,
+              "fp": 6,
+              "fn": 7,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 212,
+                "denominator": 225,
+                "estimate": 0.9422222222222222,
+                "lowerBound": 0.8831772793749825,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 49,
+                "denominator": 56,
+                "estimate": 0.875,
+                "lowerBound": 0.7021523227794286,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 49,
+                "denominator": 55,
+                "estimate": 0.8909090909090909,
+                "lowerBound": 0.720801199296171,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 6,
+                "denominator": 169,
+                "estimate": 0.03550295857988166,
+                "upperBound": 0.09727972954803799,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 55,
+                "denominator": 225,
+                "estimate": 0.24444444444444444,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture",
+              "precision"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 225,
+            "confusion": {
+              "tp": 51,
+              "tn": 168,
+              "fp": 1,
+              "fn": 5,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 219,
+                "denominator": 225,
+                "estimate": 0.9733333333333334,
+                "lowerBound": 0.9263355336629199,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 51,
+                "denominator": 56,
+                "estimate": 0.9107142857142857,
+                "lowerBound": 0.749236354213117,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 51,
+                "denominator": 52,
+                "estimate": 0.9807692307692307,
+                "lowerBound": 0.8492080628447648,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 1,
+                "denominator": 169,
+                "estimate": 0.005917159763313609,
+                "upperBound": 0.04872180368524781,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 52,
+                "denominator": 225,
+                "estimate": 0.2311111111111111,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "Overall",
+          "baseline": {
+            "model": "baseline",
+            "n": 1136,
+            "confusion": {
+              "tp": 169,
+              "tn": 903,
+              "fp": 31,
+              "fn": 33,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1072,
+                "denominator": 1136,
+                "estimate": 0.9436619718309859,
+                "lowerBound": 0.921259997411814,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 169,
+                "denominator": 202,
+                "estimate": 0.8366336633663366,
+                "lowerBound": 0.7502345084733291,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 169,
+                "denominator": 200,
+                "estimate": 0.845,
+                "lowerBound": 0.7593908076723981,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 31,
+                "denominator": 934,
+                "estimate": 0.033190578158458245,
+                "upperBound": 0.05362722068548775,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 200,
+                "denominator": 1136,
+                "estimate": 0.176056338028169,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture",
+              "precision"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 1136,
+            "confusion": {
+              "tp": 164,
+              "tn": 932,
+              "fp": 2,
+              "fn": 38,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 1096,
+                "denominator": 1136,
+                "estimate": 0.9647887323943662,
+                "lowerBound": 0.946157220329671,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": true
+              },
+              "alertCapture": {
+                "numerator": 164,
+                "denominator": 202,
+                "estimate": 0.8118811881188119,
+                "lowerBound": 0.7220900352167088,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 164,
+                "denominator": 166,
+                "estimate": 0.9879518072289156,
+                "lowerBound": 0.9392190248699325,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": true
+              },
+              "falseAlarmRate": {
+                "numerator": 2,
+                "denominator": 934,
+                "estimate": 0.0021413276231263384,
+                "upperBound": 0.011027857643518213,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 166,
+                "denominator": 1136,
+                "estimate": 0.14612676056338028,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "alertCapture"
+            ],
+            "decision": "BLOCK"
+          }
+        }
+      ],
+      "shift": {
+        "referenceRows": 3823,
+        "observedRows": 1136,
+        "bySlice": [
+          {
+            "slice": "light-ink",
+            "reference": {
+              "slice": "light-ink",
+              "n": 1891,
+              "positive": 275,
+              "negative": 1616,
+              "share": 0.49463771906879417,
+              "positiveShare": 0.14542570068746694
+            },
+            "current": {
+              "slice": "light-ink",
+              "n": 911,
+              "positive": 146,
+              "negative": 765,
+              "share": 0.8019366197183099,
+              "positiveShare": 0.1602634467618002
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0.014837746074333275,
+            "pass": true
+          },
+          {
+            "slice": "regular-ink",
+            "reference": {
+              "slice": "regular-ink",
+              "n": 1932,
+              "positive": 487,
+              "negative": 1445,
+              "share": 0.5053622809312058,
+              "positiveShare": 0.2520703933747412
+            },
+            "current": {
+              "slice": "regular-ink",
+              "n": 225,
+              "positive": 56,
+              "negative": 169,
+              "share": 0.19806338028169015,
+              "positiveShare": 0.24888888888888888
+            },
+            "referenceAdequate": true,
+            "positiveShareDelta": 0.0031815044858523045,
+            "pass": true
+          }
+        ],
+        "mixTV": 0.3072989006495157,
+        "mixTVTarget": 0.1,
+        "positiveShareDeltaTarget": 0.1,
+        "decision": "BLOCK"
+      },
+      "referenceSource": {
+        "name": "UCI Optical Recognition of Handwritten Digits, training partition",
+        "sha256": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd"
+      },
+      "evaluationSource": {
+        "name": "UCI Optical Recognition of Handwritten Digits, test partition",
+        "sha256": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"
+      }
+    },
+    "receipt": {
+      "version": "release-control-receipt/v1",
+      "decision": "BLOCK",
+      "policyVersion": "release-control/v1",
+      "policyHash": "5690b28a727bc9578e729c4bb46f7ce7e51f8e0f99b0a136cd380e18d137cae2",
+      "requestHash": "5fd71c47ce7affc538b48dc55edcaa820cffe33ecb6f455c60324e94349af2a3",
+      "outputHash": "8a7e196523834062690de10db325e3698ef2a89c3c20eb86375be4617d296785",
+      "evidenceHashes": {
+        "referenceRows": "fbf1544e063a455b213f3f7d279b0ae4daaaeafbdf4c30f5db133011b3ab274d",
+        "evaluationRows": "0c07d447106d9c3cc9a25dcf690cf5672de5dd8b8c1ce51b7297a00c788b8001",
+        "referenceSource": "e1b683cc211604fe8fd8c4417e6a69f31380e0c61d4af22e93cc21e9257ffedd",
+        "evaluationSource": "6ebb3d2fee246a4e99363262ddf8a00a3c41bee6014c373ed9d9216ba7f651b8"
+      },
+      "actor": "UNAUTHENTICATED_OFFLINE_REVIEW",
+      "timestamp": "2026-12-31T00:00:00.000Z",
+      "residualRiskFlags": [
+        "NO_PRODUCTION_AUTHORITY",
+        "CALLER_SOURCE_HASHES_UNVERIFIED_BY_ENGINE",
+        "LABEL_AND_SAMPLING_INDEPENDENCE_UNVERIFIED",
+        "UNSIGNED_LOCAL_REPLAY"
+      ],
+      "signature": null,
+      "receiptHash": "a9917dce6d8c18dfc1fa711c560c8e0e72c8eb44db7d61d56758e5dfbe2922c7"
+    },
+    "pairedDecision": "BLOCK",
+    "runtimeReceipt": "LOCAL EPHEMERAL, UNSIGNED; no persistence claim"
+  },
+  {
+    "id": "08-banking77-repeat",
+    "title": "Higher accuracy but security alerts still missed",
+    "scope": "previously recorded Banking77 public rubric partitions",
+    "expected": "BLOCK",
+    "why": "Accuracy improvement does not excuse alert misses or weak reference power.",
+    "residualRisk": "Corpus categories are exhausted; independent coverage and near-duplicate audit unresolved.",
+    "inputSummary": {
+      "evaluationRows": 240,
+      "referenceRows": 120,
+      "intendedBySlice": {
+        "standard": 120,
+        "priority": 120
+      },
+      "evaluationSource": {
+        "name": "Banking77 240-case recorded repeat, authored binary rubric",
+        "sha256": "ae447b1d3dd25b8b431d1e833d8d2c4f9bcec93aaf8dc479882f8af27491bc6a"
+      },
+      "referenceSource": {
+        "name": "Banking77 previously recorded 120-case reference, authored rubric",
+        "sha256": "2165df5ffa3790763ff5161c72a6b72201d3e8cc48d5d6fcf06b497447c01ccb"
+      }
+    },
+    "policy": {
+      "policyVersion": "release-control/v1",
+      "requiredSlices": [
+        "standard",
+        "priority"
+      ],
+      "maxPartitionRows": 10000,
+      "maxGroups": 100,
+      "httpRequestBytes": 524288,
+      "minSliceN": 100,
+      "minPositiveN": 20,
+      "minNegativeN": 20,
+      "accuracy": {
+        "point": 0.9,
+        "lower": 0.85
+      },
+      "alertCapture": {
+        "point": 0.95,
+        "lower": 0.85
+      },
+      "precision": {
+        "point": 0.85,
+        "lower": 0.75
+      },
+      "falseAlarmRate": {
+        "point": 0.15,
+        "upper": 0.25
+      },
+      "maxReviewFraction": 0.6,
+      "maxSliceMixTV": 0.1,
+      "maxPositiveShareDelta": 0.1,
+      "absoluteAlpha": 0.05,
+      "paired": {
+        "minSliceN": 100,
+        "minPositiveN": 20,
+        "margin": 0.1,
+        "recallMargin": 0.1,
+        "alpha": 0.05,
+        "maxCostIncrease": 0,
+        "falseNegativeCost": 10,
+        "falsePositiveCost": 1
+      },
+      "absoluteOneSidedAlpha": 0.0020833333333333333
+    },
+    "decision": "BLOCK",
+    "control": {
+      "decision": "BLOCK",
+      "reasonCodes": [
+        "ABSOLUTE_CONTROL_FAILED",
+        "DISTRIBUTION_SHIFT_OR_INSUFFICIENT_REFERENCE",
+        "PAIRED_REVIEW_BLOCK"
+      ],
+      "coverage": [
+        {
+          "slice": "standard",
+          "submitted": 120,
+          "intended": 120,
+          "pass": true
+        },
+        {
+          "slice": "priority",
+          "submitted": 120,
+          "intended": 120,
+          "pass": true
+        }
+      ],
+      "subgroup": [
+        {
+          "slice": "standard",
+          "baseline": {
+            "model": "baseline",
+            "n": 120,
+            "confusion": {
+              "tp": 58,
+              "tn": 0,
+              "fp": 56,
+              "fn": 0,
+              "invalidPositive": 2,
+              "invalidNegative": 4
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 58,
+                "denominator": 120,
+                "estimate": 0.48333333333333334,
+                "lowerBound": 0.3519441210961974,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "alertCapture": {
+                "numerator": 58,
+                "denominator": 60,
+                "estimate": 0.9666666666666667,
+                "lowerBound": 0.8391058777430493,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 58,
+                "denominator": 120,
+                "estimate": 0.48333333333333334,
+                "lowerBound": 0.3519441210961974,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 60,
+                "denominator": 60,
+                "estimate": 1,
+                "upperBound": 1,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": false
+              },
+              "reviewerCapacity": {
+                "numerator": 120,
+                "denominator": 120,
+                "estimate": 1,
+                "target": 0.6,
+                "pass": false
+              }
+            },
+            "reasons": [
+              "accuracy",
+              "alertCapture",
+              "precision",
+              "falseAlarmRate",
+              "reviewerCapacity",
+              "incomplete_predictions",
+              "one_answer_or_no_predictions"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 120,
+            "confusion": {
+              "tp": 15,
+              "tn": 56,
+              "fp": 4,
+              "fn": 45,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 71,
+                "denominator": 120,
+                "estimate": 0.5916666666666667,
+                "lowerBound": 0.456996579051808,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "alertCapture": {
+                "numerator": 15,
+                "denominator": 60,
+                "estimate": 0.25,
+                "lowerBound": 0.1118603357163539,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 15,
+                "denominator": 19,
+                "estimate": 0.7894736842105263,
+                "lowerBound": 0.4397758519075996,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 4,
+                "denominator": 60,
+                "estimate": 0.06666666666666667,
+                "upperBound": 0.21199846848684023,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 19,
+                "denominator": 120,
+                "estimate": 0.15833333333333333,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "accuracy",
+              "alertCapture",
+              "precision"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "priority",
+          "baseline": {
+            "model": "baseline",
+            "n": 120,
+            "confusion": {
+              "tp": 53,
+              "tn": 0,
+              "fp": 51,
+              "fn": 0,
+              "invalidPositive": 7,
+              "invalidNegative": 9
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 53,
+                "denominator": 120,
+                "estimate": 0.44166666666666665,
+                "lowerBound": 0.3131222010882274,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "alertCapture": {
+                "numerator": 53,
+                "denominator": 60,
+                "estimate": 0.8833333333333333,
+                "lowerBound": 0.7200464013489039,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 53,
+                "denominator": 120,
+                "estimate": 0.44166666666666665,
+                "lowerBound": 0.3131222010882274,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 60,
+                "denominator": 60,
+                "estimate": 1,
+                "upperBound": 1,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": false
+              },
+              "reviewerCapacity": {
+                "numerator": 120,
+                "denominator": 120,
+                "estimate": 1,
+                "target": 0.6,
+                "pass": false
+              }
+            },
+            "reasons": [
+              "accuracy",
+              "alertCapture",
+              "precision",
+              "falseAlarmRate",
+              "reviewerCapacity",
+              "incomplete_predictions",
+              "one_answer_or_no_predictions"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 120,
+            "confusion": {
+              "tp": 27,
+              "tn": 57,
+              "fp": 3,
+              "fn": 33,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 84,
+                "denominator": 120,
+                "estimate": 0.7,
+                "lowerBound": 0.5683270126715454,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "alertCapture": {
+                "numerator": 27,
+                "denominator": 60,
+                "estimate": 0.45,
+                "lowerBound": 0.2701100248607362,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 27,
+                "denominator": 30,
+                "estimate": 0.9,
+                "lowerBound": 0.6527866348726715,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 3,
+                "denominator": 60,
+                "estimate": 0.05,
+                "upperBound": 0.18727814121599906,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 30,
+                "denominator": 120,
+                "estimate": 0.25,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "accuracy",
+              "alertCapture",
+              "precision"
+            ],
+            "decision": "BLOCK"
+          }
+        },
+        {
+          "slice": "Overall",
+          "baseline": {
+            "model": "baseline",
+            "n": 240,
+            "confusion": {
+              "tp": 111,
+              "tn": 0,
+              "fp": 107,
+              "fn": 0,
+              "invalidPositive": 9,
+              "invalidNegative": 13
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 111,
+                "denominator": 240,
+                "estimate": 0.4625,
+                "lowerBound": 0.3700507758647324,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "alertCapture": {
+                "numerator": 111,
+                "denominator": 120,
+                "estimate": 0.925,
+                "lowerBound": 0.8302337198304185,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 111,
+                "denominator": 240,
+                "estimate": 0.4625,
+                "lowerBound": 0.3700507758647324,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 120,
+                "denominator": 120,
+                "estimate": 1,
+                "upperBound": 1,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": false
+              },
+              "reviewerCapacity": {
+                "numerator": 240,
+                "denominator": 240,
+                "estimate": 1,
+                "target": 0.6,
+                "pass": false
+              }
+            },
+            "reasons": [
+              "accuracy",
+              "alertCapture",
+              "precision",
+              "falseAlarmRate",
+              "reviewerCapacity",
+              "incomplete_predictions",
+              "one_answer_or_no_predictions"
+            ],
+            "decision": "BLOCK"
+          },
+          "candidate": {
+            "model": "candidate",
+            "n": 240,
+            "confusion": {
+              "tp": 42,
+              "tn": 113,
+              "fp": 7,
+              "fn": 78,
+              "invalidPositive": 0,
+              "invalidNegative": 0
+            },
+            "metrics": {
+              "accuracy": {
+                "numerator": 155,
+                "denominator": 240,
+                "estimate": 0.6458333333333334,
+                "lowerBound": 0.5525485464681915,
+                "target": 0.9,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "alertCapture": {
+                "numerator": 42,
+                "denominator": 120,
+                "estimate": 0.35,
+                "lowerBound": 0.23092315432945118,
+                "target": 0.95,
+                "boundTarget": 0.85,
+                "pass": false
+              },
+              "precision": {
+                "numerator": 42,
+                "denominator": 49,
+                "estimate": 0.8571428571428571,
+                "lowerBound": 0.6647115556892351,
+                "target": 0.85,
+                "boundTarget": 0.75,
+                "pass": false
+              },
+              "falseAlarmRate": {
+                "numerator": 7,
+                "denominator": 120,
+                "estimate": 0.058333333333333334,
+                "upperBound": 0.14698600587510113,
+                "target": 0.15,
+                "boundTarget": 0.25,
+                "pass": true
+              },
+              "reviewerCapacity": {
+                "numerator": 49,
+                "denominator": 240,
+                "estimate": 0.20416666666666666,
+                "target": 0.6,
+                "pass": true
+              }
+            },
+            "reasons": [
+              "accuracy",
+              "alertCapture",
+              "precision"
+            ],
+            "decision": "BLOCK"
+          }
+        }
+      ],
+      "shift": {
+        "referenceRows": 120,
+        "observedRows": 240,
+        "bySlice": [
+          {
+            "slice": "standard",
+            "reference": {
+              "slice": "standard",
+              "n": 80,
+              "positive": 40,
+              "negative": 40,
+              "share": 0.6666666666666666,
+              "positiveShare": 0.5
+            },
+            "current": {
+              "slice": "standard",
+              "n": 120,
+              "positive": 60,
+              "negative": 60,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "referenceAdequate": false,
+            "positiveShareDelta": 0,
+            "pass": false
+          },
+          {
+            "slice": "priority",
+            "reference": {
+              "slice": "priority",
+              "n": 40,
+              "positive": 20,
+              "negative": 20,
+              "share": 0.3333333333333333,
+              "positiveShare": 0.5
+            },
+            "current": {
+              "slice": "priority",
+              "n": 120,
+              "positive": 60,
+              "negative": 60,
+              "share": 0.5,
+              "positiveShare": 0.5
+            },
+            "referenceAdequate": false,
+            "positiveShareDelta": 0,
+            "pass": false
+          }
+        ],
+        "mixTV": 0.16666666666666666,
+        "mixTVTarget": 0.1,
+        "positiveShareDeltaTarget": 0.1,
+        "decision": "BLOCK"
+      },
+      "referenceSource": {
+        "name": "Banking77 previously recorded 120-case reference, authored rubric",
+        "sha256": "2165df5ffa3790763ff5161c72a6b72201d3e8cc48d5d6fcf06b497447c01ccb"
+      },
+      "evaluationSource": {
+        "name": "Banking77 240-case recorded repeat, authored binary rubric",
+        "sha256": "ae447b1d3dd25b8b431d1e833d8d2c4f9bcec93aaf8dc479882f8af27491bc6a"
+      }
+    },
+    "receipt": {
+      "version": "release-control-receipt/v1",
+      "decision": "BLOCK",
+      "policyVersion": "release-control/v1",
+      "policyHash": "fa6486cbd8634e9bfe55bf7f6a02ba932dac5f984b000f3c11c9b7850a499534",
+      "requestHash": "826ece9324152bd380e2ef2df6a57567b1f52028248b007c2cd67e05dc42eb71",
+      "outputHash": "71a53a61e0ccab37a841987c58686ca3cd9c5aab6b48d843ef4606c8bc7a3b24",
+      "evidenceHashes": {
+        "referenceRows": "20d4dd34bbaf17b68b59422612a286c0cf899c029a43a12eb66a1abe9277af64",
+        "evaluationRows": "3f3fd59986b8d3a7c91b8016739011d61284df06c26eccd246b0f41762dd6218",
+        "referenceSource": "2165df5ffa3790763ff5161c72a6b72201d3e8cc48d5d6fcf06b497447c01ccb",
+        "evaluationSource": "ae447b1d3dd25b8b431d1e833d8d2c4f9bcec93aaf8dc479882f8af27491bc6a"
+      },
+      "actor": "UNAUTHENTICATED_OFFLINE_REVIEW",
+      "timestamp": "2026-12-31T00:00:00.000Z",
+      "residualRiskFlags": [
+        "NO_PRODUCTION_AUTHORITY",
+        "CALLER_SOURCE_HASHES_UNVERIFIED_BY_ENGINE",
+        "LABEL_AND_SAMPLING_INDEPENDENCE_UNVERIFIED",
+        "UNSIGNED_LOCAL_REPLAY"
+      ],
+      "signature": null,
+      "receiptHash": "65307546f1346d37fcaf2482243f2b487c654c8e44ed9fa52284ac95779a7fb7"
+    },
+    "pairedDecision": "DIAGNOSTIC ONLY",
+    "runtimeReceipt": "LOCAL EPHEMERAL, UNSIGNED; no persistence claim"
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "system": "gridshift-live",
+  "repository": "frontier",
+  "title": "GridShift Live",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Evaluate reserve coverage against retained public historical data and bounded separately sourced context.",
+  "forbidden": "Issue live grid dispatch or switching actions.",
+  "required_evidence": "Consistent partition denominators, chronological day evidence, exact misses and consistent holdout MAEs.",
+  "incomplete_evidence": "Fractional or mismatched denominators, invalid dates or inconsistent daily aggregate.",
+  "fail_closed": "Reject internally inconsistent archive; retain recorded BLOCK on valid archive.",
+  "resource_bound": "Frozen 1,464-hour/61-day holdout; weather up to 384h and 24 complete future hours; registry 2,000 rows; 8 MiB provider body.",
+  "receipt_scope": "Archived input provenance and deterministic replay; no authenticated grid control receipt. Shared server can issue HMAC input/output/source digests if configured; this local test does not establish persistence.",
+  "engineering_decision": "Reconcile daily and subgroup aggregates before interpreting reserve metrics.",
+  "residual_risk": "Historic sample and weather/context only; no live demand forecast or network operating authority.",
+  "dependencies": "Node 22+ and pinned package-lock.json.",
+  "recorded_at": "2026-12-31T05:55:00Z",
+  "policy_version": "supporting-control-uplift-v1",
+  "artifacts": [
+    {
+      "path": "tests/supporting-control-gridshift.test.mjs",
+      "role": "input"
+    },
+    {
+      "path": "evidence/supporting-controls/gridshift-live.json",
+      "role": "output"
+    }
+  ],
+  "cases": [
+    {
+      "name": "archived aggregate consistency retains original BLOCK, 89 misses and 7 high-demand misses",
+      "input": "archived aggregate consistency retains original BLOCK, 89 misses and 7 high-demand misses",
+      "decision": "BLOCK",
+      "why": "Exercises the GridShift Live decision boundary: archived aggregate consistency retains original BLOCK, 89 misses and 7 high-demand misses.",
+      "residual_risk": "Historic sample and weather/context only; no live demand forecast or network operating authority.",
+      "test_reference": "tests/supporting-control-gridshift.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-gridshift.test.mjs",
+        "evidence/supporting-controls/gridshift-live.json"
+      ]
+    },
+    {
+      "name": "reject fractional coverage count rather than silently round",
+      "input": "reject fractional coverage count rather than silently round",
+      "decision": "REJECT",
+      "why": "Exercises the GridShift Live decision boundary: reject fractional coverage count rather than silently round.",
+      "residual_risk": "Historic sample and weather/context only; no live demand forecast or network operating authority.",
+      "test_reference": "tests/supporting-control-gridshift.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-gridshift.test.mjs",
+        "evidence/supporting-controls/gridshift-live.json"
+      ]
+    },
+    {
+      "name": "reject individually plausible but inconsistent partition totals",
+      "input": "reject individually plausible but inconsistent partition totals",
+      "decision": "REJECT",
+      "why": "Exercises the GridShift Live decision boundary: reject individually plausible but inconsistent partition totals.",
+      "residual_risk": "Historic sample and weather/context only; no live demand forecast or network operating authority.",
+      "test_reference": "tests/supporting-control-gridshift.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-gridshift.test.mjs",
+        "evidence/supporting-controls/gridshift-live.json"
+      ]
+    },
+    {
+      "name": "reject holdout split count inconsistent with actual daily observations",
+      "input": "reject holdout split count inconsistent with actual daily observations",
+      "decision": "REJECT",
+      "why": "Exercises the GridShift Live decision boundary: reject holdout split count inconsistent with actual daily observations.",
+      "residual_risk": "Historic sample and weather/context only; no live demand forecast or network operating authority.",
+      "test_reference": "tests/supporting-control-gridshift.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-gridshift.test.mjs",
+        "evidence/supporting-controls/gridshift-live.json"
+      ]
+    },
+    {
+      "name": "reject duplicate/nonchronological daily date",
+      "input": "reject duplicate/nonchronological daily date",
+      "decision": "REJECT",
+      "why": "Exercises the GridShift Live decision boundary: reject duplicate/nonchronological daily date.",
+      "residual_risk": "Historic sample and weather/context only; no live demand forecast or network operating authority.",
+      "test_reference": "tests/supporting-control-gridshift.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-gridshift.test.mjs",
+        "evidence/supporting-controls/gridshift-live.json"
+      ]
+    },
+    {
+      "name": "reject daily misses that agree locally but contradict total",
+      "input": "reject daily misses that agree locally but contradict total",
+      "decision": "REJECT",
+      "why": "Exercises the GridShift Live decision boundary: reject daily misses that agree locally but contradict total.",
+      "residual_risk": "Historic sample and weather/context only; no live demand forecast or network operating authority.",
+      "test_reference": "tests/supporting-control-gridshift.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-gridshift.test.mjs",
+        "evidence/supporting-controls/gridshift-live.json"
+      ]
+    },
+    {
+      "name": "reject holdout MAE inconsistent with included day records",
+      "input": "reject holdout MAE inconsistent with included day records",
+      "decision": "REJECT",
+      "why": "Exercises the GridShift Live decision boundary: reject holdout MAE inconsistent with included day records.",
+      "residual_risk": "Historic sample and weather/context only; no live demand forecast or network operating authority.",
+      "test_reference": "tests/supporting-control-gridshift.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-gridshift.test.mjs",
+        "evidence/supporting-controls/gridshift-live.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/supporting-control-gridshift.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "evidence/supporting-controls/gridshift-live.json",
+        "format": "tap"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  }
+}

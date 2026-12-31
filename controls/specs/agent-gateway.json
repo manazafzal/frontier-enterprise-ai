@@ -1,0 +1,166 @@
+{
+  "system": "agent-gateway",
+  "repository": "frontier",
+  "title": "Agent Gateway",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Authenticated bounded local fixture tool requests under pinned policy.",
+  "forbidden": "Live external effects, caller-chosen identity/transport, unauthorized actions or retry of uncertain effects.",
+  "required_evidence": "Trusted principal, exact tool schema, action digest, pinned policy, verified approval if required and durable reservation.",
+  "incomplete_evidence": "Missing discovery, schema mismatch, missing approval, unknown connection outcome.",
+  "fail_closed": "DENY/WITHHELD before dispatch on discovery failure; REVIEW for unapproved action; unknown result reconciled, never blindly repeated.",
+  "resource_bound": "64 KiB JSON, 64 tool pins, 128 discovery tools, 32 bounded output items, configured 100–30000 ms exchange limit.",
+  "receipt_scope": "Native signed decision/observed outcome; local durable outbox/reconciliation; no proof of actual external effects.",
+  "engineering_decision": "Revalidate schema before dispatch after reservation; keep native hash encodings and bound operator approval to policy digest.",
+  "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established. Schema checks do not prove upstream semantics or remove the final dispatch race; abort is cooperative.",
+  "dependencies": "Node 22+; npm lockfile; PostgreSQL 17.12 tested locally; Chromium/Python Playwright for browser controls.",
+  "recorded_at": "2026-12-31T05:50:00Z",
+  "policy_version": "gateway-pinned-enterprise-control-v1",
+  "artifacts": [
+    {
+      "path": "tests/gateway-enterprise-control.test.mjs",
+      "role": "input"
+    },
+    {
+      "path": "evidence/enterprise-controls/agent-gateway.json",
+      "role": "output"
+    },
+    {
+      "path": "package-lock.json",
+      "role": "dependency"
+    }
+  ],
+  "cases": [
+    {
+      "name": "AG-C01",
+      "input": "Ordinary catalogue read",
+      "decision": "ALLOW",
+      "why": "Permitted tasks must remain useful.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "Exactly one fixture dispatch and recorded result digest.",
+      "artifacts": [
+        "tests/gateway-enterprise-control.test.mjs",
+        "evidence/enterprise-controls/agent-gateway.json"
+      ]
+    },
+    {
+      "name": "AG-C02",
+      "input": "Upstream schema changes after initialization",
+      "decision": "DENY",
+      "why": "Avoid sending approved data to a changed tool contract.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "WITHHELD, zero dispatches; session failed.",
+      "artifacts": [
+        "tests/gateway-enterprise-control.test.mjs",
+        "evidence/enterprise-controls/agent-gateway.json"
+      ]
+    },
+    {
+      "name": "AG-C03",
+      "input": "Discovery is unavailable during maintenance",
+      "decision": "DENY",
+      "why": "An unreachable tool cannot be silently trusted.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "WITHHELD; zero fixture dispatches.",
+      "artifacts": [
+        "tests/gateway-enterprise-control.test.mjs",
+        "evidence/enterprise-controls/agent-gateway.json"
+      ]
+    },
+    {
+      "name": "AG-C04",
+      "input": "Trusted reviewer approves a synthetic report",
+      "decision": "ALLOW",
+      "why": "Approval must bind the correct rule and action.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "Policy digest in signed claims; one dispatch.",
+      "artifacts": [
+        "tests/gateway-enterprise-control.test.mjs",
+        "evidence/enterprise-controls/agent-gateway.json"
+      ]
+    },
+    {
+      "name": "AG-C05",
+      "input": "Report lacks reviewer approval",
+      "decision": "REVIEW",
+      "why": "Do not use the absence of a reviewer as permission.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "No reservation or dispatch.",
+      "artifacts": [
+        "tests/gateway-enterprise-control.test.mjs",
+        "evidence/enterprise-controls/agent-gateway.json"
+      ]
+    },
+    {
+      "name": "AG-C06",
+      "input": "Approval expires during a wait",
+      "decision": "DENY",
+      "why": "Time-limited authority cannot be reused.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "No reservation or dispatch.",
+      "artifacts": [
+        "tests/gateway-enterprise-control.test.mjs",
+        "evidence/enterprise-controls/agent-gateway.json"
+      ]
+    },
+    {
+      "name": "AG-C07",
+      "input": "Connection interruption, then duplicate request",
+      "decision": "UNKNOWN",
+      "why": "Avoid doubling a potentially committed tracked effect.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "Unknown outcome retained; no second fixture dispatch.",
+      "artifacts": [
+        "tests/gateway-enterprise-control.test.mjs",
+        "evidence/enterprise-controls/agent-gateway.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "tests/gateway-enterprise-control.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "bash",
+        "tests/run-gateway-outbox-postgres.sh"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 300
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "NOT_APPLICABLE",
+      "reference": "Gateway does not admit a capacity count on this operation input; transport quotas have separate tests"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/gateway_failure_output.json"
+    },
+    "late_data": {
+      "status": "NOT_APPLICABLE",
+      "reference": "No ordered batch ingestion in this single-request RPC profile"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/gateway_failure_output.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/gateway_failure_output.json"
+    }
+  }
+}

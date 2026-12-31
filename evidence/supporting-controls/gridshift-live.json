@@ -1,0 +1,37 @@
+{
+  "scope": "Automated local regression cases over authored synthetic input or archived derived evidence; not a fresh provider fetch or independent human validation.",
+  "command": "node --test --test-reporter=tap tests/supporting-control-gridshift.test.mjs",
+  "input_source": "tests/supporting-control-gridshift.test.mjs",
+  "cases": [
+    {
+      "name": "archived aggregate consistency retains original BLOCK, 89 misses and 7 high-demand misses",
+      "result": "PASS"
+    },
+    {
+      "name": "reject fractional coverage count rather than silently round",
+      "result": "PASS"
+    },
+    {
+      "name": "reject individually plausible but inconsistent partition totals",
+      "result": "PASS"
+    },
+    {
+      "name": "reject holdout split count inconsistent with actual daily observations",
+      "result": "PASS"
+    },
+    {
+      "name": "reject duplicate/nonchronological daily date",
+      "result": "PASS"
+    },
+    {
+      "name": "reject daily misses that agree locally but contradict total",
+      "result": "PASS"
+    },
+    {
+      "name": "reject holdout MAE inconsistent with included day records",
+      "result": "PASS"
+    }
+  ],
+  "passed": 7,
+  "failed": 0
+}

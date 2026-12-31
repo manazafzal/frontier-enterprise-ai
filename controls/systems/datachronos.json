@@ -1,0 +1,375 @@
+{
+  "system": "datachronos",
+  "repository": "lab",
+  "title": "DataChronos",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Reconstruct and audit bounded local integer financial ledgers at recorded and effective coordinates; stage late adjustments.",
+  "forbidden": "Live accounting changes, unreviewed amendments, production financial advice.",
+  "required_evidence": "Valid source ledger, expected head, review digest, explicit treatment, integer event data.",
+  "incomplete_evidence": "Missing or stale review, missing source, incorrect account code or digest.",
+  "fail_closed": "Quarantine closed-period updates; HOLD on invalid/missing evidence; SUPERSEDED on head mismatch; preserve audit pending after commit.",
+  "resource_bound": "100 pending quarantine records; owner-only queue; exact ledger validation.",
+  "receipt_scope": "Native per-revision previous/new digest and reason, Python independent check; unkeyed hash linkage, not external signing.",
+  "engineering_decision": "Add owner-only optional quarantine and append-only lineage without rewriting legacy API or historical evidence.",
+  "residual_risk": "Not enforced on legacy apply path. Owner-only local workflow, not actual period close accounting or external attestation.",
+  "dependencies": "PostgreSQL 17.12 locally; Python 3.12 and repo requirements.",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "test-operational-lineage.sh"
+      ],
+      "cwd": "products-stage/datachronos/v3",
+      "timeout_seconds": 300,
+      "stdout_fixture": "products-stage/datachronos/v3/operational-evidence/cases.json"
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "products-stage/datachronos/v3/test_operational_lineage.py",
+      "role": "input",
+      "sha256": "a31f576cf1fc85cbe6074617f88dd051100c60b22c76539afa1d9b543fac1908"
+    },
+    {
+      "path": "products-stage/datachronos/v3/operational-evidence/cases.json",
+      "role": "output",
+      "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Invoice arrives after close",
+      "input": "{\"event\": {\"account\": \"DG Road Transport Group\", \"amount_pence\": 23456, \"effective_on\": \"2025-12-07\", \"event_id\": \"synthetic-q-late\", \"op\": \"insert\"}}",
+      "decision": "HOLD",
+      "why": "The frozen public balance does not change while late evidence awaits treatment.",
+      "residual_risk": "Owner-only review workflow; no real accounting approval or production attestation.",
+      "test_reference": "products-stage/datachronos/v3/test_operational_lineage.py",
+      "excerpt": "{\"reason_code\": \"CLOSED_PERIOD_LATE_ARRIVAL\", \"request_hash\": \"0d23a5fce125035d618f7834b5a2d7fa72a9d881ae75243c9f90fb3248f5756d\", \"status\": \"HOLD\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "datachronos",
+          "case_id": "Invoice arrives after close",
+          "decision": "HOLD",
+          "policy_version": "operational-lineage-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": null,
+          "evidence": [
+            {
+              "path": "products-stage/datachronos/v3/test_operational_lineage.py",
+              "sha256": "a31f576cf1fc85cbe6074617f88dd051100c60b22c76539afa1d9b543fac1908"
+            },
+            {
+              "path": "products-stage/datachronos/v3/operational-evidence/cases.json",
+              "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Owner-only review workflow; no real accounting approval or production attestation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "d3ecbd264199b9ba914e350cc068384c5055c63290874de2112edf11a57e55b2"
+      }
+    },
+    {
+      "name": "Review digest or accounting treatment mismatches",
+      "input": "{\"key\": \"late-first-01\"}",
+      "decision": "HOLD",
+      "why": "An unapproved or substituted late adjustment cannot affect the ledger.",
+      "residual_risk": "Owner-only review workflow; no real accounting approval or production attestation.",
+      "test_reference": "products-stage/datachronos/v3/test_operational_lineage.py",
+      "excerpt": "{\"reason_code\": \"CLOSED_PERIOD_LATE_ARRIVAL\", \"request_hash\": \"0d23a5fce125035d618f7834b5a2d7fa72a9d881ae75243c9f90fb3248f5756d\", \"status\": \"HOLD\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "datachronos",
+          "case_id": "Review digest or accounting treatment mismatches",
+          "decision": "HOLD",
+          "policy_version": "operational-lineage-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "d3ecbd264199b9ba914e350cc068384c5055c63290874de2112edf11a57e55b2",
+          "evidence": [
+            {
+              "path": "products-stage/datachronos/v3/test_operational_lineage.py",
+              "sha256": "a31f576cf1fc85cbe6074617f88dd051100c60b22c76539afa1d9b543fac1908"
+            },
+            {
+              "path": "products-stage/datachronos/v3/operational-evidence/cases.json",
+              "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Owner-only review workflow; no real accounting approval or production attestation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "18eb5cd71438426413f8da8e7f9181fda96ca79b625413c86ee565539f9f62db"
+      }
+    },
+    {
+      "name": "Approved synthetic overlay with retry",
+      "input": "{\"event\": {\"account\": \"DG Road Transport Group\", \"amount_pence\": 23456, \"effective_on\": \"2025-12-07\", \"event_id\": \"synthetic-q-late\", \"op\": \"insert\"}}",
+      "decision": "PENDING_INDEPENDENT_AUDIT",
+      "why": "One commit only; old report remains exactly reproducible.",
+      "residual_risk": "Owner-only review workflow; no real accounting approval or production attestation.",
+      "test_reference": "products-stage/datachronos/v3/test_operational_lineage.py",
+      "excerpt": "{\"affected_accounts\": 1, \"request_hash\": \"0d23a5fce125035d618f7834b5a2d7fa72a9d881ae75243c9f90fb3248f5756d\", \"status\": \"PENDING_INDEPENDENT_AUDIT\", \"version\": 2}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "datachronos",
+          "case_id": "Approved synthetic overlay with retry",
+          "decision": "PENDING_INDEPENDENT_AUDIT",
+          "policy_version": "operational-lineage-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "18eb5cd71438426413f8da8e7f9181fda96ca79b625413c86ee565539f9f62db",
+          "evidence": [
+            {
+              "path": "products-stage/datachronos/v3/test_operational_lineage.py",
+              "sha256": "a31f576cf1fc85cbe6074617f88dd051100c60b22c76539afa1d9b543fac1908"
+            },
+            {
+              "path": "products-stage/datachronos/v3/operational-evidence/cases.json",
+              "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Owner-only review workflow; no real accounting approval or production attestation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "3c3002693c31698c522e0851ebfe26a24a56d0ba6ced5d4dec62215d3f2e5db1"
+      }
+    },
+    {
+      "name": "Correction reviewed against outdated account head",
+      "input": "{\"key\": \"late-stale-01\"}",
+      "decision": "SUPERSEDED",
+      "why": "Different knowledge arrived first; approval must be reviewed again.",
+      "residual_risk": "Owner-only review workflow; no real accounting approval or production attestation.",
+      "test_reference": "products-stage/datachronos/v3/test_operational_lineage.py",
+      "excerpt": "{\"request_hash\": \"64e4224e764e7dfa82aa27152366af5691e75f53cfbf8fcdfad7efb17c773407\", \"status\": \"SUPERSEDED\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "datachronos",
+          "case_id": "Correction reviewed against outdated account head",
+          "decision": "SUPERSEDED",
+          "policy_version": "operational-lineage-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "3c3002693c31698c522e0851ebfe26a24a56d0ba6ced5d4dec62215d3f2e5db1",
+          "evidence": [
+            {
+              "path": "products-stage/datachronos/v3/test_operational_lineage.py",
+              "sha256": "a31f576cf1fc85cbe6074617f88dd051100c60b22c76539afa1d9b543fac1908"
+            },
+            {
+              "path": "products-stage/datachronos/v3/operational-evidence/cases.json",
+              "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Owner-only review workflow; no real accounting approval or production attestation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "c3c13871ad33718c40eca24cfdb03c14b4f54af2179c15fd8c7893cf4e9517b2"
+      }
+    },
+    {
+      "name": "Late update preserves earlier knowledge",
+      "input": "{\"event\": {\"account\": \"DG Road Transport Group\", \"amount_pence\": 31000, \"effective_on\": \"2025-12-03\", \"event_id\": \"synthetic-q-late\", \"op\": \"update\"}}",
+      "decision": "PENDING_INDEPENDENT_AUDIT",
+      "why": "A correction or void remains linked to its superseded state.",
+      "residual_risk": "Owner-only review workflow; no real accounting approval or production attestation.",
+      "test_reference": "products-stage/datachronos/v3/test_operational_lineage.py",
+      "excerpt": "{\"receipt\": {\"hash\": \"511fa5527acf76213275fac9a4ed9e085d48e9a4bb9d5165064c81e8b90bd8c5\", \"previous\": \"5bee45f42f2acf449742139ea18f45a60f79a5bc4c8aba7158230da93ab1df23\", \"reason\": \"SYNTHETIC_REPLACE\"}, \"status\": \"PENDING_INDEPENDENT_AUDIT\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "datachronos",
+          "case_id": "Late update preserves earlier knowledge",
+          "decision": "PENDING_INDEPENDENT_AUDIT",
+          "policy_version": "operational-lineage-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "c3c13871ad33718c40eca24cfdb03c14b4f54af2179c15fd8c7893cf4e9517b2",
+          "evidence": [
+            {
+              "path": "products-stage/datachronos/v3/test_operational_lineage.py",
+              "sha256": "a31f576cf1fc85cbe6074617f88dd051100c60b22c76539afa1d9b543fac1908"
+            },
+            {
+              "path": "products-stage/datachronos/v3/operational-evidence/cases.json",
+              "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Owner-only review workflow; no real accounting approval or production attestation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "b468d0a697016baf17eb106a9de43fad38854be3419630409f9cd1fa107036fb"
+      }
+    },
+    {
+      "name": "Late delete preserves earlier knowledge",
+      "input": "{\"event\": {\"event_id\": \"synthetic-q-late\", \"op\": \"delete\"}}",
+      "decision": "PENDING_INDEPENDENT_AUDIT",
+      "why": "A correction or void remains linked to its superseded state.",
+      "residual_risk": "Owner-only review workflow; no real accounting approval or production attestation.",
+      "test_reference": "products-stage/datachronos/v3/test_operational_lineage.py",
+      "excerpt": "{\"receipt\": {\"hash\": \"ca290ac6fd1d88bba242f439f2a2093870e0209010ea7c45a0baaf57ebba2144\", \"previous\": \"511fa5527acf76213275fac9a4ed9e085d48e9a4bb9d5165064c81e8b90bd8c5\", \"reason\": \"SYNTHETIC_VOID\"}, \"status\": \"PENDING_INDEPENDENT_AUDIT\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "datachronos",
+          "case_id": "Late delete preserves earlier knowledge",
+          "decision": "PENDING_INDEPENDENT_AUDIT",
+          "policy_version": "operational-lineage-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "b468d0a697016baf17eb106a9de43fad38854be3419630409f9cd1fa107036fb",
+          "evidence": [
+            {
+              "path": "products-stage/datachronos/v3/test_operational_lineage.py",
+              "sha256": "a31f576cf1fc85cbe6074617f88dd051100c60b22c76539afa1d9b543fac1908"
+            },
+            {
+              "path": "products-stage/datachronos/v3/operational-evidence/cases.json",
+              "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Owner-only review workflow; no real accounting approval or production attestation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "288df3f1eb20bfc5489268fa0ea60e797be3a057ae7d2e036e6231811a33ce8c"
+      }
+    },
+    {
+      "name": "Dirty account code rejected at release",
+      "input": "{\"account\": \"unrecognized\"}",
+      "decision": "HOLD",
+      "why": "Failed release leaves no partial row or consumed ledger version.",
+      "residual_risk": "Owner-only review workflow; no real accounting approval or production attestation.",
+      "test_reference": "products-stage/datachronos/v3/test_operational_lineage.py",
+      "excerpt": "{\"reason_code\": \"CLOSED_PERIOD_LATE_ARRIVAL\", \"request_hash\": \"025f1f234130d77853fc801ec0b596eccf77706aa172aa5a97716b87cc2b3ef5\", \"status\": \"HOLD\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "datachronos",
+          "case_id": "Dirty account code rejected at release",
+          "decision": "HOLD",
+          "policy_version": "operational-lineage-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "288df3f1eb20bfc5489268fa0ea60e797be3a057ae7d2e036e6231811a33ce8c",
+          "evidence": [
+            {
+              "path": "products-stage/datachronos/v3/test_operational_lineage.py",
+              "sha256": "a31f576cf1fc85cbe6074617f88dd051100c60b22c76539afa1d9b543fac1908"
+            },
+            {
+              "path": "products-stage/datachronos/v3/operational-evidence/cases.json",
+              "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Owner-only review workflow; no real accounting approval or production attestation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "0d4e9e536abc320bfcd7f7141d143c5216dc1fb97de958a9015e5040c3e0be78"
+      }
+    },
+    {
+      "name": "Pending review queue fills",
+      "input": "{\"pending\": 100}",
+      "decision": "HOLD",
+      "why": "A stalled reviewer cannot create an unlimited backlog.",
+      "residual_risk": "Owner-only review workflow; no real accounting approval or production attestation.",
+      "test_reference": "products-stage/datachronos/v3/test_operational_lineage.py",
+      "excerpt": "{\"reason\": \"quarantine capacity exhausted\", \"status\": \"HOLD\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "datachronos",
+          "case_id": "Pending review queue fills",
+          "decision": "HOLD",
+          "policy_version": "operational-lineage-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "0d4e9e536abc320bfcd7f7141d143c5216dc1fb97de958a9015e5040c3e0be78",
+          "evidence": [
+            {
+              "path": "products-stage/datachronos/v3/test_operational_lineage.py",
+              "sha256": "a31f576cf1fc85cbe6074617f88dd051100c60b22c76539afa1d9b543fac1908"
+            },
+            {
+              "path": "products-stage/datachronos/v3/operational-evidence/cases.json",
+              "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Owner-only review workflow; no real accounting approval or production attestation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "339977ef12963b5209d7d13a0b0792745b23e4ca9576e281bd303940bc71a444"
+      }
+    }
+  ]
+}

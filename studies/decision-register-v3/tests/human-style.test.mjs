@@ -121,6 +121,13 @@ test("actual curated read-only response handler produces HOLD or clear unavailab
     assert.equal(body.status,"HOLD");
     assert.equal(body.cases.length,11);
     assert.ok(body.cases.every(x=>x.status==="HOLD"&&x.human_override_rate===null));
+    for (const x of body.cases) {
+      const {receiptSha256,...payload}=x.decisionObject;
+      assert.equal(x.decisionObject.status,"HOLD");
+      assert.equal(x.decisionObject.reviewerCapacity.allocated,0);
+      assert.ok(x.decisionObject.missingEvidence.includes("independentReview"));
+      assert.equal(await sha(JSON.stringify(payload)),receiptSha256);
+    }
     unavailable=true;
     const failure=await handler(request);
     assert.equal(failure.status,503);

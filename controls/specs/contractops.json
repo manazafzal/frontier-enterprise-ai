@@ -1,0 +1,151 @@
+{
+  "system": "contractops",
+  "repository": "lab",
+  "title": "ContractOps",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Resolve fictional contract clauses and renewal notice windows after a valid principal scope check.",
+  "forbidden": "Real contractual advice or release of restricted sources.",
+  "required_evidence": "Explicit valid tenant/principal groups and exact positive authorization epoch, matched dated source evidence.",
+  "incomplete_evidence": "Malformed or missing explicit principal, inaccessible source or incomplete evidence.",
+  "fail_closed": "REVIEW with empty fields, citations, graph, rank results and deltas; no default inheritance for explicit bad identity.",
+  "resource_bound": "256-byte HTTP body; fixed 29 source documents, 14 contracts; supported renewal notice 1–365 days.",
+  "receipt_scope": "Source digests and manifest; output test evidence checks references but no independent reviewer signature.",
+  "engineering_decision": "Validate both explicit current/prior search principals before retrieval/ranking.",
+  "residual_risk": "Fictional role identities and registry; no authenticated customer tenancy or legal advice.",
+  "dependencies": "Python 3.12 and local repository requirements; standard-library regression runner.",
+  "recorded_at": "2026-12-31T05:55:00Z",
+  "policy_version": "supporting-control-uplift-v1",
+  "artifacts": [
+    {
+      "path": "products-stage/contractops/tests/test_principal_contract.py",
+      "role": "input"
+    },
+    {
+      "path": "products-stage/contractops/evidence/control-regressions.json",
+      "role": "output"
+    }
+  ],
+  "cases": [
+    {
+      "name": "test_delta_with_missing_authorization_is_empty_review",
+      "input": "delta with missing authorization is empty review",
+      "decision": "REVIEW",
+      "why": "Exercises the ContractOps decision boundary: delta with missing authorization is empty review.",
+      "residual_risk": "Fictional role identities and registry; no authenticated customer tenancy or legal advice.",
+      "test_reference": "products-stage/contractops/tests/test_principal_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/contractops/tests/test_principal_contract.py",
+        "products-stage/contractops/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_explicit_empty_cannot_inherit_default_fixture_principal",
+      "input": "explicit empty cannot inherit default fixture principal",
+      "decision": "REVIEW",
+      "why": "Exercises the ContractOps decision boundary: explicit empty cannot inherit default fixture principal.",
+      "residual_risk": "Fictional role identities and registry; no authenticated customer tenancy or legal advice.",
+      "test_reference": "products-stage/contractops/tests/test_principal_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/contractops/tests/test_principal_contract.py",
+        "products-stage/contractops/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_explicit_malformed_current_principal_never_releases_source",
+      "input": "explicit malformed current principal never releases source",
+      "decision": "REVIEW",
+      "why": "Exercises the ContractOps decision boundary: explicit malformed current principal never releases source.",
+      "residual_risk": "Fictional role identities and registry; no authenticated customer tenancy or legal advice.",
+      "test_reference": "products-stage/contractops/tests/test_principal_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/contractops/tests/test_principal_contract.py",
+        "products-stage/contractops/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_omitted_fixture_principal_and_explicit_valid_identical",
+      "input": "omitted fixture principal and explicit valid identical",
+      "decision": "MONITOR",
+      "why": "Exercises the ContractOps decision boundary: omitted fixture principal and explicit valid identical.",
+      "residual_risk": "Fictional role identities and registry; no authenticated customer tenancy or legal advice.",
+      "test_reference": "products-stage/contractops/tests/test_principal_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/contractops/tests/test_principal_contract.py",
+        "products-stage/contractops/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_principal_groups_require_unambiguous_sequence",
+      "input": "principal groups require unambiguous sequence",
+      "decision": "REVIEW",
+      "why": "Exercises the ContractOps decision boundary: principal groups require unambiguous sequence.",
+      "residual_risk": "Fictional role identities and registry; no authenticated customer tenancy or legal advice.",
+      "test_reference": "products-stage/contractops/tests/test_principal_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/contractops/tests/test_principal_contract.py",
+        "products-stage/contractops/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_principal_requires_exact_positive_integer_epoch",
+      "input": "principal requires exact positive integer epoch",
+      "decision": "REVIEW",
+      "why": "Exercises the ContractOps decision boundary: principal requires exact positive integer epoch.",
+      "residual_risk": "Fictional role identities and registry; no authenticated customer tenancy or legal advice.",
+      "test_reference": "products-stage/contractops/tests/test_principal_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/contractops/tests/test_principal_contract.py",
+        "products-stage/contractops/evidence/control-regressions.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_principal_contract.py",
+        "-v"
+      ],
+      "cwd": "products-stage/contractops",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "products-stage/contractops/evidence/control-regressions.json",
+        "format": "unittest"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "NOT_APPLICABLE",
+      "reference": "Native solve accepts scalar scope; byte cap applies at separate local HTTP wrapper."
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "NOT_APPLICABLE",
+      "reference": "Native API has fixed registered history, no caller-supplied sequence."
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  }
+}

@@ -1,5 +1,6 @@
 // Reviewer-facing absolute-plus-relative decision wrapper. Original paired engine is immutable.
 import { evaluate, fixture } from './evaldiff.mjs';
+import { runControlled } from './release-control-v1.mjs';
 
 const DEFAULT_SLICES = ['standard', 'priority'];
 const MAX_PAIRS = 10000;
@@ -257,6 +258,7 @@ function blocked(summary, details = {}) {
   };
 }
 export async function run(input = {}) {
+  if (input?.mode === 'controlled') return runControlled(input, { legacyRun: run, exactLower });
   try {
     const { mode, policy, slices, rows, coverage } = prepare(input);
     const provenance =

@@ -45,6 +45,18 @@ jobs:
                       raise SystemExit(f'{item}:{index} exceeds 120 characters')
           PY
       - run: npm test
+      - name: Shared contract and native operational evidence
+        run: |
+          (cd controls && sha256sum -c SHA256SUMS && python -m unittest -v test_contract.py)
+          node scripts/decision-register-control-evidence.mjs --verify
+          sha256sum -c evidence/decision-register-control/SHA256SUMS
+          node evidence/release-control-v1/verify.mjs
+          (cd evidence/release-control-v1 && sha256sum -c SHA256SUMS)
+          python controls/gateway_failure_adapter.py > "$RUNNER_TEMP/gateway-injection.json"
+          cmp "$RUNNER_TEMP/gateway-injection.json" controls/injections/gateway_failure_output.json
+          python controls/register_failure_adapter.py > "$RUNNER_TEMP/register-injection.json"
+          cmp "$RUNNER_TEMP/register-injection.json" controls/injections/decision-register-failure-results.json
+          python evidence/release-control-v1/failure-injection.py
       - name: Offline release preflight and recorded evidence integrity
         run: |
           node --test studies/release-v4/test.mjs studies/release-v4/disposition.test.mjs
@@ -116,6 +128,7 @@ jobs:
           python tests/chronicle-ui-race.py "$CHROMIUM_BIN"
           python tests/phase2-browser.py "$CHROMIUM_BIN"
           python tests/release-gate-review-browser.py "$CHROMIUM_BIN"
+          python tests/release-control-v1-browser.py "$CHROMIUM_BIN"
           python tests/release-file-safety-browser.py "$CHROMIUM_BIN"
           python tests/decision-register-replay-browser.py "$CHROMIUM_BIN"
           python tests/decision-register-classifier-browser.py "$CHROMIUM_BIN"

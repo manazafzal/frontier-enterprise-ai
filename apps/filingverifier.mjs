@@ -95,7 +95,7 @@ function normalize(input = {}) {
 const fixtureAcc = (n) => '0000000000-24-' + String(n).padStart(6, '0');
 function bundled(p) {
   const unit = p.unit;
-  const make = (tag, val, next, amend = false) => ({
+  const make = (tag, val, next) => ({
     units: {
       [unit]: [
         {
@@ -112,7 +112,7 @@ function bundled(p) {
           val: next,
           accn: fixtureAcc(2),
           filed: p.end,
-          form: amend ? '10-K/A' : '10-K',
+          form: '10-K/A', // The same synthetic accession has one consistent filing form.
         },
       ],
     },
@@ -122,12 +122,11 @@ function bundled(p) {
     entityName: 'Fictional Meridian Manufacturing — synthetic demonstration',
     facts: {
       'us-gaap': {
-        Assets: make('Assets', 125000000, 126000000, true),
+        Assets: make('Assets', 125000000, 126000000),
         LiabilitiesAndStockholdersEquity: make(
           'LiabilitiesAndStockholdersEquity',
           125000000,
           126000000,
-          true,
         ),
         RevenueFromContractWithCustomerExcludingAssessedTax: make(
           'RevenueFromContractWithCustomerExcludingAssessedTax',
@@ -135,7 +134,7 @@ function bundled(p) {
           80000000,
         ),
         CostOfRevenue: make('CostOfRevenue', 50000000, 50000000),
-        GrossProfit: make('GrossProfit', 30000000, 29000000, true),
+        GrossProfit: make('GrossProfit', 30000000, 29000000),
       },
     },
   };
@@ -216,6 +215,25 @@ export function evaluate(data, input = {}) {
         reason: 'Conflicting values or metadata for same tag, period, unit and accession',
       });
     else unique.push(first);
+  }
+  // Filing date and form identify the filing, not a particular fact.
+  // Refuse all rows for an accession whose metadata conflicts across tags.
+  const metadata = new Map(),
+    inconsistent = new Set();
+  for (const r of rows) {
+    const identity = r.filed + '|' + r.form;
+    if (metadata.has(r.accession) && metadata.get(r.accession) !== identity)
+      inconsistent.add(r.accession);
+    metadata.set(r.accession, identity);
+  }
+  if (inconsistent.size) {
+    for (const row of unique.filter((r) => inconsistent.has(r.accession)))
+      ambiguity.push({
+        key: row.tag + '|' + row.accession,
+        reason: 'Filing metadata conflict across tags',
+      });
+    for (let i = unique.length - 1; i >= 0; i--)
+      if (inconsistent.has(unique[i].accession)) unique.splice(i, 1);
   }
   const serial = (r) => ({ ...r, value: r.value.toString() });
   unique.sort(

@@ -1,0 +1,714 @@
+{
+  "scope": "Canonical input mutations replayed through actual local engines and disposable PostgreSQL.",
+  "counts": {
+    "PASS": 64,
+    "FAIL": 0,
+    "N/A": 6
+  },
+  "cases": [
+    {
+      "system": "agent-gateway",
+      "fault": "capacity_exhaustion",
+      "status": "N/A",
+      "observation": {
+        "status": "N/A",
+        "reason": "Gateway does not admit a capacity count on this operation input; transport quotas have separate tests"
+      },
+      "source": "gateway_failure_output.json"
+    },
+    {
+      "system": "agent-gateway",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "first": "ALLOW",
+        "second": "DENY",
+        "reason": "IDEMPOTENCY_CONFLICT",
+        "dispatches": 1,
+        "reservations": 1
+      },
+      "source": "gateway_failure_output.json"
+    },
+    {
+      "system": "agent-gateway",
+      "fault": "late_data",
+      "status": "N/A",
+      "observation": {
+        "status": "N/A",
+        "reason": "No ordered batch ingestion in this single-request RPC profile"
+      },
+      "source": "gateway_failure_output.json"
+    },
+    {
+      "system": "agent-gateway",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "decision": "DENY",
+        "dispatches": 0,
+        "reservations": 0
+      },
+      "source": "gateway_failure_output.json"
+    },
+    {
+      "system": "agent-gateway",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "decision": "DENY",
+        "outcome": "WITHHELD",
+        "session": "FAILED",
+        "dispatches": 0,
+        "reservations": 1
+      },
+      "source": "gateway_failure_output.json"
+    },
+    {
+      "system": "causalguard",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "decision": "REFUSE"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "causalguard",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "decision": "REFUSE"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "causalguard",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": {
+        "ate": 10,
+        "decision": "ESTIMATE"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "causalguard",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "decision": "REFUSE"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "causalguard",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "decision": "REFUSE"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "contractops",
+      "fault": "capacity_exhaustion",
+      "status": "N/A",
+      "observation": "Native solve accepts scalar scope; byte cap applies at separate local HTTP wrapper.",
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "contractops",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "citations": 0,
+        "decision": "REVIEW"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "contractops",
+      "fault": "late_data",
+      "status": "N/A",
+      "observation": "Native API has fixed registered history, no caller-supplied sequence.",
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "contractops",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "citations": 0,
+        "decision": "REVIEW"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "contractops",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "citations": 0,
+        "decision": "REVIEW"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "datachronos",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "head_unchanged": true,
+        "last_rejected": true,
+        "reserved_holds": 100
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "datachronos",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "different_digest_rejected": true,
+        "head_unchanged": true,
+        "stage": "HOLD"
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "datachronos",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": {
+        "delta_pence": 1134,
+        "historical_preserved": true,
+        "released": "PENDING_INDEPENDENT_AUDIT",
+        "staged": "HOLD"
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "datachronos",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "head_unchanged": true,
+        "release_rejected": true,
+        "stage": "HOLD"
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "datachronos",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "head_unchanged": true,
+        "release_rejected": true,
+        "stage": "HOLD"
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "decision-register",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "chainVerified": true,
+        "event": "CAPACITY_HELD",
+        "previousHash": "3e06efb1ded21fc0503bf83107b0954c0fcc9c93d5e827cd14495c58720faf7f",
+        "reason": "EXHAUSTED",
+        "receiptHash": "bb9a1478bfbf03d040df8b1eaa80deff751cb1fe3ad47b93e83dafbcc85e2bc0",
+        "verdict": "HOLD"
+      },
+      "source": "decision-register-failure-results.json"
+    },
+    {
+      "system": "decision-register",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "manifestSha256": "667a9b86db14ff1dfc27652218e90cf1cc3608774a58911f0dbd8a2e0d096e63",
+        "personalProposal": "unknown",
+        "personalTruth": "UNKNOWN",
+        "reason": "INDEPENDENT_CONFIRMATION_REQUIRED",
+        "verdict": "HOLD"
+      },
+      "source": "decision-register-failure-results.json"
+    },
+    {
+      "system": "decision-register",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": [
+        {
+          "manifestSha256": "9889278a67972770087d8b0c603f028db08b33a436ff4c08c98e0d20feb34190",
+          "reason": "INDEPENDENT_CONFIRMATION_REQUIRED",
+          "verdict": "HOLD",
+          "version": 2
+        },
+        {
+          "manifestSha256": "22abb1b52b8c8a986fe54a62f9c7d01876ab730f5a51723f630eecb7cda54187",
+          "reason": "STALE_SOURCE_REVISION",
+          "verdict": "HOLD",
+          "version": 1
+        }
+      ],
+      "source": "decision-register-failure-results.json"
+    },
+    {
+      "system": "decision-register",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "code": "INVALID_INPUT",
+        "status": 400,
+        "verdict": "REJECT"
+      },
+      "source": "decision-register-failure-results.json"
+    },
+    {
+      "system": "decision-register",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "code": "INVALID_INPUT",
+        "status": 400,
+        "verdict": "REJECT"
+      },
+      "source": "decision-register-failure-results.json"
+    },
+    {
+      "system": "dispute-trace",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "decision": "INVALID"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "dispute-trace",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "decision": "INVALID"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "dispute-trace",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": {
+        "decision": "CUSTOMER_CONFIRMED"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "dispute-trace",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "decision": "INVALID"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "dispute-trace",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "decision": "INVALID"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "filingverifier",
+      "fault": "capacity_exhaustion",
+      "status": "N/A",
+      "observation": "Native evaluator iterates available standard facts; provider body byte cap is in separate network adapter (not invoked).",
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "filingverifier",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "decision": "ABSTAIN"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "filingverifier",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": {
+        "decision": "PASS"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "filingverifier",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "decision": "ABSTAIN"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "filingverifier",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "decision": "ABSTAIN"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "gridshift-live",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "gridshift-live",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "gridshift-live",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "gridshift-live",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "gridshift-live",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "incident-atlas",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "error": "invalid execution budget or repeat count",
+        "probe_calls": 0
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "incident-atlas",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "attribution": null,
+        "missing_signals": [
+          "reconciled_provider_attribution"
+        ],
+        "status": "REVIEW"
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "incident-atlas",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": {
+        "independent_causal_validation": false,
+        "same_as_ordered": true,
+        "status": "PROVIDER_FINAL_ATTRIBUTION"
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "incident-atlas",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "candidate_repairs": [],
+        "missing_signals": [
+          "complete_collector_packet"
+        ],
+        "status": "REVIEW",
+        "trial_group_state": "REVIEW"
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "incident-atlas",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "candidate_repairs": [],
+        "missing_signals": [
+          "complete_collector_packet"
+        ],
+        "status": "REVIEW",
+        "trial_group_state": "REVIEW"
+      },
+      "source": "shared_failure_results.json"
+    },
+    {
+      "system": "labelforge",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "labelforge",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "labelforge",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "labelforge",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "labelforge",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "decision": "REJECT"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "ledgertrace",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "decision": "BLOCK"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "ledgertrace",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "decision": "REVIEW"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "ledgertrace",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": {
+        "decision": "REVIEW"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "ledgertrace",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "decision": "REVIEW"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "ledgertrace",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "decision": "REVIEW"
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "proofweave",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "admitted": [],
+        "decision": "HOLD",
+        "injector": "capacity_exhaustion",
+        "reason": "NO_FEASIBLE_INDIVIDUAL_PLAN",
+        "sideEffects": "NONE"
+      },
+      "source": "shared-proof-evidence.json"
+    },
+    {
+      "system": "proofweave",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "admitted": [],
+        "decision": "COMPUTE_WITHHELD",
+        "injector": "conflicting_evidence",
+        "reason": "TAIL_BOUND_CONTRADICTS_DECLARED_WORLD",
+        "sideEffects": "NONE"
+      },
+      "source": "shared-proof-evidence.json"
+    },
+    {
+      "system": "proofweave",
+      "fault": "late_data",
+      "status": "N/A",
+      "observation": {
+        "applicable": false,
+        "reason": "Immutable case and correction worlds are not arrival-ordered event streams"
+      },
+      "source": "shared-proof-evidence.json"
+    },
+    {
+      "system": "proofweave",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "admitted": [],
+        "decision": "COMPUTE_WITHHELD",
+        "injector": "missing_field",
+        "reason": "TAIL_BOUND_UNKNOWN",
+        "sideEffects": "NONE"
+      },
+      "source": "shared-proof-evidence.json"
+    },
+    {
+      "system": "proofweave",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "admitted": [],
+        "decision": "COMPUTE_WITHHELD",
+        "injector": "schema_drift",
+        "reason": "TAIL_POLICY_REQUIRED",
+        "sideEffects": "NONE"
+      },
+      "source": "shared-proof-evidence.json"
+    },
+    {
+      "system": "release-gate",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": "BLOCK",
+      "source": "failure-injection-results.json"
+    },
+    {
+      "system": "release-gate",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": "BLOCK",
+      "source": "failure-injection-results.json"
+    },
+    {
+      "system": "release-gate",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": "PASS",
+      "source": "failure-injection-results.json"
+    },
+    {
+      "system": "release-gate",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": "BLOCK",
+      "source": "failure-injection-results.json"
+    },
+    {
+      "system": "release-gate",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": "BLOCK",
+      "source": "failure-injection-results.json"
+    },
+    {
+      "system": "revenue-reconcile",
+      "fault": "capacity_exhaustion",
+      "status": "PASS",
+      "observation": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "revenue-reconcile",
+      "fault": "conflicting_evidence",
+      "status": "PASS",
+      "observation": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "revenue-reconcile",
+      "fault": "late_data",
+      "status": "PASS",
+      "observation": {
+        "decision": "PROPOSE_REVIEW",
+        "external_effects": 0
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "revenue-reconcile",
+      "fault": "missing_field",
+      "status": "PASS",
+      "observation": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "source": "supporting-faults.json"
+    },
+    {
+      "system": "revenue-reconcile",
+      "fault": "schema_drift",
+      "status": "PASS",
+      "observation": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "source": "supporting-faults.json"
+    }
+  ]
+}

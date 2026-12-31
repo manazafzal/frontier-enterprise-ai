@@ -195,7 +195,7 @@ function renderPreview() {
     : record && !unchanged()
       ? 'Unsaved changes. Any saved change reopens the record and invalidates earlier approval.'
       : record
-        ? 'Input matches confirmed version ' + record.version + '.'
+        ? 'Input matches saved version ' + record.version + '.'
         : 'Not yet saved. Start with your six explicit assumptions.';
 }
 function renderRecord() {
@@ -212,7 +212,14 @@ function renderRecord() {
   $('review-hold-note').textContent = latestUnverified
     ? 'The historical operation was recorded, but the latest saved state is unknown. Refresh before review.'
     : record?.state === 'HOLD'
-      ? record.holdReason || 'Resolve missing evidence before independent review.'
+      ? (record.holdReason || 'Resolve missing evidence before independent review.') +
+        (record.decisionObject
+          ? ' Evidence declarations: ' +
+            record.decisionObject.evidenceCompleteness.complete +
+            '/' +
+            record.decisionObject.evidenceCompleteness.required +
+            ' (not confidence).'
+          : '')
       : record?.state === 'IN_REVIEW'
         ? 'A separate reviewer must check this exact version.'
         : record?.state === 'APPROVED'
@@ -270,18 +277,22 @@ function renderRecord() {
     ? 'Use Refresh latest record. Do not rely on the historical approval or perform a new action.'
     : !record
       ? 'An author can save a fictional intake to create a versioned record.'
-      : record.state === 'HOLD' || unknown.length
-        ? 'HOLD: resolve missing evidence or choose a matching fictional scenario.'
-        : record.state === 'DRAFT'
-          ? 'Author submits the saved version when all assumptions are explicit.'
-          : record.state === 'IN_REVIEW'
-            ? ownRecord()
-              ? 'Switch to a separate mock reviewer. You cannot approve your own intake.'
-              : 'Independent reviewer checks scope, assumptions and draft categories; approve or return.'
-            : record.state === 'APPROVED'
-              ? 'The original author can mark this independently reviewed version ' +
-                'recorded locally. Any edit will reopen it.'
-              : 'Edit and save as the author to see the change-watch reopen the record.';
+      : record.classifierVersion && !record.decisionObject
+        ? 'Legacy record: the author must save and reopen under the current evidence contract.'
+        : record.state === 'HOLD' && record.decisionObject?.holdKind === 'REVIEW_CAPACITY'
+          ? 'HOLD: review capacity unavailable. Retry submitting this saved version when capacity returns.'
+          : record.state === 'HOLD' || unknown.length
+            ? 'HOLD: resolve missing evidence or choose a matching fictional scenario.'
+            : record.state === 'DRAFT'
+              ? 'Author submits the saved version when all assumptions are explicit.'
+              : record.state === 'IN_REVIEW'
+                ? ownRecord()
+                  ? 'Switch to a separate mock reviewer. You cannot approve your own intake.'
+                  : 'Independent reviewer checks scope, assumptions and draft categories; approve or return.'
+                : record.state === 'APPROVED'
+                  ? 'The original author can mark this independently reviewed version ' +
+                    'recorded locally. Any edit will reopen it.'
+                  : 'Edit and save as the author to see the change-watch reopen the record.';
   $('review-next-action').textContent = note;
 }
 function updateControls() {
@@ -289,10 +300,12 @@ function updateControls() {
   const author = hasRole('author') && (!record || ownRecord());
   const dirty = record ? !unchanged() : Boolean($('review-case').value);
   const editable = author && !locked;
+  const legacy = Boolean(record?.classifierVersion && !record.decisionObject);
   $('review-case').disabled = !editable || Boolean(record);
   for (const k of factKeys) $('review-fact-' + k).disabled = !editable;
   for (const k of ['vendor', 'data', 'rules']) $('review-' + k).disabled = !editable;
-  $('save-review').disabled = !editable || !$('review-case').value || (record && !dirty);
+  $('save-review').disabled =
+    !editable || !$('review-case').value || (record && !dirty && !legacy);
   $('save-review').textContent = record ? 'Save changes and reopen' : 'Save fictional intake';
   $('new-review').disabled = locked || !hasRole('author');
   $('refresh-review').disabled = !actor || busy || Boolean(pending);
@@ -304,13 +317,18 @@ function updateControls() {
   $('disconnect-review').disabled = !actor || busy;
   $('submit-review').disabled =
     locked ||
+    legacy ||
     dirty ||
     !record ||
     !hasRole('author') ||
     !ownRecord() ||
-    record.state !== 'DRAFT';
+    !(
+      record.state === 'DRAFT' ||
+      (record.state === 'HOLD' && record.decisionObject?.holdKind === 'REVIEW_CAPACITY')
+    );
   const reviewerCan = Boolean(
     !locked &&
+      !legacy &&
       !dirty &&
       record &&
       record.state === 'IN_REVIEW' &&
@@ -324,6 +342,7 @@ function updateControls() {
     !reviewerCan || !isReturnReason($('review-return-reason').value);
   $('publish-review').disabled =
     locked ||
+    legacy ||
     dirty ||
     !record ||
     record.state !== 'APPROVED' ||
@@ -517,7 +536,12 @@ async function dispatchPending() {
       return;
     }
     applyConfirmedRecord(next);
-    setMessage(operation.label + ' confirmed · record version ' + next.version + '.');
+    if (next.state === 'HOLD' && next.decisionObject?.holdKind === 'REVIEW_CAPACITY')
+      setMessage(
+        'HOLD · ' + next.holdReason + ' Recorded at version ' + next.version + '.',
+        true,
+      );
+    else setMessage(operation.label + ' confirmed · record version ' + next.version + '.');
   } catch (error) {
     if (!error.uncertain) pending = null;
     setMessage(

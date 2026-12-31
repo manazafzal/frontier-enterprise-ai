@@ -1,0 +1,375 @@
+{
+  "system": "incident-atlas",
+  "repository": "lab",
+  "title": "Incident Atlas",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Report incomplete or complete signals and bounded repair candidates for owned isolated synthetic replay or historical notice chronology.",
+  "forbidden": "Infer unsupported root cause, recommend real intervention, claim global minimum or production diagnosis.",
+  "required_evidence": "Complete manifest, consistent HTTP/trace context, identity/parentage/time, known reset and repeated observations.",
+  "incomplete_evidence": "Missing spans, invalid context, conflicting telemetry, inaccessible collector, insufficient attribution.",
+  "fail_closed": "REVIEW, explicit missing signals, null incomplete counts and no candidate repair claim.",
+  "resource_bound": "Bounded repeat groups and finite intervention search; existing declared experiment cap; no automatic repair.",
+  "receipt_scope": "Deterministic hash-linked native case receipts, explicitly no signature; exact saved output replay.",
+  "engineering_decision": "Require complete trace evidence before diagnosis, preserving unknown cases instead of conflating them with failures.",
+  "residual_risk": "Complete visible telemetry may still omit uninstrumented dependencies; no real causality, SLO or independent incident labels.",
+  "dependencies": "Python 3.12, pinned OpenTelemetry in v3 requirements.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "tests/test_operational_review_cases.py"
+      ],
+      "cwd": "products-stage/incident-atlas/v3",
+      "timeout_seconds": 300,
+      "stdout_fixture": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json"
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared_failure_results.json"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+      "role": "input",
+      "sha256": "360a169ded28800762b878a3a0b6834d88696bc15f119f07695bc2bf7a8a6da7"
+    },
+    {
+      "path": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json",
+      "role": "output",
+      "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+    }
+  ],
+  "cases": [
+    {
+      "name": "Complete healthy trace",
+      "input": "Complete healthy trace; exact frozen input is in the recorded case JSON.",
+      "decision": "NO_FAILURE_OBSERVED",
+      "why": "Avoid proposing an intervention when no fixture failure is observed.",
+      "residual_risk": "Complete local telemetry does not establish independent production causation.",
+      "test_reference": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+      "excerpt": "{\"attribution\": null, \"candidate_repairs\": [], \"executions\": 3, \"group_states\": [\"SUCCESS\"], \"missing_signals\": [], \"reason\": null, \"status\": \"NO_FAILURE_OBSERVED\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "incident-atlas",
+          "case_id": "Complete healthy trace",
+          "decision": "NO_FAILURE_OBSERVED",
+          "policy_version": "operational-review-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": null,
+          "evidence": [
+            {
+              "path": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+              "sha256": "360a169ded28800762b878a3a0b6834d88696bc15f119f07695bc2bf7a8a6da7"
+            },
+            {
+              "path": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json",
+              "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+            }
+          ],
+          "residual_risk_flags": [
+            "Complete local telemetry does not establish independent production causation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "1aeb0453b5c38c40991d6f6ac90299cde43f0beef2dba5c020af3e9ce8fec8fe"
+      }
+    },
+    {
+      "name": "Interrupted downstream telemetry",
+      "input": "Interrupted downstream telemetry; exact frozen input is in the recorded case JSON.",
+      "decision": "REVIEW",
+      "why": "One visible symptom cannot establish a recovery plan.",
+      "residual_risk": "Complete local telemetry does not establish independent production causation.",
+      "test_reference": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+      "excerpt": "{\"attribution\": null, \"candidate_repairs\": [], \"executions\": 3, \"group_states\": [\"REVIEW\"], \"missing_signals\": [\"complete_route_and_span_manifest\"], \"reason\": \"collector visibility failure\", \"status\": \"REVIEW\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "incident-atlas",
+          "case_id": "Interrupted downstream telemetry",
+          "decision": "REVIEW",
+          "policy_version": "operational-review-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "1aeb0453b5c38c40991d6f6ac90299cde43f0beef2dba5c020af3e9ce8fec8fe",
+          "evidence": [
+            {
+              "path": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+              "sha256": "360a169ded28800762b878a3a0b6834d88696bc15f119f07695bc2bf7a8a6da7"
+            },
+            {
+              "path": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json",
+              "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+            }
+          ],
+          "residual_risk_flags": [
+            "Complete local telemetry does not establish independent production causation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "1ae1a09bca129fd0094f7815002d716ba0b40ed15a16237f63b69eb32ad0b12d"
+      }
+    },
+    {
+      "name": "Trace context does not join",
+      "input": "Trace context does not join; exact frozen input is in the recorded case JSON.",
+      "decision": "REVIEW",
+      "why": "Wrongly linked spans cannot justify changing another service.",
+      "residual_risk": "Complete local telemetry does not establish independent production causation.",
+      "test_reference": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+      "excerpt": "{\"attribution\": null, \"candidate_repairs\": [], \"executions\": 3, \"group_states\": [\"REVIEW\"], \"missing_signals\": [\"valid_trace_identity_parentage_and_time\"], \"reason\": \"visibility or baseline reset failure\", \"status\": \"REVIEW\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "incident-atlas",
+          "case_id": "Trace context does not join",
+          "decision": "REVIEW",
+          "policy_version": "operational-review-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "1ae1a09bca129fd0094f7815002d716ba0b40ed15a16237f63b69eb32ad0b12d",
+          "evidence": [
+            {
+              "path": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+              "sha256": "360a169ded28800762b878a3a0b6834d88696bc15f119f07695bc2bf7a8a6da7"
+            },
+            {
+              "path": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json",
+              "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+            }
+          ],
+          "residual_risk_flags": [
+            "Complete local telemetry does not establish independent production causation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "ac7ca6992e91bdd35e854fd99c3a4a1b5e0e0c15f347c606f0ccd91a6dd35bd3"
+      }
+    },
+    {
+      "name": "Collector and HTTP disagree",
+      "input": "Collector and HTTP disagree; exact frozen input is in the recorded case JSON.",
+      "decision": "REVIEW",
+      "why": "A status conflict must be resolved before any intervention.",
+      "residual_risk": "Complete local telemetry does not establish independent production causation.",
+      "test_reference": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+      "excerpt": "{\"attribution\": null, \"candidate_repairs\": [], \"executions\": 3, \"group_states\": [\"REVIEW\"], \"missing_signals\": [\"consistent_http_and_terminal_status\"], \"reason\": \"collector visibility failure\", \"status\": \"REVIEW\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "incident-atlas",
+          "case_id": "Collector and HTTP disagree",
+          "decision": "REVIEW",
+          "policy_version": "operational-review-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "ac7ca6992e91bdd35e854fd99c3a4a1b5e0e0c15f347c606f0ccd91a6dd35bd3",
+          "evidence": [
+            {
+              "path": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+              "sha256": "360a169ded28800762b878a3a0b6834d88696bc15f119f07695bc2bf7a8a6da7"
+            },
+            {
+              "path": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json",
+              "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+            }
+          ],
+          "residual_risk_flags": [
+            "Complete local telemetry does not establish independent production causation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "d74693556cc2f352e5ab44d496f3ee39a13392aadee7ead81de49eb6f18cb5d3"
+      }
+    },
+    {
+      "name": "Probe packet unavailable",
+      "input": "null",
+      "decision": "REVIEW",
+      "why": "An absent observation is not a service outage.",
+      "residual_risk": "Complete local telemetry does not establish independent production causation.",
+      "test_reference": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+      "excerpt": "{\"attribution\": null, \"candidate_repairs\": [], \"executions\": 3, \"group_states\": [\"REVIEW\"], \"missing_signals\": [\"complete_collector_packet\"], \"reason\": \"collector visibility failure\", \"status\": \"REVIEW\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "incident-atlas",
+          "case_id": "Probe packet unavailable",
+          "decision": "REVIEW",
+          "policy_version": "operational-review-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "d74693556cc2f352e5ab44d496f3ee39a13392aadee7ead81de49eb6f18cb5d3",
+          "evidence": [
+            {
+              "path": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+              "sha256": "360a169ded28800762b878a3a0b6834d88696bc15f119f07695bc2bf7a8a6da7"
+            },
+            {
+              "path": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json",
+              "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+            }
+          ],
+          "residual_risk_flags": [
+            "Complete local telemetry does not establish independent production causation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "4c1367073fc412c1c74594e2c0b3516250035c7e89ec2c774b02663bdbcface2"
+      }
+    },
+    {
+      "name": "Public notice before attribution",
+      "input": "Public notice before attribution; exact frozen input is in the recorded case JSON.",
+      "decision": "REVIEW",
+      "why": "A later provider statement cannot be used to decide what was known earlier.",
+      "residual_risk": "Complete local telemetry does not establish independent production causation.",
+      "test_reference": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+      "excerpt": "{\"attribution\": null, \"candidate_repairs\": [], \"executions\": null, \"group_states\": [], \"missing_signals\": [\"explicit_provider_attribution\"], \"reason\": \"Correlated symptoms/recovery alone cannot establish a cause.\", \"status\": \"REVIEW\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "incident-atlas",
+          "case_id": "Public notice before attribution",
+          "decision": "REVIEW",
+          "policy_version": "operational-review-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "4c1367073fc412c1c74594e2c0b3516250035c7e89ec2c774b02663bdbcface2",
+          "evidence": [
+            {
+              "path": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+              "sha256": "360a169ded28800762b878a3a0b6834d88696bc15f119f07695bc2bf7a8a6da7"
+            },
+            {
+              "path": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json",
+              "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+            }
+          ],
+          "residual_risk_flags": [
+            "Complete local telemetry does not establish independent production causation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "af2c59c3b13f4931ce8412fa6f88e587c4fc9ea4c09745fac32e1b8235bf826f"
+      }
+    },
+    {
+      "name": "Final public provider report",
+      "input": "Final public provider report; exact frozen input is in the recorded case JSON.",
+      "decision": "PROVIDER_FINAL_ATTRIBUTION",
+      "why": "A later provider statement cannot be used to decide what was known earlier.",
+      "residual_risk": "Complete local telemetry does not establish independent production causation.",
+      "test_reference": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+      "excerpt": "{\"attribution\": \"SHARED_CONTROL_PLANE\", \"candidate_repairs\": [], \"executions\": null, \"group_states\": [], \"missing_signals\": [], \"reason\": \"Provider reported this broad attribution; independent causation not proven.\", \"status\": \"PROVIDER_FINAL_ATTRIBUTION\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "incident-atlas",
+          "case_id": "Final public provider report",
+          "decision": "PROVIDER_FINAL_ATTRIBUTION",
+          "policy_version": "operational-review-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "af2c59c3b13f4931ce8412fa6f88e587c4fc9ea4c09745fac32e1b8235bf826f",
+          "evidence": [
+            {
+              "path": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+              "sha256": "360a169ded28800762b878a3a0b6834d88696bc15f119f07695bc2bf7a8a6da7"
+            },
+            {
+              "path": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json",
+              "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+            }
+          ],
+          "residual_risk_flags": [
+            "Complete local telemetry does not establish independent production causation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "3206a32f1015b3ee176b175f4531a11cc215c41cfe43326bb16dc5e51e3af1c4"
+      }
+    },
+    {
+      "name": "Conflicting provider attribution",
+      "input": "Conflicting provider attribution; exact frozen input is in the recorded case JSON.",
+      "decision": "REVIEW",
+      "why": "A conflict requires qualified review instead of silently selecting one cause.",
+      "residual_risk": "Complete local telemetry does not establish independent production causation.",
+      "test_reference": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+      "excerpt": "{\"attribution\": null, \"candidate_repairs\": [], \"executions\": null, \"group_states\": [], \"missing_signals\": [\"reconciled_provider_attribution\"], \"reason\": \"Conflicting explicit attributions require human review.\", \"status\": \"REVIEW\"}",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "incident-atlas",
+          "case_id": "Conflicting provider attribution",
+          "decision": "REVIEW",
+          "policy_version": "operational-review-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:54:00Z",
+          "previous_digest": "3206a32f1015b3ee176b175f4531a11cc215c41cfe43326bb16dc5e51e3af1c4",
+          "evidence": [
+            {
+              "path": "products-stage/incident-atlas/v3/tests/test_operational_review_cases.py",
+              "sha256": "360a169ded28800762b878a3a0b6834d88696bc15f119f07695bc2bf7a8a6da7"
+            },
+            {
+              "path": "products-stage/incident-atlas/v3/evidence/operational-review-cases.json",
+              "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+            }
+          ],
+          "residual_risk_flags": [
+            "Complete local telemetry does not establish independent production causation."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "b77fa3e12408ac1b47e8dadf589eabcdf1b0bb47134c6f649579914be7178500"
+      }
+    }
+  ]
+}

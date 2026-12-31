@@ -27,23 +27,75 @@ function kappa(a, b) {
       a.length ** 2;
   return pe < 1 ? (po - pe) / (1 - pe) : null;
 }
-function checksum(v) {
-  let h = 2166136261;
-  for (const c of JSON.stringify(v)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
-  return (h >>> 0).toString(16).padStart(8, '0');
+const LABELS = ['billing', 'access', 'delivery'];
+async function checksum(v) {
+  const canonical = JSON.stringify([
+    'labelforge-v2',
+    v.item,
+    v.actor,
+    v.label,
+    v.revision,
+    v.prior,
+  ]);
+  const raw = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical));
+  return Array.from(new Uint8Array(raw), (x) => x.toString(16).padStart(2, '0')).join('');
+}
+/** Replay the exported journal against the expected count and head. No signing or identity proof. */
+export async function verifyLabelJournal(journal, count, head) {
+  try {
+    if (
+      !Number.isInteger(count) ||
+      count < 30 ||
+      count > 500 ||
+      !Array.isArray(journal) ||
+      journal.length < count * 2 ||
+      journal.length > count * 3
+    )
+      return { ok: false, resolved: [] };
+    let cursor = 0,
+      prior = 'GENESIS';
+    const resolved = [];
+    async function next(item, actor) {
+      const event = journal[cursor];
+      if (
+        !event ||
+        Object.keys(event).sort().join('|') !== 'actor|checksum|item|label|prior|revision' ||
+        event.item !== item ||
+        event.actor !== actor ||
+        !LABELS.includes(event.label) ||
+        event.revision !== cursor ||
+        event.prior !== prior ||
+        (await checksum(event)) !== event.checksum
+      )
+        throw Error('Journal replay mismatch');
+      cursor++;
+      prior = event.checksum;
+      return event.label;
+    }
+    for (let item = 0; item < count; item++) {
+      const first = await next(item, 'sim-A'),
+        second = await next(item, 'sim-B');
+      resolved.push(first === second ? first : await next(item, 'sim-adjudicator'));
+    }
+    return cursor === journal.length && prior === head
+      ? { ok: true, resolved }
+      : { ok: false, resolved: [] };
+  } catch {
+    return { ok: false, resolved: [] };
+  }
 }
 export async function labelforge(inputs = {}) {
   const noise = num(inputs.noise, 0, 0.8, 0.15),
     count = Math.round(num(inputs.count, 30, 500, 160)),
     r = rng(175),
-    labels = ['billing', 'access', 'delivery'],
+    labels = LABELS,
     a = [],
     b = [],
     truth = [],
     result = [],
     journal = [];
   let disputes = 0;
-  function record(item, actor, label) {
+  async function record(item, actor, label) {
     const v = {
       item,
       actor,
@@ -51,7 +103,7 @@ export async function labelforge(inputs = {}) {
       revision: journal.length,
       prior: journal.at(-1)?.checksum || 'GENESIS',
     };
-    journal.push({ ...v, checksum: checksum(v) });
+    journal.push({ ...v, checksum: await checksum(v) });
   }
   for (let i = 0; i < count; i++) {
     const y = labels[i % 3],
@@ -61,15 +113,18 @@ export async function labelforge(inputs = {}) {
     truth.push(y);
     a.push(v);
     b.push(w);
-    record(i, 'sim-A', v);
-    record(i, 'sim-B', w);
+    await record(i, 'sim-A', v);
+    await record(i, 'sim-B', w);
     if (v !== w) {
       disputes++;
       const z = vote();
-      record(i, 'sim-adjudicator', z);
+      await record(i, 'sim-adjudicator', z);
       result.push(z);
     } else result.push(v);
   }
+  const replay = await verifyLabelJournal(journal, count, journal.at(-1).checksum);
+  if (!replay.ok || replay.resolved.some((x, i) => x !== result[i]))
+    throw Error('Journal replay failed; no label decision issued');
   const agreement = kappa(a, b),
     reviewed = mean(result.map((x, i) => +(x === truth[i]))),
     raw = mean(a.map((x, i) => +(x === truth[i]))),
@@ -78,13 +133,15 @@ export async function labelforge(inputs = {}) {
     test('Dispute rate ≤ 25%', !quarantine, disputes + ' / ' + count + ' items'),
     test(
       'Every item resolved exactly once',
-      result.length === count,
+      replay.ok && replay.resolved.length === count,
       result.length + ' items resolved',
     ),
     {
       label: 'Journal continuity',
-      detail: journal.length + ' versioned mock events; FNV checksum (not cryptographic)',
-      status: 'info',
+      detail:
+        journal.length +
+        ' mock events independently replayed against SHA-256 chain; no signature',
+      status: replay.ok ? 'pass' : 'block',
     },
   ];
   return {
@@ -110,6 +167,10 @@ export async function labelforge(inputs = {}) {
       quarantine,
       head: journal.at(-1).checksum,
       sampleEvents: journal.slice(0, 15),
+      journal,
+      journalVerified: replay.ok,
+      receiptScope:
+        'Unsigned SHA-256 chain; integrity checked against supplied head, not identity or authenticity.',
     },
   };
 }
@@ -127,7 +188,9 @@ export const apps = [
     id: 'labelforge',
     title: 'LabelForge · Reviewer agreement',
     description: 'Measure synthetic reviewer disputes, adjudication, and journal continuity.',
-    limits: limits + 'Simulated reviewers; lightweight checksum, not tamper-proof audit.',
+    limits:
+      limits +
+      'Simulated reviewers; independently replayed unsigned SHA-256 chain, not authenticated audit.',
     controls: [
       number('noise', 'Reviewer error probability', 0, 0.8, 0.01, 0.15),
       number('count', 'Items', 30, 500, 10, 160),

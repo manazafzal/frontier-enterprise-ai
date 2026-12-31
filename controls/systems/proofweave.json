@@ -1,0 +1,411 @@
+{
+  "system": "proofweave",
+  "repository": "proof",
+  "title": "ProofWeave",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Reserve a feasible synthetic reviewer schedule against declared joint correction bounds.",
+  "forbidden": "Unbounded uncertainty, stale approval, overbooking, unauthorized execution or promise of optimality outside bounds.",
+  "required_evidence": "Immutable compiled input with explicit maxima, exact solver/verified plan, fresh signed approval, current roster and fences.",
+  "incomplete_evidence": "Unknown, malformed, contradictory or unsupported bounds.",
+  "fail_closed": "COMPUTE_WITHHELD on unknown/search or time exhaustion; HOLD/PARTIAL for verified capacity infeasibility.",
+  "resource_bound": "1–4 drafts, 1–3 reviewers, 2–8 slots, at most eight worlds, 0–2 correction tasks per draft; 1,250,000 nodes and 2s deadline.",
+  "receipt_scope": "Signed committed native reservation events, evidence hashes and transactional outbox; portable case receipt is a checksum.",
+  "engineering_decision": "Add joint maximum-demand world to immutable case, not a probabilistic approximation; verify with independent exact solver.",
+  "residual_risk": "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand. Public read-only curated fixtures unchanged; unknown real effects require external reconciliation.",
+  "dependencies": "Node 22+, pinned v3/package-lock.json, disposable PostgreSQL 17.12 verified.",
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "tests/tail-capacity.test.mjs"
+      ],
+      "cwd": "v3",
+      "timeout_seconds": 90,
+      "observations": {
+        "fixture": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+        "collection": [
+          "cases"
+        ],
+        "id_key": "id",
+        "observed_key": "observed",
+        "prefix": "TAIL_CASE ",
+        "ids": [
+          "tail-01",
+          "tail-02",
+          "tail-03",
+          "tail-04",
+          "tail-05",
+          "tail-06",
+          "tail-07"
+        ]
+      }
+    },
+    {
+      "argv": [
+        "bash",
+        "tests/run-postgres.sh"
+      ],
+      "cwd": "v3",
+      "timeout_seconds": 300
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared-proof-evidence.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared-proof-evidence.json"
+    },
+    "late_data": {
+      "status": "NOT_APPLICABLE",
+      "reference": "Immutable case and correction worlds are not arrival-ordered event streams"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared-proof-evidence.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/shared-proof-evidence.json"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "v3/tests/tail-capacity.test.mjs",
+      "role": "input",
+      "sha256": "ec6f469e223ac3d81aa908b7e5f2817fbb3042a7812d9aeabe6520f9c34b0a34"
+    },
+    {
+      "path": "v3/tests/postgres.test.mjs",
+      "role": "input",
+      "sha256": "3f17ad0355145067beff5a35c7f5f20101409874f8c46b990dd1e6cca67b57fe"
+    },
+    {
+      "path": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+      "role": "output",
+      "sha256": "7ee12955b5f8a4f992c16e41702e8697073dd72179c1be5755f2e9be6080d1ba"
+    },
+    {
+      "path": "v3/package-lock.json",
+      "role": "dependency",
+      "sha256": "37d18cc2ddcd4a5953e236dafab28fae3228ede6eec4782f417e2e5f3a1336ca"
+    }
+  ],
+  "cases": [
+    {
+      "name": "tail-01",
+      "input": "Two possible correction obligations",
+      "decision": "ADMIT_ALL",
+      "why": "Reserve the full envelope before promising capacity.",
+      "residual_risk": "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand.",
+      "test_reference": "v3/tests/tail-capacity.test.mjs",
+      "excerpt": "Two extra review slots and case digest changed.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "proofweave",
+          "case_id": "tail-01",
+          "decision": "ADMIT_ALL",
+          "policy_version": "joint-correction-upper-bound-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": null,
+          "evidence": [
+            {
+              "path": "v3/tests/tail-capacity.test.mjs",
+              "sha256": "ec6f469e223ac3d81aa908b7e5f2817fbb3042a7812d9aeabe6520f9c34b0a34"
+            },
+            {
+              "path": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+              "sha256": "7ee12955b5f8a4f992c16e41702e8697073dd72179c1be5755f2e9be6080d1ba"
+            }
+          ],
+          "residual_risk_flags": [
+            "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "c57c0b0779866a161a5612299642c2dfb56e1553e6f0b3edfa31d7554ad2e224"
+      }
+    },
+    {
+      "name": "tail-02",
+      "input": "Limited correction capacity",
+      "decision": "HOLD",
+      "why": "Do not admit work on mean-case feasibility.",
+      "residual_risk": "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand.",
+      "test_reference": "v3/tests/tail-capacity.test.mjs",
+      "excerpt": "NO_FEASIBLE_INDIVIDUAL_PLAN.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "proofweave",
+          "case_id": "tail-02",
+          "decision": "HOLD",
+          "policy_version": "joint-correction-upper-bound-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "c57c0b0779866a161a5612299642c2dfb56e1553e6f0b3edfa31d7554ad2e224",
+          "evidence": [
+            {
+              "path": "v3/tests/tail-capacity.test.mjs",
+              "sha256": "ec6f469e223ac3d81aa908b7e5f2817fbb3042a7812d9aeabe6520f9c34b0a34"
+            },
+            {
+              "path": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+              "sha256": "7ee12955b5f8a4f992c16e41702e8697073dd72179c1be5755f2e9be6080d1ba"
+            }
+          ],
+          "residual_risk_flags": [
+            "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "966b2e6949318c7465db51635613696551492a2fd841fb3d93d8960e0bbaa147"
+      }
+    },
+    {
+      "name": "tail-03",
+      "input": "Two corrections can occur together",
+      "decision": "PARTIAL",
+      "why": "Joint worst permitted workload prevents overbooking.",
+      "residual_risk": "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand.",
+      "test_reference": "v3/tests/tail-capacity.test.mjs",
+      "excerpt": "Only higher-priority b admitted.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "proofweave",
+          "case_id": "tail-03",
+          "decision": "PARTIAL",
+          "policy_version": "joint-correction-upper-bound-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "966b2e6949318c7465db51635613696551492a2fd841fb3d93d8960e0bbaa147",
+          "evidence": [
+            {
+              "path": "v3/tests/tail-capacity.test.mjs",
+              "sha256": "ec6f469e223ac3d81aa908b7e5f2817fbb3042a7812d9aeabe6520f9c34b0a34"
+            },
+            {
+              "path": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+              "sha256": "7ee12955b5f8a4f992c16e41702e8697073dd72179c1be5755f2e9be6080d1ba"
+            }
+          ],
+          "residual_risk_flags": [
+            "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "7331c9a72995dc41c70fb876d5af897cd4397e29a5838ab7fdb8779957ca9645"
+      }
+    },
+    {
+      "name": "tail-04",
+      "input": "Tail bound missing/null",
+      "decision": "COMPUTE_WITHHELD",
+      "why": "Unknown uncertainty cannot be treated as zero.",
+      "residual_risk": "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand.",
+      "test_reference": "v3/tests/tail-capacity.test.mjs",
+      "excerpt": "TAIL_BOUND_UNKNOWN; no plan.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "proofweave",
+          "case_id": "tail-04",
+          "decision": "COMPUTE_WITHHELD",
+          "policy_version": "joint-correction-upper-bound-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "7331c9a72995dc41c70fb876d5af897cd4397e29a5838ab7fdb8779957ca9645",
+          "evidence": [
+            {
+              "path": "v3/tests/tail-capacity.test.mjs",
+              "sha256": "ec6f469e223ac3d81aa908b7e5f2817fbb3042a7812d9aeabe6520f9c34b0a34"
+            },
+            {
+              "path": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+              "sha256": "7ee12955b5f8a4f992c16e41702e8697073dd72179c1be5755f2e9be6080d1ba"
+            }
+          ],
+          "residual_risk_flags": [
+            "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "572e62d9f97753a212a345570e9cf26ff8dddfa0b454afa00b6cf438d333687d"
+      }
+    },
+    {
+      "name": "tail-05",
+      "input": "Contradictory or outside-solver bound",
+      "decision": "COMPUTE_WITHHELD",
+      "why": "Reject unsafe capacity policy.",
+      "residual_risk": "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand.",
+      "test_reference": "v3/tests/tail-capacity.test.mjs",
+      "excerpt": "TAIL_BOUND_OUTSIDE_SOLVER; TAIL_BOUND_CONTRADICTS_DECLARED_WORLD.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "proofweave",
+          "case_id": "tail-05",
+          "decision": "COMPUTE_WITHHELD",
+          "policy_version": "joint-correction-upper-bound-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "572e62d9f97753a212a345570e9cf26ff8dddfa0b454afa00b6cf438d333687d",
+          "evidence": [
+            {
+              "path": "v3/tests/tail-capacity.test.mjs",
+              "sha256": "ec6f469e223ac3d81aa908b7e5f2817fbb3042a7812d9aeabe6520f9c34b0a34"
+            },
+            {
+              "path": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+              "sha256": "7ee12955b5f8a4f992c16e41702e8697073dd72179c1be5755f2e9be6080d1ba"
+            }
+          ],
+          "residual_risk_flags": [
+            "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "5d984ddf856aa6e7429528517cc2805a1f3a275d0a579dd79d48f04cbab76dba"
+      }
+    },
+    {
+      "name": "tail-06",
+      "input": "Already present maximum-demand world",
+      "decision": "READY_FOR_SIGNED_APPROVAL",
+      "why": "Do not silently discard existing scenarios.",
+      "residual_risk": "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand.",
+      "test_reference": "v3/tests/tail-capacity.test.mjs",
+      "excerpt": "Eight worlds retained; exact existing w7 reused.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "proofweave",
+          "case_id": "tail-06",
+          "decision": "READY_FOR_SIGNED_APPROVAL",
+          "policy_version": "joint-correction-upper-bound-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "5d984ddf856aa6e7429528517cc2805a1f3a275d0a579dd79d48f04cbab76dba",
+          "evidence": [
+            {
+              "path": "v3/tests/tail-capacity.test.mjs",
+              "sha256": "ec6f469e223ac3d81aa908b7e5f2817fbb3042a7812d9aeabe6520f9c34b0a34"
+            },
+            {
+              "path": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+              "sha256": "7ee12955b5f8a4f992c16e41702e8697073dd72179c1be5755f2e9be6080d1ba"
+            }
+          ],
+          "residual_risk_flags": [
+            "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "dd6f01155c9d57deac759298446fadb9f54e20861981a442bb2611dbb63d37ae"
+      }
+    },
+    {
+      "name": "tail-07",
+      "input": "Deterministic search limit reached",
+      "decision": "COMPUTE_WITHHELD",
+      "why": "Compute exhaustion is not evidence of infeasibility.",
+      "residual_risk": "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand.",
+      "test_reference": "v3/tests/tail-capacity.test.mjs",
+      "excerpt": "SEARCH_BUDGET distinct from deadline.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "proofweave",
+          "case_id": "tail-07",
+          "decision": "COMPUTE_WITHHELD",
+          "policy_version": "joint-correction-upper-bound-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "dd6f01155c9d57deac759298446fadb9f54e20861981a442bb2611dbb63d37ae",
+          "evidence": [
+            {
+              "path": "v3/tests/tail-capacity.test.mjs",
+              "sha256": "ec6f469e223ac3d81aa908b7e5f2817fbb3042a7812d9aeabe6520f9c34b0a34"
+            },
+            {
+              "path": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+              "sha256": "7ee12955b5f8a4f992c16e41702e8697073dd72179c1be5755f2e9be6080d1ba"
+            }
+          ],
+          "residual_risk_flags": [
+            "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "ab2b59e3a09a80b3f5430f3b146dd7b851db0cb6b864f55760283d503a808063"
+      }
+    },
+    {
+      "name": "tail-08",
+      "input": "Fresh signed compiled case; stale uncompiled approval rejected; cancellation releases reservations",
+      "decision": "CANCELLED",
+      "why": "Reservations and approvals cannot survive changed evidence.",
+      "residual_risk": "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand.",
+      "test_reference": "v3/tests/postgres.test.mjs",
+      "excerpt": "Stale approval denied; three held slots all released; database audit valid.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "proofweave",
+          "case_id": "tail-08",
+          "decision": "CANCELLED",
+          "policy_version": "joint-correction-upper-bound-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "ab2b59e3a09a80b3f5430f3b146dd7b851db0cb6b864f55760283d503a808063",
+          "evidence": [
+            {
+              "path": "v3/tests/postgres.test.mjs",
+              "sha256": "3f17ad0355145067beff5a35c7f5f20101409874f8c46b990dd1e6cca67b57fe"
+            },
+            {
+              "path": "v3/evidence/control-uplift/tail-capacity-evidence.json",
+              "sha256": "7ee12955b5f8a4f992c16e41702e8697073dd72179c1be5755f2e9be6080d1ba"
+            }
+          ],
+          "residual_risk_flags": [
+            "Declared synthetic uncertainty bound, not calibrated probability or observed human reviewer demand."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "9c8e1aedc16be4e46ac1c383c4d77d58983d32194a9ed255f74a98c7f557db69"
+      }
+    }
+  ]
+}

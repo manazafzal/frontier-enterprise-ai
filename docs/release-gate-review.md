@@ -70,3 +70,13 @@ not legal or operational requirements. Predeclare criteria; never tune them on h
 The historical 120-case result and previously executed 240-case fresh release decision remain
 separate evidence. The [240-case exact-protocol repeat](../evidence/fresh-release-gate-repeat/README.md) reproduces the retained original BLOCK gate; the all-escalate baseline and low-recall
 candidate were not established usable. No previous experiment is reinterpreted as a model pass.
+
+## Versioned enterprise-control review
+
+The stronger `mode: "controlled"` path now additionally requires a reference partition and
+pins the complete policy, independent quality/false-alarm/capacity gates, per-slice shift and
+a deterministic request/result/receipt digest. Select **Use pinned control template** in the
+same reviewer workbench. Original paired/fixture mode is a historical comparison rather
+than an assertion that those stronger gates passed. Eight named cases, public reference
+partitions, exact reproduction commands and residual risks are recorded in the
+[Release Control verification pack](../evidence/release-control-v1/README.md).

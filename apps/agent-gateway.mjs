@@ -464,6 +464,39 @@ export function createAgentGateway({
       clearTimeout(timer);
     }
   }
+  // The same bounded discovery contract is enforced at initialization and
+  // again after reservation, immediately before a possible tool dispatch.
+  async function verifyPinnedDiscovery() {
+    const listed = await exchange('tools/list');
+    if (
+      !Array.isArray(listed.tools) ||
+      listed.nextCursor !== undefined ||
+      listed.tools.length > 128
+    )
+      throw new Error('bounded unpaginated upstream list required');
+    for (const name of Object.keys(pins)) {
+      const found = listed.tools.filter((x) => obj(x) && x.name === name);
+      if (
+        found.length !== 1 ||
+        hash(found[0].inputSchema) !== hash(pins[name].definition.inputSchema) ||
+        (found[0].outputSchema !== undefined) !==
+          (pins[name].definition.outputSchema !== undefined) ||
+        (found[0].outputSchema &&
+          hash(found[0].outputSchema) !== hash(pins[name].definition.outputSchema))
+      ) {
+        throw new Error('upstream schema pin mismatch');
+      }
+    }
+  }
+  function approvalPolicyDigest(name) {
+    const pin = pins[name];
+    return hash({
+      ruleset: RULESET,
+      definition: pin.definition,
+      sink: pin.sink,
+      source: pin.source,
+    });
+  }
   function requestHash(name, args, key, artifactDigest = null) {
     return hash({
       ruleset: RULESET,
@@ -515,6 +548,7 @@ export function createAgentGateway({
       actor,
       sessionId,
       action: call.name,
+      policyDigest: approvalPolicyDigest(call.name),
       requestHash: requestHash(call.name, call.arguments, call.idempotencyKey, permit?.digest),
       ...(artifactPolicy
         ? { artifactReviewer: reviewerId, artifactProof: permit.digest }
@@ -620,6 +654,7 @@ export function createAgentGateway({
           c.actor !== actor ||
           c.sessionId !== sessionId ||
           c.action !== name ||
+          c.policyDigest !== approvalPolicyDigest(name) ||
           c.requestHash !== reqHash ||
           typeof c.nonce !== 'string' ||
           !ACTION_KEY.test(c.nonce) ||
@@ -750,6 +785,15 @@ export function createAgentGateway({
         });
       return denied(id, name, reqHash, key, 'Durable reservation unavailable; no dispatch');
     }
+    try {
+      await verifyPinnedDiscovery();
+    } catch {
+      // The reserved operation is definitively withheld: no tool call was
+      // forwarded. A fresh session is necessary to rediscover trusted pins.
+      report('UPSTREAM_DISCOVERY_WITHHELD');
+      state = 'FAILED';
+      return withheld('Upstream discovery no longer matches pinned schemas; dispatch withheld');
+    }
     // Trusted provenance may be added by an outer middleware while signing or
     // waiting for the database. Recheck before any dispatch; reservation stays consumed.
     const latest = artifactPolicy?.authorize(name, args, meta[META.artifactHandle]);
@@ -851,26 +895,7 @@ export function createAgentGateway({
         if (method === 'notifications/initialized' && state === 'INITIALIZED') {
           try {
             await exchange(method, undefined, true);
-            const listed = await exchange('tools/list');
-            if (
-              !Array.isArray(listed.tools) ||
-              listed.nextCursor !== undefined ||
-              listed.tools.length > 128
-            )
-              throw new Error('bounded unpaginated upstream list required');
-            for (const name of Object.keys(pins)) {
-              const found = listed.tools.filter((x) => obj(x) && x.name === name);
-              if (
-                found.length !== 1 ||
-                hash(found[0].inputSchema) !== hash(pins[name].definition.inputSchema) ||
-                (found[0].outputSchema !== undefined) !==
-                  (pins[name].definition.outputSchema !== undefined) ||
-                (found[0].outputSchema &&
-                  hash(found[0].outputSchema) !== hash(pins[name].definition.outputSchema))
-              ) {
-                throw new Error('upstream schema pin mismatch');
-              }
-            }
+            await verifyPinnedDiscovery();
             state = 'READY';
           } catch {
             report('UPSTREAM_INITIALIZED_FAILED');

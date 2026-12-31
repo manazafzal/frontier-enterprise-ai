@@ -1,0 +1,307 @@
+{
+  "system": "dispute-trace",
+  "repository": "lab",
+  "title": "Dispute Trace",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Determine whether synthetic customer confirmation and lifecycle evidence support a resolution.",
+  "forbidden": "Close a real CRM ticket or assert genuine customer agreement.",
+  "required_evidence": "Canonical chronology, distinct events, supported CRM closure/reopening sequence and actual evidence.",
+  "incomplete_evidence": "Invalid lifecycle, unexplained confirmation or missing prior open/closure event.",
+  "fail_closed": "INSUFFICIENT_EVIDENCE/REVIEW for unsupported lifecycle; exact duplicate remains idempotent.",
+  "resource_bound": "500 events, 500 kB HTTP, ID length <=64 and 1–168-hour window.",
+  "receipt_scope": "Case/policy/evidence and packet SHA-256 hashes; unkeyed.",
+  "engineering_decision": "Model CRM close/reopen as stateful transitions instead of disconnected flags.",
+  "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+  "dependencies": "Python 3.12 and local repository requirements; standard-library regression runner.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_crm_lifecycle.py",
+        "-v"
+      ],
+      "cwd": "products-stage/dispute-trace",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "products-stage/dispute-trace/artifacts/control-regressions.json",
+        "format": "unittest"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "role": "input",
+      "sha256": "e753de8679d980e517a4bc4c5e6600a745750262b7a1399360a0bcae45e30a29"
+    },
+    {
+      "path": "products-stage/dispute-trace/artifacts/control-regressions.json",
+      "role": "output",
+      "sha256": "2cd3f75e15c49222322035533efc2f7b00f20445c60e1cc6712eda21cbd08bee"
+    }
+  ],
+  "cases": [
+    {
+      "name": "test_exact_duplicate_close_remains_idempotent",
+      "input": "exact duplicate close remains idempotent",
+      "decision": "IDEMPOTENT",
+      "why": "Exercises the Dispute Trace decision boundary: exact duplicate close remains idempotent.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "dispute-trace",
+          "case_id": "test_exact_duplicate_close_remains_idempotent",
+          "decision": "IDEMPOTENT",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": null,
+          "evidence": [
+            {
+              "path": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+              "sha256": "e753de8679d980e517a4bc4c5e6600a745750262b7a1399360a0bcae45e30a29"
+            },
+            {
+              "path": "products-stage/dispute-trace/artifacts/control-regressions.json",
+              "sha256": "2cd3f75e15c49222322035533efc2f7b00f20445c60e1cc6712eda21cbd08bee"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic history; event authenticity and customer intent not proven."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "6354f67a1876f7a8f83bb1eaa12c5b8ac02301b6b0c09bb0834a21383103a73d"
+      }
+    },
+    {
+      "name": "test_no_crm_closure_required_for_customer_confirmation",
+      "input": "no crm closure required for customer confirmation",
+      "decision": "CUSTOMER_CONFIRMED",
+      "why": "Exercises the Dispute Trace decision boundary: no crm closure required for customer confirmation.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "dispute-trace",
+          "case_id": "test_no_crm_closure_required_for_customer_confirmation",
+          "decision": "CUSTOMER_CONFIRMED",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "6354f67a1876f7a8f83bb1eaa12c5b8ac02301b6b0c09bb0834a21383103a73d",
+          "evidence": [
+            {
+              "path": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+              "sha256": "e753de8679d980e517a4bc4c5e6600a745750262b7a1399360a0bcae45e30a29"
+            },
+            {
+              "path": "products-stage/dispute-trace/artifacts/control-regressions.json",
+              "sha256": "2cd3f75e15c49222322035533efc2f7b00f20445c60e1cc6712eda21cbd08bee"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic history; event authenticity and customer intent not proven."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "6a7491d97fa94488b51bf6971e2120a991049cff2eeb01b394787ee1912af480"
+      }
+    },
+    {
+      "name": "test_reopen_without_prior_close_withholds_even_later_confirmation",
+      "input": "reopen without prior close withholds even later confirmation",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "why": "Exercises the Dispute Trace decision boundary: reopen without prior close withholds even later confirmation.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "dispute-trace",
+          "case_id": "test_reopen_without_prior_close_withholds_even_later_confirmation",
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "6a7491d97fa94488b51bf6971e2120a991049cff2eeb01b394787ee1912af480",
+          "evidence": [
+            {
+              "path": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+              "sha256": "e753de8679d980e517a4bc4c5e6600a745750262b7a1399360a0bcae45e30a29"
+            },
+            {
+              "path": "products-stage/dispute-trace/artifacts/control-regressions.json",
+              "sha256": "2cd3f75e15c49222322035533efc2f7b00f20445c60e1cc6712eda21cbd08bee"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic history; event authenticity and customer intent not proven."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "f1c90650a84ba21a749aec2f246ea1a2e695853f7d6774aeea3650e8c580dbca"
+      }
+    },
+    {
+      "name": "test_repeated_distinct_closures_withhold",
+      "input": "repeated distinct closures withhold",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "why": "Exercises the Dispute Trace decision boundary: repeated distinct closures withhold.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "dispute-trace",
+          "case_id": "test_repeated_distinct_closures_withhold",
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "f1c90650a84ba21a749aec2f246ea1a2e695853f7d6774aeea3650e8c580dbca",
+          "evidence": [
+            {
+              "path": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+              "sha256": "e753de8679d980e517a4bc4c5e6600a745750262b7a1399360a0bcae45e30a29"
+            },
+            {
+              "path": "products-stage/dispute-trace/artifacts/control-regressions.json",
+              "sha256": "2cd3f75e15c49222322035533efc2f7b00f20445c60e1cc6712eda21cbd08bee"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic history; event authenticity and customer intent not proven."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "e9f5755cef0ce29edd3c5c2fa02e59ef905dcc763fb269dddd53ff0bc647e8b1"
+      }
+    },
+    {
+      "name": "test_repeated_distinct_reopens_withhold",
+      "input": "repeated distinct reopens withhold",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "why": "Exercises the Dispute Trace decision boundary: repeated distinct reopens withhold.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "dispute-trace",
+          "case_id": "test_repeated_distinct_reopens_withhold",
+          "decision": "INSUFFICIENT_EVIDENCE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "e9f5755cef0ce29edd3c5c2fa02e59ef905dcc763fb269dddd53ff0bc647e8b1",
+          "evidence": [
+            {
+              "path": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+              "sha256": "e753de8679d980e517a4bc4c5e6600a745750262b7a1399360a0bcae45e30a29"
+            },
+            {
+              "path": "products-stage/dispute-trace/artifacts/control-regressions.json",
+              "sha256": "2cd3f75e15c49222322035533efc2f7b00f20445c60e1cc6712eda21cbd08bee"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic history; event authenticity and customer intent not proven."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "c86647589a1d2b30d7b445db4f7e73f52c5771e060e75b44be7bc0000e49b58b"
+      }
+    },
+    {
+      "name": "test_valid_closure_and_reopen_retains_new_confirmation",
+      "input": "valid closure and reopen retains new confirmation",
+      "decision": "CUSTOMER_CONFIRMED",
+      "why": "Exercises the Dispute Trace decision boundary: valid closure and reopen retains new confirmation.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "dispute-trace",
+          "case_id": "test_valid_closure_and_reopen_retains_new_confirmation",
+          "decision": "CUSTOMER_CONFIRMED",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "c86647589a1d2b30d7b445db4f7e73f52c5771e060e75b44be7bc0000e49b58b",
+          "evidence": [
+            {
+              "path": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+              "sha256": "e753de8679d980e517a4bc4c5e6600a745750262b7a1399360a0bcae45e30a29"
+            },
+            {
+              "path": "products-stage/dispute-trace/artifacts/control-regressions.json",
+              "sha256": "2cd3f75e15c49222322035533efc2f7b00f20445c60e1cc6712eda21cbd08bee"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic history; event authenticity and customer intent not proven."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "8cde20c90e14ae7528b607088d22488c7ea4df80203e72f6b66e2ccb2ae78257"
+      }
+    }
+  ]
+}

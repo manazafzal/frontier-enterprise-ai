@@ -170,3 +170,25 @@ The prior Phase 6 static-browser verification and exact historical evidence rema
 under `evidence/phase6/`. The current repository browser regression is
 `python tests/phase2-browser.py /path/to/chromium`; it uses the generic Frontier
 local runtime, which intentionally marks the dedicated review service unavailable.
+
+## Operational control envelope and bounded review admission
+
+The dedicated local HTTP workflow now persists a versioned decisionObject:
+scope, six hashed fictional declarations and fixture references, two conditional
+category checks, missing evidence, exact completeness, observed reviewer capacity,
+and conditional outcome. A separate simulated role approval is the ninth
+checklist item. Until it binds the exact evidence digest, outcome remains HOLD;
+classification is still an explicitly conditional preview, not a decision.
+
+The transaction serializes admission per workspace and caps pending review
+records at four. A lack of separately configured reviewer or exhausted
+capacity records a durable CAPACITY_HELD event without consuming a place.
+An evidence-complete capacity HOLD may retry on its latest version after
+another review resolves or is reopened. Independent approval, return and
+material reopen release occupancy. The queue is a bounded fictional workload,
+not a measured human staffing service. Prior local histories remain verifiable;
+legacy approvals cannot be used without an explicit reopen.
+
+See the [seven named cases and exact reproduction pack](../evidence/decision-register-control/README.md)
+for the input/output hashes, receipt excerpts, negative evidence, and residual
+risks. Historical scenario campaign replay remains separate and unchanged.

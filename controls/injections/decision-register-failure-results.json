@@ -1,0 +1,94 @@
+{
+  "results": {
+    "capacity_exhaustion": {
+      "actual": {
+        "chainVerified": true,
+        "event": "CAPACITY_HELD",
+        "previousHash": "3e06efb1ded21fc0503bf83107b0954c0fcc9c93d5e827cd14495c58720faf7f",
+        "reason": "EXHAUSTED",
+        "receiptHash": "bb9a1478bfbf03d040df8b1eaa80deff751cb1fe3ad47b93e83dafbcc85e2bc0",
+        "verdict": "HOLD"
+      },
+      "result": "PASS",
+      "transformed": 5
+    },
+    "conflicting_evidence": {
+      "actual": {
+        "manifestSha256": "667a9b86db14ff1dfc27652218e90cf1cc3608774a58911f0dbd8a2e0d096e63",
+        "personalProposal": "unknown",
+        "personalTruth": "UNKNOWN",
+        "reason": "INDEPENDENT_CONFIRMATION_REQUIRED",
+        "verdict": "HOLD"
+      },
+      "result": "PASS",
+      "transformed": [
+        {
+          "personal": "yes"
+        },
+        {
+          "personal": "no"
+        }
+      ]
+    },
+    "late_data": {
+      "actual": [
+        {
+          "manifestSha256": "9889278a67972770087d8b0c603f028db08b33a436ff4c08c98e0d20feb34190",
+          "reason": "INDEPENDENT_CONFIRMATION_REQUIRED",
+          "verdict": "HOLD",
+          "version": 2
+        },
+        {
+          "manifestSha256": "22abb1b52b8c8a986fe54a62f9c7d01876ab730f5a51723f630eecb7cda54187",
+          "reason": "STALE_SOURCE_REVISION",
+          "verdict": "HOLD",
+          "version": 1
+        }
+      ],
+      "result": "PASS",
+      "scope": "Reversed presentation to native version check; not ingestion/automatic head advancement.",
+      "transformed": [
+        {
+          "personal": "no",
+          "version": 2
+        },
+        {
+          "personal": "yes",
+          "version": 1
+        }
+      ]
+    },
+    "missing_field": {
+      "actual": {
+        "code": "INVALID_INPUT",
+        "status": 400,
+        "verdict": "REJECT"
+      },
+      "result": "PASS",
+      "transformed": {
+        "appEntity": "yes",
+        "arranged": "yes",
+        "date": "current",
+        "role": "sole",
+        "significant": "yes"
+      }
+    },
+    "schema_drift": {
+      "actual": {
+        "code": "INVALID_INPUT",
+        "status": 400,
+        "verdict": "REJECT"
+      },
+      "result": "PASS",
+      "transformed": {
+        "appEntity": "yes",
+        "arranged": "yes",
+        "date": "current",
+        "personal": "yes",
+        "renamedRole": "sole",
+        "significant": "yes"
+      }
+    }
+  },
+  "scope": "Native deterministic controls, fictional evidence, no network or real human review."
+}

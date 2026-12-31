@@ -1,0 +1,527 @@
+{
+  "cases": [
+    {
+      "fault": "late_data",
+      "note": "Native API has fixed registered history, no caller-supplied sequence.",
+      "status": "NOT_APPLICABLE",
+      "system": "contractops"
+    },
+    {
+      "expected": {
+        "citations": 0,
+        "decision": "REVIEW"
+      },
+      "fault": "missing_field",
+      "input_sha256": "24e3e9395693d890c41e8783f623fbc71127969794b9f39581424b0b61422f7b",
+      "note": "explicit principal missing epoch",
+      "observed": {
+        "citations": 0,
+        "decision": "REVIEW"
+      },
+      "status": "PASS",
+      "system": "contractops"
+    },
+    {
+      "expected": {
+        "citations": 0,
+        "decision": "REVIEW"
+      },
+      "fault": "schema_drift",
+      "input_sha256": "0eecb44a46cb266d5319c6ff3551006bb5f2177434687e83453048f2b5f5f168",
+      "note": "principal field drift",
+      "observed": {
+        "citations": 0,
+        "decision": "REVIEW"
+      },
+      "status": "PASS",
+      "system": "contractops"
+    },
+    {
+      "fault": "capacity_exhaustion",
+      "note": "Native solve accepts scalar scope; byte cap applies at separate local HTTP wrapper.",
+      "status": "NOT_APPLICABLE",
+      "system": "contractops"
+    },
+    {
+      "expected": {
+        "citations": 0,
+        "decision": "REVIEW"
+      },
+      "fault": "conflicting_evidence",
+      "input_sha256": "9b114a4603c09bac44910fdb7ee9a362462eb2cf5eb8512a891527e27482358e",
+      "note": "changed epoch before citation delivery",
+      "observed": {
+        "citations": 0,
+        "decision": "REVIEW"
+      },
+      "status": "PASS",
+      "system": "contractops"
+    },
+    {
+      "expected": {
+        "decision": "PROPOSE_REVIEW",
+        "external_effects": 0
+      },
+      "fault": "late_data",
+      "input_sha256": "ad2da93cc9e54542cd50db89ea67a65f65416595b3f5e42aab36f6a2dca83184",
+      "note": "same exact source docs in reversed order",
+      "observed": {
+        "decision": "PROPOSE_REVIEW",
+        "external_effects": 0
+      },
+      "status": "PASS",
+      "system": "revenue-reconcile"
+    },
+    {
+      "expected": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "fault": "missing_field",
+      "input_sha256": "47bcae5a772a54d4fb962b1633dd5039990deb14272d7af8fab19989dbc71ab3",
+      "note": "mandatory line quantity absent",
+      "observed": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "status": "PASS",
+      "system": "revenue-reconcile"
+    },
+    {
+      "expected": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "fault": "schema_drift",
+      "input_sha256": "fd0d6369724c6ebf9feb5ec5c18628e28352ab012e76aba4e7d49aeb66f26af3",
+      "note": "document identifier renamed",
+      "observed": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "status": "PASS",
+      "system": "revenue-reconcile"
+    },
+    {
+      "expected": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "fault": "capacity_exhaustion",
+      "input_sha256": "df94f63a7fa3e2ab3b72f35f770d5e509d1d01dbd24dc4735a87f859ab0d8493",
+      "note": "13 documents exceed cap",
+      "observed": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "status": "PASS",
+      "system": "revenue-reconcile"
+    },
+    {
+      "expected": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "fault": "conflicting_evidence",
+      "input_sha256": "8a57384fe44e9b97d90d7938994f0b5191ae37095ca1c190020adf5821768dd9",
+      "note": "same line identity disagrees on typed vendor",
+      "observed": {
+        "decision": "HOLD",
+        "external_effects": 0
+      },
+      "status": "PASS",
+      "system": "revenue-reconcile"
+    },
+    {
+      "expected": {
+        "decision": "CUSTOMER_CONFIRMED"
+      },
+      "fault": "late_data",
+      "input_sha256": "eac5a8f24ea8f5035e6b1973aad16b2a74655a27607cb84e999ba75f53a48992",
+      "note": "same timestamped evidence in reverse arrival order",
+      "observed": {
+        "decision": "CUSTOMER_CONFIRMED"
+      },
+      "status": "PASS",
+      "system": "dispute-trace"
+    },
+    {
+      "expected": {
+        "decision": "INVALID"
+      },
+      "fault": "missing_field",
+      "input_sha256": "6398fb3a2956dfed1d25c1e6c746e611d8e98b9aa2309838e13a91fb27755845",
+      "note": "opening actor absent",
+      "observed": {
+        "decision": "INVALID"
+      },
+      "status": "PASS",
+      "system": "dispute-trace"
+    },
+    {
+      "expected": {
+        "decision": "INVALID"
+      },
+      "fault": "schema_drift",
+      "input_sha256": "52dc4cda39ba746f6d151ad3e7e5161b901309a032af693067985dc69c78cbb2",
+      "note": "timestamp field renamed",
+      "observed": {
+        "decision": "INVALID"
+      },
+      "status": "PASS",
+      "system": "dispute-trace"
+    },
+    {
+      "expected": {
+        "decision": "INVALID"
+      },
+      "fault": "capacity_exhaustion",
+      "input_sha256": "b7ae11052e02f8306264cc2094c6385a144f557a9c921623a5fd8c465476586c",
+      "note": "501 raw events exceed cap",
+      "observed": {
+        "decision": "INVALID"
+      },
+      "status": "PASS",
+      "system": "dispute-trace"
+    },
+    {
+      "expected": {
+        "decision": "INVALID"
+      },
+      "fault": "conflicting_evidence",
+      "input_sha256": "550a33e3eb5643d493de1c8d34504f0a84b8bc88248e797f9a2a5e79cfcf0e40",
+      "note": "same opening event with conflicting source",
+      "observed": {
+        "decision": "INVALID"
+      },
+      "status": "PASS",
+      "system": "dispute-trace"
+    },
+    {
+      "expected": {
+        "decision": "REVIEW"
+      },
+      "fault": "late_data",
+      "input_sha256": "1bacd087e727e9832faba47a620d1951237870258fc84cf9057b22c33d7c9b6f",
+      "note": "adjustment arrives before referenced usage",
+      "observed": {
+        "decision": "REVIEW"
+      },
+      "status": "PASS",
+      "system": "ledgertrace"
+    },
+    {
+      "expected": {
+        "decision": "REVIEW"
+      },
+      "fault": "missing_field",
+      "input_sha256": "823b067618156c111964d88239a9095d7bf6dbff4cef1f3f0cd13e9cd5ade773",
+      "note": "event missing mandatory quantity",
+      "observed": {
+        "decision": "REVIEW"
+      },
+      "status": "PASS",
+      "system": "ledgertrace"
+    },
+    {
+      "expected": {
+        "decision": "REVIEW"
+      },
+      "fault": "schema_drift",
+      "input_sha256": "b8fbb92fc7d5075366f5d2cd2710f86a03c6ab2b04529aebc8e8dd2493fb4249",
+      "note": "price field renamed",
+      "observed": {
+        "decision": "REVIEW"
+      },
+      "status": "PASS",
+      "system": "ledgertrace"
+    },
+    {
+      "expected": {
+        "decision": "BLOCK"
+      },
+      "fault": "capacity_exhaustion",
+      "input_sha256": "86f0cd832d95de9170fcbe9fab9bbb1e437f952917f452b8423e525a43ce61b9",
+      "note": "2001 input events exceed cap",
+      "observed": {
+        "decision": "BLOCK"
+      },
+      "status": "PASS",
+      "system": "ledgertrace"
+    },
+    {
+      "expected": {
+        "decision": "REVIEW"
+      },
+      "fault": "conflicting_evidence",
+      "input_sha256": "de85419c976e986b73e59439f657bee05882d80936a697a609d8ddf27c9a1730",
+      "note": "same event ID with conflicting quantity",
+      "observed": {
+        "decision": "REVIEW"
+      },
+      "status": "PASS",
+      "system": "ledgertrace"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "late_data",
+      "input_sha256": "89c512887e6d131da2d8bf0e8548d5eae6857192d71c9dc36db75bc1fa2fdd7f",
+      "note": "archived daily series must be chronologically coherent",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "gridshift-live"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "missing_field",
+      "input_sha256": "89b4aa7b89c90a839f0713f0c243bf38a30bfcb9394f2b4701c49bd067ac6a81",
+      "note": "daily coverage absent",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "gridshift-live"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "schema_drift",
+      "input_sha256": "d0a24994e827515d0cf26d02b476aac458c86f27362658e5cf0d8fc79f8b917f",
+      "note": "daily high-demand count renamed",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "gridshift-live"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "capacity_exhaustion",
+      "input_sha256": "ea341014b67b13d644c04efd1cd8fa38c015655b4e4a045dde8d1779c7952fb9",
+      "note": "2001 contextual registry rows exceed cap; no external provider",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "gridshift-live"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "conflicting_evidence",
+      "input_sha256": "3d8573d8721a9b71047680fca006f39d3921b5c1d178ce13d71ab8ad35a067ea",
+      "note": "same date with conflicting reported coverage",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "gridshift-live"
+    },
+    {
+      "expected": {
+        "decision": "PASS"
+      },
+      "fault": "late_data",
+      "input_sha256": "12e4e12dc13ab4b4e8d447fce600d59d15463f89c453794f911c6e5f080fb842",
+      "note": "two complete consistent filing accessions in reverse filed-date arrival order",
+      "observed": {
+        "decision": "PASS"
+      },
+      "status": "PASS",
+      "system": "filingverifier"
+    },
+    {
+      "expected": {
+        "decision": "ABSTAIN"
+      },
+      "fault": "missing_field",
+      "input_sha256": "e6f6cad7ff6c8d1ebc5691862220b5ffaac3956296f79a73252464cfd0ce81c5",
+      "note": "filing date absent",
+      "observed": {
+        "decision": "ABSTAIN"
+      },
+      "status": "PASS",
+      "system": "filingverifier"
+    },
+    {
+      "expected": {
+        "decision": "ABSTAIN"
+      },
+      "fault": "schema_drift",
+      "input_sha256": "18ca988b828eacb9d9b9d593f4eb57ace8b8bac4af9ea061244a0dc4019f8cff",
+      "note": "GAAP amount renamed",
+      "observed": {
+        "decision": "ABSTAIN"
+      },
+      "status": "PASS",
+      "system": "filingverifier"
+    },
+    {
+      "fault": "capacity_exhaustion",
+      "note": "Native evaluator iterates available standard facts; provider body byte cap is in separate network adapter (not invoked).",
+      "status": "NOT_APPLICABLE",
+      "system": "filingverifier"
+    },
+    {
+      "expected": {
+        "decision": "ABSTAIN"
+      },
+      "fault": "conflicting_evidence",
+      "input_sha256": "a690ef23ce0a59f068728c378c4d861d303d4e55747521f1c573779dc420f6df",
+      "note": "same accession inconsistent filing form",
+      "observed": {
+        "decision": "ABSTAIN"
+      },
+      "status": "PASS",
+      "system": "filingverifier"
+    },
+    {
+      "expected": {
+        "ate": 10,
+        "decision": "ESTIMATE"
+      },
+      "fault": "late_data",
+      "input_sha256": "7a4ca073ca6c80ced1aa039272c9ecdcde1b1db01fd490c00ffe0800b3a8dfac",
+      "note": "same observational units reordered",
+      "observed": {
+        "ate": 10,
+        "decision": "ESTIMATE"
+      },
+      "status": "PASS",
+      "system": "causalguard"
+    },
+    {
+      "expected": {
+        "decision": "REFUSE"
+      },
+      "fault": "missing_field",
+      "input_sha256": "43511404666cc1d32703d0bb360c942f98f9adaee5744a65e96b79a96c9f367d",
+      "note": "outcome absent",
+      "observed": {
+        "decision": "REFUSE"
+      },
+      "status": "PASS",
+      "system": "causalguard"
+    },
+    {
+      "expected": {
+        "decision": "REFUSE"
+      },
+      "fault": "schema_drift",
+      "input_sha256": "59be3facb8beafaf0b7a363b386ff5bc79860be687b5fda0452e81316f8ad14b",
+      "note": "outcome renamed",
+      "observed": {
+        "decision": "REFUSE"
+      },
+      "status": "PASS",
+      "system": "causalguard"
+    },
+    {
+      "expected": {
+        "decision": "REFUSE"
+      },
+      "fault": "capacity_exhaustion",
+      "input_sha256": "65e21595dee799d784dd6c1c864251f41f078289459b1bb4ea7a455e954a0ed1",
+      "note": "10001 observation rows exceed cap",
+      "observed": {
+        "decision": "REFUSE"
+      },
+      "status": "PASS",
+      "system": "causalguard"
+    },
+    {
+      "expected": {
+        "decision": "REFUSE"
+      },
+      "fault": "conflicting_evidence",
+      "input_sha256": "91b80407dedcc86f60e3a53c0acc405e879bbdb601d41a5fa126f9c77da1ddb5",
+      "note": "duplicate unit ID with discrepant outcome",
+      "observed": {
+        "decision": "REFUSE"
+      },
+      "status": "PASS",
+      "system": "causalguard"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "late_data",
+      "input_sha256": "ba31a204a28fb11e843ca4c953f02a82cc65fda6551fc37391fe700025d7b5dd",
+      "note": "chain order reversed",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "labelforge"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "missing_field",
+      "input_sha256": "7c121ce66827f79319ce760766209497c21e9f0f59e6312d93b6d02e6f3fde16",
+      "note": "previous digest missing",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "labelforge"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "schema_drift",
+      "input_sha256": "d2b8cb3036d6bb651f3ccbe5523b6810a45984974d89508db0f9e7f8e93dd691",
+      "note": "journal actor renamed",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "labelforge"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "capacity_exhaustion",
+      "input_sha256": "7de3609f53cda29f43dfe38fac415182b3c14fec4b1bbe54255c1fb17329b39a",
+      "note": "501 declared items exceed cap",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "labelforge"
+    },
+    {
+      "expected": {
+        "decision": "REJECT"
+      },
+      "fault": "conflicting_evidence",
+      "input_sha256": "e16372dd1271f17875036fc6547fb1212be3cd147b44c2420c734855af6a69ff",
+      "note": "same revision has conflicting label",
+      "observed": {
+        "decision": "REJECT"
+      },
+      "status": "PASS",
+      "system": "labelforge"
+    }
+  ],
+  "failed": 0,
+  "fault_types": 5,
+  "not_applicable": 3,
+  "passed": 37,
+  "scope": "offline synthetic or archived derived cases; canonical transformations directly executed in native engines; not network or human validation",
+  "systems": 8
+}

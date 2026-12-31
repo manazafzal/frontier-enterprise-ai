@@ -1,0 +1,33 @@
+{
+  "scope": "Automated local regression cases over authored synthetic input or archived derived evidence; not a fresh provider fetch or independent human validation.",
+  "command": "node --test --test-reporter=tap tests/supporting-control-labelforge.test.mjs",
+  "input_source": "tests/supporting-control-labelforge.test.mjs",
+  "cases": [
+    {
+      "name": "unanimous annotators use exactly two records per item; replay verifies",
+      "result": "PASS"
+    },
+    {
+      "name": "disputed items include exact one adjudication; bounded 0.8 noise is quarantined",
+      "result": "PASS"
+    },
+    {
+      "name": "changed reviewer label fails unsigned chain replay against original head",
+      "result": "PASS"
+    },
+    {
+      "name": "deleted adjudication is not treated as independently resolved item",
+      "result": "PASS"
+    },
+    {
+      "name": "reordered/duplicate reviewer journal records refused",
+      "result": "PASS"
+    },
+    {
+      "name": "mismatched head or declared count refuses receipt",
+      "result": "PASS"
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

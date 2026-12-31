@@ -122,7 +122,7 @@ export class Ledger {
 export async function verify(account) {
   try {
     if (
-      !account ||
+      !exactKeys(account, ['accountId', 'balanceCents', 'head', 'events']) ||
       typeof account.accountId !== 'string' ||
       !ID.test(account.accountId) ||
       !Array.isArray(account.events)
@@ -133,7 +133,12 @@ export async function verify(account) {
       seq = 0;
     const prior = new Map();
     for (const e of account.events) {
-      if (e.accountId !== account.accountId || prior.has(e.eventId)) return false;
+      if (
+        !exactKeys(e, [...KEYS, 'seq', 'previousHash', 'hash', 'balanceCents']) ||
+        e.accountId !== account.accountId ||
+        prior.has(e.eventId)
+      )
+        return false;
       const raw =
         e.type === 'usage'
           ? {
@@ -150,7 +155,8 @@ export async function verify(account) {
               deltaCents: e.deltaCents,
               referenceId: e.referenceId,
             };
-      if (payload(normalize(raw)) !== payload(e)) return false;
+      const normalized = normalize(raw);
+      if (KEYS.some((key) => normalized[key] !== e[key])) return false;
       if (e.type === 'adjustment' && prior.get(e.referenceId)?.type !== 'usage') return false;
       balance = bounded(BigInt(balance) + BigInt(e.deltaCents));
       seq++;

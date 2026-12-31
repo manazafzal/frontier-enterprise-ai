@@ -1,0 +1,151 @@
+{
+  "system": "revenue-reconcile",
+  "repository": "lab",
+  "title": "RevenueReconcile",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Propose review of exact synthetic invoice/receipt/PO match.",
+  "forbidden": "Payment, real posting or approval.",
+  "required_evidence": "Canonical identifiers, exact two-token reference, integer amounts, complete receipt/PO/invoice evidence.",
+  "incomplete_evidence": "Malformed/ambiguous IDs or absent supporting document.",
+  "fail_closed": "HOLD with zero external effects on noncanonical/delimiter-bearing IDs.",
+  "resource_bound": "At most 12 documents, 40 lines, 64 KiB each, 300kB HTTP, quantity <=1000, amount magnitude <=10m cents and 100,000 solver nodes.",
+  "receipt_scope": "Source and evidence hashes; bounded output is proposed review only.",
+  "engineering_decision": "Validate identifiers and exact slash reference framing before matching.",
+  "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+  "dependencies": "Python 3.12 and local repository requirements; standard-library regression runner.",
+  "recorded_at": "2026-12-31T05:55:00Z",
+  "policy_version": "supporting-control-uplift-v1",
+  "artifacts": [
+    {
+      "path": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "role": "input"
+    },
+    {
+      "path": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+      "role": "output"
+    }
+  ],
+  "cases": [
+    {
+      "name": "test_csv_invalid_document_id_rejected_before_matching",
+      "input": "csv invalid document id rejected before matching",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: csv invalid document id rejected before matching.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+        "products-stage/revenue-reconcile/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_delimited_reference_must_be_exactly_two_nonempty_tokens",
+      "input": "delimited reference must be exactly two nonempty tokens",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: delimited reference must be exactly two nonempty tokens.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+        "products-stage/revenue-reconcile/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_document_id_delimiter_rejected",
+      "input": "document id delimiter rejected",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: document id delimiter rejected.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+        "products-stage/revenue-reconcile/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_line_id_delimiter_rejected",
+      "input": "line id delimiter rejected",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: line id delimiter rejected.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+        "products-stage/revenue-reconcile/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_noncanonical_whitespace_or_control_id_rejected",
+      "input": "noncanonical whitespace or control id rejected",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: noncanonical whitespace or control id rejected.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+        "products-stage/revenue-reconcile/evidence/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_positive_exact_json_and_csv_line_references",
+      "input": "positive exact json and csv line references",
+      "decision": "PROPOSE_REVIEW",
+      "why": "Exercises the RevenueReconcile decision boundary: positive exact json and csv line references.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+        "products-stage/revenue-reconcile/evidence/control-regressions.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reference_contract.py",
+        "-v"
+      ],
+      "cwd": "products-stage/revenue-reconcile",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+        "format": "unittest"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  }
+}

@@ -1,0 +1,380 @@
+{
+  "scope": "Actual combined local critical path; report generated from execution, no production evidence.",
+  "systems": [
+    {
+      "system": "agent-gateway",
+      "repository": "frontier",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "6409bdc3bc919d100ccea40027b4e9618e315cccfa53898eef56626b724c46a2",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "--test",
+            "tests/gateway-enterprise-control.test.mjs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "bash",
+            "tests/run-gateway-outbox-postgres.sh"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "system": "release-gate",
+      "repository": "frontier",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "875529614420af05a04d35e28818be3298b397c2cfcd0cf749dd858cb236361d",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "evidence/release-control-v1/verify.mjs"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "node",
+            "--test",
+            "tests/release-control-v1.test.mjs"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "system": "decision-register",
+      "repository": "frontier",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "0209532ec63f795ed30a2ece9840738f4393a895cf5d6813710bb50caeca0b6a",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "scripts/decision-register-control-evidence.mjs",
+            "--verify"
+          ],
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            "bash",
+            "tests/run-decision-register-postgres.sh"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "system": "proofweave",
+      "repository": "proof",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "9c8e1aedc16be4e46ac1c383c4d77d58983d32194a9ed255f74a98c7f557db69",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "--test",
+            "tests/tail-capacity.test.mjs"
+          ],
+          "exit_code": 0,
+          "exact_replay": {
+            "matched": 7,
+            "sha256": "126bb19a45da9a7723dc8b4ea69a47f19e445b0162f166b9c11a7d8bc709fa0d"
+          }
+        },
+        {
+          "argv": [
+            "bash",
+            "tests/run-postgres.sh"
+          ],
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "system": "datachronos",
+      "repository": "lab",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "339977ef12963b5209d7d13a0b0792745b23e4ca9576e281bd303940bc71a444",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "bash",
+            "test-operational-lineage.sh"
+          ],
+          "exit_code": 0,
+          "exact_replay": {
+            "sha256": "ea74cf164230df9472b314048768515cd5b66f690995849c5ae7f17928c1b72c"
+          }
+        }
+      ]
+    },
+    {
+      "system": "incident-atlas",
+      "repository": "lab",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "b77fa3e12408ac1b47e8dadf589eabcdf1b0bb47134c6f649579914be7178500",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "tests/test_operational_review_cases.py"
+          ],
+          "exit_code": 0,
+          "exact_replay": {
+            "sha256": "542c4da9f6e0663160384a3192c69bb27d56136a1d7235e61489ed8e6d9171c5"
+          }
+        }
+      ]
+    },
+    {
+      "system": "contractops",
+      "repository": "lab",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "062b6ea4d637179edc515553309e5ff814c54b2f707cec4051bf3c9031f627b4",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_principal_contract.py",
+            "-v"
+          ],
+          "exit_code": 0,
+          "assertion_replay": {
+            "matched_test_assertions": 6,
+            "sha256": "1799aedc67079908148493c3afabddacf46ca8e03a14ba82793b814e85b303e3"
+          }
+        }
+      ]
+    },
+    {
+      "system": "revenue-reconcile",
+      "repository": "lab",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "5d9bb48192ecf1d4af01a86d5c0b358851c9888a7010c0226a015e8a125324dd",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_reference_contract.py",
+            "-v"
+          ],
+          "exit_code": 0,
+          "assertion_replay": {
+            "matched_test_assertions": 6,
+            "sha256": "e7c5935fb0173f74e2a56405e558540255480b8dc1f5089b03004b40d9c3b34d"
+          }
+        }
+      ]
+    },
+    {
+      "system": "dispute-trace",
+      "repository": "lab",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "8cde20c90e14ae7528b607088d22488c7ea4df80203e72f6b66e2ccb2ae78257",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_crm_lifecycle.py",
+            "-v"
+          ],
+          "exit_code": 0,
+          "assertion_replay": {
+            "matched_test_assertions": 6,
+            "sha256": "214f5867c25f7f78b9905f3332c8910b52318148a50b01bb9d81e8f9ea65b1d4"
+          }
+        }
+      ]
+    },
+    {
+      "system": "ledgertrace",
+      "repository": "frontier",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "67d8d71826ae044d5f1ef41316eba1a6015cd4520db99509f47d8f9652157ba4",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "tests/supporting-control-ledgertrace.test.mjs"
+          ],
+          "exit_code": 0,
+          "assertion_replay": {
+            "matched_test_assertions": 6,
+            "sha256": "d415262b221aec5b855eb45b58748d0ad303fa5b69351d4989dbe70facb3dabd"
+          }
+        }
+      ]
+    },
+    {
+      "system": "gridshift-live",
+      "repository": "frontier",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "0e2a2ba9717bf687aa4859b58e36a234342449dee4dd4f1b58c447bfe4079ebc",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "tests/supporting-control-gridshift.test.mjs"
+          ],
+          "exit_code": 0,
+          "assertion_replay": {
+            "matched_test_assertions": 7,
+            "sha256": "6b4504006a33f2aff74d0d17107953e3cdb2b454b7fcbc1297426599afac3a29"
+          }
+        }
+      ]
+    },
+    {
+      "system": "filingverifier",
+      "repository": "frontier",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "7d18e28ffb40fe0615d26a35a3b5605e71348cace03d8c7cacf1e4bb60db1fb7",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "tests/supporting-control-filing.test.mjs"
+          ],
+          "exit_code": 0,
+          "assertion_replay": {
+            "matched_test_assertions": 6,
+            "sha256": "431fbbb3af8d5959747f459b7f4b7d7ff27fde8c60d19800dada929d191b0a01"
+          }
+        }
+      ]
+    },
+    {
+      "system": "causalguard",
+      "repository": "frontier",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "bcdad24d86c2d1043fc0d2a47a190296dcf0bdabdac7f8ebc777481a3b4f403b",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "tests/supporting-control-causal.test.mjs"
+          ],
+          "exit_code": 0,
+          "assertion_replay": {
+            "matched_test_assertions": 6,
+            "sha256": "f4b13de67ff930f1a641664e1a568e2b9fc3a578f4ee2d975d5b14f2cec72539"
+          }
+        }
+      ]
+    },
+    {
+      "system": "labelforge",
+      "repository": "frontier",
+      "artefacts": "PASS",
+      "execution": "PASS",
+      "recorded_chain_head": "369ee8e1829bf90e7687d7f1c99fc7a38f303644e171f81d472c2fec442bd37d",
+      "readiness": "LOCAL_VERIFIED",
+      "commands": [
+        {
+          "argv": [
+            "node",
+            "--test",
+            "--test-reporter=tap",
+            "tests/supporting-control-labelforge.test.mjs"
+          ],
+          "exit_code": 0,
+          "assertion_replay": {
+            "matched_test_assertions": 6,
+            "sha256": "91c0da3787dda423e36ddff46da9a2474547e1a9fb455b72eed73de235dcea5d"
+          }
+        }
+      ]
+    }
+  ],
+  "injections": [
+    {
+      "artifact": "controls/injections/gateway_failure_output.json",
+      "sha256": "99e95e6482701d8800bb0882c3f6b98d73abcb7748d77354c5ee1941d75a934b",
+      "status": "PASS"
+    },
+    {
+      "artifact": "controls/injections/decision-register-failure-results.json",
+      "sha256": "e58aa859244df70de1ea9d1e5d173b12e2eb9cf469d0a3d9393b7d9615a550be",
+      "status": "PASS"
+    },
+    {
+      "artifact": "evidence/release-control-v1/failure-injection-results.json",
+      "sha256": "f424965ec084d6ba672306241338fa0b6cd6eb9c4064b92383f2599a23c9d281",
+      "status": "PASS"
+    },
+    {
+      "artifact": "controls/injections/shared-proof-evidence.json",
+      "sha256": "c7ac8fdec33cc70f2bc6610aa0605254c42ff0fc90e465c770294a27c20ab6ac",
+      "status": "PASS"
+    },
+    {
+      "artifact": "controls/injections/shared_failure_results.json",
+      "sha256": "f5be5a691a4428949c300746a4c72c6e15be3876baece233120267ffdb49cc86",
+      "status": "PASS"
+    },
+    {
+      "artifact": "controls/injections/supporting-faults.json",
+      "sha256": "107ab5fcf93caa22389cc6a679c3c4db7b75b37aff0da197600cceaa91654623",
+      "status": "PASS"
+    }
+  ]
+}

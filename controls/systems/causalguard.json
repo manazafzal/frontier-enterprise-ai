@@ -1,0 +1,302 @@
+{
+  "system": "causalguard",
+  "repository": "frontier",
+  "title": "CausalGuard",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Estimate a bounded observational ATE/DiD only under declared overlap and balance conditions.",
+  "forbidden": "Assert identified causal effect absent assumptions or implement policy.",
+  "required_evidence": "Typed unit rows, bounded finite thresholds and populated overlapping strata.",
+  "incomplete_evidence": "Nonfinite/out-of-range thresholds, malformed cells or missing unit row.",
+  "fail_closed": "REFUSE on invalid thresholds, rows, insufficient overlap or failed balance gate.",
+  "resource_bound": "10–10,000 units, abs numeric <=1e9, integer minCell 2–5000, propensity (0,.5], balance [0,1].",
+  "receipt_scope": "Deterministic result and frozen fixture replay; no independently signed causal receipt. Shared server can issue HMAC input/output/source digests if configured; this local test does not establish persistence.",
+  "engineering_decision": "Validate gate parameters before evaluating estimators, reject invalid inputs explicitly.",
+  "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+  "dependencies": "Node 22+ and pinned package-lock.json.",
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/supporting-control-causal.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "evidence/supporting-controls/causalguard.json",
+        "format": "tap"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "tests/supporting-control-causal.test.mjs",
+      "role": "input",
+      "sha256": "223c9779949813945bd086622fafa46d49ab1f9cb44dceb105ab2e3abc743117"
+    },
+    {
+      "path": "evidence/supporting-controls/causalguard.json",
+      "role": "output",
+      "sha256": "cb6b351a597cc972a6517e0ea9ae2ab9889fc51482599cb3b5104c1d87a8e0d0"
+    }
+  ],
+  "cases": [
+    {
+      "name": "predeclared valid thresholds preserve exact 10-unit stratified estimate",
+      "input": "predeclared valid thresholds preserve exact 10-unit stratified estimate",
+      "decision": "ESTIMATE",
+      "why": "Exercises the CausalGuard decision boundary: predeclared valid thresholds preserve exact 10-unit stratified estimate.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "causalguard",
+          "case_id": "predeclared valid thresholds preserve exact 10-unit stratified estimate",
+          "decision": "ESTIMATE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": null,
+          "evidence": [
+            {
+              "path": "tests/supporting-control-causal.test.mjs",
+              "sha256": "223c9779949813945bd086622fafa46d49ab1f9cb44dceb105ab2e3abc743117"
+            },
+            {
+              "path": "evidence/supporting-controls/causalguard.json",
+              "sha256": "cb6b351a597cc972a6517e0ea9ae2ab9889fc51482599cb3b5104c1d87a8e0d0"
+            }
+          ],
+          "residual_risk_flags": [
+            "Unobserved confounding and parallel trends are not established by observed covariates."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "e343f701c7eb2bcf5c438ede9f6132eb4ba6fd5ea2419258337f121aface1392"
+      }
+    },
+    {
+      "name": "NaN/Infinity support threshold never silently disables positivity control",
+      "input": "NaN/Infinity support threshold never silently disables positivity control",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: NaN/Infinity support threshold never silently disables positivity control.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "causalguard",
+          "case_id": "NaN/Infinity support threshold never silently disables positivity control",
+          "decision": "REFUSE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "e343f701c7eb2bcf5c438ede9f6132eb4ba6fd5ea2419258337f121aface1392",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-causal.test.mjs",
+              "sha256": "223c9779949813945bd086622fafa46d49ab1f9cb44dceb105ab2e3abc743117"
+            },
+            {
+              "path": "evidence/supporting-controls/causalguard.json",
+              "sha256": "cb6b351a597cc972a6517e0ea9ae2ab9889fc51482599cb3b5104c1d87a8e0d0"
+            }
+          ],
+          "residual_risk_flags": [
+            "Unobserved confounding and parallel trends are not established by observed covariates."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "8d445302f912dc1347ae5ec9ef7d2c2a2125733bec5fb187b17023d7aba53fbb"
+      }
+    },
+    {
+      "name": "fractional/boolean minimum-cell threshold refused",
+      "input": "fractional/boolean minimum-cell threshold refused",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: fractional/boolean minimum-cell threshold refused.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "causalguard",
+          "case_id": "fractional/boolean minimum-cell threshold refused",
+          "decision": "REFUSE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "8d445302f912dc1347ae5ec9ef7d2c2a2125733bec5fb187b17023d7aba53fbb",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-causal.test.mjs",
+              "sha256": "223c9779949813945bd086622fafa46d49ab1f9cb44dceb105ab2e3abc743117"
+            },
+            {
+              "path": "evidence/supporting-controls/causalguard.json",
+              "sha256": "cb6b351a597cc972a6517e0ea9ae2ab9889fc51482599cb3b5104c1d87a8e0d0"
+            }
+          ],
+          "residual_risk_flags": [
+            "Unobserved confounding and parallel trends are not established by observed covariates."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "6a2e3b712ac84dffe5fc80dd111490e5aabb37d5d1860398b79303acf8d3c861"
+      }
+    },
+    {
+      "name": "NaN or out-of-range balance threshold refused instead of admitting unbalanced rows",
+      "input": "NaN or out-of-range balance threshold refused instead of admitting unbalanced rows",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: NaN or out-of-range balance threshold refused instead of admitting unbalanced rows.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "causalguard",
+          "case_id": "NaN or out-of-range balance threshold refused instead of admitting unbalanced rows",
+          "decision": "REFUSE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "6a2e3b712ac84dffe5fc80dd111490e5aabb37d5d1860398b79303acf8d3c861",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-causal.test.mjs",
+              "sha256": "223c9779949813945bd086622fafa46d49ab1f9cb44dceb105ab2e3abc743117"
+            },
+            {
+              "path": "evidence/supporting-controls/causalguard.json",
+              "sha256": "cb6b351a597cc972a6517e0ea9ae2ab9889fc51482599cb3b5104c1d87a8e0d0"
+            }
+          ],
+          "residual_risk_flags": [
+            "Unobserved confounding and parallel trends are not established by observed covariates."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "31a088375fbb5b4dc55060a1991823944d470d859846939ce2e08605abb97280"
+      }
+    },
+    {
+      "name": "malformed ATE unit row is structured refusal not TypeError",
+      "input": "malformed ATE unit row is structured refusal not TypeError",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: malformed ATE unit row is structured refusal not TypeError.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "causalguard",
+          "case_id": "malformed ATE unit row is structured refusal not TypeError",
+          "decision": "REFUSE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "31a088375fbb5b4dc55060a1991823944d470d859846939ce2e08605abb97280",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-causal.test.mjs",
+              "sha256": "223c9779949813945bd086622fafa46d49ab1f9cb44dceb105ab2e3abc743117"
+            },
+            {
+              "path": "evidence/supporting-controls/causalguard.json",
+              "sha256": "cb6b351a597cc972a6517e0ea9ae2ab9889fc51482599cb3b5104c1d87a8e0d0"
+            }
+          ],
+          "residual_risk_flags": [
+            "Unobserved confounding and parallel trends are not established by observed covariates."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "538e4f63636dafe04eea989acc846f7f2cade4613822c1bde55f1d17f84a4ec9"
+      }
+    },
+    {
+      "name": "malformed DiD unit row is structured refusal not TypeError",
+      "input": "malformed DiD unit row is structured refusal not TypeError",
+      "decision": "REFUSE",
+      "why": "Exercises the CausalGuard decision boundary: malformed DiD unit row is structured refusal not TypeError.",
+      "residual_risk": "Unobserved confounding and parallel trends are not established by observed covariates.",
+      "test_reference": "tests/supporting-control-causal.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "causalguard",
+          "case_id": "malformed DiD unit row is structured refusal not TypeError",
+          "decision": "REFUSE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "538e4f63636dafe04eea989acc846f7f2cade4613822c1bde55f1d17f84a4ec9",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-causal.test.mjs",
+              "sha256": "223c9779949813945bd086622fafa46d49ab1f9cb44dceb105ab2e3abc743117"
+            },
+            {
+              "path": "evidence/supporting-controls/causalguard.json",
+              "sha256": "cb6b351a597cc972a6517e0ea9ae2ab9889fc51482599cb3b5104c1d87a8e0d0"
+            }
+          ],
+          "residual_risk_flags": [
+            "Unobserved confounding and parallel trends are not established by observed covariates."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "bcdad24d86c2d1043fc0d2a47a190296dcf0bdabdac7f8ebc777481a3b4f403b"
+      }
+    }
+  ]
+}

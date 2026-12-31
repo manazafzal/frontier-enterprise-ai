@@ -1,0 +1,85 @@
+[
+  {
+    "id": "unknown-despite-negative",
+    "name": "A company-only declaration masks an unknown material impact",
+    "caseId": "individual-lease",
+    "overrides": {"personal":"no","significant":"unknown"},
+    "steps": [{"action":"create","used":0,"reviewers":["reviewer"],"state":"HOLD","outcome":"HOLD","missing":["significant","independentReview"],"count":7}],
+    "why": "A negative declaration must not waive another unresolved criterion.",
+    "residualRisk": "Fictional declarations do not prove whether real personal information was used."
+  },
+  {
+    "id": "changed-personal-information",
+    "name": "A company lease now includes personal guarantor information",
+    "caseId": "company-lease",
+    "overrides": {"personal":"yes","significant":"yes"},
+    "steps": [{"action":"create","used":0,"reviewers":["reviewer"],"state":"HOLD","outcome":"HOLD","missing":["personalInformationCategories","independentReview"],"count":7}],
+    "why": "A policy statement cannot invent categories of newly introduced personal information.",
+    "residualRisk": "Correct categories require a real organisation's reviewed data inventory."
+  },
+  {
+    "id": "no-reviewer",
+    "name": "The author is the only configured reviewer",
+    "caseId": "individual-lease",
+    "overrides": {},
+    "steps": [
+      {"action":"create","used":0,"reviewers":["author"],"state":"DRAFT","outcome":"HOLD","missing":["independentReview"],"count":8},
+      {"action":"submit","used":0,"reviewers":["author"],"state":"HOLD","outcome":"HOLD","missing":["independentReview"],"count":8,"capacity":"NO_INDEPENDENT_REVIEWER","event":"CAPACITY_HELD"}
+    ],
+    "why": "A dual-role author cannot substitute for a separate actor.",
+    "residualRisk": "Configured fictional reviewer aliases are not actual independent human reviewers."
+  },
+  {
+    "id": "queue-exhaustion",
+    "name": "The fictional review queue is full",
+    "caseId": "vendor-lease",
+    "overrides": {},
+    "steps": [
+      {"action":"create","used":4,"reviewers":["reviewer"],"state":"DRAFT","outcome":"HOLD","missing":["independentReview"],"count":8},
+      {"action":"submit","used":4,"reviewers":["reviewer"],"state":"HOLD","outcome":"HOLD","missing":["independentReview"],"count":8,"capacity":"EXHAUSTED","event":"CAPACITY_HELD"},
+      {"action":"submit","used":3,"reviewers":["reviewer"],"state":"IN_REVIEW","outcome":"HOLD","missing":["independentReview"],"count":8,"capacity":"AVAILABLE","event":"SUBMITTED"}
+    ],
+    "why": "A new job must wait and can retry only after an existing job releases admission capacity.",
+    "residualRisk": "The four-record limit is a queue cap, not a measured staffing service rate."
+  },
+  {
+    "id": "policy-change",
+    "name": "A vendor version changes after separate simulated approval",
+    "caseId": "vendor-lease",
+    "overrides": {},
+    "steps": [
+      {"action":"create","used":0,"reviewers":["reviewer"],"state":"DRAFT","outcome":"HOLD","missing":["independentReview"],"count":8},
+      {"action":"submit","used":0,"reviewers":["reviewer"],"state":"IN_REVIEW","outcome":"HOLD","missing":["independentReview"],"count":8},
+      {"action":"review","used":1,"reviewers":["reviewer"],"state":"APPROVED","outcome":"DISCLOSURE_REVIEW","missing":[],"count":9},
+      {"action":"edit","vendor":"vendor-v2","used":0,"reviewers":["reviewer"],"state":"DRAFT","outcome":"HOLD","missing":["independentReview"],"count":8,"event":"REOPENED","digestChanges":true}
+    ],
+    "why": "Approval of one vendor snapshot must not authorize its successor.",
+    "residualRisk": "A vendor label is a fictional version marker, not a live vendor attestation."
+  },
+  {
+    "id": "completed-disclosure-review",
+    "name": "A complete fictional scope receives independent role approval",
+    "caseId": "individual-lease",
+    "overrides": {},
+    "steps": [
+      {"action":"create","used":0,"reviewers":["reviewer"],"state":"DRAFT","outcome":"HOLD","missing":["independentReview"],"count":8},
+      {"action":"submit","used":0,"reviewers":["reviewer"],"state":"IN_REVIEW","outcome":"HOLD","missing":["independentReview"],"count":8},
+      {"action":"review","used":1,"reviewers":["reviewer"],"state":"APPROVED","outcome":"DISCLOSURE_REVIEW","missing":[],"count":9},
+      {"action":"publish","used":0,"reviewers":["reviewer"],"state":"PUBLISHED","outcome":"DISCLOSURE_REVIEW","missing":[],"count":9,"event":"PUBLISHED_LOCAL"}
+    ],
+    "why": "The audit shows why a local conditional outcome was recorded, rather than merely assuming approval.",
+    "residualRisk": "The simulated approval does not constitute qualified review or legal certification."
+  },
+  {
+    "id": "capacity-observation-unknown",
+    "name": "The scheduler cannot establish reviewer queue occupancy",
+    "caseId": "aml-broker",
+    "overrides": {},
+    "steps": [
+      {"action":"create","used":0,"reviewers":["reviewer"],"state":"DRAFT","outcome":"HOLD","missing":["independentReview"],"count":8},
+      {"action":"submit","used":null,"reviewers":["reviewer"],"state":"HOLD","outcome":"HOLD","missing":["independentReview"],"count":8,"capacity":"UNKNOWN","event":"CAPACITY_HELD"}
+    ],
+    "why": "Missing resource information must not silently become available capacity.",
+    "residualRisk": "This pure boundary control differs from database unavailability, which the live local HTTP service reports as 503."
+  }
+]

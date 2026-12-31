@@ -1,0 +1,151 @@
+{
+  "system": "dispute-trace",
+  "repository": "lab",
+  "title": "Dispute Trace",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Determine whether synthetic customer confirmation and lifecycle evidence support a resolution.",
+  "forbidden": "Close a real CRM ticket or assert genuine customer agreement.",
+  "required_evidence": "Canonical chronology, distinct events, supported CRM closure/reopening sequence and actual evidence.",
+  "incomplete_evidence": "Invalid lifecycle, unexplained confirmation or missing prior open/closure event.",
+  "fail_closed": "INSUFFICIENT_EVIDENCE/REVIEW for unsupported lifecycle; exact duplicate remains idempotent.",
+  "resource_bound": "500 events, 500 kB HTTP, ID length <=64 and 1–168-hour window.",
+  "receipt_scope": "Case/policy/evidence and packet SHA-256 hashes; unkeyed.",
+  "engineering_decision": "Model CRM close/reopen as stateful transitions instead of disconnected flags.",
+  "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+  "dependencies": "Python 3.12 and local repository requirements; standard-library regression runner.",
+  "recorded_at": "2026-12-31T05:55:00Z",
+  "policy_version": "supporting-control-uplift-v1",
+  "artifacts": [
+    {
+      "path": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "role": "input"
+    },
+    {
+      "path": "products-stage/dispute-trace/artifacts/control-regressions.json",
+      "role": "output"
+    }
+  ],
+  "cases": [
+    {
+      "name": "test_exact_duplicate_close_remains_idempotent",
+      "input": "exact duplicate close remains idempotent",
+      "decision": "IDEMPOTENT",
+      "why": "Exercises the Dispute Trace decision boundary: exact duplicate close remains idempotent.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+        "products-stage/dispute-trace/artifacts/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_no_crm_closure_required_for_customer_confirmation",
+      "input": "no crm closure required for customer confirmation",
+      "decision": "CUSTOMER_CONFIRMED",
+      "why": "Exercises the Dispute Trace decision boundary: no crm closure required for customer confirmation.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+        "products-stage/dispute-trace/artifacts/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_reopen_without_prior_close_withholds_even_later_confirmation",
+      "input": "reopen without prior close withholds even later confirmation",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "why": "Exercises the Dispute Trace decision boundary: reopen without prior close withholds even later confirmation.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+        "products-stage/dispute-trace/artifacts/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_repeated_distinct_closures_withhold",
+      "input": "repeated distinct closures withhold",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "why": "Exercises the Dispute Trace decision boundary: repeated distinct closures withhold.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+        "products-stage/dispute-trace/artifacts/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_repeated_distinct_reopens_withhold",
+      "input": "repeated distinct reopens withhold",
+      "decision": "INSUFFICIENT_EVIDENCE",
+      "why": "Exercises the Dispute Trace decision boundary: repeated distinct reopens withhold.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+        "products-stage/dispute-trace/artifacts/control-regressions.json"
+      ]
+    },
+    {
+      "name": "test_valid_closure_and_reopen_retains_new_confirmation",
+      "input": "valid closure and reopen retains new confirmation",
+      "decision": "CUSTOMER_CONFIRMED",
+      "why": "Exercises the Dispute Trace decision boundary: valid closure and reopen retains new confirmation.",
+      "residual_risk": "Synthetic history; event authenticity and customer intent not proven.",
+      "test_reference": "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "products-stage/dispute-trace/tests/test_crm_lifecycle.py",
+        "products-stage/dispute-trace/artifacts/control-regressions.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_crm_lifecycle.py",
+        "-v"
+      ],
+      "cwd": "products-stage/dispute-trace",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "products-stage/dispute-trace/artifacts/control-regressions.json",
+        "format": "unittest"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "system": "ledgertrace",
+  "repository": "frontier",
+  "title": "LedgerTrace",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Reconcile local simulated usage and adjustment journals in exact integer cents.",
+  "forbidden": "Charge, pay or post any real invoice.",
+  "required_evidence": "Exact typed event/account envelope, prior receipt hash and monetary invariants.",
+  "incomplete_evidence": "Malformed derived fields, reference mismatch, noncanonical fields or altered journal.",
+  "fail_closed": "Verifier returns false, reconciliation REVIEW/BLOCK for invalid evidence.",
+  "resource_bound": "1–2,000 events, <=2,000 invoices, IDs <=80 characters, safe integer monetary overflow rejected.",
+  "receipt_scope": "Typed native unkeyed hash chain; no signature or proof against privileged rewrite.",
+  "engineering_decision": "Strict receipt schema matches actual canonical hash scope before replay.",
+  "residual_risk": "Isolated in-memory engine; database migration proposed and not production ledger.",
+  "dependencies": "Node 22+ and pinned package-lock.json.",
+  "recorded_at": "2026-12-31T05:55:00Z",
+  "policy_version": "supporting-control-uplift-v1",
+  "artifacts": [
+    {
+      "path": "tests/supporting-control-ledgertrace.test.mjs",
+      "role": "input"
+    },
+    {
+      "path": "evidence/supporting-controls/ledgertrace.json",
+      "role": "output"
+    }
+  ],
+  "cases": [
+    {
+      "name": "strict receipt verifier accepts canonical typed chain",
+      "input": "strict receipt verifier accepts canonical typed chain",
+      "decision": "VERIFIED",
+      "why": "Exercises the LedgerTrace decision boundary: strict receipt verifier accepts canonical typed chain.",
+      "residual_risk": "Isolated in-memory engine; database migration proposed and not production ledger.",
+      "test_reference": "tests/supporting-control-ledgertrace.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-ledgertrace.test.mjs",
+        "evidence/supporting-controls/ledgertrace.json"
+      ]
+    },
+    {
+      "name": "strict receipt verifier rejects string-encoded derived usage amount",
+      "input": "strict receipt verifier rejects string-encoded derived usage amount",
+      "decision": "REJECT",
+      "why": "Exercises the LedgerTrace decision boundary: strict receipt verifier rejects string-encoded derived usage amount.",
+      "residual_risk": "Isolated in-memory engine; database migration proposed and not production ledger.",
+      "test_reference": "tests/supporting-control-ledgertrace.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-ledgertrace.test.mjs",
+        "evidence/supporting-controls/ledgertrace.json"
+      ]
+    },
+    {
+      "name": "strict receipt verifier rejects string-encoded adjustment placeholder",
+      "input": "strict receipt verifier rejects string-encoded adjustment placeholder",
+      "decision": "REJECT",
+      "why": "Exercises the LedgerTrace decision boundary: strict receipt verifier rejects string-encoded adjustment placeholder.",
+      "residual_risk": "Isolated in-memory engine; database migration proposed and not production ledger.",
+      "test_reference": "tests/supporting-control-ledgertrace.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-ledgertrace.test.mjs",
+        "evidence/supporting-controls/ledgertrace.json"
+      ]
+    },
+    {
+      "name": "strict receipt verifier rejects noncanonical empty reference",
+      "input": "strict receipt verifier rejects noncanonical empty reference",
+      "decision": "REJECT",
+      "why": "Exercises the LedgerTrace decision boundary: strict receipt verifier rejects noncanonical empty reference.",
+      "residual_risk": "Isolated in-memory engine; database migration proposed and not production ledger.",
+      "test_reference": "tests/supporting-control-ledgertrace.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-ledgertrace.test.mjs",
+        "evidence/supporting-controls/ledgertrace.json"
+      ]
+    },
+    {
+      "name": "strict receipt verifier rejects fields outside signed-format scope",
+      "input": "strict receipt verifier rejects fields outside signed-format scope",
+      "decision": "REJECT",
+      "why": "Exercises the LedgerTrace decision boundary: strict receipt verifier rejects fields outside signed-format scope.",
+      "residual_risk": "Isolated in-memory engine; database migration proposed and not production ledger.",
+      "test_reference": "tests/supporting-control-ledgertrace.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-ledgertrace.test.mjs",
+        "evidence/supporting-controls/ledgertrace.json"
+      ]
+    },
+    {
+      "name": "strict receipt verifier rejects unknown account-envelope fields",
+      "input": "strict receipt verifier rejects unknown account-envelope fields",
+      "decision": "REJECT",
+      "why": "Exercises the LedgerTrace decision boundary: strict receipt verifier rejects unknown account-envelope fields.",
+      "residual_risk": "Isolated in-memory engine; database migration proposed and not production ledger.",
+      "test_reference": "tests/supporting-control-ledgertrace.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-ledgertrace.test.mjs",
+        "evidence/supporting-controls/ledgertrace.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/supporting-control-ledgertrace.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "evidence/supporting-controls/ledgertrace.json",
+        "format": "tap"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  }
+}

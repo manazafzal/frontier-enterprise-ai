@@ -1,0 +1,302 @@
+{
+  "system": "filingverifier",
+  "repository": "frontier",
+  "title": "FilingVerifier",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Reconcile comparable public filing facts, periods, units and claims.",
+  "forbidden": "Certify issuer statements, financial advice or approve a trade.",
+  "required_evidence": "Consistent accession-wide filing metadata and exact comparable facts.",
+  "incomplete_evidence": "Conflicting filing date/form or ambiguous fact lineage.",
+  "fail_closed": "ABSTAIN with inconsistent accession; REVIEW monetary difference; independent matching accession does not clear overall ambiguity.",
+  "resource_bound": "12 GAAP tags, 8 MiB provider fetch cap, 86,400s TTL; output caps 200 facts, 100 conflicts and 150 checks.",
+  "receipt_scope": "Public SEC source provenance and deterministic output, test artefact checksum; no separate native signed filing receipt. Shared server can issue HMAC input/output/source digests if configured; this local test does not establish persistence.",
+  "engineering_decision": "Reject all facts from a contradictory accession rather than selectively trusting same accession.",
+  "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+  "dependencies": "Node 22+ and pinned package-lock.json.",
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/supporting-control-filing.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "evidence/supporting-controls/filingverifier.json",
+        "format": "tap"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "NOT_APPLICABLE",
+      "reference": "Native evaluator iterates available standard facts; provider body byte cap is in separate network adapter (not invoked)."
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "tests/supporting-control-filing.test.mjs",
+      "role": "input",
+      "sha256": "1ea855eded033a7a31aa1278ba8cd3da3de064049fce123fb9583285d2b40af2"
+    },
+    {
+      "path": "evidence/supporting-controls/filingverifier.json",
+      "role": "output",
+      "sha256": "199ee63c5b3605867cf1b71b4097829af19b225002e776a0fc7972e8414779a9"
+    }
+  ],
+  "cases": [
+    {
+      "name": "consistent accession-wide metadata allows exact claim match",
+      "input": "consistent accession-wide metadata allows exact claim match",
+      "decision": "MATCH",
+      "why": "Exercises the FilingVerifier decision boundary: consistent accession-wide metadata allows exact claim match.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "filingverifier",
+          "case_id": "consistent accession-wide metadata allows exact claim match",
+          "decision": "MATCH",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": null,
+          "evidence": [
+            {
+              "path": "tests/supporting-control-filing.test.mjs",
+              "sha256": "1ea855eded033a7a31aa1278ba8cd3da3de064049fce123fb9583285d2b40af2"
+            },
+            {
+              "path": "evidence/supporting-controls/filingverifier.json",
+              "sha256": "199ee63c5b3605867cf1b71b4097829af19b225002e776a0fc7972e8414779a9"
+            }
+          ],
+          "residual_risk_flags": [
+            "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "392f92d863f0485353f4228d7e94d08ae8d1710d988c3fdb2595108a5d037704"
+      }
+    },
+    {
+      "name": "same accession conflicting filing date withholds unrelated exact claim",
+      "input": "same accession conflicting filing date withholds unrelated exact claim",
+      "decision": "ABSTAIN",
+      "why": "Exercises the FilingVerifier decision boundary: same accession conflicting filing date withholds unrelated exact claim.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "filingverifier",
+          "case_id": "same accession conflicting filing date withholds unrelated exact claim",
+          "decision": "ABSTAIN",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "392f92d863f0485353f4228d7e94d08ae8d1710d988c3fdb2595108a5d037704",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-filing.test.mjs",
+              "sha256": "1ea855eded033a7a31aa1278ba8cd3da3de064049fce123fb9583285d2b40af2"
+            },
+            {
+              "path": "evidence/supporting-controls/filingverifier.json",
+              "sha256": "199ee63c5b3605867cf1b71b4097829af19b225002e776a0fc7972e8414779a9"
+            }
+          ],
+          "residual_risk_flags": [
+            "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "52aa8bbe2f9dda9f1527b6c106af147b92f21dcf7cbc29c575fa27ddd2de2bfe"
+      }
+    },
+    {
+      "name": "same accession conflicting form withholds unrelated exact claim",
+      "input": "same accession conflicting form withholds unrelated exact claim",
+      "decision": "ABSTAIN",
+      "why": "Exercises the FilingVerifier decision boundary: same accession conflicting form withholds unrelated exact claim.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "filingverifier",
+          "case_id": "same accession conflicting form withholds unrelated exact claim",
+          "decision": "ABSTAIN",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "52aa8bbe2f9dda9f1527b6c106af147b92f21dcf7cbc29c575fa27ddd2de2bfe",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-filing.test.mjs",
+              "sha256": "1ea855eded033a7a31aa1278ba8cd3da3de064049fce123fb9583285d2b40af2"
+            },
+            {
+              "path": "evidence/supporting-controls/filingverifier.json",
+              "sha256": "199ee63c5b3605867cf1b71b4097829af19b225002e776a0fc7972e8414779a9"
+            }
+          ],
+          "residual_risk_flags": [
+            "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "53b14b1d3283efd61c94c6c6d18568e32e29f97607210a31afd391dcdf7aae2e"
+      }
+    },
+    {
+      "name": "same-tag filing metadata conflict contaminates whole accession",
+      "input": "same-tag filing metadata conflict contaminates whole accession",
+      "decision": "ABSTAIN",
+      "why": "Exercises the FilingVerifier decision boundary: same-tag filing metadata conflict contaminates whole accession.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "filingverifier",
+          "case_id": "same-tag filing metadata conflict contaminates whole accession",
+          "decision": "ABSTAIN",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "53b14b1d3283efd61c94c6c6d18568e32e29f97607210a31afd391dcdf7aae2e",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-filing.test.mjs",
+              "sha256": "1ea855eded033a7a31aa1278ba8cd3da3de064049fce123fb9583285d2b40af2"
+            },
+            {
+              "path": "evidence/supporting-controls/filingverifier.json",
+              "sha256": "199ee63c5b3605867cf1b71b4097829af19b225002e776a0fc7972e8414779a9"
+            }
+          ],
+          "residual_risk_flags": [
+            "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "2ab10e456c6032d74a554bd28f5c2698eca3c10d9c42b54ea4b5fc47ee7b2789"
+      }
+    },
+    {
+      "name": "independent valid accession survives inconsistent earlier accession",
+      "input": "independent valid accession survives inconsistent earlier accession",
+      "decision": "ABSTAIN",
+      "why": "Exercises the FilingVerifier decision boundary: independent valid accession survives inconsistent earlier accession.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "The independent claim matches but overall decision remains ABSTAIN due to earlier disputed accession. Recorded assertion PASS.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "filingverifier",
+          "case_id": "independent valid accession survives inconsistent earlier accession",
+          "decision": "ABSTAIN",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "2ab10e456c6032d74a554bd28f5c2698eca3c10d9c42b54ea4b5fc47ee7b2789",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-filing.test.mjs",
+              "sha256": "1ea855eded033a7a31aa1278ba8cd3da3de064049fce123fb9583285d2b40af2"
+            },
+            {
+              "path": "evidence/supporting-controls/filingverifier.json",
+              "sha256": "199ee63c5b3605867cf1b71b4097829af19b225002e776a0fc7972e8414779a9"
+            }
+          ],
+          "residual_risk_flags": [
+            "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "a5fc74ee3e405b2403744bb0c7b62cddab3d4c1d77f3806419ad6598449be3b4"
+      }
+    },
+    {
+      "name": "bundled fictional amended filing retains monetary differences, REVIEW",
+      "input": "bundled fictional amended filing retains monetary differences, REVIEW",
+      "decision": "REVIEW",
+      "why": "Exercises the FilingVerifier decision boundary: bundled fictional amended filing retains monetary differences, REVIEW.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "filingverifier",
+          "case_id": "bundled fictional amended filing retains monetary differences, REVIEW",
+          "decision": "REVIEW",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "a5fc74ee3e405b2403744bb0c7b62cddab3d4c1d77f3806419ad6598449be3b4",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-filing.test.mjs",
+              "sha256": "1ea855eded033a7a31aa1278ba8cd3da3de064049fce123fb9583285d2b40af2"
+            },
+            {
+              "path": "evidence/supporting-controls/filingverifier.json",
+              "sha256": "199ee63c5b3605867cf1b71b4097829af19b225002e776a0fc7972e8414779a9"
+            }
+          ],
+          "residual_risk_flags": [
+            "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "7d18e28ffb40fe0615d26a35a3b5605e71348cace03d8c7cacf1e4bb60db1fb7"
+      }
+    }
+  ]
+}

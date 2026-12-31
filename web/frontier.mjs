@@ -161,7 +161,7 @@ if (!app) {
   const choices = {
     mode:
       id === 'evaldiff'
-        ? ['fixture', 'paired']
+        ? ['fixture', 'paired', 'controlled']
         : ['filingverifier', 'gridshift-live', 'chronicle-v2'].includes(id)
           ? ['fixture', 'live']
           : ['fixture'],
@@ -199,8 +199,10 @@ if (!app) {
                 ? 'Scoped synthetic database (binding required)'
                 : 'Live public API'
               : opt === 'paired'
-                ? 'Review your own paired predictions'
-                : opt,
+                ? 'Historical paired review'
+                : opt === 'controlled'
+                  ? 'Pinned control review'
+                  : opt,
         );
         o.value = opt;
         x.append(o);
@@ -242,6 +244,7 @@ if (!app) {
     $('#input-note').textContent =
       'Run the synthetic example, or load a non-confidential JSON file of paired predictions. ' +
       'Declare counts before review; the public request limit is 512 KiB of UTF-8 JSON. ' +
+      'Use the pinned control review for a reference-partition shift check. ' +
       'This gate does not run models or authorize deployment.';
     const actions = el('div', 'review-input-actions');
     const template = el('button', 'secondary', 'Use custom review template');
@@ -261,7 +264,33 @@ if (!app) {
       populate(current);
       if (json.closest('details')) json.closest('details').open = true;
     };
-    const label = el('label', '', 'Load paired prediction JSON (local preview)');
+    const controlTemplate = el('button', 'secondary', 'Use pinned control template');
+    controlTemplate.type = 'button';
+    controlTemplate.onclick = () => {
+      invalidateReview();
+      current = {
+        mode: 'controlled',
+        policyVersion: 'release-control/v1',
+        decisionAt: '2026-12-31T00:00:00.000Z',
+        requiredSlices: ['standard', 'priority'],
+        expectedPairsBySlice: { standard: 1, priority: 1 },
+        rows: [
+          { id: 'eval-standard', slice: 'standard', truth: 1, baseline: 1, candidate: 1 },
+          { id: 'eval-priority', slice: 'priority', truth: 0, baseline: 0, candidate: 1 },
+        ],
+        evaluationSource: { name: 'REPLACE with evaluation partition', sha256: '' },
+        reference: {
+          source: { name: 'REPLACE with independent reference partition', sha256: '' },
+          rows: [
+            { id: 'ref-standard', slice: 'standard', truth: 1 },
+            { id: 'ref-priority', slice: 'priority', truth: 0 },
+          ],
+        },
+      };
+      populate(current);
+      if (json.closest('details')) json.closest('details').open = true;
+    };
+    const label = el('label', '', 'Load paired or controlled prediction JSON (local preview)');
     const file = el('input');
     file.type = 'file';
     file.accept = '.json,application/json';
@@ -278,7 +307,9 @@ if (!app) {
         if (selected.size > 8 * 1024 * 1024) throw Error('JSON file exceeds 8 MB.');
         const parsed = parseRequestObject(await selected.text());
         if (fileGeneration !== generation) return;
-        if (parsed.mode !== 'paired') throw Error('Set mode to paired in your JSON file.');
+        if (!['paired', 'controlled'].includes(parsed.mode)) {
+          throw Error('Set mode to paired or controlled in your JSON file.');
+        }
         checkReviewRequestSize(parsed);
         current = parsed;
         populate(current);
@@ -294,7 +325,7 @@ if (!app) {
       }
     };
     label.append(file);
-    actions.append(template, label);
+    actions.append(template, controlTemplate, label);
     fields.after(actions);
     actions.after(
       el(
@@ -302,7 +333,8 @@ if (!app) {
         'muted',
         'Template has four synthetic rows and is intentionally too small to pass. ' +
           'Use 0/1 reference labels and predictions, null for invalid output. ' +
-          'Replace intended counts and rows with your predeclared evaluation cohort.',
+          'Replace intended counts and rows with your predeclared evaluation cohort. ' +
+          'The pinned control template also requires real source hashes and reference rows.',
       ),
     );
   }
@@ -330,6 +362,35 @@ if (!app) {
   }
   function renderReleaseReview(parent, details) {
     parent.append(el('h2', '', 'Review gates and evidence coverage'));
+    if (details.control) {
+      parent.append(el('h3', '', 'Pinned control decision — ' + details.control.decision));
+      parent.append(el('p', '', 'Policy: ' + details.controlPolicy.policyVersion));
+      const shift = details.control.shift;
+      if (shift) {
+        parent.append(el('p', '', 'Reference distribution check — ' + shift.decision));
+        for (const g of shift.bySlice) {
+          parent.append(el('p', '', g.slice + ': ' +
+            (g.positiveShareDelta === null ? 'prevalence unavailable' :
+              (g.positiveShareDelta * 100).toFixed(2) + ' percentage-point prevalence change') +
+            ' · ' + (g.pass ? 'PASS' : 'BLOCK')));
+        }
+      }
+      for (const g of details.control.subgroup || []) {
+        for (const arm of ['baseline', 'candidate']) {
+          const m = g[arm].metrics;
+          const gateText = Object.entries(m).map(([k, v]) =>
+            k + ': ' + (v.pass ? 'PASS' : 'BLOCK')).join(' · ');
+          parent.append(el('p', '', g.slice + ' / ' + arm + ' — ' + gateText));
+        }
+      }
+      const receipt = el('p', '', 'Control receipt: ' + details.controlReceipt.receiptHash);
+      receipt.style.overflowWrap = 'anywhere';
+      parent.append(receipt);
+    } else {
+      parent.append(el('p', 'muted',
+        'Historical paired review only: no pinned reference distribution or capacity gate. ' +
+        'Use the controlled mode for the stronger offline control contract.'));
+    }
     if (details.reason) parent.append(el('p', 'error', details.reason));
     for (const c of details.coverage || []) {
       parent.append(
