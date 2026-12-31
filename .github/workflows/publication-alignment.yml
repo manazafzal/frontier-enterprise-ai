@@ -1,0 +1,28 @@
+name: Publication alignment
+"on":
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - scripts/verify-portfolio-cv.py
+      - scripts/test-verify-portfolio-cv.py
+      - scripts/verify-portfolio-cv-requirements.txt
+      - site-manifest.json
+      - .github/workflows/publication-alignment.yml
+  schedule:
+    - cron: '27 3 * * 1'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r scripts/verify-portfolio-cv-requirements.txt
+      - run: python scripts/test-verify-portfolio-cv.py
+      - name: Verify public portfolio and CV
+        if: github.event_name != 'pull_request'
+        run: python scripts/verify-portfolio-cv.py
