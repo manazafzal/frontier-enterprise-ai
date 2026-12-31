@@ -74,15 +74,24 @@ untrusted inputs through it. Existing frozen outputs can be re-scored without in
 A new run must identify its actual runtime, use verified model files and retain both sets of results.
 An advisory result is time-bound and cannot prove absence of vulnerabilities.
 
+## Python advisory follow-up
+
+Eleven distinct exact direct requirements were audited across the original Frontier/Lab declarations,
+finding three advisories in two package versions. A separate clean Lab environment removes the unused
+Pillow dependency from the five retained guests and upgrades the paired OpenTelemetry API/SDK to
+1.46.2, including their explicit resolved runtime pins. All eleven resolved distributions returned
+zero known advisories at check time; pip check, the complete Lab core suite and ten actual-process
+Atlas diagnostic tests passed. The Lab changes are subject to independent repository review and
+deployment verification. This does not validate every Frontier transitive Python dependency.
+
 ## Licence and account controls: explicit remaining decisions
 
-The three maintained repositories have no top-level LICENSE declaration. Public visibility does not
-establish an open-source licence. The owner should select a licence after checking rights in code,
-public datasets, inherited artefacts, and third-party model assets. MIT is a short permissive choice;
-Apache-2.0 adds an explicit patent grant; rights-reserved/public-view-only is a different choice
-if the intent is not redistribution. None was silently selected. Nested package metadata, dependency
-SPDX strings and vendored notices are not substitutes for that review. In particular, the historical
-model lock declares LGPL and combined licence expressions that require distinct review.
+The owner selected public visibility with reuse rights reserved rather than an open-source licence.
+[Rights and reuse](../RIGHTS.md) records this choice for original material only. Third-party code,
+dependencies, datasets and model assets remain subject to their original terms. Nested package
+metadata, dependency SPDX strings and vendored notices are not substitutes for a compatibility
+review. In particular, the historical model lock declares LGPL and combined licence expressions
+that require distinct review.
 
 Actual account-level branch protection, Dependabot and secret-scanning settings were not established
 from accessible repository metadata. No private credentials were scanned or exported. Repository
