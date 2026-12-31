@@ -64,7 +64,11 @@ export async function startMcpHttp({
     sessions.delete(id);
     // Release the corresponding server-owned upstream session after queued work.
     // A failed close leaves only an upstream TTL, never a new action or retry.
-    try { await session?.handler.close?.(); } catch { report('UPSTREAM_SESSION_CLOSE_FAILED'); /* expires by upstream TTL */ }
+    try {
+      await session?.handler.close?.();
+    } catch {
+      report('UPSTREAM_SESSION_CLOSE_FAILED'); // expires by upstream TTL
+    }
   };
   const prune = async () => {
     const now = Date.now();
