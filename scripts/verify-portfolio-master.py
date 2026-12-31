@@ -136,6 +136,7 @@ def main():
         "verification_scope": {
             "runtime": "LOCAL_ONLY",
             "publication": "SEPARATE_GATE_NOT_RUN",
+            "dependency_contract": "LOCAL_DECLARATION_AND_LOCK_CHECK",
             "dependency_vulnerability_audit": "SEPARATE_GATE_NOT_RUN",
             "timing": "local wall clock, not a service-level objective"
         },
@@ -155,7 +156,7 @@ def main():
     try:
         report["runtimes"] = runtime_versions(env)
         dependency_files = {
-            "frontier": ["package-lock.json"],
+            "frontier": ["package-lock.json", "studies/release-v4/requirements.txt"],
             "proof": ["v3/package-lock.json"],
             "lab": ["architecture/three-plane-reference/package-lock.json",
                     "products-host-stage/requirements.txt", "products-stage/incident-atlas/v3/requirements.txt"],
@@ -166,6 +167,9 @@ def main():
         }
         for name, directory in (
             ("frontier-controls-integrity", f / "controls"),
+            ("lab-source-integrity", l),
+            ("proof-source-integrity", p / "v3"),
+            ("sms-heldout-integrity", f / "studies/sms-alert-gate"),
             ("frontier-campaign-integrity", f / "evidence/scenario-assurance"),
             ("lab-campaign-integrity", l / "evidence/scenario-assurance"),
             ("proof-campaign-integrity", p / "v3/evidence/scenario-campaign"),
@@ -174,9 +178,18 @@ def main():
 
         run("master-comparison-unit", [sys.executable, "scripts/test-verify-portfolio-master.py"],
             f, out, env, report)
+        run("historical-master-evidence-integrity", ["sha256sum", "-c", "2026-12-31.sha256"],
+            f / "evidence/master-closure", out, env, report)
+        run("dependency-contract", ["node", "scripts/verify-dependency-contract.mjs",
+                                    f"frontier-enterprise-ai={f}", f"enterprise-ai-systems-lab={l}",
+                                    f"last-review-slot={p}"], f, out, env, report)
         run("frontier-unit", ["npm", "test"], f, out, env, report)
         run("frontier-lint", ["npm", "run", "lint"], f, out, env, report)
         run("proof-unit", ["npm", "test"], p / "v3", out, env, report)
+        run("proof-restore", ["bash", "tests/run-restore.sh"], p / "v3", out, env, report)
+        run("sms-heldout-focused-tests", [sys.executable, "-m", "unittest", "discover",
+                                         "-s", "studies/sms-alert-gate", "-p", "test_*.py"], f, out, env, report)
+        run("sms-heldout-evidence-replay", ["node", "studies/sms-alert-gate/review.mjs"], f, out, env, report)
         run("shared-control-contract", [sys.executable, "controls/verify_all.py", "--root", str(root),
                                         "--output", str(out / "controls.json")], f, out, env, report)
         # Native runners create and tear down their own local test data and processes.
@@ -229,9 +242,34 @@ def main():
         for name in REPOS:
             require(git(root / name, "rev-parse", "HEAD") == report["revisions"][name], f"source moved: {name}")
             require(not git(root / name, "status", "--porcelain", "--untracked-files=no"), f"source changed: {name}")
+        sms = f / "studies/sms-alert-gate/assessment.json"
+        study = json.loads(sms.read_text())
+        overall = next(x for x in study["control"]["subgroup"] if x["slice"] == "Overall")
+        report["independent_public_dataset"] = {
+            "scope": "frozen grouped UCI SMS holdout evidence replay, not newly trained or independently adjudicated",
+            "assessment_sha256": file_sha(sms), "decision": study["decision"],
+            "baseline_confusion": overall["baseline"]["confusion"],
+            "candidate_confusion": overall["candidate"]["confusion"],
+            "receipt_hash": study["receipt"]["receiptHash"],
+            "historical_primary_scenarios_added": 0
+        }
+        restore_lines = (out / "proof-restore.log").read_text().splitlines()
+        restore = json.loads(next(line for line in restore_lines if line.startswith('{"status":')))
+        require(restore["status"] == "PASS" and restore["tablesCompared"] == 11, "native restore mismatch")
+        require(restore["signedEventsVerified"] == 2 and restore["activeSlots"] == 0, "restored state mismatch")
+        report["proofweave_restore"] = restore
+        contract = json.loads((out / "dependency-contract.log").read_text())
+        require(contract["status"] == "PASS" and len(contract["results"]) == 3, "dependency contract mismatch")
+        report["dependency_contract"] = {
+            "scope": contract["scope"], "result": contract["status"],
+            "repositories": [x["repository"] for x in contract["results"]],
+            "npm_locked_entries": sum(y["lockedPackageEntries"] for x in contract["results"] for y in x["npm"]),
+            "python_direct_pins": sum(y["directPins"] for x in contract["results"] for y in x["python"]),
+            "python_transitive_lock": "NOT_ESTABLISHED",
+        }
         report["shared_control_report_sha256"] = file_sha(out / "controls.json")
         report["status"] = "PASS"
-    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, StopIteration, subprocess.CalledProcessError) as exc:
         report["error"] = str(exc)
     finally:
         report["finished_utc"] = datetime.now(timezone.utc).isoformat()

@@ -23,13 +23,13 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: manazafzal/enterprise-ai-systems-lab
-          ref: 4106131ba941dad92dd340a87fe8dfb8b489976f
+          ref: c5a0329268d345204b82a4ac2b7dd7ce048d85c1
           path: lab
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: manazafzal/last-review-slot
-          ref: 6c3d0ef86d78a12a9720a6991a22a7d4f760f2d3
+          ref: 75b3efcf609b7ebf8ff0386ae3f19931995f3b2b
           path: proof
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -47,8 +47,11 @@ jobs:
           (cd frontier && npm ci)
           (cd proof/v3 && npm ci)
           (cd lab/architecture/three-plane-reference && npm ci)
+          python -m pip install -r frontier/studies/release-v4/requirements.txt
           python -m pip install -r lab/products-host-stage/requirements.txt
           python -m pip install -r lab/products-stage/incident-atlas/v3/requirements.txt
+      - name: Verify permanent final closure evidence checksum
+        run: (cd frontier/evidence/master-closure && sha256sum -c 2026-12-31-final.sha256)
       - name: Execute all primary scenario campaigns and shared controls
         run: python frontier/scripts/verify-portfolio-master.py --root . --output "$RUNNER_TEMP/portfolio-review"
       - uses: actions/upload-artifact@v4
