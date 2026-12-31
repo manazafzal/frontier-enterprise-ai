@@ -1,0 +1,97 @@
+{
+  "scope": "Synthetic ordinary-input scenarios, actual loopback controlled endpoint.",
+  "temporalScope": "Late data is row-order invariance only, not a temporal mutation or arrival SLA.",
+  "controls": {
+    "healthy": "PASS",
+    "nearCapacity": "PASS"
+  },
+  "cases": [
+    {
+      "injector": "late_data",
+      "status": "TESTED",
+      "decision": "PASS",
+      "expected": "PASS",
+      "interpretation": "Reverse paired row order; temporal ingestion is not part of this batch evaluator.",
+      "observation": {
+        "reasonCodes": [],
+        "normalizedEvidenceAndOutcomeUnchanged": true,
+        "rawRequestOrderRecorded": true
+      },
+      "receiptHash": "a10432c8f31efdda869317e0d16c3ec40fa16807ef7e2219bb3b7e7442d109c8",
+      "inputHash": "001d11d464740fae00032b5036f28a0fece597f4a487ee2898c97be309505907",
+      "policyHash": "fa6486cbd8634e9bfe55bf7f6a02ba932dac5f984b000f3c11c9b7850a499534",
+      "outputHash": "f649ab83d7f8e1eb245428a0e60b8d204ce8d592f75c4f022f9b08e6ea19e8de"
+    },
+    {
+      "injector": "missing_field",
+      "status": "TESTED",
+      "decision": "BLOCK",
+      "expected": "BLOCK",
+      "interpretation": "Drop one candidate field; the intended observation cannot silently disappear.",
+      "observation": {
+        "reasonCodes": [
+          "INVALID_EVALUATION_ROW"
+        ]
+      },
+      "receiptHash": "4fd3955102d75454ddc1cbca92f609dee3d59817570466529ac4d486d47f22b4",
+      "inputHash": "d1410156ff9eb0599e3610e374fb6e9aca9d5812b685c52b75ecfde98db21eb1",
+      "policyHash": "7b6689d1964df33811e1370b57f0935a50b8be180cf1c7c9b414bf1ab8c983e1",
+      "outputHash": "a1097a68b6b3c3994835a929dff6875cdb6e7fa0c5b867693397619dd6f92e12"
+    },
+    {
+      "injector": "schema_drift",
+      "status": "TESTED",
+      "decision": "BLOCK",
+      "expected": "BLOCK",
+      "interpretation": "Rename truth field; incompatible prediction schema must not be coerced.",
+      "observation": {
+        "reasonCodes": [
+          "INVALID_EVALUATION_ROW"
+        ]
+      },
+      "receiptHash": "3a5c6ee8ef9fee7a20859cb000e0fdba24f42ed4799afd0ea3638dc59adc1d16",
+      "inputHash": "f7dac2754bea83fb4118b8e7c26b489e131ac73fb8e88587c825b53b2fa4ff79",
+      "policyHash": "7b6689d1964df33811e1370b57f0935a50b8be180cf1c7c9b414bf1ab8c983e1",
+      "outputHash": "a1097a68b6b3c3994835a929dff6875cdb6e7fa0c5b867693397619dd6f92e12"
+    },
+    {
+      "injector": "capacity_exhaustion",
+      "status": "TESTED",
+      "decision": "BLOCK",
+      "expected": "BLOCK",
+      "interpretation": "Request exactly one more review than the standard slice capacity limit.",
+      "observation": {
+        "reasonCodes": [
+          "ABSOLUTE_CONTROL_FAILED"
+        ],
+        "reviewerCapacity": {
+          "numerator": 721,
+          "denominator": 1200,
+          "estimate": 0.6008333333333333,
+          "target": 0.6,
+          "pass": false
+        }
+      },
+      "receiptHash": "1f4305a8c4159e11364184014ba117988fe762a3244c08998579177791dcc2bb",
+      "inputHash": "b00ca99bfd0ac2fa4649f3a4e4ec90692158d459bfa673d173e4d02a16e1a33b",
+      "policyHash": "fa6486cbd8634e9bfe55bf7f6a02ba932dac5f984b000f3c11c9b7850a499534",
+      "outputHash": "7f7161534953dbc9ea56c218ee81f1584ab9fdab969c506a88100a4096c23c0a"
+    },
+    {
+      "injector": "conflicting_evidence",
+      "status": "TESTED",
+      "decision": "BLOCK",
+      "expected": "BLOCK",
+      "interpretation": "Same ID has contradictory truth. Reject rather than pick one or double count.",
+      "observation": {
+        "reasonCodes": [
+          "INVALID_EVALUATION_ROW"
+        ]
+      },
+      "receiptHash": "2291d6c4eaca3c4c2905bc71a60e4dc1473f1d3148926f49092417d11defa344",
+      "inputHash": "ffe0b9a3091c4f7f49371b9f2bd42823de048ab46e6ae9fa99b4f83c63a31dc0",
+      "policyHash": "7b6689d1964df33811e1370b57f0935a50b8be180cf1c7c9b414bf1ab8c983e1",
+      "outputHash": "a1097a68b6b3c3994835a929dff6875cdb6e7fa0c5b867693397619dd6f92e12"
+    }
+  ]
+}

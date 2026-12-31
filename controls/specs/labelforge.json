@@ -1,0 +1,146 @@
+{
+  "system": "labelforge",
+  "repository": "frontier",
+  "title": "LabelForge",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Generate and replay a bounded simulated label/adjudication journal.",
+  "forbidden": "Pretend synthetic labels are independent human review or update an external dataset.",
+  "required_evidence": "Matched typed reviewer events, exact counts, adjudication on disputes and expected chain head.",
+  "incomplete_evidence": "Missing/duplicate/reordered journal event, changed label or head mismatch.",
+  "fail_closed": "Quarantine high disagreement; return failed verification for altered/incomplete journal.",
+  "resource_bound": "30–500 items, exactly 2–3 journal rows per item; >25% disagreement quarantine.",
+  "receipt_scope": "Native deterministic unsigned SHA-256 journal and expected head.",
+  "engineering_decision": "Verify independent replay of complete reviewer and adjudication events.",
+  "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+  "dependencies": "Node 22+ and pinned package-lock.json.",
+  "recorded_at": "2026-12-31T05:55:00Z",
+  "policy_version": "supporting-control-uplift-v1",
+  "artifacts": [
+    {
+      "path": "tests/supporting-control-labelforge.test.mjs",
+      "role": "input"
+    },
+    {
+      "path": "evidence/supporting-controls/labelforge.json",
+      "role": "output"
+    }
+  ],
+  "cases": [
+    {
+      "name": "unanimous annotators use exactly two records per item; replay verifies",
+      "input": "unanimous annotators use exactly two records per item; replay verifies",
+      "decision": "VERIFIED",
+      "why": "Exercises the LabelForge decision boundary: unanimous annotators use exactly two records per item; replay verifies.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-labelforge.test.mjs",
+        "evidence/supporting-controls/labelforge.json"
+      ]
+    },
+    {
+      "name": "disputed items include exact one adjudication; bounded 0.8 noise is quarantined",
+      "input": "disputed items include exact one adjudication; bounded 0.8 noise is quarantined",
+      "decision": "QUARANTINE",
+      "why": "Exercises the LabelForge decision boundary: disputed items include exact one adjudication; bounded 0.8 noise is quarantined.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-labelforge.test.mjs",
+        "evidence/supporting-controls/labelforge.json"
+      ]
+    },
+    {
+      "name": "changed reviewer label fails unsigned chain replay against original head",
+      "input": "changed reviewer label fails unsigned chain replay against original head",
+      "decision": "REJECT",
+      "why": "Exercises the LabelForge decision boundary: changed reviewer label fails unsigned chain replay against original head.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-labelforge.test.mjs",
+        "evidence/supporting-controls/labelforge.json"
+      ]
+    },
+    {
+      "name": "deleted adjudication is not treated as independently resolved item",
+      "input": "deleted adjudication is not treated as independently resolved item",
+      "decision": "REJECT",
+      "why": "Exercises the LabelForge decision boundary: deleted adjudication is not treated as independently resolved item.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-labelforge.test.mjs",
+        "evidence/supporting-controls/labelforge.json"
+      ]
+    },
+    {
+      "name": "reordered/duplicate reviewer journal records refused",
+      "input": "reordered/duplicate reviewer journal records refused",
+      "decision": "REJECT",
+      "why": "Exercises the LabelForge decision boundary: reordered/duplicate reviewer journal records refused.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-labelforge.test.mjs",
+        "evidence/supporting-controls/labelforge.json"
+      ]
+    },
+    {
+      "name": "mismatched head or declared count refuses receipt",
+      "input": "mismatched head or declared count refuses receipt",
+      "decision": "REJECT",
+      "why": "Exercises the LabelForge decision boundary: mismatched head or declared count refuses receipt.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-labelforge.test.mjs",
+        "evidence/supporting-controls/labelforge.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/supporting-control-labelforge.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "evidence/supporting-controls/labelforge.json",
+        "format": "tap"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  }
+}

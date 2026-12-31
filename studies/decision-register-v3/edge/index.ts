@@ -1,6 +1,7 @@
 // Public curated Decision Register research fixture. GET only; no input, stored
 // personal data, legal recommendation, arbitrary URL, or review mutation.
-import { reviewManifest, sha } from "./facts.mjs";
+import { sha } from "./facts.mjs";
+import { buildPublicScopeEnvelope } from "./control.mjs";
 const ORIGIN = "https://manazafzal.com.au";
 const headers = {
   "Content-Type": "application/json",
@@ -81,7 +82,7 @@ Deno.serve(async (req: Request) => {
     const report = JSON.parse(model.reportText);
     const cases = await Promise.all(
       bundle.cases.map(async (b: any) => {
-        const verified = await reviewManifest(b, { activeHash: b.activeHash });
+        const { reviewed: verified, decisionObject } = await buildPublicScopeEnvelope(b, b.activeHash);
         const manifest = JSON.parse(b.manifestText);
         return {
           id: b.id,
@@ -91,6 +92,7 @@ Deno.serve(async (req: Request) => {
           facts: manifest.facts,
           decision_tuple: manifest.decision_tuple,
           tuple_sha256: manifest.tuple_sha256,
+          decisionObject,
           status: verified.status,
           reason: verified.reason,
           proof_trace: verified.proof_trace,

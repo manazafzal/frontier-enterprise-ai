@@ -22,7 +22,9 @@ const reviewer = mkActor('reviewer', 'fictional-a', ['reviewer']);
 const other = mkActor('other-author', 'fictional-a', ['author']);
 const dual = mkActor('dual', 'fictional-a', ['author', 'reviewer']);
 const outside = mkActor('outside', 'fictional-b', ['author', 'reviewer']);
-const actors = [author, reviewer, other, dual, outside];
+const capacityAuthor = mkActor('capacity-author', 'capacity-demo', ['author']);
+const capacityReviewer = mkActor('capacity-reviewer', 'capacity-demo', ['reviewer']);
+const actors = [author, reviewer, other, dual, outside, capacityAuthor, capacityReviewer];
 const scope = CASES.find((c) => c.id === 'individual-lease').assumptions;
 const versions = { vendor: 'vendor-v1', data: 'data-v1', rules: 'rules-v1' };
 const input = (assumptions = scope, policyVersions = versions) => ({
@@ -680,7 +682,95 @@ test('durable local Decision Register HTTP + PostgreSQL acceptance gate', async 
       },
     );
     await t.test(
-      '32 database outage refuses success without exposing internal error',
+      '32 versioned evidence contract binds reviewer and material input',
+      async () => {
+        let current = ok(await create(author), 201).record;
+        const d = current.decisionObject;
+        assert.equal(d.schemaVersion, 'decision-register-control-v1');
+        assert.equal(d.evidence.length, 6);
+        assert.deepEqual(d.missingEvidence, ['independentReview']);
+        assert.equal(d.completeness.complete, 8);
+        assert.equal(d.completeness.required, 9);
+        assert.equal(d.outcome, 'HOLD');
+        current = await publishable(current);
+        assert.equal(current.decisionObject.completeness.complete, 9);
+        assert.equal(current.decisionObject.outcome, 'DISCLOSURE_REVIEW');
+        assert.equal(current.approval.decisionDigest, d.evidenceDigest);
+        const prior = current;
+        current = ok(
+          await edit(author, current, scope, { ...versions, vendor: 'vendor-v2' }),
+        ).record;
+        assert.equal(current.approval, null);
+        assert.notEqual(
+          current.decisionObject.evidenceDigest,
+          prior.decisionObject.evidenceDigest,
+        );
+        assert.equal(current.decisionObject.outcome, 'HOLD');
+        rejected(await apply(author, prior, 'publish'), 409, 'STALE_VERSION');
+        assert.ok(verifyHistory(current, ok(await audit(author, current)).events));
+      },
+    );
+    await t.test(
+      '33 concurrent capacity admission holds surplus and retries after release',
+      async () => {
+        const records = await Promise.all(
+          Array.from({ length: 7 }, () => create(capacityAuthor)),
+        );
+        const drafts = records.map((response) => ok(response, 201).record);
+        const requests = await Promise.all(
+          drafts.map((draft) => apply(capacityAuthor, draft, 'submit')),
+        );
+        const decisions = requests.map((response) => ok(response).record);
+        const admitted = decisions.filter((x) => x.state === 'IN_REVIEW');
+        const held = decisions.filter((x) => x.state === 'HOLD');
+        assert.equal(admitted.length, 4);
+        assert.equal(held.length, 3);
+        for (const item of held) {
+          assert.equal(item.decisionObject.reviewerCapacity.status, 'EXHAUSTED');
+          assert.equal(item.decisionObject.holdKind, 'REVIEW_CAPACITY');
+          assert.equal(item.approval, null);
+          assert.equal(
+            ok(await audit(capacityAuthor, item)).events.at(-1).eventType,
+            'CAPACITY_HELD',
+          );
+        }
+        const approved = ok(
+          await apply(capacityReviewer, admitted[0], 'review', { decision: 'APPROVE' }),
+        ).record;
+        assert.equal(approved.state, 'APPROVED');
+        const replayKey = randomUUID();
+        const [newSlot, repeated] = await Promise.all([
+          apply(capacityAuthor, held[0], 'submit', {}, { key: replayKey }),
+          apply(capacityAuthor, held[0], 'submit', {}, { key: replayKey }),
+        ]);
+        assert.deepEqual(ok(newSlot).record, ok(repeated).record);
+        assert.equal(ok(newSlot).record.state, 'IN_REVIEW');
+        assert.equal([newSlot, repeated].filter((x) => x.body.replayed).length, 1);
+        const rows = ok(await request(capacityAuthor, '/records')).records;
+        assert.equal(rows.filter((x) => x.state === 'IN_REVIEW').length, 4);
+        assert.ok(
+          verifyHistory(ok(newSlot).record, ok(await audit(capacityAuthor, held[0])).events),
+        );
+      },
+    );
+    await t.test(
+      '34 author with no independent reviewer gets durable capacity HOLD',
+      async () => {
+        const draft = ok(await create(outside), 201).record;
+        const held = ok(await apply(outside, draft, 'submit')).record;
+        assert.equal(held.state, 'HOLD');
+        assert.equal(held.decisionObject.reviewerCapacity.status, 'NO_INDEPENDENT_REVIEWER');
+        assert.equal(held.decisionObject.reviewerCapacity.independentReviewers, 0);
+        assert.equal(ok(await audit(outside, held)).events.at(-1).eventType, 'CAPACITY_HELD');
+        rejected(
+          await apply(outside, held, 'review', { decision: 'APPROVE' }),
+          403,
+          'SELF_APPROVAL',
+        );
+      },
+    );
+    await t.test(
+      '35 database outage refuses success without exposing internal error',
       async () => {
         await pool.end();
         const result = await apply(author, record, 'submit');

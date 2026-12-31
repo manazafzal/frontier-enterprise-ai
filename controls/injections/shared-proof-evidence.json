@@ -1,0 +1,62 @@
+{
+  "lateData": {
+    "applicable": false,
+    "reason": "Immutable case and correction worlds are not arrival-ordered event streams"
+  },
+  "rows": [
+    {
+      "admitted": [],
+      "decision": "COMPUTE_WITHHELD",
+      "injector": "missing_field",
+      "reason": "TAIL_BOUND_UNKNOWN",
+      "sideEffects": "NONE"
+    },
+    {
+      "admitted": [],
+      "decision": "COMPUTE_WITHHELD",
+      "injector": "schema_drift",
+      "reason": "TAIL_POLICY_REQUIRED",
+      "sideEffects": "NONE"
+    },
+    {
+      "admitted": [],
+      "decision": "HOLD",
+      "injector": "capacity_exhaustion",
+      "reason": "NO_FEASIBLE_INDIVIDUAL_PLAN",
+      "sideEffects": "NONE"
+    },
+    {
+      "admitted": [],
+      "decision": "COMPUTE_WITHHELD",
+      "injector": "conflicting_evidence",
+      "reason": "TAIL_BOUND_CONTRADICTS_DECLARED_WORLD",
+      "sideEffects": "NONE"
+    }
+  ],
+  "scope": "Actual local tail preview; no database or network writes",
+  "system": "ProofWeave",
+  "transformedInputs": {
+    "capacity_exhaustion": 2,
+    "conflicting_evidence": [
+      {
+        "maxCorrections": {
+          "a": 1
+        },
+        "version": "joint-correction-upper-bound-v1"
+      },
+      {
+        "maxCorrections": {
+          "a": 0
+        },
+        "version": "joint-correction-upper-bound-v1"
+      }
+    ],
+    "missing_field": {},
+    "schema_drift": {
+      "correctionMaximum": {
+        "a": 1
+      },
+      "version": "joint-correction-upper-bound-v1"
+    }
+  }
+}

@@ -16,8 +16,81 @@ export function wilson(k, n, z = 1.95996398454) {
   return [Math.max(0, c - r), Math.min(1, c + r)];
 }
 export function historicalGate(b = benchmark) {
-  const all = b.stress_groups['all held-out'],
-    high = b.stress_groups['train-defined high demand'];
+  const all = b?.stress_groups?.['all held-out'],
+    high = b?.stress_groups?.['train-defined high demand'],
+    rest = b?.stress_groups?.['remaining held-out demand'];
+  const covered = (group) => {
+    if (
+      !group ||
+      !Number.isSafeInteger(group.n) ||
+      group.n <= 0 ||
+      !frac(group.reserve_coverage)
+    )
+      throw Error('Malformed archived evidence');
+    const n = group.reserve_coverage * group.n;
+    const rounded = Math.round(n);
+    if (Math.abs(n - rounded) > 1e-8) throw Error('Fractional archived covered count');
+    return rounded;
+  };
+  const allCovered = covered(all),
+    highCovered = covered(high),
+    restCovered = covered(rest);
+  if (
+    all.n !== high.n + rest.n ||
+    allCovered !== highCovered + restCovered ||
+    b.splits?.holdout?.hours !== all.n ||
+    b.candidate?.n !== all.n ||
+    b.baseline?.n !== all.n ||
+    !Array.isArray(b.daily) ||
+    b.daily.length * 24 !== all.n
+  )
+    throw Error('Archived holdout totals disagree');
+  const days = new Set();
+  let misses = 0,
+    highHours = 0,
+    prior = null,
+    dailyCandidate = 0,
+    dailyBaseline = 0;
+  for (const day of b.daily) {
+    const date =
+      typeof day?.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day.date)
+        ? Date.parse(day.date + 'T00:00:00Z')
+        : NaN;
+    if (
+      !Number.isFinite(date) ||
+      new Date(date).toISOString().slice(0, 10) !== day.date ||
+      days.has(day.date) ||
+      (prior !== null && date - prior !== 86400000) ||
+      !Number.isInteger(day.uncovered_hours) ||
+      day.uncovered_hours < 0 ||
+      day.uncovered_hours > 24 ||
+      !Number.isInteger(day.high_hours) ||
+      day.high_hours < 0 ||
+      day.high_hours > 24 ||
+      !frac(day.coverage) ||
+      Math.abs(day.coverage * 24 + day.uncovered_hours - 24) > 1e-8 ||
+      !finite(day.candidate_mae) ||
+      day.candidate_mae < 0 ||
+      !finite(day.baseline_mae) ||
+      day.baseline_mae < 0
+    )
+      throw Error('Malformed archived daily evidence');
+    days.add(day.date);
+    prior = date;
+    misses += day.uncovered_hours;
+    highHours += day.high_hours;
+    dailyCandidate += day.candidate_mae;
+    dailyBaseline += day.baseline_mae;
+  }
+  if (
+    misses !== all.n - allCovered ||
+    highHours !== high.n ||
+    b.daily[0]?.date !== b.splits.holdout.start ||
+    b.daily.at(-1)?.date !== b.splits.holdout.end ||
+    Math.abs(dailyCandidate / days.size - b.candidate.mae_mw) > 1e-7 ||
+    Math.abs(dailyBaseline / days.size - b.baseline.mae_mw) > 1e-7
+  )
+    throw Error('Archived daily and stress aggregates disagree');
   if (
     !Number.isInteger(all.n) ||
     !Number.isInteger(high.n) ||
@@ -27,12 +100,13 @@ export function historicalGate(b = benchmark) {
     b.reserve_mw < 0 ||
     high.n > all.n ||
     !finite(b.candidate.mae_mw) ||
+    b.candidate.mae_mw < 0 ||
+    !finite(b.candidate.max_underforecast_mw) ||
+    b.candidate.max_underforecast_mw < 0 ||
     !finite(b.baseline.mae_mw) ||
     b.baseline.mae_mw <= 0
   )
     throw Error('Malformed archived evidence');
-  const allCovered = Math.round(all.reserve_coverage * all.n),
-    highCovered = Math.round(high.reserve_coverage * high.n);
   const checks = [
     {
       check: 'MAE ratio against validation-selected baseline',

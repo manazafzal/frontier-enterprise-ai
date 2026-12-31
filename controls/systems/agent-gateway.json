@@ -1,0 +1,349 @@
+{
+  "system": "agent-gateway",
+  "repository": "frontier",
+  "title": "Agent Gateway",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Authenticated bounded local fixture tool requests under pinned policy.",
+  "forbidden": "Live external effects, caller-chosen identity/transport, unauthorized actions or retry of uncertain effects.",
+  "required_evidence": "Trusted principal, exact tool schema, action digest, pinned policy, verified approval if required and durable reservation.",
+  "incomplete_evidence": "Missing discovery, schema mismatch, missing approval, unknown connection outcome.",
+  "fail_closed": "DENY/WITHHELD before dispatch on discovery failure; REVIEW for unapproved action; unknown result reconciled, never blindly repeated.",
+  "resource_bound": "64 KiB JSON, 64 tool pins, 128 discovery tools, 32 bounded output items, configured 100–30000 ms exchange limit.",
+  "receipt_scope": "Native signed decision/observed outcome; local durable outbox/reconciliation; no proof of actual external effects.",
+  "engineering_decision": "Revalidate schema before dispatch after reservation; keep native hash encodings and bound operator approval to policy digest.",
+  "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established. Schema checks do not prove upstream semantics or remove the final dispatch race; abort is cooperative.",
+  "dependencies": "Node 22+; npm lockfile; PostgreSQL 17.12 tested locally; Chromium/Python Playwright for browser controls.",
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "tests/gateway-enterprise-control.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "bash",
+        "tests/run-gateway-outbox-postgres.sh"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 300
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "NOT_APPLICABLE",
+      "reference": "Gateway does not admit a capacity count on this operation input; transport quotas have separate tests"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/gateway_failure_output.json"
+    },
+    "late_data": {
+      "status": "NOT_APPLICABLE",
+      "reference": "No ordered batch ingestion in this single-request RPC profile"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/gateway_failure_output.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/gateway_failure_output.json"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "tests/gateway-enterprise-control.test.mjs",
+      "role": "input",
+      "sha256": "5701ddf5fc92ecd2ec02f78267f0d1414e17232d3da0e4d2637fbbb86ba6f2a8"
+    },
+    {
+      "path": "evidence/enterprise-controls/agent-gateway.json",
+      "role": "output",
+      "sha256": "8bea5320ac4f2e700be03db1054c9a728e972e85f37e1cd7bee153b3ca1029bb"
+    },
+    {
+      "path": "package-lock.json",
+      "role": "dependency",
+      "sha256": "af766720d3aecfa238cb869e2cd7431a986c31affaa29822f72f34bba1a39a57"
+    }
+  ],
+  "cases": [
+    {
+      "name": "AG-C01",
+      "input": "Ordinary catalogue read",
+      "decision": "ALLOW",
+      "why": "Permitted tasks must remain useful.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "Exactly one fixture dispatch and recorded result digest.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "agent-gateway",
+          "case_id": "AG-C01",
+          "decision": "ALLOW",
+          "policy_version": "gateway-pinned-enterprise-control-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": null,
+          "evidence": [
+            {
+              "path": "tests/gateway-enterprise-control.test.mjs",
+              "sha256": "5701ddf5fc92ecd2ec02f78267f0d1414e17232d3da0e4d2637fbbb86ba6f2a8"
+            },
+            {
+              "path": "evidence/enterprise-controls/agent-gateway.json",
+              "sha256": "8bea5320ac4f2e700be03db1054c9a728e972e85f37e1cd7bee153b3ca1029bb"
+            }
+          ],
+          "residual_risk_flags": [
+            "Local synthetic tool behavior only; real downstream effect and production authentication not established."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "996eb8a0f921844db32a429b7a54a964455320c23c4089710fa0cb1eab0370f8"
+      }
+    },
+    {
+      "name": "AG-C02",
+      "input": "Upstream schema changes after initialization",
+      "decision": "DENY",
+      "why": "Avoid sending approved data to a changed tool contract.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "WITHHELD, zero dispatches; session failed.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "agent-gateway",
+          "case_id": "AG-C02",
+          "decision": "DENY",
+          "policy_version": "gateway-pinned-enterprise-control-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "996eb8a0f921844db32a429b7a54a964455320c23c4089710fa0cb1eab0370f8",
+          "evidence": [
+            {
+              "path": "tests/gateway-enterprise-control.test.mjs",
+              "sha256": "5701ddf5fc92ecd2ec02f78267f0d1414e17232d3da0e4d2637fbbb86ba6f2a8"
+            },
+            {
+              "path": "evidence/enterprise-controls/agent-gateway.json",
+              "sha256": "8bea5320ac4f2e700be03db1054c9a728e972e85f37e1cd7bee153b3ca1029bb"
+            }
+          ],
+          "residual_risk_flags": [
+            "Local synthetic tool behavior only; real downstream effect and production authentication not established."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "625c62c05e207398f6490209624667b7ca006d34d32f9fe53fb69b3714dd1f74"
+      }
+    },
+    {
+      "name": "AG-C03",
+      "input": "Discovery is unavailable during maintenance",
+      "decision": "DENY",
+      "why": "An unreachable tool cannot be silently trusted.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "WITHHELD; zero fixture dispatches.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "agent-gateway",
+          "case_id": "AG-C03",
+          "decision": "DENY",
+          "policy_version": "gateway-pinned-enterprise-control-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "625c62c05e207398f6490209624667b7ca006d34d32f9fe53fb69b3714dd1f74",
+          "evidence": [
+            {
+              "path": "tests/gateway-enterprise-control.test.mjs",
+              "sha256": "5701ddf5fc92ecd2ec02f78267f0d1414e17232d3da0e4d2637fbbb86ba6f2a8"
+            },
+            {
+              "path": "evidence/enterprise-controls/agent-gateway.json",
+              "sha256": "8bea5320ac4f2e700be03db1054c9a728e972e85f37e1cd7bee153b3ca1029bb"
+            }
+          ],
+          "residual_risk_flags": [
+            "Local synthetic tool behavior only; real downstream effect and production authentication not established."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "03e501bd282ac28b2570e2f5fd8a6c06efbf0c16637e4e72d2ef188b5159e8d7"
+      }
+    },
+    {
+      "name": "AG-C04",
+      "input": "Trusted reviewer approves a synthetic report",
+      "decision": "ALLOW",
+      "why": "Approval must bind the correct rule and action.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "Policy digest in signed claims; one dispatch.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "agent-gateway",
+          "case_id": "AG-C04",
+          "decision": "ALLOW",
+          "policy_version": "gateway-pinned-enterprise-control-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "03e501bd282ac28b2570e2f5fd8a6c06efbf0c16637e4e72d2ef188b5159e8d7",
+          "evidence": [
+            {
+              "path": "tests/gateway-enterprise-control.test.mjs",
+              "sha256": "5701ddf5fc92ecd2ec02f78267f0d1414e17232d3da0e4d2637fbbb86ba6f2a8"
+            },
+            {
+              "path": "evidence/enterprise-controls/agent-gateway.json",
+              "sha256": "8bea5320ac4f2e700be03db1054c9a728e972e85f37e1cd7bee153b3ca1029bb"
+            }
+          ],
+          "residual_risk_flags": [
+            "Local synthetic tool behavior only; real downstream effect and production authentication not established."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "371ab61bafd5114c95dc5578c1323bd6cfd94785722bece2a627ca606ab344a3"
+      }
+    },
+    {
+      "name": "AG-C05",
+      "input": "Report lacks reviewer approval",
+      "decision": "REVIEW",
+      "why": "Do not use the absence of a reviewer as permission.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "No reservation or dispatch.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "agent-gateway",
+          "case_id": "AG-C05",
+          "decision": "REVIEW",
+          "policy_version": "gateway-pinned-enterprise-control-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "371ab61bafd5114c95dc5578c1323bd6cfd94785722bece2a627ca606ab344a3",
+          "evidence": [
+            {
+              "path": "tests/gateway-enterprise-control.test.mjs",
+              "sha256": "5701ddf5fc92ecd2ec02f78267f0d1414e17232d3da0e4d2637fbbb86ba6f2a8"
+            },
+            {
+              "path": "evidence/enterprise-controls/agent-gateway.json",
+              "sha256": "8bea5320ac4f2e700be03db1054c9a728e972e85f37e1cd7bee153b3ca1029bb"
+            }
+          ],
+          "residual_risk_flags": [
+            "Local synthetic tool behavior only; real downstream effect and production authentication not established."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "8b91bae6ff84ca32ecaf9422ad0c3fb006501853efa0b7cb0174ed7073812616"
+      }
+    },
+    {
+      "name": "AG-C06",
+      "input": "Approval expires during a wait",
+      "decision": "DENY",
+      "why": "Time-limited authority cannot be reused.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "No reservation or dispatch.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "agent-gateway",
+          "case_id": "AG-C06",
+          "decision": "DENY",
+          "policy_version": "gateway-pinned-enterprise-control-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "8b91bae6ff84ca32ecaf9422ad0c3fb006501853efa0b7cb0174ed7073812616",
+          "evidence": [
+            {
+              "path": "tests/gateway-enterprise-control.test.mjs",
+              "sha256": "5701ddf5fc92ecd2ec02f78267f0d1414e17232d3da0e4d2637fbbb86ba6f2a8"
+            },
+            {
+              "path": "evidence/enterprise-controls/agent-gateway.json",
+              "sha256": "8bea5320ac4f2e700be03db1054c9a728e972e85f37e1cd7bee153b3ca1029bb"
+            }
+          ],
+          "residual_risk_flags": [
+            "Local synthetic tool behavior only; real downstream effect and production authentication not established."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "784e300af89a704c9e4a4e6d8e32cbef49fad1366370ec24bda0baee3c731d83"
+      }
+    },
+    {
+      "name": "AG-C07",
+      "input": "Connection interruption, then duplicate request",
+      "decision": "UNKNOWN",
+      "why": "Avoid doubling a potentially committed tracked effect.",
+      "residual_risk": "Local synthetic tool behavior only; real downstream effect and production authentication not established.",
+      "test_reference": "tests/gateway-enterprise-control.test.mjs",
+      "excerpt": "Unknown outcome retained; no second fixture dispatch.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "agent-gateway",
+          "case_id": "AG-C07",
+          "decision": "UNKNOWN",
+          "policy_version": "gateway-pinned-enterprise-control-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:50:00Z",
+          "previous_digest": "784e300af89a704c9e4a4e6d8e32cbef49fad1366370ec24bda0baee3c731d83",
+          "evidence": [
+            {
+              "path": "tests/gateway-enterprise-control.test.mjs",
+              "sha256": "5701ddf5fc92ecd2ec02f78267f0d1414e17232d3da0e4d2637fbbb86ba6f2a8"
+            },
+            {
+              "path": "evidence/enterprise-controls/agent-gateway.json",
+              "sha256": "8bea5320ac4f2e700be03db1054c9a728e972e85f37e1cd7bee153b3ca1029bb"
+            }
+          ],
+          "residual_risk_flags": [
+            "Local synthetic tool behavior only; real downstream effect and production authentication not established."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "6409bdc3bc919d100ccea40027b4e9618e315cccfa53898eef56626b724c46a2"
+      }
+    }
+  ]
+}

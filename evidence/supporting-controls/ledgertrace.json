@@ -1,0 +1,33 @@
+{
+  "scope": "Automated local regression cases over authored synthetic input or archived derived evidence; not a fresh provider fetch or independent human validation.",
+  "command": "node --test --test-reporter=tap tests/supporting-control-ledgertrace.test.mjs",
+  "input_source": "tests/supporting-control-ledgertrace.test.mjs",
+  "cases": [
+    {
+      "name": "strict receipt verifier accepts canonical typed chain",
+      "result": "PASS"
+    },
+    {
+      "name": "strict receipt verifier rejects string-encoded derived usage amount",
+      "result": "PASS"
+    },
+    {
+      "name": "strict receipt verifier rejects string-encoded adjustment placeholder",
+      "result": "PASS"
+    },
+    {
+      "name": "strict receipt verifier rejects noncanonical empty reference",
+      "result": "PASS"
+    },
+    {
+      "name": "strict receipt verifier rejects fields outside signed-format scope",
+      "result": "PASS"
+    },
+    {
+      "name": "strict receipt verifier rejects unknown account-envelope fields",
+      "result": "PASS"
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

@@ -1,0 +1,307 @@
+{
+  "system": "revenue-reconcile",
+  "repository": "lab",
+  "title": "RevenueReconcile",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Propose review of exact synthetic invoice/receipt/PO match.",
+  "forbidden": "Payment, real posting or approval.",
+  "required_evidence": "Canonical identifiers, exact two-token reference, integer amounts, complete receipt/PO/invoice evidence.",
+  "incomplete_evidence": "Malformed/ambiguous IDs or absent supporting document.",
+  "fail_closed": "HOLD with zero external effects on noncanonical/delimiter-bearing IDs.",
+  "resource_bound": "At most 12 documents, 40 lines, 64 KiB each, 300kB HTTP, quantity <=1000, amount magnitude <=10m cents and 100,000 solver nodes.",
+  "receipt_scope": "Source and evidence hashes; bounded output is proposed review only.",
+  "engineering_decision": "Validate identifiers and exact slash reference framing before matching.",
+  "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+  "dependencies": "Python 3.12 and local repository requirements; standard-library regression runner.",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_reference_contract.py",
+        "-v"
+      ],
+      "cwd": "products-stage/revenue-reconcile",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+        "format": "unittest"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "role": "input",
+      "sha256": "41cebc402b197f692f70bebc273d05ced4aabcae6217e0e0354dedac29c6ae32"
+    },
+    {
+      "path": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+      "role": "output",
+      "sha256": "7d961a2dda06da9100437d5f27e804997a1dc6f6a5e3bdbef9e0b789a104fb1c"
+    }
+  ],
+  "cases": [
+    {
+      "name": "test_csv_invalid_document_id_rejected_before_matching",
+      "input": "csv invalid document id rejected before matching",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: csv invalid document id rejected before matching.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "revenue-reconcile",
+          "case_id": "test_csv_invalid_document_id_rejected_before_matching",
+          "decision": "HOLD",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": null,
+          "evidence": [
+            {
+              "path": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+              "sha256": "41cebc402b197f692f70bebc273d05ced4aabcae6217e0e0354dedac29c6ae32"
+            },
+            {
+              "path": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+              "sha256": "7d961a2dda06da9100437d5f27e804997a1dc6f6a5e3bdbef9e0b789a104fb1c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "60c85266729a30382749687741a43d2e5ffa6b2284fbe0c85fef4e08a704fe93"
+      }
+    },
+    {
+      "name": "test_delimited_reference_must_be_exactly_two_nonempty_tokens",
+      "input": "delimited reference must be exactly two nonempty tokens",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: delimited reference must be exactly two nonempty tokens.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "revenue-reconcile",
+          "case_id": "test_delimited_reference_must_be_exactly_two_nonempty_tokens",
+          "decision": "HOLD",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "60c85266729a30382749687741a43d2e5ffa6b2284fbe0c85fef4e08a704fe93",
+          "evidence": [
+            {
+              "path": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+              "sha256": "41cebc402b197f692f70bebc273d05ced4aabcae6217e0e0354dedac29c6ae32"
+            },
+            {
+              "path": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+              "sha256": "7d961a2dda06da9100437d5f27e804997a1dc6f6a5e3bdbef9e0b789a104fb1c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "79c6b20ed5f24daac4ef7d8cea36f1bb66abd84c3132b272d9c4345a694b90cc"
+      }
+    },
+    {
+      "name": "test_document_id_delimiter_rejected",
+      "input": "document id delimiter rejected",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: document id delimiter rejected.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "revenue-reconcile",
+          "case_id": "test_document_id_delimiter_rejected",
+          "decision": "HOLD",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "79c6b20ed5f24daac4ef7d8cea36f1bb66abd84c3132b272d9c4345a694b90cc",
+          "evidence": [
+            {
+              "path": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+              "sha256": "41cebc402b197f692f70bebc273d05ced4aabcae6217e0e0354dedac29c6ae32"
+            },
+            {
+              "path": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+              "sha256": "7d961a2dda06da9100437d5f27e804997a1dc6f6a5e3bdbef9e0b789a104fb1c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "60beaf8f6c3e69b64d6ab5838532b4dae50e22dcb3c3d681c69a3535e4de2ddb"
+      }
+    },
+    {
+      "name": "test_line_id_delimiter_rejected",
+      "input": "line id delimiter rejected",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: line id delimiter rejected.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "revenue-reconcile",
+          "case_id": "test_line_id_delimiter_rejected",
+          "decision": "HOLD",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "60beaf8f6c3e69b64d6ab5838532b4dae50e22dcb3c3d681c69a3535e4de2ddb",
+          "evidence": [
+            {
+              "path": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+              "sha256": "41cebc402b197f692f70bebc273d05ced4aabcae6217e0e0354dedac29c6ae32"
+            },
+            {
+              "path": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+              "sha256": "7d961a2dda06da9100437d5f27e804997a1dc6f6a5e3bdbef9e0b789a104fb1c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "016bf126f7a15a69cec902051b4f1e63a26102f2a481b857f4090540dfc43a8f"
+      }
+    },
+    {
+      "name": "test_noncanonical_whitespace_or_control_id_rejected",
+      "input": "noncanonical whitespace or control id rejected",
+      "decision": "HOLD",
+      "why": "Exercises the RevenueReconcile decision boundary: noncanonical whitespace or control id rejected.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "revenue-reconcile",
+          "case_id": "test_noncanonical_whitespace_or_control_id_rejected",
+          "decision": "HOLD",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "016bf126f7a15a69cec902051b4f1e63a26102f2a481b857f4090540dfc43a8f",
+          "evidence": [
+            {
+              "path": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+              "sha256": "41cebc402b197f692f70bebc273d05ced4aabcae6217e0e0354dedac29c6ae32"
+            },
+            {
+              "path": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+              "sha256": "7d961a2dda06da9100437d5f27e804997a1dc6f6a5e3bdbef9e0b789a104fb1c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "c55ebb8036e05e60d26587f31fdbd469e5df8f7dec8c1fa214c21b44618181b0"
+      }
+    },
+    {
+      "name": "test_positive_exact_json_and_csv_line_references",
+      "input": "positive exact json and csv line references",
+      "decision": "PROPOSE_REVIEW",
+      "why": "Exercises the RevenueReconcile decision boundary: positive exact json and csv line references.",
+      "residual_risk": "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication.",
+      "test_reference": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "revenue-reconcile",
+          "case_id": "test_positive_exact_json_and_csv_line_references",
+          "decision": "PROPOSE_REVIEW",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "c55ebb8036e05e60d26587f31fdbd469e5df8f7dec8c1fa214c21b44618181b0",
+          "evidence": [
+            {
+              "path": "products-stage/revenue-reconcile/tests/test_reference_contract.py",
+              "sha256": "41cebc402b197f692f70bebc273d05ced4aabcae6217e0e0354dedac29c6ae32"
+            },
+            {
+              "path": "products-stage/revenue-reconcile/evidence/control-regressions.json",
+              "sha256": "7d961a2dda06da9100437d5f27e804997a1dc6f6a5e3bdbef9e0b789a104fb1c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Prepared synthetic invoice lines, no ERP connector or independent invoice adjudication."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "5d9bb48192ecf1d4af01a86d5c0b358851c9888a7010c0226a015e8a125324dd"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "Automated local regression cases over authored synthetic input or archived derived evidence; not a fresh provider fetch or independent human validation.",
+  "command": "node --test --test-reporter=tap tests/supporting-control-causal.test.mjs",
+  "input_source": "tests/supporting-control-causal.test.mjs",
+  "cases": [
+    {
+      "name": "predeclared valid thresholds preserve exact 10-unit stratified estimate",
+      "result": "PASS"
+    },
+    {
+      "name": "NaN/Infinity support threshold never silently disables positivity control",
+      "result": "PASS"
+    },
+    {
+      "name": "fractional/boolean minimum-cell threshold refused",
+      "result": "PASS"
+    },
+    {
+      "name": "NaN or out-of-range balance threshold refused instead of admitting unbalanced rows",
+      "result": "PASS"
+    },
+    {
+      "name": "malformed ATE unit row is structured refusal not TypeError",
+      "result": "PASS"
+    },
+    {
+      "name": "malformed DiD unit row is structured refusal not TypeError",
+      "result": "PASS"
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

@@ -48,9 +48,22 @@ export function estimateATE(
   rows,
   { minCell = 5, minPropensity = 0.05, maxBalance = 0.1 } = {},
 ) {
+  if (
+    !Number.isInteger(minCell) ||
+    minCell < 2 ||
+    minCell > 5000 ||
+    !finite(minPropensity) ||
+    minPropensity <= 0 ||
+    minPropensity > 0.5 ||
+    !finite(maxBalance) ||
+    maxBalance < 0 ||
+    maxBalance > 1
+  )
+    return refuse('Invalid support or balance thresholds');
   if (!Array.isArray(rows) || rows.length < 10 || rows.length > 10000)
     return refuse('Invalid or insufficient rows');
   if (
+    rows.some((r) => !r || typeof r !== 'object' || Array.isArray(r)) ||
     new Set(rows.map((r) => r.id)).size !== rows.length ||
     rows.some(
       (r) =>
@@ -159,6 +172,7 @@ export function estimateDiD(rows, { preTrendTolerance = 1 } = {}) {
     rows.length > 10000 ||
     !finite(preTrendTolerance) ||
     preTrendTolerance < 0 ||
+    rows.some((r) => !r || typeof r !== 'object' || Array.isArray(r)) ||
     new Set(rows.map((r) => r.id)).size !== rows.length ||
     rows.some(
       (r) =>

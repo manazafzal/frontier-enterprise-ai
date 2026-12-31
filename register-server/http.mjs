@@ -241,7 +241,14 @@ export async function startDecisionRegisterHttp({ pool, actors, port = 8798 }) {
   if (!Number.isInteger(port) || (port !== 0 && (port < 1024 || port > 65535)))
     throw Error('Invalid port');
   const authenticate = createActorRegistry(actors);
-  const store = createRegisterStore(pool);
+  const reviewerRoster = new Map();
+  for (const configured of actors) {
+    if (!configured.roles.includes('reviewer')) continue;
+    const reviewers = reviewerRoster.get(configured.workspace) ?? [];
+    reviewers.push(configured.id);
+    reviewerRoster.set(configured.workspace, reviewers);
+  }
+  const store = createRegisterStore(pool, reviewerRoster);
   if (!(await store.health()))
     throw Error('Apply local decision register migration before starting');
   await store.assertRuntimeRole();

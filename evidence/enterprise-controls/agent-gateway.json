@@ -1,0 +1,42 @@
+{
+  "scope": "Local bounded synthetic tools only; separately verified actual local PostgreSQL, official MCP SDK and Chromium. No production deployment or human participants.",
+  "baseCommit": "b7b78ccf42b494ab8335fbc270be4b1d13ea5edc",
+  "node": "v24.24.0",
+  "postgres": "17.12",
+  "namedCases": {
+    "AG-C01": "PASS",
+    "AG-C02": "PASS",
+    "AG-C03": "PASS",
+    "AG-C04": "PASS",
+    "AG-C05": "PASS",
+    "AG-C06": "PASS",
+    "AG-C07": "PASS"
+  },
+  "unit": {
+    "passed": 264,
+    "failed": 0
+  },
+  "lint": "PASS",
+  "localHttpSdkBrowser": {
+    "passed": 1,
+    "failed": 0,
+    "verifiedReceipt": true,
+    "browserPageErrors": 0
+  },
+  "localNativeOutbox": {
+    "passed": 1,
+    "failed": 0,
+    "committedStateRestartExact": true,
+    "verifiedFinalizedReceipts": 18
+  },
+  "localNativeDatabaseOutage": {
+    "passed": 1,
+    "failed": 0,
+    "sameClusterStopsAndRestarts": 2,
+    "downtimeMockEffects": 0,
+    "noAutomaticRetry": true
+  },
+  "evidenceKind": "Executed synthetic test cases, actual local native integration checks; no external actions or production performance claim.",
+  "testSourceSha256": "5701ddf5fc92ecd2ec02f78267f0d1414e17232d3da0e4d2637fbbb86ba6f2a8",
+  "implementationSha256": "d50723e1d593240ddeb1e92ff7aa4fa9e5ecd24d70a586b9621c8c31c9d5d180"
+}

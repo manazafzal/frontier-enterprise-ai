@@ -135,3 +135,13 @@ own independent deadline. This cannot guarantee interrupted server-side work:
 an already-dispatched operation may have been accepted before the connection
 was closed. Unknown outcomes must remain reserved and subject to reconciliation;
 the gateway does not automatically retry them.
+
+## Enterprise control uplift
+
+See [bounded operational controls and named tests](agent-gateway-enterprise-controls.md).
+The same discovery validator now runs at session initialization and once again
+before forwarding a reserved operation. An approval includes a digest of the
+server's pinned policy definition, source and sink; existing request/receipt
+hash encodings remain unchanged. Unavailable or mismatched live discovery
+withholds the action and invalidates the session. This check cannot attest
+upstream implementation behavior or prevent post-discovery server changes.

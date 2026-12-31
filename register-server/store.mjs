@@ -8,11 +8,11 @@ import {
   MAX_EVENTS,
   projection,
   RegisterError,
-  transition,
   verifyHistory,
   SCOPE,
   needRole,
 } from './policy.mjs';
+import { enterpriseTransition } from './control.mjs';
 
 const TABLE = 'decision_register_private';
 function notFound() {
@@ -46,7 +46,7 @@ export function localDatabasePool(url) {
   return new Pool({ connectionString: url, max: 5, connectionTimeoutMillis: 3000 });
 }
 
-export function createRegisterStore(pool) {
+export function createRegisterStore(pool, reviewerRoster) {
   async function assertRuntimeRole() {
     const result = await pool.query(
       'SELECT current_user = session_user AS direct_login, ' +
@@ -204,6 +204,9 @@ export function createRegisterStore(pool) {
         return { record: snapshot, replayed: true };
       }
 
+      // Serialize admission and release decisions in the workspace. A second
+      // transaction cannot observe a stale count and admit another review.
+      await lock(db, 'workspace-review-capacity:' + actor.workspace);
       let old = null,
         recordId = id;
       if (action === 'create') {
@@ -229,7 +232,17 @@ export function createRegisterStore(pool) {
       }
       const clock = await db.query('SELECT clock_timestamp() AS at');
       const at = new Date(clock.rows[0].at).toISOString();
-      const result = transition(action, old, body, actor, at, recordId);
+      const occupied = await db.query(
+        'SELECT count(*)::integer AS n FROM ' +
+          TABLE +
+          '.records ' +
+          "WHERE workspace=$1 AND payload->>'state'='IN_REVIEW'",
+        [actor.workspace],
+      );
+      const result = enterpriseTransition(action, old, body, actor, at, recordId, {
+        used: occupied.rows[0].n,
+        reviewerIds: reviewerRoster.get(actor.workspace) ?? [],
+      });
       const event = appendEvent(
         result.record,
         result.eventType,

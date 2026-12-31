@@ -1,0 +1,146 @@
+{
+  "system": "filingverifier",
+  "repository": "frontier",
+  "title": "FilingVerifier",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Reconcile comparable public filing facts, periods, units and claims.",
+  "forbidden": "Certify issuer statements, financial advice or approve a trade.",
+  "required_evidence": "Consistent accession-wide filing metadata and exact comparable facts.",
+  "incomplete_evidence": "Conflicting filing date/form or ambiguous fact lineage.",
+  "fail_closed": "ABSTAIN with inconsistent accession; REVIEW monetary difference; independent matching accession does not clear overall ambiguity.",
+  "resource_bound": "12 GAAP tags, 8 MiB provider fetch cap, 86,400s TTL; output caps 200 facts, 100 conflicts and 150 checks.",
+  "receipt_scope": "Public SEC source provenance and deterministic output, test artefact checksum; no separate native signed filing receipt. Shared server can issue HMAC input/output/source digests if configured; this local test does not establish persistence.",
+  "engineering_decision": "Reject all facts from a contradictory accession rather than selectively trusting same accession.",
+  "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+  "dependencies": "Node 22+ and pinned package-lock.json.",
+  "recorded_at": "2026-12-31T05:55:00Z",
+  "policy_version": "supporting-control-uplift-v1",
+  "artifacts": [
+    {
+      "path": "tests/supporting-control-filing.test.mjs",
+      "role": "input"
+    },
+    {
+      "path": "evidence/supporting-controls/filingverifier.json",
+      "role": "output"
+    }
+  ],
+  "cases": [
+    {
+      "name": "consistent accession-wide metadata allows exact claim match",
+      "input": "consistent accession-wide metadata allows exact claim match",
+      "decision": "MATCH",
+      "why": "Exercises the FilingVerifier decision boundary: consistent accession-wide metadata allows exact claim match.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-filing.test.mjs",
+        "evidence/supporting-controls/filingverifier.json"
+      ]
+    },
+    {
+      "name": "same accession conflicting filing date withholds unrelated exact claim",
+      "input": "same accession conflicting filing date withholds unrelated exact claim",
+      "decision": "ABSTAIN",
+      "why": "Exercises the FilingVerifier decision boundary: same accession conflicting filing date withholds unrelated exact claim.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-filing.test.mjs",
+        "evidence/supporting-controls/filingverifier.json"
+      ]
+    },
+    {
+      "name": "same accession conflicting form withholds unrelated exact claim",
+      "input": "same accession conflicting form withholds unrelated exact claim",
+      "decision": "ABSTAIN",
+      "why": "Exercises the FilingVerifier decision boundary: same accession conflicting form withholds unrelated exact claim.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-filing.test.mjs",
+        "evidence/supporting-controls/filingverifier.json"
+      ]
+    },
+    {
+      "name": "same-tag filing metadata conflict contaminates whole accession",
+      "input": "same-tag filing metadata conflict contaminates whole accession",
+      "decision": "ABSTAIN",
+      "why": "Exercises the FilingVerifier decision boundary: same-tag filing metadata conflict contaminates whole accession.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-filing.test.mjs",
+        "evidence/supporting-controls/filingverifier.json"
+      ]
+    },
+    {
+      "name": "independent valid accession survives inconsistent earlier accession",
+      "input": "independent valid accession survives inconsistent earlier accession",
+      "decision": "ABSTAIN",
+      "why": "Exercises the FilingVerifier decision boundary: independent valid accession survives inconsistent earlier accession.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "The independent claim matches but overall decision remains ABSTAIN due to earlier disputed accession. Recorded assertion PASS.",
+      "artifacts": [
+        "tests/supporting-control-filing.test.mjs",
+        "evidence/supporting-controls/filingverifier.json"
+      ]
+    },
+    {
+      "name": "bundled fictional amended filing retains monetary differences, REVIEW",
+      "input": "bundled fictional amended filing retains monetary differences, REVIEW",
+      "decision": "REVIEW",
+      "why": "Exercises the FilingVerifier decision boundary: bundled fictional amended filing retains monetary differences, REVIEW.",
+      "residual_risk": "Source metadata may still be wrong; no issuer endorsement or forensic accounting certification.",
+      "test_reference": "tests/supporting-control-filing.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "artifacts": [
+        "tests/supporting-control-filing.test.mjs",
+        "evidence/supporting-controls/filingverifier.json"
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/supporting-control-filing.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "evidence/supporting-controls/filingverifier.json",
+        "format": "tap"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "NOT_APPLICABLE",
+      "reference": "Native evaluator iterates available standard facts; provider body byte cap is in separate network adapter (not invoked)."
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  }
+}

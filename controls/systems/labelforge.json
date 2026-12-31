@@ -1,0 +1,302 @@
+{
+  "system": "labelforge",
+  "repository": "frontier",
+  "title": "LabelForge",
+  "readiness": "LOCAL_VERIFIED",
+  "allowed": "Generate and replay a bounded simulated label/adjudication journal.",
+  "forbidden": "Pretend synthetic labels are independent human review or update an external dataset.",
+  "required_evidence": "Matched typed reviewer events, exact counts, adjudication on disputes and expected chain head.",
+  "incomplete_evidence": "Missing/duplicate/reordered journal event, changed label or head mismatch.",
+  "fail_closed": "Quarantine high disagreement; return failed verification for altered/incomplete journal.",
+  "resource_bound": "30–500 items, exactly 2–3 journal rows per item; >25% disagreement quarantine.",
+  "receipt_scope": "Native deterministic unsigned SHA-256 journal and expected head.",
+  "engineering_decision": "Verify independent replay of complete reviewer and adjudication events.",
+  "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+  "dependencies": "Node 22+ and pinned package-lock.json.",
+  "commands": [
+    {
+      "argv": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/supporting-control-labelforge.test.mjs"
+      ],
+      "cwd": ".",
+      "timeout_seconds": 120,
+      "named_tests": {
+        "fixture": "evidence/supporting-controls/labelforge.json",
+        "format": "tap"
+      }
+    }
+  ],
+  "injections": {
+    "capacity_exhaustion": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "conflicting_evidence": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "late_data": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "missing_field": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    },
+    "schema_drift": {
+      "status": "TESTED",
+      "reference": "controls/injections/supporting-faults.json"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "tests/supporting-control-labelforge.test.mjs",
+      "role": "input",
+      "sha256": "99ee74bc0cd5a8546659cc7fd37a95e4300fb95b1f76d9ee7c9258bdaf6cbf7b"
+    },
+    {
+      "path": "evidence/supporting-controls/labelforge.json",
+      "role": "output",
+      "sha256": "d29d239d9db302a0e7b55290b9298efbc62dc09f05917a82c4d78f6c2985126c"
+    }
+  ],
+  "cases": [
+    {
+      "name": "unanimous annotators use exactly two records per item; replay verifies",
+      "input": "unanimous annotators use exactly two records per item; replay verifies",
+      "decision": "VERIFIED",
+      "why": "Exercises the LabelForge decision boundary: unanimous annotators use exactly two records per item; replay verifies.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "labelforge",
+          "case_id": "unanimous annotators use exactly two records per item; replay verifies",
+          "decision": "VERIFIED",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": null,
+          "evidence": [
+            {
+              "path": "tests/supporting-control-labelforge.test.mjs",
+              "sha256": "99ee74bc0cd5a8546659cc7fd37a95e4300fb95b1f76d9ee7c9258bdaf6cbf7b"
+            },
+            {
+              "path": "evidence/supporting-controls/labelforge.json",
+              "sha256": "d29d239d9db302a0e7b55290b9298efbc62dc09f05917a82c4d78f6c2985126c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic reviewer simulation, not human labels or model certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "655ad6499704c92fac33ab83fc846a277a6073b0594ed37faf84e9372ce57bb5"
+      }
+    },
+    {
+      "name": "disputed items include exact one adjudication; bounded 0.8 noise is quarantined",
+      "input": "disputed items include exact one adjudication; bounded 0.8 noise is quarantined",
+      "decision": "QUARANTINE",
+      "why": "Exercises the LabelForge decision boundary: disputed items include exact one adjudication; bounded 0.8 noise is quarantined.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "labelforge",
+          "case_id": "disputed items include exact one adjudication; bounded 0.8 noise is quarantined",
+          "decision": "QUARANTINE",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "655ad6499704c92fac33ab83fc846a277a6073b0594ed37faf84e9372ce57bb5",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-labelforge.test.mjs",
+              "sha256": "99ee74bc0cd5a8546659cc7fd37a95e4300fb95b1f76d9ee7c9258bdaf6cbf7b"
+            },
+            {
+              "path": "evidence/supporting-controls/labelforge.json",
+              "sha256": "d29d239d9db302a0e7b55290b9298efbc62dc09f05917a82c4d78f6c2985126c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic reviewer simulation, not human labels or model certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "ff8f62aa06d0eaffc970eefecfbcd5923245d74ba11c5cee6e49bb2a6f85ca0f"
+      }
+    },
+    {
+      "name": "changed reviewer label fails unsigned chain replay against original head",
+      "input": "changed reviewer label fails unsigned chain replay against original head",
+      "decision": "REJECT",
+      "why": "Exercises the LabelForge decision boundary: changed reviewer label fails unsigned chain replay against original head.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "labelforge",
+          "case_id": "changed reviewer label fails unsigned chain replay against original head",
+          "decision": "REJECT",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "ff8f62aa06d0eaffc970eefecfbcd5923245d74ba11c5cee6e49bb2a6f85ca0f",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-labelforge.test.mjs",
+              "sha256": "99ee74bc0cd5a8546659cc7fd37a95e4300fb95b1f76d9ee7c9258bdaf6cbf7b"
+            },
+            {
+              "path": "evidence/supporting-controls/labelforge.json",
+              "sha256": "d29d239d9db302a0e7b55290b9298efbc62dc09f05917a82c4d78f6c2985126c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic reviewer simulation, not human labels or model certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "6121b1ac98ca0aa5337480a16e6e5ba6158293229ac299bc81f8f021c542b077"
+      }
+    },
+    {
+      "name": "deleted adjudication is not treated as independently resolved item",
+      "input": "deleted adjudication is not treated as independently resolved item",
+      "decision": "REJECT",
+      "why": "Exercises the LabelForge decision boundary: deleted adjudication is not treated as independently resolved item.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "labelforge",
+          "case_id": "deleted adjudication is not treated as independently resolved item",
+          "decision": "REJECT",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "6121b1ac98ca0aa5337480a16e6e5ba6158293229ac299bc81f8f021c542b077",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-labelforge.test.mjs",
+              "sha256": "99ee74bc0cd5a8546659cc7fd37a95e4300fb95b1f76d9ee7c9258bdaf6cbf7b"
+            },
+            {
+              "path": "evidence/supporting-controls/labelforge.json",
+              "sha256": "d29d239d9db302a0e7b55290b9298efbc62dc09f05917a82c4d78f6c2985126c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic reviewer simulation, not human labels or model certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "15a0eec790ca71aed5eca0e83bc30040e26fc703ef46af39e3ef7d79934e5627"
+      }
+    },
+    {
+      "name": "reordered/duplicate reviewer journal records refused",
+      "input": "reordered/duplicate reviewer journal records refused",
+      "decision": "REJECT",
+      "why": "Exercises the LabelForge decision boundary: reordered/duplicate reviewer journal records refused.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "labelforge",
+          "case_id": "reordered/duplicate reviewer journal records refused",
+          "decision": "REJECT",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "15a0eec790ca71aed5eca0e83bc30040e26fc703ef46af39e3ef7d79934e5627",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-labelforge.test.mjs",
+              "sha256": "99ee74bc0cd5a8546659cc7fd37a95e4300fb95b1f76d9ee7c9258bdaf6cbf7b"
+            },
+            {
+              "path": "evidence/supporting-controls/labelforge.json",
+              "sha256": "d29d239d9db302a0e7b55290b9298efbc62dc09f05917a82c4d78f6c2985126c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic reviewer simulation, not human labels or model certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "7300551e85b20cb1327b21b14652990f2ba9624512767bacd677651fbabdb1b9"
+      }
+    },
+    {
+      "name": "mismatched head or declared count refuses receipt",
+      "input": "mismatched head or declared count refuses receipt",
+      "decision": "REJECT",
+      "why": "Exercises the LabelForge decision boundary: mismatched head or declared count refuses receipt.",
+      "residual_risk": "Synthetic reviewer simulation, not human labels or model certification.",
+      "test_reference": "tests/supporting-control-labelforge.test.mjs",
+      "excerpt": "Recorded assertion PASS; exact fixture and assertion in named test source. This result is not independent human validation.",
+      "receipt": {
+        "payload": {
+          "version": 1,
+          "system": "labelforge",
+          "case_id": "mismatched head or declared count refuses receipt",
+          "decision": "REJECT",
+          "policy_version": "supporting-control-uplift-v1",
+          "actor": "AI-assisted offline test runner",
+          "timestamp": "2026-12-31T05:55:00Z",
+          "previous_digest": "7300551e85b20cb1327b21b14652990f2ba9624512767bacd677651fbabdb1b9",
+          "evidence": [
+            {
+              "path": "tests/supporting-control-labelforge.test.mjs",
+              "sha256": "99ee74bc0cd5a8546659cc7fd37a95e4300fb95b1f76d9ee7c9258bdaf6cbf7b"
+            },
+            {
+              "path": "evidence/supporting-controls/labelforge.json",
+              "sha256": "d29d239d9db302a0e7b55290b9298efbc62dc09f05917a82c4d78f6c2985126c"
+            }
+          ],
+          "residual_risk_flags": [
+            "Synthetic reviewer simulation, not human labels or model certification."
+          ]
+        },
+        "signature": {
+          "mode": "UNSIGNED_CHECKSUM",
+          "reference": null
+        },
+        "digest": "369ee8e1829bf90e7687d7f1c99fc7a38f303644e171f81d472c2fec442bd37d"
+      }
+    }
+  ]
+}

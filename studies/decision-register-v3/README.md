@@ -205,3 +205,16 @@ or live service. No hidden benchmark selection or paid inference.
 
 ## Publication verification
 The additive UTF-8 expansion is in utf8/. Old migration, seed and recorded evidence are byte-identical; the source was reformatted to fit the repository linter and 120-character limit. A fresh build reproduced seed, anchors, fixtures and both model evaluation JSON files byte-for-byte. Run from this directory: node --test tests/semantic.test.mjs and bash tests/run-local.sh (after repository npm ci, with PostgreSQL installed, as non-root). The runner applies the original migration then the additive UTF-8 migration before both native test suites. Deployment remains a separate operation.
+
+## Additive public-source control envelope
+
+The dedicated curated edge/index.ts handler also emits a versioned
+decisionObject in each fixed case response. It records source/rule version,
+verified source and tuple hashes, proposed exact spans, missing source evidence
+and independent review, a six-field supported-proposal score and explicit
+UNAVAILABLE_PUBLIC_READ_ONLY capacity. Every public response remains HOLD.
+A complete six-field proposal does not mean sufficient evidence or independent
+review. The envelope is replayable via a fixed-order unkeyed SHA-256 digest,
+not a signature or proof of independent human review. Original immutable
+manifests and recorded evidence are unchanged. This is a source handler
+candidate; the separate shared hosted workbench has not been changed.

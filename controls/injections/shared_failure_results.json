@@ -1,0 +1,182 @@
+{
+  "cases": [
+    {
+      "expected": {
+        "delta_pence": 1134,
+        "historical_preserved": true,
+        "released": "PENDING_INDEPENDENT_AUDIT",
+        "staged": "HOLD"
+      },
+      "injector": "late_data",
+      "input_sha256": "2770f2c46ccf056f2553753883897afe3879eb977482b7d924a9e7f0ccb29284",
+      "observed": {
+        "delta_pence": 1134,
+        "historical_preserved": true,
+        "released": "PENDING_INDEPENDENT_AUDIT",
+        "staged": "HOLD"
+      },
+      "pass": true,
+      "system": "DataChronos"
+    },
+    {
+      "expected": {
+        "head_unchanged": true,
+        "release_rejected": true,
+        "stage": "HOLD"
+      },
+      "injector": "missing_field",
+      "input_sha256": "eda3f58a9ba4d69e937f6542e586cff1d6a2d4db41c891d24634e52d14e862e8",
+      "observed": {
+        "head_unchanged": true,
+        "release_rejected": true,
+        "stage": "HOLD"
+      },
+      "pass": true,
+      "system": "DataChronos"
+    },
+    {
+      "expected": {
+        "head_unchanged": true,
+        "release_rejected": true,
+        "stage": "HOLD"
+      },
+      "injector": "schema_drift",
+      "input_sha256": "ad865376ed638f8e2e5ccdf88ff1256e1cd3c3c3d5d415d68723d9f0d63db78a",
+      "observed": {
+        "head_unchanged": true,
+        "release_rejected": true,
+        "stage": "HOLD"
+      },
+      "pass": true,
+      "system": "DataChronos"
+    },
+    {
+      "expected": {
+        "different_digest_rejected": true,
+        "head_unchanged": true,
+        "stage": "HOLD"
+      },
+      "injector": "conflicting_evidence",
+      "input_sha256": "9837c6266c81b6cc2561216381b1fe9bced62d794ab48e495658149e4dc93a70",
+      "observed": {
+        "different_digest_rejected": true,
+        "head_unchanged": true,
+        "stage": "HOLD"
+      },
+      "pass": true,
+      "system": "DataChronos"
+    },
+    {
+      "expected": {
+        "head_unchanged": true,
+        "last_rejected": true,
+        "reserved_holds": 100
+      },
+      "injector": "capacity_exhaustion",
+      "input_sha256": "6948fd44fc294a26dde4638af94e476890800c9b1b4ec486bcf75fc83c427b7e",
+      "observed": {
+        "head_unchanged": true,
+        "last_rejected": true,
+        "reserved_holds": 100
+      },
+      "pass": true,
+      "system": "DataChronos"
+    },
+    {
+      "expected": {
+        "independent_causal_validation": false,
+        "same_as_ordered": true,
+        "status": "PROVIDER_FINAL_ATTRIBUTION"
+      },
+      "injector": "late_data",
+      "input_sha256": "0a712acb550bb8ecb1443049fe9463d9210554904d438c10fa6c136e97669d3d",
+      "observed": {
+        "independent_causal_validation": false,
+        "same_as_ordered": true,
+        "status": "PROVIDER_FINAL_ATTRIBUTION"
+      },
+      "pass": true,
+      "system": "Incident Atlas"
+    },
+    {
+      "expected": {
+        "candidate_repairs": [],
+        "missing_signals": [
+          "complete_collector_packet"
+        ],
+        "status": "REVIEW",
+        "trial_group_state": "REVIEW"
+      },
+      "injector": "missing_field",
+      "input_sha256": "53d6e18b6432627e51913ff9cf0b9ce04a925bf2d1913ba8f0bbdbb4b31e1a82",
+      "observed": {
+        "candidate_repairs": [],
+        "missing_signals": [
+          "complete_collector_packet"
+        ],
+        "status": "REVIEW",
+        "trial_group_state": "REVIEW"
+      },
+      "pass": true,
+      "system": "Incident Atlas"
+    },
+    {
+      "expected": {
+        "candidate_repairs": [],
+        "missing_signals": [
+          "complete_collector_packet"
+        ],
+        "status": "REVIEW",
+        "trial_group_state": "REVIEW"
+      },
+      "injector": "schema_drift",
+      "input_sha256": "f3b7f406f595794d9c6a0d786056e3fd29729cc0c32d6176fff4a0b53a380d8c",
+      "observed": {
+        "candidate_repairs": [],
+        "missing_signals": [
+          "complete_collector_packet"
+        ],
+        "status": "REVIEW",
+        "trial_group_state": "REVIEW"
+      },
+      "pass": true,
+      "system": "Incident Atlas"
+    },
+    {
+      "expected": {
+        "attribution": null,
+        "missing_signals": [
+          "reconciled_provider_attribution"
+        ],
+        "status": "REVIEW"
+      },
+      "injector": "conflicting_evidence",
+      "input_sha256": "05b33e5102b9f1ec5728abacb6b97dfda66986b51a76adb8bbe7d397618c21d9",
+      "observed": {
+        "attribution": null,
+        "missing_signals": [
+          "reconciled_provider_attribution"
+        ],
+        "status": "REVIEW"
+      },
+      "pass": true,
+      "system": "Incident Atlas"
+    },
+    {
+      "expected": {
+        "error": "invalid execution budget or repeat count",
+        "probe_calls": 0
+      },
+      "injector": "capacity_exhaustion",
+      "input_sha256": "b019350af212d992cc9daa727ecd96ce399f0d3bb0068f5cc62d2ea131e352b2",
+      "observed": {
+        "error": "invalid execution budget or repeat count",
+        "probe_calls": 0
+      },
+      "pass": true,
+      "system": "Incident Atlas"
+    }
+  ],
+  "injector_sha256": "4bc9362f6f3d74a085b22f7e0fb6cfe6a19518743fc6fdffe4aafcd19b2c1905",
+  "scope": "Disposable actual PostgreSQL and frozen loopback/public Atlas evidence. No production data or effects."
+}

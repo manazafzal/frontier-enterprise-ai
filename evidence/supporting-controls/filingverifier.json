@@ -1,0 +1,33 @@
+{
+  "scope": "Automated local regression cases over authored synthetic input or archived derived evidence; not a fresh provider fetch or independent human validation.",
+  "command": "node --test --test-reporter=tap tests/supporting-control-filing.test.mjs",
+  "input_source": "tests/supporting-control-filing.test.mjs",
+  "cases": [
+    {
+      "name": "consistent accession-wide metadata allows exact claim match",
+      "result": "PASS"
+    },
+    {
+      "name": "same accession conflicting filing date withholds unrelated exact claim",
+      "result": "PASS"
+    },
+    {
+      "name": "same accession conflicting form withholds unrelated exact claim",
+      "result": "PASS"
+    },
+    {
+      "name": "same-tag filing metadata conflict contaminates whole accession",
+      "result": "PASS"
+    },
+    {
+      "name": "independent valid accession survives inconsistent earlier accession",
+      "result": "PASS"
+    },
+    {
+      "name": "bundled fictional amended filing retains monetary differences, REVIEW",
+      "result": "PASS"
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}
