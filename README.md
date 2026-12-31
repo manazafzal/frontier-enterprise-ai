@@ -1,16 +1,18 @@
 # Frontier Enterprise AI
 
-**[Operator scenario assurance — corrected candidate results and recorded cases](evidence/scenario-assurance/README.md)**
+How can an organisation let AI assist with important work without approving unsafe actions, releasing a worse model, or making decisions on missing evidence?
 
-**Manaz Afzal** · AI governance and model evaluation · Melbourne, Australia
+**Manaz Afzal** · Independent AI-assisted engineering portfolio · Melbourne, Australia
 
-[Offline experiments and optional Gemini comparison](studies/offline-v1/README.md)
-
-[Portfolio](https://manazafzal.com.au/) · [CV](https://manazafzal.com.au/cv/) · [Research lab](https://github.com/manazafzal/enterprise-ai-systems-lab) · [CI runs](https://github.com/manazafzal/frontier-enterprise-ai/actions)
+[Portfolio](https://manazafzal.com.au/) · [CV](https://manazafzal.com.au/cv/) · [Complete portfolio index](PORTFOLIO.md) · [CI runs](https://github.com/manazafzal/frontier-enterprise-ai/actions)
 
 ## Start here
 
-**[Portfolio index: six featured systems, eight supporting studies](PORTFOLIO.md)**
+The portfolio contains **six featured systems and eight supporting studies across three repositories**. This repository contains three featured systems and five supporting studies; the [Systems Lab](https://github.com/manazafzal/enterprise-ai-systems-lab) contains two featured systems and the other three supporting studies. [ProofWeave](https://github.com/manazafzal/last-review-slot) is the sixth featured system.
+
+**4,076 recorded scenarios** across the three featured systems here, part of the 7,940-case cross-repository automated verification campaign. See the [recorded results and provenance](evidence/scenario-assurance/README.md). These are automated public-data-derived and simulated scenarios, not independent human validation or customer deployments.
+
+[Offline experiments and optional Gemini comparison](studies/offline-v1/README.md)
 
 ## Three featured systems in this repository
 
@@ -80,8 +82,6 @@ The local server uses an ephemeral cache. It will not connect to the production 
 | FilingVerifier | Multi-filing GAAP normalization, exact integer checks, SEC EDGAR provenance | [Run](https://manazafzal.com.au/frontier/?app=filingverifier) |
 | GridShift Live | Historical VIC1 holdout, reserve tail risk and separately sourced NEMPulse/weather context | [Run](https://manazafzal.com.au/frontier/?app=gridshift-live) |
 | CausalGuard | Covariate balance, positivity, stratified average effect and paired difference-in-differences | [Run](https://manazafzal.com.au/frontier/?app=causalguard) |
-
-
 | LedgerTrace | Integer-cent reconciliation, idempotency and account journal links | [Run](https://manazafzal.com.au/frontier/?app=ledgertrace) |
 | LabelForge | Deterministic synthetic reviewer agreement and adjudication | [Run](https://manazafzal.com.au/run/?app=labelforge) |
 
