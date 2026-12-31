@@ -41,6 +41,26 @@ try:
         for viewport in [{"width": 1440, "height": 900}, {"width": 390, "height": 844}]:
             page = browser.new_page(viewport=viewport)
             errors, console_errors, missing = [], [], []
+            # Local source does not bundle three unrelated cinematic assets. Stub only these exact
+            # addresses so the reviewer test has no timing-dependent console/response race.
+            from base64 import b64decode
+            visual_assets = {
+                "/transition-v12.css": ("text/css", b"/* local reviewer fixture only */"),
+                "/assets/particle-v11/home.webp": ("image/webp", b64decode(
+                    "UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA")),
+                "/assets/particle-v11/sentinel.webp": ("image/webp", b64decode(
+                    "UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA")),
+            }
+            intercepted = []
+            def local_asset(route):
+                path = urlparse(route.request.url).path
+                if path not in visual_assets:
+                    raise AssertionError("Unexpected local asset route: " + path)
+                content_type, body = visual_assets[path]
+                intercepted.append(path)
+                route.fulfill(status=200, content_type=content_type, body=body)
+            for path in visual_assets:
+                page.route(base + path, local_asset)
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.on("console", lambda msg: console_errors.append(msg.text) if msg.type == "error" else None)
             page.on("response", lambda r: missing.append((r.status, r.url)) if r.status >= 400 else None)
@@ -62,17 +82,11 @@ try:
                 assert "Reference distribution check — " + decision in results.inner_text()
                 assert "Control receipt:" in results.inner_text()
             assert not page.evaluate("document.documentElement.scrollWidth > innerWidth")
-            # These full-site visual assets are intentionally absent from the local source server,
-            # and are not part of the reviewer runtime. Never mask any other HTTP/page error.
-            visual_assets = {
-                "/transition-v12.css", "/assets/particle-v11/home.webp", "/assets/particle-v11/sentinel.webp"
-            }
-            assert all(status == 404 and urlparse(url).path in visual_assets for status, url in missing), missing
+            # All other actual network responses and console/page errors are checked strictly.
+            assert not missing, missing
             assert not errors, errors
-            assert len(console_errors) <= len(missing), console_errors
-            assert all("404 (Not Found)" in message for message in console_errors), console_errors
-            if missing:
-                print("Known local-only visual asset omissions:", sorted({urlparse(url).path for _, url in missing}))
+            assert not console_errors, console_errors
+            print("Explicit test-only visual asset stubs:", sorted(set(intercepted)))
             print(viewport, "PASS controlled template invalid, positive control, isolated distribution-shift block")
             page.close()
         browser.close()
