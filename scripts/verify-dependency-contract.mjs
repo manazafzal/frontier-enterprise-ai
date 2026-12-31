@@ -105,7 +105,8 @@ for (const { root, name } of roots) {
   const result = {
     repository: name, npm: [], python: [],
     ownLicense: ['LICENSE', 'LICENSE.md', 'LICENSE.txt'].some(file => existsSync(resolve(root, file)))
-      ? 'DECLARATION_FOUND_REVIEW_REQUIRED' : 'NOT_DECLARED_OWNER_DECISION',
+      ? 'DECLARATION_FOUND_REVIEW_REQUIRED' : existsSync(resolve(root, 'RIGHTS.md'))
+        ? 'RIGHTS_NOTICE_FOUND_REVIEW_REQUIRED' : 'NOT_DECLARED_OWNER_DECISION',
   };
   for (const relative of specification.npm) {
     try { result.npm.push(npmContract(root, relative)); }
