@@ -10,8 +10,45 @@ server-controlled Ed25519 private KeyObject or PKCS#8 PEM. A missing or wrong
 algorithm fails closed. It never generates a substitute production key.
 `createEphemeralReceiptSigner()` is explicitly for isolated local research.
 No private key is committed or returned by an API. An operator must provide a
-protected, provisioned key for a durable deployment; key rotation, revocation,
-secure storage and an independently authenticated trust registry are future work.
+protected, provisioned key for a durable deployment. An optional local registry
+(AGENT_GATEWAY_KEY_REGISTRY JSON, schema below) now adds a fail-closed
+key lifecycle around issuance. External secure key storage, trust registry
+authentication/distribution, and independent timestamps remain future work.
+
+### Local lifecycle contract (operator-supplied public metadata)
+
+The following is a configuration shape, not a provisioned key or live claim.
+AGENT_GATEWAY_KEY_REGISTRY contains a JSON object {"v":1,"keys":[...]}.
+Every row contains algorithm, keyId and publicKey from
+signer.publicKey(), plus state (PENDING, ACTIVE, VERIFY_ONLY,
+or REVOKED), notBefore and notAfter (canonical UTC millisecond
+timestamps), and retiredAt (timestamp for VERIFY_ONLY, otherwise null
+unless revoking a previously retired key).
+
+A snapshot must have exactly one active key and no duplicate/mismatched
+fingerprints. The configured private key must match that active public key.
+The local launcher checks its validity interval at startup and every signing
+operation; issuance also bounds the receipt's timestamp relative to the
+server clock. New public keys can be published as pending before changing
+the active key. Rotate by preparing a new trusted snapshot with the old
+key marked verify-only and a retirement timestamp, then restarting the
+local signer with the new private key. An expired active key cannot sign.
+Do not reuse or publish revoked private material.
+
+verifyLifecycleReceipt(envelope, snapshot) verifies using an explicitly
+trusted operator snapshot. It accepts historical verify-only receipts only
+within their key's declared interval and rejects revoked material even for
+historical receipts. A signature's embedded time is not a trusted independent
+timestamp; the helper explicitly returns trustedTimestamp: false on
+success. This helper does not fetch key material from an untrusted receipt,
+does not provide external checkpoint anchoring, and does not authenticate
+the operator's snapshot itself. No public verifier behavior or key endpoint
+has been changed. Without the optional registry, the existing local
+single-key behavior remains unchanged.
+
+Reproduce the local lifecycle tests with:
+node --test tests/receipt-key-lifecycle.test.mjs tests/agent-receipt.test.mjs.
+These generate isolated ephemeral test keys; no real key is rotated.
 
 Each signature signs the exact UTF-8 bytes of a closed, sorted, scalar-JSON
 receipt. The envelope is:

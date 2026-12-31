@@ -1,4 +1,5 @@
 import { Pool } from 'pg';
+import { createLifecycleReceiptSigner } from './apps/receipt-key-lifecycle.mjs';
 import { createReceiptSigner, createEphemeralReceiptSigner } from './apps/agent-receipt.mjs';
 import { createPostgresGatewayStore } from './gateway-postgres.mjs';
 import { startAgentGatewayHttp } from './gateway-http.mjs';
@@ -17,7 +18,10 @@ const pool = new Pool({ connectionString, max: 8, connectionTimeoutMillis: 3000 
 try {
   await pool.query('SELECT 1');
   const signer = env.AGENT_GATEWAY_ED25519_PRIVATE_KEY
-    ? createReceiptSigner(env.AGENT_GATEWAY_ED25519_PRIVATE_KEY)
+    ? env.AGENT_GATEWAY_KEY_REGISTRY
+      ? createLifecycleReceiptSigner(env.AGENT_GATEWAY_ED25519_PRIVATE_KEY,
+        JSON.parse(env.AGENT_GATEWAY_KEY_REGISTRY))
+      : createReceiptSigner(env.AGENT_GATEWAY_ED25519_PRIVATE_KEY)
     : env.AGENT_GATEWAY_EPHEMERAL_DEMO === '1'
       ? createEphemeralReceiptSigner()
       : null;
