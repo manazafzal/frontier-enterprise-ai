@@ -15,7 +15,7 @@ The corrected public source release passed 7,940 automated operator-style scenar
 | [Decision Register](controls/systems/decision-register.md) | [Implementation](studies/decision-register-v3/) · [Method](docs/decision-register.md) | [1,476 scenarios](evidence/scenario-assurance/register/) |
 | [DataChronos](controls/systems/datachronos.md) | [Current v3 source](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/datachronos/v3) | [1,200 scenarios](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/evidence/scenario-assurance/datachronos) |
 | [Incident Atlas](controls/systems/incident-atlas.md) | [Current v3 source](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/incident-atlas/v3) | [1,264 scenarios](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/evidence/scenario-assurance/atlas) |
-| [ProofWeave](controls/systems/proofweave.md) | [Current v3 source](https://github.com/manazafzal/last-review-slot/tree/main/v3) | [1,400 scenarios](https://github.com/manazafzal/last-review-slot/blob/main/v3/evidence/scenario-campaign/REPORT.md) |
+| [ProofWeave](controls/systems/proofweave.md) | [Current v3 source](https://github.com/manazafzal/proofweave/tree/main/v3) | [1,400 scenarios](https://github.com/manazafzal/proofweave/blob/main/v3/evidence/scenario-campaign/REPORT.md) |
 
 ## Eight selected supporting studies
 

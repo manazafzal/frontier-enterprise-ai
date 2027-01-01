@@ -14,6 +14,6 @@ The existing declared-world schedule admitted both drafts in this frozen synthet
 
 The chosen mechanism is to compile the explicit joint maximum-demand world into the immutable evidence **before** collecting approval. The verifier checks every retained scenario and reserves its union of review slots. A stale approval for the original case cannot authorize the changed compiled case. In a separate disposable PostgreSQL fixture, a fresh approved compiled case reserved the initial review and two correction slots. Cancellation released all three, and the audit event chain verified. This does not authorize an external effect or establish a real workplace capacity forecast.
 
-[Named cases and recorded output](https://github.com/manazafzal/last-review-slot/tree/main/v3/evidence/control-uplift) · [Native implementation](https://github.com/manazafzal/last-review-slot/tree/main/v3/engine) · [Control contract](README.md)
+[Named cases and recorded output](https://github.com/manazafzal/proofweave/tree/main/v3/evidence/control-uplift) · [Native implementation](https://github.com/manazafzal/proofweave/tree/main/v3/engine) · [Control contract](README.md)
 
 **Remaining uncertainty:** upper bounds are supplied by the operator and not calibrated with real reviewer workloads. The bounded exact solver can withhold a computation at its resource limit. Larger schedules may need a validated alternative solver. The public workbench remains a read-only signed fixture demonstration. No customer adoption or measured human-review outcomes are claimed.

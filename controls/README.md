@@ -53,7 +53,7 @@ For the exact comparison, run the checks from three sibling local checkouts afte
 mkdir -p review && cd review
 git clone https://github.com/manazafzal/frontier-enterprise-ai.git frontier
 git clone https://github.com/manazafzal/enterprise-ai-systems-lab.git lab
-git clone https://github.com/manazafzal/last-review-slot.git proof
+git clone https://github.com/manazafzal/proofweave.git proof
 (cd frontier && npm ci)
 (cd proof/v3 && npm ci)
 (cd lab/architecture/three-plane-reference && npm ci)
