@@ -34,7 +34,7 @@ node studies/alert-triage/review.mjs
 
 - [Incident Atlas](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/incident-atlas/v3): controlled fault investigation; incomplete traces require review.
 - [DataChronos](https://github.com/manazafzal/enterprise-ai-systems-lab/tree/main/products-stage/datachronos/v3): immutable point-in-time accounting and independent reconciliation.
-- [ProofWeave](https://github.com/manazafzal/last-review-slot): reviewer-capacity scheduling under uncertain correction requirements.
+- [ProofWeave](https://github.com/manazafzal/proofweave): reviewer-capacity scheduling under uncertain correction requirements.
 
 ## The original 120-message study
 

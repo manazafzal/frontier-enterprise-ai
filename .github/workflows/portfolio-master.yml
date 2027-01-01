@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
-          repository: manazafzal/last-review-slot
+          repository: manazafzal/proofweave
           ref: 75b3efcf609b7ebf8ff0386ae3f19931995f3b2b
           path: proof
           persist-credentials: false

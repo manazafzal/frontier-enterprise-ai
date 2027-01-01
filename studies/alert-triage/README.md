@@ -2,7 +2,7 @@
 
 A small supervised classifier caught 179 of 180 study-labelled alerts in 360 historical Banking77 messages. **One miss and ten false alarms remain.** At the most selective cutoff that catches all 180 after inspecting the labels, false alarms rise to 12. That number illustrates a trade-off. It cannot be used as a fresh test result.
 
-[Predictions and calibration](result.json) · [Historical replay](replay.json) · [Release assessment](assessment.json) · [Earlier classifier](../release-v4/) · [Capacity experiment](https://github.com/manazafzal/last-review-slot)
+[Predictions and calibration](result.json) · [Historical replay](replay.json) · [Release assessment](assessment.json) · [Earlier classifier](../release-v4/) · [Capacity experiment](https://github.com/manazafzal/proofweave)
 
 | Sample | Correct | Alerts caught | False alarms | Use |
 |---|---:|---:|---:|---|
