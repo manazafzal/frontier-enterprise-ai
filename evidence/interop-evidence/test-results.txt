@@ -1,0 +1,19 @@
+✔ SkillsBench audit state and known zero are independent from missing data (7.465119ms)
+✔ NVIDIA failed arm is not confused with a zero-scored failed task (1.738417ms)
+✔ an incomplete arm and a diagnostic trial cannot become a pass (2.269104ms)
+✔ duplicate and mismatched identities are refused (3.331932ms)
+✔ invalid source/version/measurement or excessive bytes fail closed (1.464652ms)
+✔ exact original bytes and normalized envelope both have replayable digests (2.321002ms)
+✔ native metrics retain distinct scopes and raw free-text is not exported (1.342653ms)
+✔ skipped advisory runs retain no fabricated observations or authority (0.414849ms)
+✔ same harness and model on different backends remain separate cohorts (1.337925ms)
+✔ NVIDIA successful-looking arm with execution errors does not pass (3.178913ms)
+✔ default fixture replay produces one valid JSON document with explicit synthetic scope (249.555657ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 582.696653

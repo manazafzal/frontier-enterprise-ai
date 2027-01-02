@@ -1,0 +1,117 @@
+{
+  "scope": "synthetic format controls only; not live evaluations",
+  "releaseAuthority": "HOLD",
+  "fixtures": [
+    {
+      "fixture": "./fixtures/nvidia-canonical-shaped.json",
+      "result": {
+        "source": {
+          "format": "nvidia-tier3",
+          "version": "2.0",
+          "evaluatorVersion": "fixture-not-a-live-run",
+          "sha256": "6b720681fec06b3a809770205cd507b23bfa75c837c83e63a714d835e22bf17d",
+          "bytes": 1494,
+          "matchedExpectedDigest": false,
+          "datasetDigest": null,
+          "scorePolicy": null,
+          "executionStatus": "failed"
+        },
+        "coverage": [
+          {
+            "agent": "example-agent",
+            "runner": "example-agent",
+            "model": "fixture-model",
+            "condition": "with",
+            "expected": 2,
+            "scored": 2,
+            "retainedTrials": 2,
+            "sourceStatus": "succeeded",
+            "complete": true
+          },
+          {
+            "agent": "example-agent",
+            "runner": "example-agent",
+            "model": "fixture-model",
+            "condition": "without",
+            "expected": 2,
+            "scored": 0,
+            "retainedTrials": 1,
+            "sourceStatus": "failed",
+            "complete": false
+          },
+          {
+            "agent": "skipped-agent",
+            "runner": "skipped-agent",
+            "model": "fixture-model",
+            "condition": "with",
+            "expected": 0,
+            "scored": 0,
+            "retainedTrials": 0,
+            "sourceStatus": "skipped",
+            "complete": false
+          },
+          {
+            "agent": "skipped-agent",
+            "runner": "skipped-agent",
+            "model": "fixture-model",
+            "condition": "without",
+            "expected": 0,
+            "scored": 0,
+            "retainedTrials": 0,
+            "sourceStatus": "skipped",
+            "complete": false
+          }
+        ],
+        "summary": {
+          "records": 3,
+          "stateCounts": {
+            "OBSERVED": 2,
+            "EXECUTION_ERROR": 1,
+            "NOT_RUN": 0,
+            "EXCLUDED": 0,
+            "UNKNOWN": 0
+          },
+          "taskAgentModelCohorts": 2,
+          "bothArmsObserved": 0,
+          "completeEqualObservedArms": 0,
+          "nativeCoverageComplete": false
+        },
+        "envelopeSha256": "dd761af4f15a6de64851ba1e492747ae26eaf1ee44f4e2852127bac197e3464a",
+        "releaseAuthority": "HOLD"
+      }
+    },
+    {
+      "fixture": "./fixtures/skillsbench-shaped.jsonl",
+      "result": {
+        "source": {
+          "format": "skillsbench-selected",
+          "version": "v1.1",
+          "evaluatorVersion": null,
+          "sha256": "4d474d11c39913ac2694e6d638ad7e6bf87fba13b858f77038dbf9e3e8a23616",
+          "bytes": 1441,
+          "matchedExpectedDigest": false,
+          "datasetDigest": null,
+          "scorePolicy": "skillsbench-selected-published-verdict",
+          "executionStatus": null
+        },
+        "coverage": null,
+        "summary": {
+          "records": 6,
+          "stateCounts": {
+            "OBSERVED": 2,
+            "EXECUTION_ERROR": 1,
+            "NOT_RUN": 0,
+            "EXCLUDED": 1,
+            "UNKNOWN": 2
+          },
+          "taskAgentModelCohorts": 3,
+          "bothArmsObserved": 1,
+          "completeEqualObservedArms": 1,
+          "nativeCoverageComplete": null
+        },
+        "envelopeSha256": "cd1a98cdd4f38129138c97dc3a5e5502b15174561e7d16ca7a49e3cfb8b77c2f",
+        "releaseAuthority": "HOLD"
+      }
+    }
+  ]
+}
