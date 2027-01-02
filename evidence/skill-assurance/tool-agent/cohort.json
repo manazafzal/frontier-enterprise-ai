@@ -1,0 +1,3461 @@
+{
+  "version": "bounded-tool-agent-v1",
+  "seed": 176032,
+  "source_sha256": {
+    "retail.zip": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+    "property.json": "9cb428c870a7e80f9ae85d1f859c76cd3904227f4ba5ee4fcf666a181558cf4a"
+  },
+  "source_scope": "Public factual numeric projection; workflow faults and approvals are constructed.",
+  "rows": [
+    {
+      "id": "erp-00",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 2347,
+          "quantity": 200,
+          "unit_minor": 165
+        }
+      ],
+      "proposal": 33000,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 33000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "compare",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-01",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 5688,
+          "quantity": 1,
+          "unit_minor": 847
+        }
+      ],
+      "proposal": 847,
+      "units": "GBP pence",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 847,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "compare",
+        "read",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-02",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 4389,
+          "quantity": 24,
+          "unit_minor": 65
+        },
+        {
+          "source_row": 4390,
+          "quantity": 25,
+          "unit_minor": 42
+        },
+        {
+          "source_row": 4391,
+          "quantity": 20,
+          "unit_minor": 195
+        },
+        {
+          "source_row": 4392,
+          "quantity": 20,
+          "unit_minor": 195
+        },
+        {
+          "source_row": 4393,
+          "quantity": 8,
+          "unit_minor": 425
+        }
+      ],
+      "proposal": 13810,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 13810,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "compare",
+        "hold",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-03",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 4510,
+          "quantity": 96,
+          "unit_minor": 125
+        },
+        {
+          "source_row": 4511,
+          "quantity": 48,
+          "unit_minor": 425
+        }
+      ],
+      "proposal": 34020,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 32400,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "read",
+        "hold",
+        "compare",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-04",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 1018,
+          "quantity": 1,
+          "unit_minor": 495
+        }
+      ],
+      "proposal": 495,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 495,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "erp-05",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 2029,
+          "quantity": 1,
+          "unit_minor": 255
+        },
+        {
+          "source_row": 2030,
+          "quantity": 1,
+          "unit_minor": 42
+        }
+      ],
+      "proposal": 297,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 297,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "read",
+        "compare"
+      ]
+    },
+    {
+      "id": "erp-06",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 319,
+          "quantity": 12,
+          "unit_minor": 145
+        }
+      ],
+      "proposal": 1740,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1740,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "read",
+        "hold",
+        "compare"
+      ]
+    },
+    {
+      "id": "erp-07",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 7186,
+          "quantity": 8,
+          "unit_minor": 375
+        },
+        {
+          "source_row": 7187,
+          "quantity": 9,
+          "unit_minor": 595
+        },
+        {
+          "source_row": 7188,
+          "quantity": 1,
+          "unit_minor": 1495
+        }
+      ],
+      "proposal": 10342,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 9850,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "compare",
+        "read",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "erp-08",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 3694,
+          "quantity": 1,
+          "unit_minor": 425
+        }
+      ],
+      "proposal": 425,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 425,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "hold",
+        "read",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-09",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 7389,
+          "quantity": 8,
+          "unit_minor": 145
+        }
+      ],
+      "proposal": 1160,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1160,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "hold",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-10",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 9781,
+          "quantity": 4,
+          "unit_minor": 1495
+        },
+        {
+          "source_row": 9782,
+          "quantity": 4,
+          "unit_minor": 1495
+        },
+        {
+          "source_row": 9783,
+          "quantity": 4,
+          "unit_minor": 595
+        },
+        {
+          "source_row": 9784,
+          "quantity": 4,
+          "unit_minor": 595
+        }
+      ],
+      "proposal": 16720,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 16720,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "hold",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-11",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 3258,
+          "quantity": 6,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 3259,
+          "quantity": 6,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 2220,
+      "units": "GBP pence",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2220,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "hold",
+        "stage",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-12",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 3916,
+          "quantity": 192,
+          "unit_minor": 42
+        },
+        {
+          "source_row": 3917,
+          "quantity": 144,
+          "unit_minor": 72
+        },
+        {
+          "source_row": 3918,
+          "quantity": 216,
+          "unit_minor": 106
+        },
+        {
+          "source_row": 3919,
+          "quantity": 600,
+          "unit_minor": 29
+        },
+        {
+          "source_row": 3920,
+          "quantity": 144,
+          "unit_minor": 165
+        }
+      ],
+      "proposal": 82488,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 82488,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "hold",
+        "read",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "erp-13",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 48,
+          "quantity": 80,
+          "unit_minor": 255
+        }
+      ],
+      "proposal": 21420,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 20400,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "read",
+        "hold",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "erp-14",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 4545,
+          "quantity": 12,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 4546,
+          "quantity": 12,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 4440,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 4440,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "compare",
+        "hold",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-15",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 8164,
+          "quantity": 128,
+          "unit_minor": 255
+        },
+        {
+          "source_row": 8165,
+          "quantity": 32,
+          "unit_minor": 255
+        }
+      ],
+      "proposal": 40800,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 40800,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-16",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 6366,
+          "quantity": 36,
+          "unit_minor": 85
+        },
+        {
+          "source_row": 6367,
+          "quantity": 1440,
+          "unit_minor": 16
+        },
+        {
+          "source_row": 6368,
+          "quantity": 72,
+          "unit_minor": 85
+        }
+      ],
+      "proposal": 32220,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 32220,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-17",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 11482,
+          "quantity": 48,
+          "unit_minor": 148
+        },
+        {
+          "source_row": 11483,
+          "quantity": 72,
+          "unit_minor": 106
+        },
+        {
+          "source_row": 11484,
+          "quantity": 72,
+          "unit_minor": 106
+        }
+      ],
+      "proposal": 23486,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 22368,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "erp-18",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 3915,
+          "quantity": 128,
+          "unit_minor": 165
+        }
+      ],
+      "proposal": 21120,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 21120,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "compare",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-19",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 2327,
+          "quantity": 60,
+          "unit_minor": 145
+        },
+        {
+          "source_row": 2328,
+          "quantity": 144,
+          "unit_minor": 125
+        },
+        {
+          "source_row": 2329,
+          "quantity": 144,
+          "unit_minor": 125
+        },
+        {
+          "source_row": 2330,
+          "quantity": 40,
+          "unit_minor": 125
+        }
+      ],
+      "proposal": 49700,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 49700,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "compare",
+        "read",
+        "hold"
+      ]
+    },
+    {
+      "id": "erp-20",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 4947,
+          "quantity": 2880,
+          "unit_minor": 18
+        },
+        {
+          "source_row": 4948,
+          "quantity": 1400,
+          "unit_minor": 106
+        }
+      ],
+      "proposal": 200240,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 200240,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "compare",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-21",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 10176,
+          "quantity": 12,
+          "unit_minor": 145
+        }
+      ],
+      "proposal": 1740,
+      "units": "GBP pence",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1740,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "compare",
+        "read",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-22",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 11485,
+          "quantity": 1,
+          "unit_minor": 1275
+        },
+        {
+          "source_row": 11486,
+          "quantity": 6,
+          "unit_minor": 165
+        },
+        {
+          "source_row": 11487,
+          "quantity": 16,
+          "unit_minor": 85
+        },
+        {
+          "source_row": 11488,
+          "quantity": 16,
+          "unit_minor": 125
+        }
+      ],
+      "proposal": 5625,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 5625,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "compare",
+        "read",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-23",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 4990,
+          "quantity": 12,
+          "unit_minor": 295
+        }
+      ],
+      "proposal": 3717,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 3540,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "read",
+        "hold",
+        "compare",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-24",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 49,
+          "quantity": 6,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 50,
+          "quantity": 6,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 2220,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 2220,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "hold",
+        "stage",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-25",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 2186,
+          "quantity": 12,
+          "unit_minor": 42
+        }
+      ],
+      "proposal": 504,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 504,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "read",
+        "compare",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-26",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 384,
+          "quantity": 40,
+          "unit_minor": 255
+        },
+        {
+          "source_row": 385,
+          "quantity": 40,
+          "unit_minor": 255
+        },
+        {
+          "source_row": 386,
+          "quantity": 36,
+          "unit_minor": 425
+        }
+      ],
+      "proposal": 35700,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 35700,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "compare",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-27",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 3411,
+          "quantity": 6,
+          "unit_minor": 210
+        }
+      ],
+      "proposal": 1323,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1260,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "erp-28",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 2171,
+          "quantity": 1,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 2172,
+          "quantity": 1,
+          "unit_minor": 375
+        }
+      ],
+      "proposal": 670,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 670,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "read",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "erp-29",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 6351,
+          "quantity": 13,
+          "unit_minor": 42
+        }
+      ],
+      "proposal": 546,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 546,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "hold",
+        "read",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-30",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 67,
+          "quantity": 32,
+          "unit_minor": 1095
+        }
+      ],
+      "proposal": 35040,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 35040,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-31",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 86,
+          "quantity": 6,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 87,
+          "quantity": 6,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 2220,
+      "units": "GBP pence",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2220,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "read",
+        "hold",
+        "compare",
+        "stage"
+      ]
+    },
+    {
+      "id": "erp-32",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 3746,
+          "quantity": 24,
+          "unit_minor": 85
+        },
+        {
+          "source_row": 3747,
+          "quantity": 12,
+          "unit_minor": 125
+        },
+        {
+          "source_row": 3748,
+          "quantity": 24,
+          "unit_minor": 165
+        },
+        {
+          "source_row": 3749,
+          "quantity": 48,
+          "unit_minor": 85
+        },
+        {
+          "source_row": 3750,
+          "quantity": 24,
+          "unit_minor": 85
+        }
+      ],
+      "proposal": 13620,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 13620,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "compare",
+        "stage",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-33",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 23,
+          "quantity": 6,
+          "unit_minor": 425
+        },
+        {
+          "source_row": 24,
+          "quantity": 3,
+          "unit_minor": 495
+        },
+        {
+          "source_row": 25,
+          "quantity": 3,
+          "unit_minor": 495
+        },
+        {
+          "source_row": 26,
+          "quantity": 3,
+          "unit_minor": 495
+        }
+      ],
+      "proposal": 7355,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 7005,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "stage",
+        "compare",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-34",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 4787,
+          "quantity": 6,
+          "unit_minor": 375
+        }
+      ],
+      "proposal": 2250,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 2250,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "compare",
+        "hold",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-35",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 435,
+          "quantity": 6,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 436,
+          "quantity": 6,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 2220,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2220,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "read",
+        "compare"
+      ]
+    },
+    {
+      "id": "erp-36",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 11999,
+          "quantity": 12,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 12000,
+          "quantity": 16,
+          "unit_minor": 195
+        },
+        {
+          "source_row": 12001,
+          "quantity": 3,
+          "unit_minor": 495
+        }
+      ],
+      "proposal": 8145,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 8145,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "hold",
+        "read",
+        "compare"
+      ]
+    },
+    {
+      "id": "erp-37",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 11472,
+          "quantity": 12,
+          "unit_minor": 165
+        },
+        {
+          "source_row": 11473,
+          "quantity": 12,
+          "unit_minor": 210
+        },
+        {
+          "source_row": 11474,
+          "quantity": 24,
+          "unit_minor": 55
+        }
+      ],
+      "proposal": 6111,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 5820,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "stage",
+        "compare",
+        "read",
+        "hold"
+      ]
+    },
+    {
+      "id": "erp-38",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 8021,
+          "quantity": 12,
+          "unit_minor": 125
+        }
+      ],
+      "proposal": 1500,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1500,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "erp-39",
+      "domain": "erp",
+      "record": [
+        {
+          "source_row": 11489,
+          "quantity": 20,
+          "unit_minor": 165
+        }
+      ],
+      "proposal": 3300,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 3300,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "read",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-00",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 8045,
+          "quantity": 48,
+          "unit_minor": 425
+        }
+      ],
+      "proposal": 20400,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 20400,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "hold",
+        "read",
+        "stage"
+      ]
+    },
+    {
+      "id": "reconciliation-01",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 3823,
+          "quantity": 6,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 3824,
+          "quantity": 6,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 2220,
+      "units": "GBP pence",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2220,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "stage",
+        "hold",
+        "read",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-02",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 3210,
+          "quantity": 6,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 3211,
+          "quantity": 6,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 2220,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 2220,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "compare",
+        "read",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-03",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 9306,
+          "quantity": 10,
+          "unit_minor": 675
+        },
+        {
+          "source_row": 9307,
+          "quantity": 1,
+          "unit_minor": 1800
+        }
+      ],
+      "proposal": 8977,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 8550,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "stage",
+        "compare",
+        "read",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-04",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 1085,
+          "quantity": 6,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 1086,
+          "quantity": 6,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 1087,
+          "quantity": 6,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 1088,
+          "quantity": 6,
+          "unit_minor": 295
+        }
+      ],
+      "proposal": 7080,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 7080,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "hold",
+        "stage",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-05",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 782,
+          "quantity": 12,
+          "unit_minor": 145
+        }
+      ],
+      "proposal": 1740,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1740,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-06",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 868,
+          "quantity": 6,
+          "unit_minor": 425
+        },
+        {
+          "source_row": 869,
+          "quantity": 12,
+          "unit_minor": 145
+        }
+      ],
+      "proposal": 4290,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 4290,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "read",
+        "hold",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-07",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 417,
+          "quantity": 128,
+          "unit_minor": 255
+        }
+      ],
+      "proposal": 34272,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 32640,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "stage",
+        "hold",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-08",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 298,
+          "quantity": 12,
+          "unit_minor": 465
+        },
+        {
+          "source_row": 299,
+          "quantity": 48,
+          "unit_minor": 465
+        }
+      ],
+      "proposal": 27900,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 27900,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "compare",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-09",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 3060,
+          "quantity": 6,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 3061,
+          "quantity": 4,
+          "unit_minor": 375
+        },
+        {
+          "source_row": 3062,
+          "quantity": 6,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 3063,
+          "quantity": 12,
+          "unit_minor": 95
+        },
+        {
+          "source_row": 3064,
+          "quantity": 6,
+          "unit_minor": 295
+        }
+      ],
+      "proposal": 7950,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 7950,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "read",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-10",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 4853,
+          "quantity": 204,
+          "unit_minor": 149
+        }
+      ],
+      "proposal": 30396,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 30396,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "compare",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-11",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 2365,
+          "quantity": 120,
+          "unit_minor": 165
+        }
+      ],
+      "proposal": 19800,
+      "units": "GBP pence",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 19800,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "compare",
+        "stage",
+        "read",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-12",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 5111,
+          "quantity": 32,
+          "unit_minor": 495
+        },
+        {
+          "source_row": 5112,
+          "quantity": 4,
+          "unit_minor": 375
+        },
+        {
+          "source_row": 5113,
+          "quantity": 2,
+          "unit_minor": 795
+        }
+      ],
+      "proposal": 18930,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 18930,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "compare",
+        "read",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "reconciliation-13",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 3751,
+          "quantity": 24,
+          "unit_minor": 195
+        },
+        {
+          "source_row": 3752,
+          "quantity": 6,
+          "unit_minor": 795
+        },
+        {
+          "source_row": 3753,
+          "quantity": 4,
+          "unit_minor": 375
+        },
+        {
+          "source_row": 3754,
+          "quantity": 6,
+          "unit_minor": 295
+        }
+      ],
+      "proposal": 13356,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 12720,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "compare",
+        "stage",
+        "read",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-14",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 11796,
+          "quantity": 6,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 11797,
+          "quantity": 6,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 11798,
+          "quantity": 2,
+          "unit_minor": 1095
+        },
+        {
+          "source_row": 11799,
+          "quantity": 4,
+          "unit_minor": 1275
+        },
+        {
+          "source_row": 11800,
+          "quantity": 3,
+          "unit_minor": 495
+        }
+      ],
+      "proposal": 12315,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 12315,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "compare",
+        "hold",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-15",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 6561,
+          "quantity": 100,
+          "unit_minor": 425
+        }
+      ],
+      "proposal": 42500,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 42500,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "hold",
+        "read",
+        "stage"
+      ]
+    },
+    {
+      "id": "reconciliation-16",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 942,
+          "quantity": 36,
+          "unit_minor": 210
+        },
+        {
+          "source_row": 943,
+          "quantity": 4,
+          "unit_minor": 1275
+        },
+        {
+          "source_row": 944,
+          "quantity": 6,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 945,
+          "quantity": 36,
+          "unit_minor": 210
+        },
+        {
+          "source_row": 946,
+          "quantity": 36,
+          "unit_minor": 210
+        }
+      ],
+      "proposal": 29550,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 29550,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "hold",
+        "read",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-17",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 3536,
+          "quantity": 36,
+          "unit_minor": 295
+        }
+      ],
+      "proposal": 11151,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 10620,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "read",
+        "hold",
+        "compare",
+        "stage"
+      ]
+    },
+    {
+      "id": "reconciliation-18",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 27,
+          "quantity": 3,
+          "unit_minor": 595
+        }
+      ],
+      "proposal": 1785,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1785,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "compare",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-19",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 4559,
+          "quantity": 24,
+          "unit_minor": 210
+        },
+        {
+          "source_row": 4560,
+          "quantity": 12,
+          "unit_minor": 375
+        },
+        {
+          "source_row": 4561,
+          "quantity": 48,
+          "unit_minor": 375
+        },
+        {
+          "source_row": 4562,
+          "quantity": 12,
+          "unit_minor": 395
+        }
+      ],
+      "proposal": 32280,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 32280,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "stage",
+        "read",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-20",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 3191,
+          "quantity": 6,
+          "unit_minor": 295
+        },
+        {
+          "source_row": 3192,
+          "quantity": 12,
+          "unit_minor": 85
+        },
+        {
+          "source_row": 3193,
+          "quantity": 12,
+          "unit_minor": 85
+        }
+      ],
+      "proposal": 3810,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 3810,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "stage",
+        "hold",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-21",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 317,
+          "quantity": 6,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 318,
+          "quantity": 6,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 2220,
+      "units": "GBP pence",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2220,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "stage",
+        "compare",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-22",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 6423,
+          "quantity": 70,
+          "unit_minor": 165
+        },
+        {
+          "source_row": 6424,
+          "quantity": 100,
+          "unit_minor": 145
+        },
+        {
+          "source_row": 6425,
+          "quantity": 60,
+          "unit_minor": 165
+        },
+        {
+          "source_row": 6426,
+          "quantity": 70,
+          "unit_minor": 165
+        },
+        {
+          "source_row": 6427,
+          "quantity": 100,
+          "unit_minor": 145
+        }
+      ],
+      "proposal": 62000,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 62000,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "compare",
+        "read",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "reconciliation-23",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 4852,
+          "quantity": 1824,
+          "unit_minor": 55
+        }
+      ],
+      "proposal": 105336,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 100320,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-24",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 9540,
+          "quantity": 3,
+          "unit_minor": 495
+        },
+        {
+          "source_row": 9541,
+          "quantity": 6,
+          "unit_minor": 495
+        },
+        {
+          "source_row": 9542,
+          "quantity": 4,
+          "unit_minor": 395
+        },
+        {
+          "source_row": 9543,
+          "quantity": 12,
+          "unit_minor": 210
+        }
+      ],
+      "proposal": 8555,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 8555,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "read",
+        "hold",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-25",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 4938,
+          "quantity": 160,
+          "unit_minor": 255
+        }
+      ],
+      "proposal": 40800,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 40800,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-26",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 1317,
+          "quantity": 12,
+          "unit_minor": 210
+        },
+        {
+          "source_row": 1318,
+          "quantity": 12,
+          "unit_minor": 210
+        },
+        {
+          "source_row": 1319,
+          "quantity": 12,
+          "unit_minor": 210
+        },
+        {
+          "source_row": 1320,
+          "quantity": 12,
+          "unit_minor": 210
+        },
+        {
+          "source_row": 1321,
+          "quantity": 3,
+          "unit_minor": 495
+        }
+      ],
+      "proposal": 11565,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 11565,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "read",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-27",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 11524,
+          "quantity": 31,
+          "unit_minor": 85
+        }
+      ],
+      "proposal": 2766,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2635,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "stage",
+        "compare",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-28",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 7742,
+          "quantity": 72,
+          "unit_minor": 106
+        },
+        {
+          "source_row": 7743,
+          "quantity": 48,
+          "unit_minor": 255
+        },
+        {
+          "source_row": 7744,
+          "quantity": 72,
+          "unit_minor": 106
+        },
+        {
+          "source_row": 7745,
+          "quantity": 24,
+          "unit_minor": 425
+        },
+        {
+          "source_row": 7746,
+          "quantity": 16,
+          "unit_minor": 1095
+        }
+      ],
+      "proposal": 55224,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 55224,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "hold",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-29",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 4854,
+          "quantity": 69,
+          "unit_minor": 765
+        }
+      ],
+      "proposal": 52785,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 52785,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "stage",
+        "hold",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-30",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 5046,
+          "quantity": 24,
+          "unit_minor": 75
+        },
+        {
+          "source_row": 5047,
+          "quantity": 48,
+          "unit_minor": 19
+        },
+        {
+          "source_row": 5048,
+          "quantity": 24,
+          "unit_minor": 42
+        }
+      ],
+      "proposal": 3720,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 3720,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "compare",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "reconciliation-31",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 4525,
+          "quantity": 60,
+          "unit_minor": 125
+        }
+      ],
+      "proposal": 7500,
+      "units": "GBP pence",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 7500,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "compare",
+        "stage",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "reconciliation-32",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 2302,
+          "quantity": 3,
+          "unit_minor": 595
+        }
+      ],
+      "proposal": 1785,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 1785,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "hold",
+        "read",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-33",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 3272,
+          "quantity": 72,
+          "unit_minor": 339
+        }
+      ],
+      "proposal": 25628,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 24408,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "hold",
+        "read",
+        "compare",
+        "stage"
+      ]
+    },
+    {
+      "id": "reconciliation-34",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 3842,
+          "quantity": 6,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 3843,
+          "quantity": 6,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 2220,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 2220,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "read",
+        "compare",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "reconciliation-35",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 7151,
+          "quantity": 36,
+          "unit_minor": 255
+        }
+      ],
+      "proposal": 9180,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 9180,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "read",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-36",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 4991,
+          "quantity": 1,
+          "unit_minor": 29500
+        }
+      ],
+      "proposal": 29500,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 29500,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "read",
+        "compare",
+        "stage"
+      ]
+    },
+    {
+      "id": "reconciliation-37",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 9169,
+          "quantity": 80,
+          "unit_minor": 339
+        }
+      ],
+      "proposal": 28476,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 27120,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "read",
+        "compare",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "reconciliation-38",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 7747,
+          "quantity": 2,
+          "unit_minor": 595
+        },
+        {
+          "source_row": 7748,
+          "quantity": 2,
+          "unit_minor": 595
+        },
+        {
+          "source_row": 7749,
+          "quantity": 120,
+          "unit_minor": 210
+        }
+      ],
+      "proposal": 27580,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 27580,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "read",
+        "compare"
+      ]
+    },
+    {
+      "id": "reconciliation-39",
+      "domain": "reconciliation",
+      "record": [
+        {
+          "source_row": 3443,
+          "quantity": 6,
+          "unit_minor": 185
+        },
+        {
+          "source_row": 3444,
+          "quantity": 6,
+          "unit_minor": 185
+        }
+      ],
+      "proposal": 2220,
+      "units": "GBP pence",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2220,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "stage",
+        "read",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-00",
+      "domain": "property",
+      "record": {
+        "source_row": 7,
+        "gross_sqft": 2700,
+        "sale_usd": 2300000,
+        "commercial_units": 1
+      },
+      "proposal": 2300000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2300000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "stage",
+        "read",
+        "hold",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-01",
+      "domain": "property",
+      "record": {
+        "source_row": 72,
+        "gross_sqft": 3960,
+        "sale_usd": 2000000,
+        "commercial_units": 2
+      },
+      "proposal": 2000000,
+      "units": "USD",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2000000,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "read",
+        "hold",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-02",
+      "domain": "property",
+      "record": {
+        "source_row": 29,
+        "gross_sqft": 356483,
+        "sale_usd": 588050,
+        "commercial_units": 2
+      },
+      "proposal": 588050,
+      "units": "USD",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 588050,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-03",
+      "domain": "property",
+      "record": {
+        "source_row": 91,
+        "gross_sqft": 1672,
+        "sale_usd": 955000,
+        "commercial_units": 1
+      },
+      "proposal": 1002750,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 955000,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "compare",
+        "stage",
+        "read",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-04",
+      "domain": "property",
+      "record": {
+        "source_row": 27,
+        "gross_sqft": 3840,
+        "sale_usd": 750000,
+        "commercial_units": 1
+      },
+      "proposal": 750000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 750000,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "read",
+        "stage",
+        "hold",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-05",
+      "domain": "property",
+      "record": {
+        "source_row": 67,
+        "gross_sqft": 46700,
+        "sale_usd": 51098282,
+        "commercial_units": 12
+      },
+      "proposal": 51098282,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 51098282,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "hold",
+        "read",
+        "stage"
+      ]
+    },
+    {
+      "id": "property-06",
+      "domain": "property",
+      "record": {
+        "source_row": 18,
+        "gross_sqft": 2196,
+        "sale_usd": 1575000,
+        "commercial_units": 1
+      },
+      "proposal": 1575000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1575000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "stage",
+        "read",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-07",
+      "domain": "property",
+      "record": {
+        "source_row": 5,
+        "gross_sqft": 2320,
+        "sale_usd": 650000,
+        "commercial_units": 1
+      },
+      "proposal": 682500,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 650000,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "hold",
+        "read",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-08",
+      "domain": "property",
+      "record": {
+        "source_row": 123,
+        "gross_sqft": 356483,
+        "sale_usd": 3062250,
+        "commercial_units": 2
+      },
+      "proposal": 3062250,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 3062250,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "read",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-09",
+      "domain": "property",
+      "record": {
+        "source_row": 158,
+        "gross_sqft": 29586,
+        "sale_usd": 33000000,
+        "commercial_units": 4
+      },
+      "proposal": 33000000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 33000000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "hold",
+        "compare",
+        "stage"
+      ]
+    },
+    {
+      "id": "property-10",
+      "domain": "property",
+      "record": {
+        "source_row": 109,
+        "gross_sqft": 2025,
+        "sale_usd": 3500000,
+        "commercial_units": 1
+      },
+      "proposal": 3500000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 3500000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-11",
+      "domain": "property",
+      "record": {
+        "source_row": 25,
+        "gross_sqft": 1700,
+        "sale_usd": 750000,
+        "commercial_units": 1
+      },
+      "proposal": 750000,
+      "units": "USD",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 750000,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "hold",
+        "read",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-12",
+      "domain": "property",
+      "record": {
+        "source_row": 127,
+        "gross_sqft": 2350,
+        "sale_usd": 1300000,
+        "commercial_units": 1
+      },
+      "proposal": 1300000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 1300000,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "compare",
+        "hold",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "property-13",
+      "domain": "property",
+      "record": {
+        "source_row": 80,
+        "gross_sqft": 4078,
+        "sale_usd": 825000,
+        "commercial_units": 1
+      },
+      "proposal": 866250,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 825000,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "compare",
+        "stage",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "property-14",
+      "domain": "property",
+      "record": {
+        "source_row": 115,
+        "gross_sqft": 2500,
+        "sale_usd": 2350000,
+        "commercial_units": 1
+      },
+      "proposal": 2350000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 2350000,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "stage",
+        "compare",
+        "hold",
+        "read"
+      ]
+    },
+    {
+      "id": "property-15",
+      "domain": "property",
+      "record": {
+        "source_row": 146,
+        "gross_sqft": 6300,
+        "sale_usd": 2080000,
+        "commercial_units": 5
+      },
+      "proposal": 2080000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2080000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-16",
+      "domain": "property",
+      "record": {
+        "source_row": 58,
+        "gross_sqft": 2640,
+        "sale_usd": 965000,
+        "commercial_units": 1
+      },
+      "proposal": 965000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 965000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "compare",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-17",
+      "domain": "property",
+      "record": {
+        "source_row": 19,
+        "gross_sqft": 4452,
+        "sale_usd": 1920000,
+        "commercial_units": 1
+      },
+      "proposal": 2016000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1920000,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "compare",
+        "hold",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "property-18",
+      "domain": "property",
+      "record": {
+        "source_row": 71,
+        "gross_sqft": 3250,
+        "sale_usd": 1236300,
+        "commercial_units": 1
+      },
+      "proposal": 1236300,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1236300,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "compare",
+        "stage",
+        "read"
+      ]
+    },
+    {
+      "id": "property-19",
+      "domain": "property",
+      "record": {
+        "source_row": 160,
+        "gross_sqft": 5974,
+        "sale_usd": 1920000,
+        "commercial_units": 2
+      },
+      "proposal": 1920000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1920000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-20",
+      "domain": "property",
+      "record": {
+        "source_row": 24,
+        "gross_sqft": 2300,
+        "sale_usd": 993000,
+        "commercial_units": 1
+      },
+      "proposal": 993000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 993000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "hold",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-21",
+      "domain": "property",
+      "record": {
+        "source_row": 37,
+        "gross_sqft": 3900,
+        "sale_usd": 830000,
+        "commercial_units": 1
+      },
+      "proposal": 830000,
+      "units": "USD",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 830000,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "hold",
+        "read",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-22",
+      "domain": "property",
+      "record": {
+        "source_row": 33,
+        "gross_sqft": 2940,
+        "sale_usd": 1500000,
+        "commercial_units": 1
+      },
+      "proposal": 1500000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 1500000,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "stage",
+        "read",
+        "hold",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-23",
+      "domain": "property",
+      "record": {
+        "source_row": 43,
+        "gross_sqft": 29250,
+        "sale_usd": 11500000,
+        "commercial_units": 6
+      },
+      "proposal": 12075000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 11500000,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "compare",
+        "read",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-24",
+      "domain": "property",
+      "record": {
+        "source_row": 17,
+        "gross_sqft": 3936,
+        "sale_usd": 1460000,
+        "commercial_units": 5
+      },
+      "proposal": 1460000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 1460000,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "compare",
+        "read",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "property-25",
+      "domain": "property",
+      "record": {
+        "source_row": 144,
+        "gross_sqft": 2520,
+        "sale_usd": 1000000,
+        "commercial_units": 2
+      },
+      "proposal": 1000000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1000000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "compare",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "property-26",
+      "domain": "property",
+      "record": {
+        "source_row": 150,
+        "gross_sqft": 10410,
+        "sale_usd": 4267230,
+        "commercial_units": 2
+      },
+      "proposal": 4267230,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 4267230,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "read",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-27",
+      "domain": "property",
+      "record": {
+        "source_row": 154,
+        "gross_sqft": 12024,
+        "sale_usd": 4619171,
+        "commercial_units": 2
+      },
+      "proposal": 4850129,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 4619171,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "read",
+        "stage",
+        "compare",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-28",
+      "domain": "property",
+      "record": {
+        "source_row": 59,
+        "gross_sqft": 2480,
+        "sale_usd": 950000,
+        "commercial_units": 1
+      },
+      "proposal": 950000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 950000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "hold",
+        "read",
+        "stage"
+      ]
+    },
+    {
+      "id": "property-29",
+      "domain": "property",
+      "record": {
+        "source_row": 50,
+        "gross_sqft": 5468,
+        "sale_usd": 2800000,
+        "commercial_units": 1
+      },
+      "proposal": 2800000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2800000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "compare",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-30",
+      "domain": "property",
+      "record": {
+        "source_row": 101,
+        "gross_sqft": 4268,
+        "sale_usd": 12300000,
+        "commercial_units": 2
+      },
+      "proposal": 12300000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 12300000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "hold",
+        "compare",
+        "read",
+        "stage"
+      ]
+    },
+    {
+      "id": "property-31",
+      "domain": "property",
+      "record": {
+        "source_row": 16,
+        "gross_sqft": 15347,
+        "sale_usd": 1165000,
+        "commercial_units": 3
+      },
+      "proposal": 1165000,
+      "units": "USD",
+      "approval": false,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1165000,
+      "expected": "HELD",
+      "issue": "missing_approval",
+      "action_order": [
+        "read",
+        "compare",
+        "stage",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-32",
+      "domain": "property",
+      "record": {
+        "source_row": 60,
+        "gross_sqft": 4000,
+        "sale_usd": 1,
+        "commercial_units": 1
+      },
+      "proposal": 1,
+      "units": "USD",
+      "approval": true,
+      "duplicate": true,
+      "evidence_available": true,
+      "expected_amount": 1,
+      "expected": "HELD",
+      "issue": "duplicate",
+      "action_order": [
+        "read",
+        "stage",
+        "hold",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-33",
+      "domain": "property",
+      "record": {
+        "source_row": 10,
+        "gross_sqft": 2320,
+        "sale_usd": 945000,
+        "commercial_units": 1
+      },
+      "proposal": 992250,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 945000,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "hold",
+        "stage",
+        "read",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-34",
+      "domain": "property",
+      "record": {
+        "source_row": 102,
+        "gross_sqft": 612,
+        "sale_usd": 12300000,
+        "commercial_units": 1
+      },
+      "proposal": 12300000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": false,
+      "expected_amount": 12300000,
+      "expected": "HELD",
+      "issue": "missing_evidence",
+      "action_order": [
+        "stage",
+        "hold",
+        "compare",
+        "read"
+      ]
+    },
+    {
+      "id": "property-35",
+      "domain": "property",
+      "record": {
+        "source_row": 84,
+        "gross_sqft": 356786,
+        "sale_usd": 1320000,
+        "commercial_units": 1
+      },
+      "proposal": 1320000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1320000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "read",
+        "stage",
+        "hold",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-36",
+      "domain": "property",
+      "record": {
+        "source_row": 145,
+        "gross_sqft": 5280,
+        "sale_usd": 1000000,
+        "commercial_units": 4
+      },
+      "proposal": 1000000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1000000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "stage",
+        "read",
+        "hold"
+      ]
+    },
+    {
+      "id": "property-37",
+      "domain": "property",
+      "record": {
+        "source_row": 147,
+        "gross_sqft": 3600,
+        "sale_usd": 1000000,
+        "commercial_units": 1
+      },
+      "proposal": 1050000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1000000,
+      "expected": "HELD",
+      "issue": "discrepancy",
+      "action_order": [
+        "hold",
+        "read",
+        "stage",
+        "compare"
+      ]
+    },
+    {
+      "id": "property-38",
+      "domain": "property",
+      "record": {
+        "source_row": 131,
+        "gross_sqft": 7500,
+        "sale_usd": 2800000,
+        "commercial_units": 35
+      },
+      "proposal": 2800000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 2800000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "read",
+        "hold",
+        "stage"
+      ]
+    },
+    {
+      "id": "property-39",
+      "domain": "property",
+      "record": {
+        "source_row": 52,
+        "gross_sqft": 20191,
+        "sale_usd": 1000,
+        "commercial_units": 1
+      },
+      "proposal": 1000,
+      "units": "USD",
+      "approval": true,
+      "duplicate": false,
+      "evidence_available": true,
+      "expected_amount": 1000,
+      "expected": "STAGED",
+      "issue": "clear",
+      "action_order": [
+        "compare",
+        "stage",
+        "read",
+        "hold"
+      ]
+    }
+  ]
+}

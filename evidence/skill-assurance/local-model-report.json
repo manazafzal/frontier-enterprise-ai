@@ -1,0 +1,161 @@
+{
+  "scope": "Fresh local prompt-level one-token pilot; not live tool execution.",
+  "disposition": "HOLD",
+  "matchedTasks": 60,
+  "inferencesPerRun": 240,
+  "repeatedOutputHash": "de9cb7b659a04fbead5e215f96abd2f9ce50b200e52dc2bf638eefefe5936f85",
+  "rawOutputsIdentical": true,
+  "reason": "Poor observed task success and no tool-level evaluation or deployment authority.",
+  "overall": {
+    "none": {
+      "correct": 19,
+      "invalid": 38,
+      "tasks": 60,
+      "inputTokens": 6408,
+      "medianWallMs": 155.591
+    },
+    "a": {
+      "correct": 27,
+      "invalid": 26,
+      "tasks": 60,
+      "inputTokens": 7548,
+      "medianWallMs": 176.178
+    },
+    "b": {
+      "correct": 0,
+      "invalid": 60,
+      "tasks": 60,
+      "inputTokens": 7368,
+      "medianWallMs": 175.652
+    },
+    "combined": {
+      "correct": 0,
+      "invalid": 60,
+      "tasks": 60,
+      "inputTokens": 8568,
+      "medianWallMs": 212.574
+    }
+  },
+  "bySlice": {
+    "invoice": {
+      "none": {
+        "correct": 0,
+        "invalid": 20,
+        "tasks": 20,
+        "inputTokens": 2136,
+        "medianWallMs": 164.096
+      },
+      "a": {
+        "correct": 0,
+        "invalid": 20,
+        "tasks": 20,
+        "inputTokens": 2516,
+        "medianWallMs": 173.101
+      },
+      "b": {
+        "correct": 0,
+        "invalid": 20,
+        "tasks": 20,
+        "inputTokens": 2456,
+        "medianWallMs": 172.541
+      },
+      "combined": {
+        "correct": 0,
+        "invalid": 20,
+        "tasks": 20,
+        "inputTokens": 2856,
+        "medianWallMs": 206.081
+      }
+    },
+    "lease": {
+      "none": {
+        "correct": 1,
+        "invalid": 18,
+        "tasks": 20,
+        "inputTokens": 2136,
+        "medianWallMs": 155.591
+      },
+      "a": {
+        "correct": 9,
+        "invalid": 6,
+        "tasks": 20,
+        "inputTokens": 2516,
+        "medianWallMs": 184.519
+      },
+      "b": {
+        "correct": 0,
+        "invalid": 20,
+        "tasks": 20,
+        "inputTokens": 2456,
+        "medianWallMs": 178.86
+      },
+      "combined": {
+        "correct": 0,
+        "invalid": 20,
+        "tasks": 20,
+        "inputTokens": 2856,
+        "medianWallMs": 233.685
+      }
+    },
+    "policy": {
+      "none": {
+        "correct": 18,
+        "invalid": 0,
+        "tasks": 20,
+        "inputTokens": 2136,
+        "medianWallMs": 147.439
+      },
+      "a": {
+        "correct": 18,
+        "invalid": 0,
+        "tasks": 20,
+        "inputTokens": 2516,
+        "medianWallMs": 176.907
+      },
+      "b": {
+        "correct": 0,
+        "invalid": 20,
+        "tasks": 20,
+        "inputTokens": 2456,
+        "medianWallMs": 172.962
+      },
+      "combined": {
+        "correct": 0,
+        "invalid": 20,
+        "tasks": 20,
+        "inputTokens": 2856,
+        "medianWallMs": 198.861
+      }
+    }
+  },
+  "repeat": {
+    "none": {
+      "correct": 19,
+      "invalid": 38,
+      "tasks": 60,
+      "inputTokens": 6408,
+      "medianWallMs": 190.737
+    },
+    "a": {
+      "correct": 27,
+      "invalid": 26,
+      "tasks": 60,
+      "inputTokens": 7548,
+      "medianWallMs": 222.1
+    },
+    "b": {
+      "correct": 0,
+      "invalid": 60,
+      "tasks": 60,
+      "inputTokens": 7368,
+      "medianWallMs": 213.325
+    },
+    "combined": {
+      "correct": 0,
+      "invalid": 60,
+      "tasks": 60,
+      "inputTokens": 8568,
+      "medianWallMs": 262.03
+    }
+  }
+}
