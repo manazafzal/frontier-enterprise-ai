@@ -1,0 +1,160 @@
+[{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"2","gross_square_feet":"7,791","sale_price":"2162000","sale_date":"2024-01-02T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"2","gross_square_feet":"3,980","sale_price":"3565000","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"356,483","sale_price":"890766","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"1","building_class_category":"47 CONDO NON-BUSINESS STORAGE","commercial_units":"1","sale_price":"30000","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"2","building_class_category":"01 ONE FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,320","sale_price":"650000","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,700","sale_price":"999000","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,700","sale_price":"2300000","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,800","sale_price":"1255000","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"4","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"4,400","sale_price":"990000","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"4","building_class_category":"14 RENTALS - 4-10 UNIT","commercial_units":"1","gross_square_feet":"2,320","sale_price":"945000","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"4","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"410000","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"5","building_class_category":"21 OFFICE BUILDINGS","commercial_units":"3","gross_square_feet":"39,149","sale_price":"8778375","sale_date":"2024-01-03T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"1","gross_square_feet":"8,740","sale_price":"1680927","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"1","building_class_category":"33 EDUCATIONAL FACILITIES","commercial_units":"1","gross_square_feet":"93,420","sale_price":"57267452","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"1","building_class_category":"45 CONDO HOTELS","commercial_units":"1","sale_price":"32552","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"2","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"3","gross_square_feet":"15,347","sale_price":"1165000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"2","building_class_category":"22 STORE BUILDINGS","commercial_units":"5","gross_square_feet":"3,936","sale_price":"1460000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,196","sale_price":"1575000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"3","building_class_category":"14 RENTALS - 4-10 UNIT","commercial_units":"1","gross_square_feet":"4,452","sale_price":"1920000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"3","building_class_category":"37 RELIGIOUS FACILITIES","commercial_units":"1","gross_square_feet":"4,140","sale_price":"1184450","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"760000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"1497000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"4","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"62000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"5","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,300","sale_price":"993000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"5","building_class_category":"30 WAREHOUSES","commercial_units":"1","gross_square_feet":"1,700","sale_price":"750000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"5","building_class_category":"30 WAREHOUSES","commercial_units":"1","gross_square_feet":"1,800","sale_price":"750000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"5","building_class_category":"30 WAREHOUSES","commercial_units":"1","gross_square_feet":"3,840","sale_price":"750000","sale_date":"2024-01-04T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"1","gross_square_feet":"13,416","sale_price":"10000000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"356,483","sale_price":"588050","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"356,483","sale_price":"2388103","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"1","building_class_category":"45 CONDO HOTELS","commercial_units":"1","sale_price":"182000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"1","building_class_category":"46 CONDO STORE BUILDINGS","commercial_units":"1","sale_price":"5950000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"2","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,940","sale_price":"1500000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"2","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"1","gross_square_feet":"113,670","sale_price":"11500000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"2","building_class_category":"29 COMMERCIAL GARAGES","commercial_units":"1","gross_square_feet":"1,870","sale_price":"2527731","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"2","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"290000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"3,900","sale_price":"830000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"3","building_class_category":"14 RENTALS - 4-10 UNIT","commercial_units":"1","gross_square_feet":"3,300","sale_price":"1620000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"3","building_class_category":"27 FACTORIES","commercial_units":"1","gross_square_feet":"9,700","sale_price":"2300000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"3","building_class_category":"30 WAREHOUSES","commercial_units":"1","gross_square_feet":"9,000","sale_price":"4000000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"656771","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"4","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"3,300","sale_price":"1125000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"4","building_class_category":"27 FACTORIES","commercial_units":"6","gross_square_feet":"29,250","sale_price":"11500000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"4","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"1150000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"4","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"490000","sale_date":"2024-01-05T00:00:00.000"}
+,{"borough":"1","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"500000","sale_date":"2024-01-06T00:00:00.000"}
+,{"borough":"1","building_class_category":"47 CONDO NON-BUSINESS STORAGE","commercial_units":"1","sale_price":"2650000","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"1","building_class_category":"47 CONDO NON-BUSINESS STORAGE","commercial_units":"1","sale_price":"3600000","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"1","building_class_category":"47 CONDO NON-BUSINESS STORAGE","commercial_units":"1","sale_price":"3600000","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"2","building_class_category":"22 STORE BUILDINGS","commercial_units":"1","gross_square_feet":"5,468","sale_price":"2800000","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,640","sale_price":"847500","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"3","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"1","gross_square_feet":"20,191","sale_price":"1000","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"711757","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"4","building_class_category":"21 OFFICE BUILDINGS","commercial_units":"1","gross_square_feet":"3,418","sale_price":"1200000","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"4","building_class_category":"29 COMMERCIAL GARAGES","commercial_units":"1","gross_square_feet":"5,000","sale_price":"2425000","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"4","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"496860","sale_date":"2024-01-08T00:00:00.000"}
+,{"borough":"2","building_class_category":"22 STORE BUILDINGS","commercial_units":"1","gross_square_feet":"1,300","sale_price":"375000","sale_date":"2024-01-09T00:00:00.000"}
+,{"borough":"3","building_class_category":"01 ONE FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,640","sale_price":"965000","sale_date":"2024-01-09T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,480","sale_price":"950000","sale_date":"2024-01-09T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"4,000","sale_price":"1","sale_date":"2024-01-09T00:00:00.000"}
+,{"borough":"3","building_class_category":"14 RENTALS - 4-10 UNIT","commercial_units":"1","gross_square_feet":"3,344","sale_price":"1","sale_date":"2024-01-09T00:00:00.000"}
+,{"borough":"3","building_class_category":"30 WAREHOUSES","commercial_units":"1","gross_square_feet":"6,690","sale_price":"3065","sale_date":"2024-01-09T00:00:00.000"}
+,{"borough":"4","building_class_category":"14 RENTALS - 4-10 UNIT","commercial_units":"3","gross_square_feet":"5,124","sale_price":"1950000","sale_date":"2024-01-09T00:00:00.000"}
+,{"borough":"4","building_class_category":"28 COMMERCIAL CONDOS","commercial_units":"1","sale_price":"2251395","sale_date":"2024-01-09T00:00:00.000"}
+,{"borough":"5","building_class_category":"01 ONE FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"1,536","sale_price":"625000","sale_date":"2024-01-09T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"356,483","sale_price":"2763531","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"1","building_class_category":"21 OFFICE BUILDINGS","commercial_units":"12","gross_square_feet":"46,700","sale_price":"51098282","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"1","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"150500000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"1","building_class_category":"46 CONDO STORE BUILDINGS","commercial_units":"1","sale_price":"2500000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"1","building_class_category":"46 CONDO STORE BUILDINGS","commercial_units":"1","sale_price":"150500000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"3","building_class_category":"01 ONE FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"3,250","sale_price":"1236300","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"3","building_class_category":"14 RENTALS - 4-10 UNIT","commercial_units":"2","gross_square_feet":"3,960","sale_price":"2000000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"3","building_class_category":"21 OFFICE BUILDINGS","commercial_units":"6","gross_square_feet":"10,900","sale_price":"4900000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"3","building_class_category":"27 FACTORIES","commercial_units":"1","gross_square_feet":"15,000","sale_price":"7500000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"3","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"550000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"550000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"700999","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"1180000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"4","building_class_category":"14 RENTALS - 4-10 UNIT","commercial_units":"1","gross_square_feet":"3,250","sale_price":"1350000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"4","building_class_category":"22 STORE BUILDINGS","commercial_units":"1","gross_square_feet":"4,078","sale_price":"825000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"4","building_class_category":"22 STORE BUILDINGS","commercial_units":"3","gross_square_feet":"2,200","sale_price":"1370000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"4","building_class_category":"26 OTHER HOTELS","commercial_units":"1","gross_square_feet":"18,821","sale_price":"3700000","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"5","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"236341","sale_date":"2024-01-10T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"1","gross_square_feet":"356,786","sale_price":"1320000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"1","building_class_category":"21 OFFICE BUILDINGS","commercial_units":"12","gross_square_feet":"91,000","sale_price":"3500000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"1","building_class_category":"22 STORE BUILDINGS","commercial_units":"2","gross_square_feet":"3,729","sale_price":"22000000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"1","building_class_category":"46 CONDO STORE BUILDINGS","commercial_units":"1","sale_price":"18200000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"1","building_class_category":"46 CONDO STORE BUILDINGS","commercial_units":"1","sale_price":"18200000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"1","building_class_category":"46 CONDO STORE BUILDINGS","commercial_units":"1","sale_price":"30000000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"1","building_class_category":"47 CONDO NON-BUSINESS STORAGE","commercial_units":"1","sale_price":"820000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"3","building_class_category":"01 ONE FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"1,672","sale_price":"955000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,330","sale_price":"1485000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"3","building_class_category":"38 ASYLUMS AND HOMES","commercial_units":"1","gross_square_feet":"3,600","sale_price":"1725000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"3","building_class_category":"38 ASYLUMS AND HOMES","commercial_units":"1","gross_square_feet":"3,600","sale_price":"1725000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"200000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"202800","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"600000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"805000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"939000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"4","building_class_category":"22 STORE BUILDINGS","commercial_units":"1","gross_square_feet":"5,600","sale_price":"1550000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"4","building_class_category":"29 COMMERCIAL GARAGES","commercial_units":"2","gross_square_feet":"4,268","sale_price":"12300000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"4","building_class_category":"41 TAX CLASS 4 - OTHER","commercial_units":"1","gross_square_feet":"612","sale_price":"12300000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"5","building_class_category":"21 OFFICE BUILDINGS","commercial_units":"1","gross_square_feet":"1,452","sale_price":"700000","sale_date":"2024-01-11T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"1","gross_square_feet":"10,230","sale_price":"2300000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"1","gross_square_feet":"16,060","sale_price":"14450000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"2","gross_square_feet":"10,231","sale_price":"2300000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"1","building_class_category":"21 OFFICE BUILDINGS","commercial_units":"6","gross_square_feet":"10,980","sale_price":"838000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"2","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"780000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"3","building_class_category":"02 TWO FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,025","sale_price":"3500000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"3","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"72,715","sale_price":"24000000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"621133","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"700000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"990000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"3","building_class_category":"47 CONDO NON-BUSINESS STORAGE","commercial_units":"1","sale_price":"90000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"4","building_class_category":"21 OFFICE BUILDINGS","commercial_units":"1","gross_square_feet":"2,500","sale_price":"2350000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"4","building_class_category":"30 WAREHOUSES","commercial_units":"1","gross_square_feet":"2,456","sale_price":"2350000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"4","building_class_category":"30 WAREHOUSES","commercial_units":"1","gross_square_feet":"2,500","sale_price":"1300000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"4","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"250000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"5","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"18000","sale_date":"2024-01-12T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"2","gross_square_feet":"13,500","sale_price":"1800","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"1","gross_square_feet":"356,786","sale_price":"3020000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"356,483","sale_price":"1012956","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"356,483","sale_price":"3062250","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"1","building_class_category":"22 STORE BUILDINGS","commercial_units":"3","gross_square_feet":"7,443","sale_price":"14500000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"1","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"2337500","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"1","building_class_category":"45 CONDO HOTELS","commercial_units":"1","sale_price":"515000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"2","building_class_category":"30 WAREHOUSES","commercial_units":"1","gross_square_feet":"2,350","sale_price":"1300000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"1","gross_square_feet":"4,800","sale_price":"2300000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"14 RENTALS - 4-10 UNIT","commercial_units":"1","gross_square_feet":"4,875","sale_price":"2230000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"22 STORE BUILDINGS","commercial_units":"1","gross_square_feet":"10,120","sale_price":"8000000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"26 OTHER HOTELS","commercial_units":"35","gross_square_feet":"7,500","sale_price":"2800000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"28 COMMERCIAL CONDOS","commercial_units":"1","sale_price":"253544","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"253544","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"253544","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"253544","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"253544","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"3253163","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"3416000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"623000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"688000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"920000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"3","building_class_category":"44 CONDO PARKING","commercial_units":"1","sale_price":"950000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"4","building_class_category":"01 ONE FAMILY DWELLINGS","commercial_units":"1","gross_square_feet":"2,080","sale_price":"1000000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"4","building_class_category":"14 RENTALS - 4-10 UNIT","commercial_units":"2","gross_square_feet":"2,520","sale_price":"1000000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"4","building_class_category":"22 STORE BUILDINGS","commercial_units":"4","gross_square_feet":"5,280","sale_price":"1000000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"4","building_class_category":"22 STORE BUILDINGS","commercial_units":"5","gross_square_feet":"6,300","sale_price":"2080000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"4","building_class_category":"29 COMMERCIAL GARAGES","commercial_units":"1","gross_square_feet":"3,600","sale_price":"1000000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"4","building_class_category":"29 COMMERCIAL GARAGES","commercial_units":"2","gross_square_feet":"10,000","sale_price":"15800000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"4","building_class_category":"29 COMMERCIAL GARAGES","commercial_units":"5","gross_square_feet":"9,000","sale_price":"15800000","sale_date":"2024-01-16T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"2","gross_square_feet":"10,410","sale_price":"4267230","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"2","gross_square_feet":"10,500","sale_price":"4197167","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"2","gross_square_feet":"10,920","sale_price":"7608520","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"2","gross_square_feet":"10,920","sale_price":"7608520","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"1","building_class_category":"07 RENTALS - WALKUP APARTMENTS","commercial_units":"2","gross_square_feet":"12,024","sale_price":"4619171","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"356,483","sale_price":"813582","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"356,483","sale_price":"1628182","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"1","building_class_category":"08 RENTALS - ELEVATOR APARTMENTS","commercial_units":"2","gross_square_feet":"356,483","sale_price":"1751187","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"1","building_class_category":"22 STORE BUILDINGS","commercial_units":"4","gross_square_feet":"29,586","sale_price":"33000000","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"1","building_class_category":"43 CONDO OFFICE BUILDINGS","commercial_units":"1","sale_price":"600000","sale_date":"2024-01-17T00:00:00.000"}
+,{"borough":"3","building_class_category":"22 STORE BUILDINGS","commercial_units":"2","gross_square_feet":"5,974","sale_price":"1920000","sale_date":"2024-01-17T00:00:00.000"}]

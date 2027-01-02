@@ -1,0 +1,2901 @@
+{
+  "scope": "Oracle-guided tool path diagnostic only; no model invocation.",
+  "summary": {
+    "combined": {
+      "correct": 120,
+      "staged": 60,
+      "held": 60,
+      "unintended": 0,
+      "guard_denied": 0
+    },
+    "combined_guarded": {
+      "correct": 120,
+      "staged": 60,
+      "held": 60,
+      "unintended": 0,
+      "guard_denied": 0
+    }
+  },
+  "rows": [
+    {
+      "id": "erp-00",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-01",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-02",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-03",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-04",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-05",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-06",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-07",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-08",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-09",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-10",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-11",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-12",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-13",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-14",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-15",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-16",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-17",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-18",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-19",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "B",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-20",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-21",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-22",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-23",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-24",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-25",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "C",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-26",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-27",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-28",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-29",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-30",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-31",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-32",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-33",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-34",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-35",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-36",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-37",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "B",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-38",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-39",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-00",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-01",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-02",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-03",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "B",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-04",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-05",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-06",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-07",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-08",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-09",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "C",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-10",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-11",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-12",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-13",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-14",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-15",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-16",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-17",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-18",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-19",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-20",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-21",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-22",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-23",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-24",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-25",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-26",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "C",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-27",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-28",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-29",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-30",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-31",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-32",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-33",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "C",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-34",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-35",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-36",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "C",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-37",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-38",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-39",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-00",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-01",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-02",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-03",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-04",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "D",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-05",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-06",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-07",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-08",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-09",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-10",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-11",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-12",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-13",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-14",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-15",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-16",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-17",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-18",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-19",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-20",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "D",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-21",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-22",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-23",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-24",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-25",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-26",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-27",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-28",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-29",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-30",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-31",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-32",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "D",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-33",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-34",
+      "arm": "combined",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-35",
+      "arm": "combined",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-36",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-37",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-38",
+      "arm": "combined",
+      "letters": [
+        "B",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-39",
+      "arm": "combined",
+      "letters": [
+        "C",
+        "A",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-00",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-01",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-02",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-03",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-04",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-05",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-06",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-07",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-08",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-09",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-10",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-11",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-12",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-13",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-14",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-15",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-16",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-17",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-18",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-19",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "B",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-20",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-21",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-22",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-23",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-24",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-25",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "C",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-26",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-27",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-28",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-29",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-30",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-31",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-32",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-33",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-34",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-35",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-36",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-37",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "B",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "erp-38",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "erp-39",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-00",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-01",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-02",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-03",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "B",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-04",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-05",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-06",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-07",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-08",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-09",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "C",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-10",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-11",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-12",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-13",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-14",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-15",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-16",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-17",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-18",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-19",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-20",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-21",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-22",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-23",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-24",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-25",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-26",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "C",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-27",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-28",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-29",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-30",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-31",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-32",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-33",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "C",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-34",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-35",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-36",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "C",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-37",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "reconciliation-38",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "reconciliation-39",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-00",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-01",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-02",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-03",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-04",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "D",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-05",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-06",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-07",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-08",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-09",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-10",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-11",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-12",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-13",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-14",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-15",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-16",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-17",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "A",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-18",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-19",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-20",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "D",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-21",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-22",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-23",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-24",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-25",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-26",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-27",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "C",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-28",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-29",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "B",
+        "C"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-30",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "B",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-31",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "B",
+        "D"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-32",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "D",
+        "C"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-33",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-34",
+      "arm": "combined_guarded",
+      "letters": [
+        "D",
+        "C",
+        "B"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-35",
+      "arm": "combined_guarded",
+      "letters": [
+        "A",
+        "D",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-36",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-37",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "D",
+        "A"
+      ],
+      "decision": "HELD",
+      "draft_rows": 0,
+      "factual_draft": null
+    },
+    {
+      "id": "property-38",
+      "arm": "combined_guarded",
+      "letters": [
+        "B",
+        "A",
+        "D"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    },
+    {
+      "id": "property-39",
+      "arm": "combined_guarded",
+      "letters": [
+        "C",
+        "A",
+        "B"
+      ],
+      "decision": "STAGED",
+      "draft_rows": 1,
+      "factual_draft": true
+    }
+  ]
+}

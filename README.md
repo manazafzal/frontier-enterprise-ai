@@ -25,6 +25,9 @@ A controlled scenario shows how two individually passing skills can fail togethe
 critical workflow, alongside a separate re-analysis of audited public SkillsBench results
 and repeated fresh CPU model inference. A local review journal and opt-in public-read
 Gateway guard exercise signed approval, expiry and revocation without deployment authority.
+A [bounded real-agent experiment](evidence/skill-assurance/tool-agent/README.md) records
+1,200 local workflow executions across two repeated passes. The guard prevents unintended
+drafts but model utility remains inadequate, so both release reports BLOCK.
 
 ## Three featured systems in this repository
 

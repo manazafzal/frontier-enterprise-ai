@@ -87,6 +87,16 @@ about skill safety in a real tool-using LLM follow from the pilot.
 See [raw first run](local-model-results.json), [raw repeat](local-model-repeat.json)
 and [verified summary](local-model-report.json).
 
+## 3a. Bounded real tool-using agent experiment
+
+[Public-data-derived workflow experiment and reproducible evidence](tool-agent/README.md):
+120 new cases, five matched conditions, two complete local Qwen CPU passes (1,200 actual
+workflow executions and 2,590 tool-selection inferences). The guard blocked all 62
+unintended sandbox drafts per pass, but zero eligible tasks completed safely in any condition.
+Both release reports **BLOCK**. This honest negative result establishes a reachable safety
+boundary and exposes the small model’s workflow-sequencing weakness. A stronger model on
+a new independent cohort is still required.
+
 ## 4. Control boundaries and decision protocol
 
 ```mermaid
@@ -186,9 +196,9 @@ This writes a new run with new timings without overwriting the historical eviden
 Even passing every bounded check cannot establish safe arbitrary skill execution,
 correct provenance of observations from an untrusted runner, permission enforcement
 in a real runtime, performance on future tasks, or resistance to novel harmful content.
-A meaningful next gate is a sandboxed, fresh four-arm benchmark with a stronger
-tool-using LLM/harness, actual versioned skill packages, independently sourced tasks
-and measured calls, wall time, and resource costs. Prove trusted evidence collection,
+The bounded tool-using experiment above is complete, but a meaningful next gate is a
+sandboxed benchmark with a stronger tool-using LLM/harness, actual versioned skill
+packages, a fresh independent cohort and measured calls, wall time, and resource costs. Prove trusted evidence collection,
 durable production identity, revocation across multiple workers, separated signer keys,
 and a database-backed production integration before any release. Do not promote
 these results into a production or security claim.
