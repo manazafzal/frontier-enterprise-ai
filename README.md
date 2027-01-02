@@ -22,8 +22,9 @@ node studies/alert-triage/review.mjs
 
 [Skill assurance extension and evidence](evidence/skill-assurance/README.md).
 A controlled scenario shows how two individually passing skills can fail together on a
-critical workflow, alongside a separate re-analysis of audited public SkillsBench results.
-The extension is offline and does not grant live deployment authority.
+critical workflow, alongside a separate re-analysis of audited public SkillsBench results
+and repeated fresh CPU model inference. A local review journal and opt-in public-read
+Gateway guard exercise signed approval, expiry and revocation without deployment authority.
 
 ## Three featured systems in this repository
 

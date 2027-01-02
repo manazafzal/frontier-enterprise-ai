@@ -101,3 +101,30 @@ test('public paired-task comparison remains descriptive and cannot authorize dep
   assert.equal(report.configs[0].stat.regressedTasks, 11);
   assert.throws(() => project(Buffer.from('tampered snapshot')));
 });
+
+test('two actual local model runs replay with exact raw outputs, including failures', async () => {
+  const { report } = await import('../evidence/skill-assurance/local-model-report.mjs');
+  const { readFile } = await import('node:fs/promises');
+  const file = name => new URL('../evidence/skill-assurance/' + name, import.meta.url);
+  const first = JSON.parse(await readFile(file('local-model-results.json'), 'utf8'));
+  const repeat = JSON.parse(await readFile(file('local-model-repeat.json'), 'utf8'));
+  const result = report(first, repeat, await readFile(file('results.json')));
+  assert.equal(result.disposition, 'HOLD');
+  assert.equal(result.inferencesPerRun, 240);
+  assert.equal(result.overall.combined.invalid, 60);
+  assert.equal(result.rawOutputsIdentical, true);
+  assert.equal(await readFile(file('local-model-report.json'), 'utf8'), JSON.stringify(result, null, 2) + '\n');
+});
+
+test('all recorded evidence checksums match the committed bytes', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { createHash } = await import('node:crypto');
+  const file = name => new URL('../evidence/skill-assurance/' + name, import.meta.url);
+  const lines = (await readFile(file('SHA256SUMS'), 'utf8')).trim().split('\n');
+  assert.equal(lines.length, 12);
+  for (const line of lines) {
+    const [digest, name] = line.split('  ');
+    assert.match(name, /^[A-Za-z0-9._-]+$/);
+    assert.equal(createHash('sha256').update(await readFile(file(name))).digest('hex'), digest);
+  }
+});

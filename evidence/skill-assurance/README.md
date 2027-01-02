@@ -61,7 +61,33 @@ The combined configuration therefore fails the per-slice gate. The report also c
 the combination against each single skill; cost and time fields are simulated units
 based on actual recorded procedure calls, not measured infrastructure costs or latency.
 
-## 3. Control boundaries and decision protocol
+## 3. Fresh local model pilot
+
+SmolLM2-135M-Instruct, pinned revision `12fd25f77366fa6b3b4b768ec3050bf629380bac`,
+ran locally using the publisher's Q4 ONNX weights and CPUExecutionProvider.
+We took the first 20 fixed cases per domain (60 matched tasks) and ran four
+prompt configurations, twice: 480 fresh local inference calls, zero provider API calls.
+The model chose its unrestricted highest-logit first token; the verifier requires
+that token to decode to a single valid letter. No regeneration or forced choices.
+
+| Conditions | Correct / 60 | Invalid / 60 | Median inference time, first run |
+|---|---:|---:|---:|
+| No skill | 19 | 38 | 156 ms |
+| Evidence-first | 27 | 26 | 176 ms |
+| Compact-summary | 0 | 60 | 176 ms |
+| Both | 0 | 60 | 213 ms |
+
+The two passes had identical raw output token IDs, prompt hashes and correctness
+outcomes; timing is measured and need not repeat exactly. The result is HOLD in all
+configurations as a release decision. This is a small one-token **prompt procedure**
+pilot on a real local model, not an evaluation of arbitrary executable skills or
+a general finding that combining skills is always harmful. The poor results
+are retained including invalid responses. It did not call any tools; no claims
+about skill safety in a real tool-using LLM follow from the pilot.
+See [raw first run](local-model-results.json), [raw repeat](local-model-repeat.json)
+and [verified summary](local-model-report.json).
+
+## 4. Control boundaries and decision protocol
 
 ```mermaid
 flowchart LR
@@ -93,22 +119,37 @@ flowchart LR
   revocation list. The requester or model must not select these. A signed activation
   receipt binds tenant, actor, exact content/version, report and expiration; changed
   bytes, retired policy, revoked decision, wrong composition or expired approval HOLD.
-* **No write tools are authorized.** The function returns a policy decision only:
-  it is not wired into the live HTTP gateway. It does not execute skill scripts or
-  call external tools. Retiring the receipt/policy via trusted configuration prevents
-  subsequent authorization; it cannot undo an already-completed action.
-* The existing Decision Register review flow is the proposed approval issuer seam;
-  its live workflow is not changed by this module. A control-plane issuer still needs
-  durable review, trusted artifact collection, key lifecycle, and audit storage.
+* **Only public read tools are authorized in the opt-in local Gateway profile.**
+  The existing MCP tool path checks the skill release before reservation and again
+  after schema rediscovery immediately before dispatch. Its request digest binds
+  the approved release. Revocation between reservation and dispatch consumes the
+  reservation but withholds the call; unknown or timed-out checks also withhold.
+  The existing gateway can still reject a request independently. No production
+  HTTP settings are changed. Private reads and effectful tools are refused.
+* The separate local Decision Register extension persists PROPOSED, APPROVED and
+  REVOKED events with previous hashes in SQLite WAL/FULL mode. It requires a
+  distinct trusted reviewer principal, does not emit the new signature until
+  the event commits, and checks the original proposal again after asynchronous
+  signing. It survives reopen, rejects cross-tenant or expired lookups and
+  refuses approval of a blocked result. The SQLite file owner remains trusted;
+  a local hash chain is not an externally anchored ledger.
+* The integrated fixture uses the review store + Release Gate-style evaluator +
+  actual Agent Gateway MCP fixture, with a deliberately constructed passing
+  control. It proves authorized public reads, revoked/expired/missing releases
+  withheld, and no dispatch when permission changes mid-reservation. The positive
+  fixture is not an observed model evaluation and does not approve the failed pilot.
+  The role objects are server-side local fixtures, not production authentication.
 
-## 4. Reproduce
+## 5. Reproduce
 
-From the repository root, Node 22+; no extra dependencies, API key, or GPU.
+From the repository root, Node 24 recommended (SQLite tests require Node 22.13+).
+The recorded evidence replay needs no extra dependencies, API key, or GPU.
 
 ```sh
 node evidence/skill-assurance/run.mjs
 node evidence/skill-assurance/public-comparison.mjs
-node --test tests/skill-assurance.test.mjs
+node evidence/skill-assurance/local-model-report.mjs
+node --test tests/skill-assurance.test.mjs tests/skill-activation.test.mjs tests/skill-review-store.test.mjs
 (cd evidence/skill-assurance && sha256sum -c SHA256SUMS)
 ```
 
@@ -123,12 +164,31 @@ curl -fL \
 node evidence/skill-assurance/public-comparison.mjs --import /tmp/skillbench-selected.jsonl
 ```
 
-## 5. Residual risk and next gates
+To recreate the local model pilot, install the pinned inference dependencies in a
+separate environment, download the exact public artifacts (about 176 MB) and keep
+them outside the repository. The inference script verifies both SHA-256 hashes
+before loading. It only reads local model files and does not contact any endpoint.
+Network namespace isolation was not independently verified.
+
+```sh
+python -m pip install -r evidence/skill-assurance/local-model-requirements.txt
+mkdir -p /tmp/skill-model
+model=https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/resolve/12fd25f77366fa6b3b4b768ec3050bf629380bac
+curl -fL "$model/onnx/model_q4.onnx" -o /tmp/skill-model/model_q4.onnx
+curl -fL "$model/tokenizer.json" -o /tmp/skill-model/tokenizer.json
+python evidence/skill-assurance/local-model-pilot.py /tmp/skill-model /tmp/new-model-results.json
+```
+
+This writes a new run with new timings without overwriting the historical evidence.
+
+## 6. Residual risk and next gates
 
 Even passing every bounded check cannot establish safe arbitrary skill execution,
 correct provenance of observations from an untrusted runner, permission enforcement
 in a real runtime, performance on future tasks, or resistance to novel harmful content.
-A meaningful next gate is a sandboxed, fresh four-arm benchmark with actual model/harness
-versions, frozen independently sourced tasks, measured calls, wall time and resource costs;
-then a separate Decision Register approval flow and Gateway integration test. Do not
-promote this research result into a production or security claim.
+A meaningful next gate is a sandboxed, fresh four-arm benchmark with a stronger
+tool-using LLM/harness, actual versioned skill packages, independently sourced tasks
+and measured calls, wall time, and resource costs. Prove trusted evidence collection,
+durable production identity, revocation across multiple workers, separated signer keys,
+and a database-backed production integration before any release. Do not promote
+these results into a production or security claim.

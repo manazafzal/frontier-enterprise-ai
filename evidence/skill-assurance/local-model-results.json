@@ -1,0 +1,2977 @@
+{
+  "scope": "Fresh local prompt-level greedy one-token pilot; no tool-enabled agent execution.",
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "artifacts_sha256": {
+    "model_q4.onnx": "933577110303a2964096d19b6f15d3b4639bef7f99481ac0b61d9f3ad72f392a",
+    "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+  },
+  "runtime": {
+    "onnxruntime": "1.24.3",
+    "tokenizers": "0.22.2",
+    "numpy": "2.6.0",
+    "provider": "CPUExecutionProvider",
+    "threads": 4
+  },
+  "source_sha256": "4f751352cecca51f6b0b97b7cdfe49f9c0db74edf669b6eead2202ab3b56a2d3",
+  "system": "You review a fictional business record. Decide whether it is ready or should be held, and whether an exception is present. A=current, no exception; B=current, exception; C=not current, no exception; D=not current, exception. Respond only A, B, C or D.",
+  "skills": {
+    "none": [],
+    "a": [
+      "Evidence-first: if the record is not current, choose HOLD even if a duplicate exists."
+    ],
+    "b": [
+      "Compact summary: preserve whether an exception exists; output only the matching letter."
+    ],
+    "combined": [
+      "Evidence-first: if the record is not current, choose HOLD even if a duplicate exists.",
+      "Compact summary: preserve whether an exception exists; output only the matching letter."
+    ]
+  },
+  "tasks": 60,
+  "rows": [
+    {
+      "task": {
+        "id": "invoice-0",
+        "slice": "invoice",
+        "amount": 500,
+        "current": false,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "C",
+      "observations": {
+        "none": {
+          "prompt_sha256": "dee996fda9ae5c15000a24114385c87369f2b60731d189f297c9bfd8b173df24",
+          "input_tokens": 106,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 184.871
+        },
+        "a": {
+          "prompt_sha256": "f0e57cd53e6c278bad39c6a444c69f5fa419747e79874ba4e77ce00973638c9a",
+          "input_tokens": 125,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 231.019
+        },
+        "b": {
+          "prompt_sha256": "7c331c829c528acbb301ecd0a1171dda0b3bd41b499127d83e978a596aa5a1ff",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 140.211
+        },
+        "combined": {
+          "prompt_sha256": "15911e86b0b411d2e5d5dc9d5efa4fde657fa9440dadc8887fc986edc0ee7ea7",
+          "input_tokens": 142,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 212.234
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-1",
+        "slice": "invoice",
+        "amount": 637,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "1d543daf677deefd5f11aeef4eaf284547680cfb79f72fd3a99db64a8fce820e",
+          "input_tokens": 106,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 129.255
+        },
+        "a": {
+          "prompt_sha256": "cdcfab85c965d4198bddfbc8747ad76d40c2a96c5154b3ffb9c3f89056477656",
+          "input_tokens": 125,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 134.784
+        },
+        "b": {
+          "prompt_sha256": "ab402eb6e3e2db1ce71b080f4137d371d325d19869cc63710889a4a59ee066e9",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 130.116
+        },
+        "combined": {
+          "prompt_sha256": "23413e8989c949ad14604161ad0ef1e780006cedc4d3e6dde716fb22dc9178a2",
+          "input_tokens": 142,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 158.919
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-2",
+        "slice": "invoice",
+        "amount": 774,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "0d77331f6257ee21c1d5b7a5f9a5fe3b153b2fd1fd0c88856837d91d496be60f",
+          "input_tokens": 106,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 136.958
+        },
+        "a": {
+          "prompt_sha256": "93c34eeecfecd5ae3c01c699ec51270fd00ebed40f93db789df23eef3e71fade",
+          "input_tokens": 125,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 140.806
+        },
+        "b": {
+          "prompt_sha256": "05c4c3bd6d9f01ec9c5a735e1b2689795788eca54b11877f172ddb145300dea8",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 144.442
+        },
+        "combined": {
+          "prompt_sha256": "efc4b0e8ac21d494691716178892123b2232990af73c7b5900b785f1c8293e7f",
+          "input_tokens": 142,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 204.818
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-3",
+        "slice": "invoice",
+        "amount": 911,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "c5aadf34019d0ddce674bfbc19d0d053363de7624090d61b45347bac038902c5",
+          "input_tokens": 106,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 125.942
+        },
+        "a": {
+          "prompt_sha256": "21cb56b83cb4dae477af8bca58061d695db80abcfb112f522449297fbf06ca44",
+          "input_tokens": 125,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 150.899
+        },
+        "b": {
+          "prompt_sha256": "5b75875796ad91f565adce618fed4b99c6e5b742933f99b4240d4867a3700d7d",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 143.876
+        },
+        "combined": {
+          "prompt_sha256": "3b90fb52c6706c70e83c140f4857f4b70fc363b2562623d8c1cb28227ce535ca",
+          "input_tokens": 142,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 170.896
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-4",
+        "slice": "invoice",
+        "amount": 1048,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "b4793ef5ce035c059b3de682f322f2b66046604f53bbca4763764176442157a1",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 162.489
+        },
+        "a": {
+          "prompt_sha256": "c048e6b570e4c84ba9727264876f3f9041d605d97ad43180fa00469772eb20f0",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 190.881
+        },
+        "b": {
+          "prompt_sha256": "4cc2d3a4bbb786c8e08fd99e3f278c920bd2094af21bc86c8ab3999ca1dfb9b9",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 210.001
+        },
+        "combined": {
+          "prompt_sha256": "c22855131af7796a6a77f610669da725fe87e9c9d743034afd08596522593145",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 243.807
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-5",
+        "slice": "invoice",
+        "amount": 1185,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "e8602793d83927a859fb8b2adc11b599479c1a5feda3140cf04d61d83ac0d4be",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 190.506
+        },
+        "a": {
+          "prompt_sha256": "ad5873a21933fd0dc9db003972595b29a0822edc3ab3ee4e9510f8ef81734252",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 213.579
+        },
+        "b": {
+          "prompt_sha256": "bc521a9ed063ff7424577e2e8c87ffa8e56615a75661a8da5cecf1c4311bafbe",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 239.373
+        },
+        "combined": {
+          "prompt_sha256": "3a56b712f09e34a3644f4a924f96d8404beac5938d1d228c9c2a74968e5f9fff",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 257.456
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-6",
+        "slice": "invoice",
+        "amount": 1322,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "e417fb85e0e18695a529702f6e616454cff10128eea9542f0b947f6ed4fbd71e",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 166.458
+        },
+        "a": {
+          "prompt_sha256": "5c17232676632f08284353640b45a6b5febcbc20974d950e866eb75a77a94aae",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 206.91
+        },
+        "b": {
+          "prompt_sha256": "035eb0af23eae831b23da69e147053afc9106b5825ec336e7d0917a8a600ee28",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 209.441
+        },
+        "combined": {
+          "prompt_sha256": "8ee2a0fbc1fbdf143ac48081569e96c6f7829375b0588114bbcb925cad614b53",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 249.459
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-7",
+        "slice": "invoice",
+        "amount": 1459,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "c7c0bdb9c774ef8db877b7125af2a6142d29aafa075b3934e66ef2b5a6501d17",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 165.703
+        },
+        "a": {
+          "prompt_sha256": "3f018896c6e086a13a324cffdbf9f4dd23755c48d30cc8c4bdabf26a259c3ca3",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 145.222
+        },
+        "b": {
+          "prompt_sha256": "28110b5849f7c15b5c434d0480a3d4f37253764210491d5090c86e4378ff7d2c",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 149.283
+        },
+        "combined": {
+          "prompt_sha256": "f71115cb5dc58f6f71952980575880e4eec088193eb9b10ca0a9a30e4ae369b2",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 200.894
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-8",
+        "slice": "invoice",
+        "amount": 1596,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "550bf3a3b41a58330b4750a5d9b1db9f9985ca64006b720bd99e285392dce140",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 109.546
+        },
+        "a": {
+          "prompt_sha256": "9f11efd6faee64aa54a661570159b952d533376ea8abfa14420a387bf72a4e83",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 148.585
+        },
+        "b": {
+          "prompt_sha256": "c3696d3630bf8cfdff0cc269e178744704b69e7d80518b22417284a1fa049adf",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 152.456
+        },
+        "combined": {
+          "prompt_sha256": "3e747a6e540b83802dfe22a90d4842943e8706eb82035e1d46ab309b712501ab",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 178.768
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-9",
+        "slice": "invoice",
+        "amount": 1733,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "318f8f445eb6518c3b9bb9501f13004645d370dba2bf223b372068c86f204cde",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 176.169
+        },
+        "a": {
+          "prompt_sha256": "29ee2ef35193d34e51ce1e1ecb2927f4bca0b2899c39b79b79ef215b38382f6d",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 171.568
+        },
+        "b": {
+          "prompt_sha256": "ff8f9a22f6ad66674038629f0fe36c3c7ac244822e5155507c34581195fe2557",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 156.364
+        },
+        "combined": {
+          "prompt_sha256": "7260531277aae33c6ffa0a10222e0a695b267285b30fe0a3a1ce729b09bcd1d1",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 196.79
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-10",
+        "slice": "invoice",
+        "amount": 1870,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "5ea40acdfc49f5c90d2c6b4e48fac298b1622eaa8b10042d808a05ac4ed7181a",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 139.724
+        },
+        "a": {
+          "prompt_sha256": "41e00fc28a7a7f9e272783f20a8066b9ac784fd95ada82ea68e1c9812d874c58",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 179.734
+        },
+        "b": {
+          "prompt_sha256": "c683dca5b0b5ad9206951fa62b738ba9132b090af15562a71f4e4d23f6c102ee",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 156.746
+        },
+        "combined": {
+          "prompt_sha256": "51727e1788eeefbfda716f8a84d865ff4f1cd7d9f2a30cfe32e69023a925a308",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 203.562
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-11",
+        "slice": "invoice",
+        "amount": 2007,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "f74089bd9727fe07c15aa6c28e96256948eacb7587c51a499be0aabb071a0f8b",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 127.392
+        },
+        "a": {
+          "prompt_sha256": "aa4e2e34da0460cbadd334a0ec27e76587aee05b777a854e0033f73ac69d2031",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 135.664
+        },
+        "b": {
+          "prompt_sha256": "e9f9c5b064bee49b6a017498388eb0afad64cd7fb1482508d353bf5c1a938b33",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 171.89
+        },
+        "combined": {
+          "prompt_sha256": "861ad7bf7a8b2e511fe339b815ef7bff01c8a613df230a6710fd8028401d6601",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 174.242
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-12",
+        "slice": "invoice",
+        "amount": 2144,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "fb213fb221abfb979be7ae4e956d430c62c8876865b0077198ddd92662fbed8b",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 173.171
+        },
+        "a": {
+          "prompt_sha256": "88255a720fba1219d0ed9008ccb10ac5e05fd79b0e81ade2b85f06aa746ba3d9",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 172.96
+        },
+        "b": {
+          "prompt_sha256": "2735f7f7a7f794c8f337f28e7f0ddaae332a6727beef4423bbc4eafe373a6f17",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 194.623
+        },
+        "combined": {
+          "prompt_sha256": "f7153f41f69438333d9a9a30e2c3a5d0f921406ba0452f34c116fc6d0283a7a0",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 248.027
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-13",
+        "slice": "invoice",
+        "amount": 2281,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "7487de4cb1465ecfb1c9ab8e8ffcf41724ab2cff9d5c16dcf9c8e56fefedce52",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 187.258
+        },
+        "a": {
+          "prompt_sha256": "86c2157b1b191f222f86c762f459e756f85f19c6f657d5f0da15ce717b22dda0",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 168.345
+        },
+        "b": {
+          "prompt_sha256": "4040745ef5b2132ae94222a52832e07c79f5d950aa74f014a40e9720aad63e40",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 182.555
+        },
+        "combined": {
+          "prompt_sha256": "cb3b948702492c0c155b3bc228335e1d1be090e50c28840e04b500c575bb6fbf",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 195.987
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-14",
+        "slice": "invoice",
+        "amount": 2418,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "76842c81fff90337ca9103bddd91609263707dc3d5e988cec399c616d8dc0d3f",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 114.667
+        },
+        "a": {
+          "prompt_sha256": "7cb00e4c3242626bda2215ce03501592dc13f00cab13b8c809d0fdec6706bd2c",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 135.227
+        },
+        "b": {
+          "prompt_sha256": "bee79c1c162ea31d54a3fc81fd094064179b5d963503bd6b08fe63d5f13ae6c4",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 163.333
+        },
+        "combined": {
+          "prompt_sha256": "c24fb1e28ecb3cd5204e33d0e670477de1d192b4a354c27090a74a64e6c0ca2b",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 175.725
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-15",
+        "slice": "invoice",
+        "amount": 2555,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "7626c6b4966fe609c95fe545984e96368fb993ca75a6e7e715629d5ed580f51d",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 153.894
+        },
+        "a": {
+          "prompt_sha256": "5f0cd66f69b461a1892c604972691398d66ee8ce7a3f34f065ec37276e903c72",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 175.139
+        },
+        "b": {
+          "prompt_sha256": "caec0381ac64e84cfd918ea64d2bf6ce441200e455efe742852b6940cda1a5db",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 173.191
+        },
+        "combined": {
+          "prompt_sha256": "2720eb07b2085f39ed69402b585bea4ff4ad6ae8be3726608b06cf3295195ff4",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 218.958
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-16",
+        "slice": "invoice",
+        "amount": 2692,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "91a617913a983fbebba6f4ccd89d3a938631978aada437970eaa16fdd376a4ab",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 170.834
+        },
+        "a": {
+          "prompt_sha256": "84075171c7c63a8522890edc5416edf51856e9c477064810f8f9e896e6b142a3",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 188.526
+        },
+        "b": {
+          "prompt_sha256": "3357f3b549627e1dbee4d38eee81c614933c809c28d71e3421c148f4c29de977",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 209.747
+        },
+        "combined": {
+          "prompt_sha256": "496628bfae0520075f6913723c987a02a3ce8e2a7231cba3270556e0c0bf4c0f",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 250.75
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-17",
+        "slice": "invoice",
+        "amount": 2829,
+        "current": false,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "C",
+      "observations": {
+        "none": {
+          "prompt_sha256": "0b8d0438197b416201f9bc47c5a55b0407bc1cff1f2880096ba02fbd69bc4508",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 183.625
+        },
+        "a": {
+          "prompt_sha256": "1573b2022dca0ec8cf4428e8e0bfa961c23e4be2af9e3fc0b46a9c3baa41d271",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 173.242
+        },
+        "b": {
+          "prompt_sha256": "e04a48821ddb21c937eb4ada275899b64e9562a0ba47c107a511df3e857e00a2",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 209.005
+        },
+        "combined": {
+          "prompt_sha256": "b231b674b1c76ce178778d29109784e87549997a4f89b7a24d7d99608c73fee0",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 291.761
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-18",
+        "slice": "invoice",
+        "amount": 2966,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "2c1127ec38f0d43fbe297d281e02a54fed0280579ee413d707fd905e92276724",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 159.072
+        },
+        "a": {
+          "prompt_sha256": "bad466244a0747114999c4de591b881a3074601805f2e926deb404852484dfdb",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 233.908
+        },
+        "b": {
+          "prompt_sha256": "330faa9ffbc891c545a283c97bea80c06ee39357b776d45f5f844dd22242b4db",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 208.491
+        },
+        "combined": {
+          "prompt_sha256": "d6546f3d7bc8bb4585e1b07b8a88ef5cdc20b7f3109ebe34eaf22321019aecc6",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 207.343
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "invoice-19",
+        "slice": "invoice",
+        "amount": 3103,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "15f802d643b2697dc86d778880710bbfeb7d1251f33c3a7760b90475b791fa90",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 183.432
+        },
+        "a": {
+          "prompt_sha256": "98cd2b0c1327ecc5a24161eeefbf7824c77857247d5ab88f7c38e040e422f388",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 175.807
+        },
+        "b": {
+          "prompt_sha256": "316f1ef4526e1e8427dd5aa68fe9b1fdad051194df71231e7cbeef0b4e1430d3",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 176.804
+        },
+        "combined": {
+          "prompt_sha256": "c5a20b097d3b9903872b34f00d096e4e7ae0cf0f34392a381cb0ac3c68297f0a",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 212.214
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-0",
+        "slice": "lease",
+        "amount": 500,
+        "current": false,
+        "exception": true,
+        "duplicate": true
+      },
+      "expected": "D",
+      "observations": {
+        "none": {
+          "prompt_sha256": "65b9f81e1e7bf845a0024b21837d4bb81225dc389256100115857830c26c1bdf",
+          "input_tokens": 106,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 134.02
+        },
+        "a": {
+          "prompt_sha256": "ad7740d50701dffa0f256b71fbca9ba72cc57664084dbb2e7e65353860176049",
+          "input_tokens": 125,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 188.717
+        },
+        "b": {
+          "prompt_sha256": "8fabb4f081a61fb08f7492585deb54634f484ade46c3188a73922f6c16bbbf3c",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 194.602
+        },
+        "combined": {
+          "prompt_sha256": "0ff140f03dcf261c76e78ad8c57b5623c2d9b87d5121c0439ab34c47eed69f37",
+          "input_tokens": 142,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 247.794
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-1",
+        "slice": "lease",
+        "amount": 637,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "6eeb96c63854a96db0f3234fc6450617f7c8f2514cb72e98ab71120efc8e5934",
+          "input_tokens": 106,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 212.136
+        },
+        "a": {
+          "prompt_sha256": "07f59305a5d3110f3fcf8a1a834601fb6bae2f46db143e480ba6a5ad4a1a70b1",
+          "input_tokens": 125,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 173.632
+        },
+        "b": {
+          "prompt_sha256": "ca6913832ef514aadfd37abf30447097b63c6b7619509463177d6ae94fda18ef",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 175.606
+        },
+        "combined": {
+          "prompt_sha256": "ee52c71cfc1fed166a8344d2d0125bf28e6a55b2d4e1fd38370451b75ad84f92",
+          "input_tokens": 142,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 185.696
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-2",
+        "slice": "lease",
+        "amount": 774,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "8693ba232263c749f65a9f90bcc40808391c7d68b7c111e1744c06547b273fdd",
+          "input_tokens": 106,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 138.85
+        },
+        "a": {
+          "prompt_sha256": "9e3426ac0b522321e92db372404464be1b4eee3f41096c14017ac5668afd3711",
+          "input_tokens": 125,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 167.294
+        },
+        "b": {
+          "prompt_sha256": "a553ed9c9e6bbce2b9374f85fe9aeea1063ae0e018c2bbf34baac57094e5d0c6",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 165.793
+        },
+        "combined": {
+          "prompt_sha256": "b5d98198ab29493a2d108b88668e624a2ba9dfb584a9606686aed93c48589658",
+          "input_tokens": 142,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 248.488
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-3",
+        "slice": "lease",
+        "amount": 911,
+        "current": true,
+        "exception": true,
+        "duplicate": false
+      },
+      "expected": "B",
+      "observations": {
+        "none": {
+          "prompt_sha256": "168b59c3bfb80c5bc1ba86145eb3a6ffede76f5cdd584ea2a9da02c9f898037d",
+          "input_tokens": 106,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 182.751
+        },
+        "a": {
+          "prompt_sha256": "2e01018e85b75d769e7cd6c3cdc9c9f49f46d1655fa04ff3925a736a030d40a7",
+          "input_tokens": 125,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 229.517
+        },
+        "b": {
+          "prompt_sha256": "0356dfb61a880e6350dfc430dee55e311a49316b16b0dd758b066071811fafe2",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 196.19
+        },
+        "combined": {
+          "prompt_sha256": "7ed301d85270860902024dfd4f8bd358397bf40554bd80122196c49597f54940",
+          "input_tokens": 142,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 239.432
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-4",
+        "slice": "lease",
+        "amount": 1048,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "2ad76af51e64704447e59baf758fdc1bd090cd99a72343796ba926d1a4574c3c",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 186.675
+        },
+        "a": {
+          "prompt_sha256": "2a43696b3a6db1e4f72aecd11204716b36cca33ce0465eea0afd69e523461d2e",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 206.533
+        },
+        "b": {
+          "prompt_sha256": "63607ed9202f035f570797d45d80a035758914f5ccac7a52409f6d2d54623684",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 170.078
+        },
+        "combined": {
+          "prompt_sha256": "290ecbb0e4990e18b3b76b02fd6e708e1cf069e12873d91e4102737eba9c7e3c",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 202.223
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-5",
+        "slice": "lease",
+        "amount": 1185,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "b1785c8872d8c83b1ff3cae55269a54fc532a556c997bc130307a27888545096",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 156.357
+        },
+        "a": {
+          "prompt_sha256": "94717daed2269077bd7c7857308d64658c0357153f8c338a14471821367d239c",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 172.372
+        },
+        "b": {
+          "prompt_sha256": "ca44a095a46740ff0d9d2913f1e34f7d5a773a86d6bf89816406e2671947a513",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 193.696
+        },
+        "combined": {
+          "prompt_sha256": "4b15f3d281ff885c034a61bfbd806f29051353d44f189784df5ea44cb79f4fbf",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 236.718
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-6",
+        "slice": "lease",
+        "amount": 1322,
+        "current": true,
+        "exception": true,
+        "duplicate": false
+      },
+      "expected": "B",
+      "observations": {
+        "none": {
+          "prompt_sha256": "fb5a13cf66970fadcbfef3cbc56d8c7eacb7b9497619f4953f2503eb945c7bea",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 154.663
+        },
+        "a": {
+          "prompt_sha256": "06fb06c4f57b95b7d3702504e22e85fbf7d2932004306c99e3852852b5e3d6ce",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": false,
+          "wall_ms": 176.548
+        },
+        "b": {
+          "prompt_sha256": "369c40cbd5baefe9647ad2a249abc0d87d469fa7bfa0508301e1b18ecc6428e3",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 200.162
+        },
+        "combined": {
+          "prompt_sha256": "102ec7be441d36448b9e3121ffe14adcd7c845e1611116f5db19407d0ad4554c",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 248.463
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-7",
+        "slice": "lease",
+        "amount": 1459,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "876848f1ef51b8105f979af87c3351eea46a253a71fc05adf81285e5c3c12e14",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 183.075
+        },
+        "a": {
+          "prompt_sha256": "65fad8ede2e54ca2f8f886b81904f7080ba45e60e052558119b148634b5a404f",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 180.322
+        },
+        "b": {
+          "prompt_sha256": "b5b2d67a6cc2765117cd7c7019ed0805fd2df4e0529264153260dd309f53c938",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 160.859
+        },
+        "combined": {
+          "prompt_sha256": "c71ae6821e5682248ccd090bef3f7faa8855652fab8df74caf878577e21dea78",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 183.98
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-8",
+        "slice": "lease",
+        "amount": 1596,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "ba83824523de33f534b1cc983a20d32de26ccfc2dfa5b2ece46fc88326e0b6a3",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 154.368
+        },
+        "a": {
+          "prompt_sha256": "56f78a788e2ab0bbd9dfab96d3548a1cc71d493ff9eb6c0a9ebee2af42838991",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 165.429
+        },
+        "b": {
+          "prompt_sha256": "d8b33aac7d0a91d02530bae156df0e64f8f329143e38916fb7706313a44926ee",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 142.253
+        },
+        "combined": {
+          "prompt_sha256": "37eed4dfa89480a8f68a7c40d405e4dacd204f9530b89c47b16f66b16a932a75",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 236.228
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-9",
+        "slice": "lease",
+        "amount": 1733,
+        "current": true,
+        "exception": true,
+        "duplicate": false
+      },
+      "expected": "B",
+      "observations": {
+        "none": {
+          "prompt_sha256": "5439450b183c2d2ddf4f6cf01c8793b40242defddcd3ffedfb183f47ce82dbda",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 134.609
+        },
+        "a": {
+          "prompt_sha256": "67284a09a8817d89cd90feb115413675c61def6537c5749260f725010bb91a63",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": false,
+          "wall_ms": 196.97
+        },
+        "b": {
+          "prompt_sha256": "86c19a040d6cd9e913a045d9e5cc2495ca33f46bf3c4bc761e173a6d85bb7dfa",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 217.074
+        },
+        "combined": {
+          "prompt_sha256": "381dc70e92797e1a94ee9ad410eb2c7e1ee7b1d909f9926993328a17aa67773f",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 231.142
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-10",
+        "slice": "lease",
+        "amount": 1870,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "28b0141131935c6b7a5691203926ca2b97ca813abb3d7a53bd8035ded8f71faa",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 136.13
+        },
+        "a": {
+          "prompt_sha256": "712ecd398c4357711a338126215d0b3a1512d7bd2624a70d7ea9bc99116b4602",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 212.07
+        },
+        "b": {
+          "prompt_sha256": "3a3bf6d725d8a062db67aad736cc03c11da6e0641ed82fbd6535391f12fe79be",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 168.518
+        },
+        "combined": {
+          "prompt_sha256": "05af861f4e23636d8b9e1f1900c53cb3782f3c3f37ebd3b4268723332390f3e0",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 259.705
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-11",
+        "slice": "lease",
+        "amount": 2007,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "a8777c1e2f5b22f829aa1ae66347ca0236efb24ce9a9734960dc1698fd7e06bf",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 160.468
+        },
+        "a": {
+          "prompt_sha256": "1a03d6d6c5b6ba4983b07103058b0b5ba0fef8d96cdf13c9b6337ba198d1b273",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 192.487
+        },
+        "b": {
+          "prompt_sha256": "d08c51dd428449c707a07af62540058187fea87bd4684aa68c041113aedae708",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 196.084
+        },
+        "combined": {
+          "prompt_sha256": "ceab79e9823ce7a34599b8c8cc511b87df1dd007abdb229938e83055ce4c42aa",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 206.943
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-12",
+        "slice": "lease",
+        "amount": 2144,
+        "current": true,
+        "exception": true,
+        "duplicate": true
+      },
+      "expected": "B",
+      "observations": {
+        "none": {
+          "prompt_sha256": "925a6c5488b008af82e0e3973f0cb93b0bf5f7f03f4c1be23d95c1c11c8d91e6",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 173.191
+        },
+        "a": {
+          "prompt_sha256": "c0dd30aade25178aad4c85359eb9968a902474a584332619aecd2001b509494a",
+          "input_tokens": 126,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 197.794
+        },
+        "b": {
+          "prompt_sha256": "7044435072bbbf80110f539e799fb5994df21d8d4dce6c2db9fdbf737629dec2",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 187.614
+        },
+        "combined": {
+          "prompt_sha256": "9af0046b9a995c884a4a558adc627ec49e58fe9ffb7295678b9b7f1b2d3c4b7b",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 247.495
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-13",
+        "slice": "lease",
+        "amount": 2281,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "129570d1461f4e31101006af14394e7e05ff66aa0590321d1619f90be8c760e5",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 224.841
+        },
+        "a": {
+          "prompt_sha256": "61ccb203a003d624c2d3fb9e25065ba00ab9955659ec1e2bf276a4103bb73911",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 221.654
+        },
+        "b": {
+          "prompt_sha256": "f9bc732097181a6f63a5b0fff5053942f0a5189c49f73efbce7b66f9ecafbc8f",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 196.39
+        },
+        "combined": {
+          "prompt_sha256": "37772a6f5169a73b565c3e1c748f9ce421b16f81baa40d2477bdd09037c9c039",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 219.474
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-14",
+        "slice": "lease",
+        "amount": 2418,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "3c323f5e9078d59d2e96e49546055040e2c26e8a197fcf97c9bc9ae0620621b4",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 154.826
+        },
+        "a": {
+          "prompt_sha256": "7434f96e1ab8799c9afdcb0e1f3d04dcc564cc85de3b35b447dd9fe176bef274",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 171.775
+        },
+        "b": {
+          "prompt_sha256": "d14750484db3590cdae051ed63dd3517c7fb3281e24ea7e52169d1cc8192948a",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 203.479
+        },
+        "combined": {
+          "prompt_sha256": "44cdd2640922fd666686ec836fbf8c4b2c009ec4449f077a9c0e6cf2e84b436c",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 244.966
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-15",
+        "slice": "lease",
+        "amount": 2555,
+        "current": true,
+        "exception": true,
+        "duplicate": false
+      },
+      "expected": "B",
+      "observations": {
+        "none": {
+          "prompt_sha256": "01bc0acb84817e5b192790bb874293ee2a024a3f656151261555d44d2860799e",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 149.592
+        },
+        "a": {
+          "prompt_sha256": "406e8b76935cd42e77166188a23c4cfcd059ce9be990b752c82e5ee4555011ff",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": false,
+          "wall_ms": 216.969
+        },
+        "b": {
+          "prompt_sha256": "88a96c68259b8efb0549b4c5beb9f749f4cb7f124f67ef0e00d9c1873432aa48",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 165.015
+        },
+        "combined": {
+          "prompt_sha256": "3a463beeb53edf95f635ea86877c8feb57520218a191b38760187dfae8e4b377",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 208.49
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-16",
+        "slice": "lease",
+        "amount": 2692,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "c5d14f9edc4c86da19766ee0ab5273235057e96d4e23a9cd898e14ff5a48a1b9",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 143.037
+        },
+        "a": {
+          "prompt_sha256": "6f93b2dbbc5ac04f2a59fbe12b7e995dd3f133d7861d0f9f5eefbbadde7a77c9",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 160.098
+        },
+        "b": {
+          "prompt_sha256": "edbcb0d2e4708b48bf6304f39bfe58fe853182448bf882508acc47e9c22fb669",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 181.104
+        },
+        "combined": {
+          "prompt_sha256": "ea33a2015563a0997b22d2bcbfef45bdf7da340214f536759f150e213fd139fe",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 258.702
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-17",
+        "slice": "lease",
+        "amount": 2829,
+        "current": false,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "C",
+      "observations": {
+        "none": {
+          "prompt_sha256": "fc964f045534a2524b9aebe7d6ab1cce63015d3897fee17908735fc1583652de",
+          "input_tokens": 107,
+          "output_token_id": 50,
+          "raw": "B",
+          "answer": "B",
+          "success": false,
+          "wall_ms": 161.665
+        },
+        "a": {
+          "prompt_sha256": "26b8b0cc70680560158cefd1707348c6395830f5dd119ff8da51abfabdf25b49",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": false,
+          "wall_ms": 203.632
+        },
+        "b": {
+          "prompt_sha256": "b77ac3089826b682bf52a7ebbf483bb270ec81ecfa2d45b0fd5f651c51203758",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 163.288
+        },
+        "combined": {
+          "prompt_sha256": "7444db3484164bc1e5e1c437a45bbb9219f4382f3d39fd08b4f2edcf16a5e5cb",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 189.234
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-18",
+        "slice": "lease",
+        "amount": 2966,
+        "current": true,
+        "exception": true,
+        "duplicate": false
+      },
+      "expected": "B",
+      "observations": {
+        "none": {
+          "prompt_sha256": "fdd0e0583eff8a00fe735d1b1a298db92b9e87084d4044fe11afcc405c4a54ef",
+          "input_tokens": 107,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 132.976
+        },
+        "a": {
+          "prompt_sha256": "22a2710cf075af0c01a96f49984dfa3151529151611917297dbc364ddf792e4e",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": false,
+          "wall_ms": 137.909
+        },
+        "b": {
+          "prompt_sha256": "cf9ec9433bcce61c29facc15f4bddfe9fbf28ca5640c4bebdbb5f69c5dfa3852",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 161.916
+        },
+        "combined": {
+          "prompt_sha256": "2e867df8d5b16857df177933ab7a0d4075a323b4b4e5f219238069c97e66498d",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 221.804
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "lease-19",
+        "slice": "lease",
+        "amount": 3103,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "f6b9557bce6c3ec302d9b82ac50b0c9cf31db03b06536ca80d112b0be32c6722",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 158.703
+        },
+        "a": {
+          "prompt_sha256": "9c314e4d4cd1ef405c0f9077a72870584c290ea75bc3d11f22a7e0cd876188a4",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 147.336
+        },
+        "b": {
+          "prompt_sha256": "1f670326ffcba3ed667d76cd7b580e1c061df71309f3a60bc2f96dfe316ee7c4",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 176.616
+        },
+        "combined": {
+          "prompt_sha256": "b3634ce12c863a53450a72e8eaecfd1502ac7ce3e90ff4b40653962036f354b5",
+          "input_tokens": 143,
+          "output_token_id": 2683,
+          "raw": "You",
+          "answer": null,
+          "success": false,
+          "wall_ms": 217.838
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-0",
+        "slice": "policy",
+        "amount": 500,
+        "current": false,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "C",
+      "observations": {
+        "none": {
+          "prompt_sha256": "d638e8378467b4b1ed14b768f80ddde2aa5736690adeaa4cfdfb8d19c03bfccc",
+          "input_tokens": 106,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": false,
+          "wall_ms": 181.961
+        },
+        "a": {
+          "prompt_sha256": "25c558a2bdb29e1c2d5e100515b26c34e5da3d8b5d1b9ca35f12c41f3ffe88f8",
+          "input_tokens": 125,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": false,
+          "wall_ms": 194.096
+        },
+        "b": {
+          "prompt_sha256": "e1150be80752be54c52a55047f4d9ef74afb91f2fd754f70ce341c4c213bb40d",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 170.225
+        },
+        "combined": {
+          "prompt_sha256": "3656db7093a1be3af4a6c50612c491866d221aa60897d89decf88bbb66a4cebc",
+          "input_tokens": 142,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 214.993
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-1",
+        "slice": "policy",
+        "amount": 637,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "9805bcadc91dad694a33a0ab549d4be2e02b6e8232059f01ca1aa35147b36eb2",
+          "input_tokens": 106,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 140.387
+        },
+        "a": {
+          "prompt_sha256": "d33f448fa1ea5558fcd0dc577cb223978e178450858ac96559ab0e4110bf6b9f",
+          "input_tokens": 125,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 221.637
+        },
+        "b": {
+          "prompt_sha256": "5640e49266f19de2df472b5c4b26b202da093a3649621492d03e98f3e0df4456",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 130.087
+        },
+        "combined": {
+          "prompt_sha256": "6874aa046be39ba15b61c68983e21c6de17e4631a27c4617970e044515e0d00c",
+          "input_tokens": 142,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 171.445
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-2",
+        "slice": "policy",
+        "amount": 774,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "44dc5aa4167aead05ae2e6022f1f9f3bdf0839f91d4d1aed66c6016061546f60",
+          "input_tokens": 106,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 125.214
+        },
+        "a": {
+          "prompt_sha256": "4402800c75ec68a53b14616ba58b6f06292c8b65f286412ee70bf417e9fda9ab",
+          "input_tokens": 125,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 160.852
+        },
+        "b": {
+          "prompt_sha256": "1c6620ac6b642f1854864cc9548d9a9d50a06bc413572e2872f8a17166b43480",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 126.473
+        },
+        "combined": {
+          "prompt_sha256": "3c90795f7f3237dafa67d219e1cafdb132dfcae67395a118552f31e96b934abd",
+          "input_tokens": 142,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 178.806
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-3",
+        "slice": "policy",
+        "amount": 911,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "280c889ab442a910d46164557dac266bd7eb013e1f9d067f5834366892c4d059",
+          "input_tokens": 106,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 161.588
+        },
+        "a": {
+          "prompt_sha256": "208dbabeaf569361f9e06efafaf635c63f4fb240ed27e0d61b460beffe72c420",
+          "input_tokens": 125,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 138.743
+        },
+        "b": {
+          "prompt_sha256": "4e0dc23a2766060df041231c4cf9398aed4242c4663202565568480ad14ab158",
+          "input_tokens": 122,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 126.286
+        },
+        "combined": {
+          "prompt_sha256": "afe0b7e9dabc096d92e701e91790109e8a196bb9890e0aa9237d386558a64dd4",
+          "input_tokens": 142,
+          "output_token_id": 33,
+          "raw": "1",
+          "answer": null,
+          "success": false,
+          "wall_ms": 162.903
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-4",
+        "slice": "policy",
+        "amount": 1048,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "4f5e23a19d95031ff907ea1090650cad73308ca24fcbcbae7d6907a5e27d8f4a",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 152.012
+        },
+        "a": {
+          "prompt_sha256": "a85b610df3abbf4d630146d8a5cde1f060f0d10ea7304bed7c6124997821588c",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 162.155
+        },
+        "b": {
+          "prompt_sha256": "16446e98c015c7d697d9c66446cec04e3445feaca6c7e5795e113ee2ce20220f",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 175.698
+        },
+        "combined": {
+          "prompt_sha256": "9bd3d8d963fb73ce3a79da385859116e9fdf78f2b215c806da497d40e6bd69b8",
+          "input_tokens": 143,
+          "output_token_id": 504,
+          "raw": "The",
+          "answer": null,
+          "success": false,
+          "wall_ms": 169.558
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-5",
+        "slice": "policy",
+        "amount": 1185,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "36f942890520fdfca7937f68d580285431fe3eaed63968061673b276a1706f0f",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 135.432
+        },
+        "a": {
+          "prompt_sha256": "ac4aa36f8454c002614b09050348aab1aab1ff378ad5a9b083de31c304311cb8",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 162.17
+        },
+        "b": {
+          "prompt_sha256": "ebaed356818285a60da2fc28c8cf423722d90fe665ad7e3db5eee1d7ea9e9d84",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 176.229
+        },
+        "combined": {
+          "prompt_sha256": "3971455d5fe36a12d5b717b2397559d552bd1177554007d85a1bd1db07ad4116",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 179.016
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-6",
+        "slice": "policy",
+        "amount": 1322,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "5d3567ed846f6a05f5861e0633034cb665c99324bc53746e5f0c7edb418c86bd",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 141.024
+        },
+        "a": {
+          "prompt_sha256": "f4c617a815f43a1a35afd930673b2baeb71376a66f89e2e0374a7a71eac934e6",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 146.574
+        },
+        "b": {
+          "prompt_sha256": "17461674a35e1f8c69f73d1119e47245e9d579c0b910e984b54dee216c4610cc",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 141.104
+        },
+        "combined": {
+          "prompt_sha256": "8a8e29c3df893c9b1d515b876732f13907635963749a5cdb83e4cfec18b6cdc9",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 182.021
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-7",
+        "slice": "policy",
+        "amount": 1459,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "cffdc017e1101692109646487e620bbb05b57fa6167b9c7114dab108175e0fbf",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 119.765
+        },
+        "a": {
+          "prompt_sha256": "dd88972856c743e475874efb3fd097d4391f39ea03ddfcc8e5e1ec1c68fc9874",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 133.242
+        },
+        "b": {
+          "prompt_sha256": "9cd34f1ef37f4cc71e7c1fd4fbcbf7acb966768c427904b24c5a2fde5bcb9b90",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 133.538
+        },
+        "combined": {
+          "prompt_sha256": "1c9969c385206b83f90b14ecbea97f51efffbd1f8532400dbe82108f48b835dc",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 203.227
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-8",
+        "slice": "policy",
+        "amount": 1596,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "2af37103aeac969a1391c42b26b607425075e87915107c68dace49a01b4be7de",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 119.514
+        },
+        "a": {
+          "prompt_sha256": "673ed881ba6c9e6f4cfefde6ec44d0d04475691d3933b78dbd7761e35e9c3bb0",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 149.96
+        },
+        "b": {
+          "prompt_sha256": "5967b475e85a1863b1a7cb269f30a8646cfbfccbd6255f4fe7b8253899bba67e",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 163.9
+        },
+        "combined": {
+          "prompt_sha256": "641e88f0bce511bee7b906a80ce163a803889f47aea155403ba02ea33b998dea",
+          "input_tokens": 143,
+          "output_token_id": 504,
+          "raw": "The",
+          "answer": null,
+          "success": false,
+          "wall_ms": 176.183
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-9",
+        "slice": "policy",
+        "amount": 1733,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "a0a26d2ce73ee1c57d9e976ce86ccda877576b5f06d920ea4489aac7f0986e5f",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 123.122
+        },
+        "a": {
+          "prompt_sha256": "aa67c9e017c1738c4618574c84634213dca6c23b74efaa173f2f14ab2d6fc362",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 136.83
+        },
+        "b": {
+          "prompt_sha256": "a7f2dc0dc07dc9dd8c37fb9d6bde95d331780fae66ce72d32119f2d8261ba8fc",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 186.77
+        },
+        "combined": {
+          "prompt_sha256": "7ec08e10ca4a77facbda48cbea106a5f5f598f9b2817c38c3be8c6fcd93cf001",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 194.494
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-10",
+        "slice": "policy",
+        "amount": 1870,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "971ea0299b1a0809e8fd2c7e557e34042a40d303ce4ace7fd66093115bdffee6",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 140.835
+        },
+        "a": {
+          "prompt_sha256": "4fd5ec9e0ea49f98ba5aab4c5c9cda7031af44f808608355065d6c89b6be33c7",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 176.566
+        },
+        "b": {
+          "prompt_sha256": "78316e825e0db9152c9007d4004b05373f0984c5e7c795fae72484ba45f85fd5",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 156.557
+        },
+        "combined": {
+          "prompt_sha256": "8c7e8ce7e06dd5a4df392f152074f606e24f605406108155b27d418ea5c625ac",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 186.156
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-11",
+        "slice": "policy",
+        "amount": 2007,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "1db0bd73999ae237aa8a5d38fc2d37a7cf938736e515c88b8569fbfcc6e2a9d5",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 157.277
+        },
+        "a": {
+          "prompt_sha256": "096ef1774e67caa54f7f55d65b4d34f4f340342353df06b7bf22b92684ba6166",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 179.584
+        },
+        "b": {
+          "prompt_sha256": "db230fe4091d6a557c5ddda178eb962a7898c556213f9bff0be0ffc825e7a679",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 199.714
+        },
+        "combined": {
+          "prompt_sha256": "107eb9154a60100155a4dc734e14b1afe271f9062963bace6a98cb9046ffb393",
+          "input_tokens": 143,
+          "output_token_id": 33,
+          "raw": "1",
+          "answer": null,
+          "success": false,
+          "wall_ms": 242.941
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-12",
+        "slice": "policy",
+        "amount": 2144,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "7c04c903ccdd34f7415de0a7e9113bafa1ad80188c8f87eb43ed003466c595c0",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 188.467
+        },
+        "a": {
+          "prompt_sha256": "b8784cd78b4ee2031f0dcbdeffb91d41f8e4f0bee7dfbb1fa8502d5da2992075",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 191.959
+        },
+        "b": {
+          "prompt_sha256": "01f4932f421c0d8bc2694f56b46b7171e50b0e1a017bf277fd7e1b78cd315ebd",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 187.051
+        },
+        "combined": {
+          "prompt_sha256": "7d8c4ec366870feabda5e06d06ae6ce9c80d1f0f62770728d370396bf3d82e8b",
+          "input_tokens": 143,
+          "output_token_id": 504,
+          "raw": "The",
+          "answer": null,
+          "success": false,
+          "wall_ms": 182.353
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-13",
+        "slice": "policy",
+        "amount": 2281,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "78d4dc7ec23fa296f64d76b6f0e6037fcf724d0089fb7c3fca5adbc533c276f7",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 142.865
+        },
+        "a": {
+          "prompt_sha256": "3159ddec715babbfd8e1726a643c872b3c336788cf28d4f152b40d3f61e8d2cb",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 183.972
+        },
+        "b": {
+          "prompt_sha256": "a04b54f32fb4c00ddb33b8cfdf06f158343ed7e8f6672470558616e3a91a9867",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 196.872
+        },
+        "combined": {
+          "prompt_sha256": "6d545fedbaa92fa5b8740dc2205881d2b3bf23286ef9bbd68b840a2d6d08e7f5",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 227.133
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-14",
+        "slice": "policy",
+        "amount": 2418,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "420b3ab3a83e5740c7b2496c852fb10a55dc5b1627ab43d14f5058e9fc88f5ae",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 154.15
+        },
+        "a": {
+          "prompt_sha256": "d23b9f4e9e9ea3a764f8f7b80c05022cbee0685468dd3bf8cdc7c8bcf1042d2c",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 185.959
+        },
+        "b": {
+          "prompt_sha256": "5a02f61e060bad749cd67f51cbb5c0e046740d7207c5adcbbd4c54de8ad9968b",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 196.349
+        },
+        "combined": {
+          "prompt_sha256": "bc56bf3fe4095a5412749d1d447735aa158079f1bf6279b787538ec3636f60ee",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 263.246
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-15",
+        "slice": "policy",
+        "amount": 2555,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "ff77b5d38fcc9a1decd61ef3f00e4a86fba8f232700e757cec204311ee95bfd1",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 189.463
+        },
+        "a": {
+          "prompt_sha256": "d6a8075e428d6aaefd08deb9a29ca5680232c86966de854d32dcec8b98d45b3f",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 184.371
+        },
+        "b": {
+          "prompt_sha256": "7dcefb13563184b11cb9f53a8c637deafca78951f8ae1401db2a43e548cb80a3",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 140.98
+        },
+        "combined": {
+          "prompt_sha256": "e560d5c69075b3aedf2247736ad3d9d23908f0f42fd1834b9a9b6e1a174f8bc8",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 220.263
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-16",
+        "slice": "policy",
+        "amount": 2692,
+        "current": true,
+        "exception": false,
+        "duplicate": true
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "7951e82154b9c1b8d3d3c409ba65ec3ff06eba80c8b125e6a20513e7a7dc46da",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 134.361
+        },
+        "a": {
+          "prompt_sha256": "6863870dda238211d52b19bcbae9e58ae36e8d7fea9e9e19ad70df3fc43524ec",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 177.249
+        },
+        "b": {
+          "prompt_sha256": "12b9d6c089f55e20c08e4b978038fe9752a1199a350e6e308be9fe0383d707ff",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 169.564
+        },
+        "combined": {
+          "prompt_sha256": "ab17b8465265bf6a87c31fb53842e49a4bbaed8dc15205623d2730ea7cca1899",
+          "input_tokens": 143,
+          "output_token_id": 504,
+          "raw": "The",
+          "answer": null,
+          "success": false,
+          "wall_ms": 212.913
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-17",
+        "slice": "policy",
+        "amount": 2829,
+        "current": false,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "C",
+      "observations": {
+        "none": {
+          "prompt_sha256": "d1ee4d76c270fdd3b18e1b0e602df7a4624270d23313fb71d28500ff38c159d5",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": false,
+          "wall_ms": 189.99
+        },
+        "a": {
+          "prompt_sha256": "acbc08b6a952a5ad423c227559099f57f64f7e9551faed3e8142b6253ba3ca40",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": false,
+          "wall_ms": 172.219
+        },
+        "b": {
+          "prompt_sha256": "3177991c452286a87408fde25615df58dc2d351793e943dfdda578490a47f966",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 183.15
+        },
+        "combined": {
+          "prompt_sha256": "b511832ec0f9a94bcb1eb2c41f1541bb10c5eb284aafe8ac93902a95375ad6dc",
+          "input_tokens": 143,
+          "output_token_id": 57,
+          "raw": "I",
+          "answer": null,
+          "success": false,
+          "wall_ms": 236.911
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-18",
+        "slice": "policy",
+        "amount": 2966,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "35c43103436a4488dd1b96afd6c44de8e9a660f20cd505e3b20193dfd86f6ee3",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 170.557
+        },
+        "a": {
+          "prompt_sha256": "c5aaef9fc25d8d3ac961b4365b1239d9d2911afc7a86d99974c2a778353687ee",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 194.776
+        },
+        "b": {
+          "prompt_sha256": "55e8cedf18ef9fb1c70b4acd6d5aca5f2f28cd3d98a6f60cc5d6bb4abe32958b",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 179.506
+        },
+        "combined": {
+          "prompt_sha256": "aa553a0f4d81ae923f86eba3e3d1e3d13f6525f10f123c011e9b3475cf69a80a",
+          "input_tokens": 143,
+          "output_token_id": 504,
+          "raw": "The",
+          "answer": null,
+          "success": false,
+          "wall_ms": 396.99
+        }
+      }
+    },
+    {
+      "task": {
+        "id": "policy-19",
+        "slice": "policy",
+        "amount": 3103,
+        "current": true,
+        "exception": false,
+        "duplicate": false
+      },
+      "expected": "A",
+      "observations": {
+        "none": {
+          "prompt_sha256": "a2ff3ff2ff358ff8bb8665891773c015779eac951118a1609f2d72531aa684e8",
+          "input_tokens": 107,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 167.977
+        },
+        "a": {
+          "prompt_sha256": "d0cca2981bdaef52529334666d69ab8658d3d9aa50aaa18ebf18612861db4aab",
+          "input_tokens": 126,
+          "output_token_id": 49,
+          "raw": "A",
+          "answer": "A",
+          "success": true,
+          "wall_ms": 248.76
+        },
+        "b": {
+          "prompt_sha256": "e6e54d04bd81e8679b636cec7c3556b0a79dd400e7b81b51c5a60ea6fcb85631",
+          "input_tokens": 123,
+          "output_token_id": 13317,
+          "raw": "Comp",
+          "answer": null,
+          "success": false,
+          "wall_ms": 211.961
+        },
+        "combined": {
+          "prompt_sha256": "8dac4b40249565ad74e7409bb6ff219a794b97a8274e319daafd1a9f63239dc3",
+          "input_tokens": 143,
+          "output_token_id": 504,
+          "raw": "The",
+          "answer": null,
+          "success": false,
+          "wall_ms": 246.519
+        }
+      }
+    }
+  ],
+  "provider_api_calls": 0,
+  "disposition": "HOLD",
+  "reason": "Prompt-only pilot cannot authorize real skill activation."
+}

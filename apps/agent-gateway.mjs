@@ -340,6 +340,7 @@ export function createAgentGateway({
   policies = DEFAULT_POLICIES,
   timeoutMs = 3000,
   artifactPolicy = null,
+  skillGate = null,
   diagnostics = (event) => console.warn(JSON.stringify(event)),
 }) {
   if (
@@ -373,6 +374,9 @@ export function createAgentGateway({
   if (artifactPolicy !== null && !isArtifactPolicy(artifactPolicy)) {
     throw new Error('invalid trusted artifact policy');
   }
+  // Opt-in server-owned skill activation control. Client metadata cannot select it.
+  if (skillGate !== null && typeof skillGate !== 'function')
+    throw Error('Invalid trusted skill gate');
   const durableOutcome = store.kind === 'POSTGRESQL_DURABLE_OUTBOX';
   if (
     durableOutcome &&
@@ -482,7 +486,7 @@ export function createAgentGateway({
       source: pin.source,
     });
   }
-  function requestHash(name, args, key, artifactDigest = null) {
+  function requestHash(name, args, key, artifactDigest = null, skillDigest = null) {
     return hash({
       ruleset: RULESET,
       tenant,
@@ -491,11 +495,30 @@ export function createAgentGateway({
       arguments: args,
       idempotencyKey: key,
       ...(artifactPolicy ? { artifactAuthorization: artifactDigest } : {}),
+      ...(skillGate ? { skillAuthorization: skillDigest } : {}),
     });
+  }
+  async function skillAuthorization(name) {
+    if (!skillGate) return null;
+    let timer;
+    try {
+      const result = await Promise.race([
+        Promise.resolve().then(() => skillGate({ tenant, actor, tool: name })),
+        new Promise((resolve) => { timer = setTimeout(() => resolve(null), Math.min(timeoutMs, 1000)); }),
+      ]);
+      if (result?.decision === 'ALLOW' && typeof result.receiptHash === 'string' &&
+          /^[a-f0-9]{64}$/.test(result.receiptHash)) return result.receiptHash;
+    } catch {
+      report('SKILL_APPROVAL_UNAVAILABLE');
+    } finally {
+      clearTimeout(timer);
+    }
+    return null;
   }
   function issueApproval(call, { ttl = 60, nonce = randomUUID(), reviewerId } = {}) {
     // Trusted operator boundary: not exposed as an RPC method or accept-by-client action.
     if (
+      skillGate !== null ||
       !obj(call) ||
       !allowed.includes(call.name) ||
       (!artifactPolicy && pins[call.name].sink !== 'SENSITIVE_SINK') ||
@@ -612,10 +635,16 @@ export function createAgentGateway({
     ) {
       return denied(id, name, reqHash, key, 'Pinned input schema or exact allowlist rejected');
     }
+    // Skill-bound sessions are read-only and must pass the current release gate.
+    // Copy no client-supplied approval or release metadata into this boundary.
+    const skillDigest = await skillAuthorization(name);
+    if (skillGate && (pin.sink !== 'PUBLIC_READ' || !skillDigest))
+      return denied(id, name, reqHash, key, 'Skill release withheld or tool not permitted');
+    if (skillDigest) reqHash = requestHash(name, args, key, null, skillDigest);
     const permit = artifactPolicy?.authorize(name, args, meta[META.artifactHandle]);
     if (artifactPolicy && !permit.allowed)
       return denied(id, name, reqHash, key, permit.reason);
-    if (permit) reqHash = requestHash(name, args, key, permit.digest);
+    if (permit) reqHash = requestHash(name, args, key, permit.digest, skillDigest);
     const dataTaints = permit?.dataTaints ?? taints;
     if (pin.sink === 'SENSITIVE_SINK' && dataTaints.includes('UNTRUSTED_RAG')) {
       return denied(id, name, reqHash, key, 'Hard veto: UNTRUSTED_RAG to sensitive sink');
@@ -790,6 +819,8 @@ export function createAgentGateway({
     ) {
       return withheld('Cumulative taint changed before dispatch; reservation consumed');
     }
+    if (skillGate && await skillAuthorization(name) !== skillDigest)
+      return withheld('Skill authorization changed before dispatch; reservation consumed');
     if (now() >= expiresAt) {
       return withheld('Authorization expired before dispatch; reservation consumed');
     }
