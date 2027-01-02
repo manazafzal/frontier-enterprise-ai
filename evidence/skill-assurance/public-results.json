@@ -1,0 +1,2586 @@
+{
+  "source": {
+    "dataset": "benchflow/skillsbench-leaderboard",
+    "revision": "f104580363a9642563593c475620196ecd36687d",
+    "path": "analysis/skillsbench/v1.1/official-selected/selected_runs.jsonl",
+    "sha256": "54dbaff8fd8aae8a191dd734bcf8e9c8d088fb38d92e94088cc5453fd429205e",
+    "license": "Apache-2.0",
+    "rosterTasks": 87,
+    "trialsPerMode": 3
+  },
+  "rows": 1138,
+  "auditKept": 1094,
+  "excludedOrUnresolved": 44,
+  "method": "Three audit-kept non-timeout trials per mode per task; task-macro means; no matched seed claim.",
+  "disposition": "HOLD",
+  "reason": "Subset of published trials; no pinned skill composition, authorization or policy telemetry.",
+  "scope": "Independent descriptive re-analysis of published evidence; not a fresh model benchmark.",
+  "configs": [
+    {
+      "config": "gemini-3.5-flash/openhands",
+      "coveredTasks": 87,
+      "completeTasks": 77,
+      "missingOrIncompleteTasks": 10,
+      "stat": {
+        "withoutSuccess": 0.376623,
+        "withSuccess": 0.480519,
+        "delta": 0.103896,
+        "improvedTasks": 21,
+        "regressedTasks": 11,
+        "tiedTasks": 45,
+        "tokenRatio": 0.913783,
+        "timeRatio": 1.070172
+      },
+      "complete": [
+        {
+          "task": "3d-scan-calc",
+          "with": {
+            "successes": 3,
+            "tokens": 1319205.3333333333,
+            "seconds": 450.8
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 1444012,
+            "seconds": 376.26666666666665
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "ada-bathroom-plan-repair",
+          "with": {
+            "successes": 0,
+            "tokens": 4566710,
+            "seconds": 660.5
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3268472.6666666665,
+            "seconds": 714.7333333333332
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "adaptive-cruise-control",
+          "with": {
+            "successes": 0,
+            "tokens": 2766944.3333333335,
+            "seconds": 601.1333333333333
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 2533295,
+            "seconds": 554.3
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "azure-bgp-oscillation-route-leak",
+          "with": {
+            "successes": 0,
+            "tokens": 1078377.3333333333,
+            "seconds": 338.7
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 663904,
+            "seconds": 304.1666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "bike-rebalance",
+          "with": {
+            "successes": 2,
+            "tokens": 1959089.3333333333,
+            "seconds": 1569.8333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 948270.3333333334,
+            "seconds": 768.4666666666666
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "citation-check",
+          "with": {
+            "successes": 3,
+            "tokens": 1124775,
+            "seconds": 371.20000000000005
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 656481.6666666666,
+            "seconds": 278.8333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "court-form-filling",
+          "with": {
+            "successes": 1,
+            "tokens": 1136808,
+            "seconds": 410.6666666666667
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 1599742.3333333333,
+            "seconds": 306.9666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "crystallographic-wyckoff-position-analysis",
+          "with": {
+            "successes": 0,
+            "tokens": 1261810.6666666667,
+            "seconds": 392.5333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 901330.6666666666,
+            "seconds": 445.5
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "dapt-intrusion-detection",
+          "with": {
+            "successes": 3,
+            "tokens": 745833.6666666666,
+            "seconds": 393.6666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2061427.6666666667,
+            "seconds": 598
+          },
+          "successDelta": 1
+        },
+        {
+          "task": "data-to-d3",
+          "with": {
+            "successes": 0,
+            "tokens": 830358,
+            "seconds": 318.46666666666664
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 817153.6666666666,
+            "seconds": 289.1333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "debug-trl-grpo",
+          "with": {
+            "successes": 0,
+            "tokens": 1904035,
+            "seconds": 242.96666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1815412.3333333333,
+            "seconds": 256.26666666666665
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "dialogue-parser",
+          "with": {
+            "successes": 3,
+            "tokens": 1693561.3333333333,
+            "seconds": 377.4666666666667
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 1305267,
+            "seconds": 321.53333333333336
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "drone-planning-control",
+          "with": {
+            "successes": 2,
+            "tokens": 3255267,
+            "seconds": 938.5
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1461630.6666666667,
+            "seconds": 709.6
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "dynamic-object-aware-egomotion",
+          "with": {
+            "successes": 0,
+            "tokens": 1211714,
+            "seconds": 403.9666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2468169,
+            "seconds": 452.23333333333335
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "earthquake-phase-association",
+          "with": {
+            "successes": 3,
+            "tokens": 4935538,
+            "seconds": 1356.0666666666666
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 2553862.6666666665,
+            "seconds": 692.9666666666667
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "earthquake-plate-calculation",
+          "with": {
+            "successes": 0,
+            "tokens": 1503180,
+            "seconds": 440.8
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1821207,
+            "seconds": 370.73333333333335
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "econ-detrending-correlation",
+          "with": {
+            "successes": 3,
+            "tokens": 1055829.3333333333,
+            "seconds": 326.03333333333336
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 901194.6666666666,
+            "seconds": 237.9333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "edit-pdf",
+          "with": {
+            "successes": 2,
+            "tokens": 2308401,
+            "seconds": 468.8
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 2466682.6666666665,
+            "seconds": 442.7
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "energy-ac-optimal-power-flow",
+          "with": {
+            "successes": 1,
+            "tokens": 2410673,
+            "seconds": 627.3666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3799366.3333333335,
+            "seconds": 644.7333333333333
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "energy-market-pricing",
+          "with": {
+            "successes": 1,
+            "tokens": 1838050.6666666667,
+            "seconds": 578.2
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2103747,
+            "seconds": 503.6666666666667
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "enterprise-information-search",
+          "with": {
+            "successes": 0,
+            "tokens": 3178617.3333333335,
+            "seconds": 488.8
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2691224,
+            "seconds": 308.73333333333335
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "exam-block-sequencing",
+          "with": {
+            "successes": 2,
+            "tokens": 3186678,
+            "seconds": 1213.0666666666668
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 4027494.3333333335,
+            "seconds": 1086.8333333333333
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "exceltable-in-ppt",
+          "with": {
+            "successes": 0,
+            "tokens": 543976,
+            "seconds": 338.43333333333334
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 665006.3333333334,
+            "seconds": 238.83333333333334
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "exoplanet-detection-period",
+          "with": {
+            "successes": 3,
+            "tokens": 7770629.666666667,
+            "seconds": 2106.0333333333333
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 6531372.666666667,
+            "seconds": 1530.2333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "financial-modeling-qa",
+          "with": {
+            "successes": 2,
+            "tokens": 2534516.3333333335,
+            "seconds": 512.5666666666667
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 5279662,
+            "seconds": 596.9000000000001
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "fix-build-agentops",
+          "with": {
+            "successes": 2,
+            "tokens": 3000632.6666666665,
+            "seconds": 442.79999999999995
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 3270581.6666666665,
+            "seconds": 384.4333333333334
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "fix-build-google-auto",
+          "with": {
+            "successes": 0,
+            "tokens": 10260080.333333334,
+            "seconds": 685.5
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 8020880.333333333,
+            "seconds": 619.8666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "fix-druid-loophole-cve",
+          "with": {
+            "successes": 0,
+            "tokens": 3438985,
+            "seconds": 516.5333333333333
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 9516824,
+            "seconds": 941.0666666666666
+          },
+          "successDelta": -0.6666666666666666
+        },
+        {
+          "task": "fix-erlang-ssh-cve",
+          "with": {
+            "successes": 1,
+            "tokens": 2629054.3333333335,
+            "seconds": 552.8000000000001
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 2462941.6666666665,
+            "seconds": 538.2666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "fix-visual-stability",
+          "with": {
+            "successes": 1,
+            "tokens": 2907064,
+            "seconds": 582.9666666666667
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 2445916.6666666665,
+            "seconds": 509.2
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "flink-query",
+          "with": {
+            "successes": 0,
+            "tokens": 6807528,
+            "seconds": 720.9333333333334
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 4371088.333333333,
+            "seconds": 658.4
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "flood-risk-analysis",
+          "with": {
+            "successes": 0,
+            "tokens": 1086945.6666666667,
+            "seconds": 269.5
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3180268,
+            "seconds": 610.5
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "glm-lake-mendota",
+          "with": {
+            "successes": 3,
+            "tokens": 632773.3333333334,
+            "seconds": 961.3666666666667
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 1273312.6666666667,
+            "seconds": 579.5333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "gravitational-wave-detection",
+          "with": {
+            "successes": 2,
+            "tokens": 2024807,
+            "seconds": 1455.5
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 1381534.3333333333,
+            "seconds": 980.7000000000002
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "grid-dispatch-operator",
+          "with": {
+            "successes": 1,
+            "tokens": 3502276,
+            "seconds": 458.8333333333333
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 1902891.6666666667,
+            "seconds": 385.8999999999999
+          },
+          "successDelta": -0.6666666666666666
+        },
+        {
+          "task": "hvac-control",
+          "with": {
+            "successes": 1,
+            "tokens": 673750.3333333334,
+            "seconds": 244.76666666666668
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 839118.3333333334,
+            "seconds": 302.06666666666666
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "invoice-fraud-detection",
+          "with": {
+            "successes": 3,
+            "tokens": 1252502.3333333333,
+            "seconds": 280.6333333333334
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 804117,
+            "seconds": 274.76666666666665
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "jax-computing-basics",
+          "with": {
+            "successes": 3,
+            "tokens": 546151.6666666666,
+            "seconds": 198.13333333333333
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 597139.6666666666,
+            "seconds": 202.29999999999998
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "jpg-ocr-stat",
+          "with": {
+            "successes": 0,
+            "tokens": 7819743.666666667,
+            "seconds": 1198.8333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 5403721.333333333,
+            "seconds": 791.0666666666666
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "lab-unit-harmonization",
+          "with": {
+            "successes": 3,
+            "tokens": 2795488,
+            "seconds": 562.4333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 7246009.333333333,
+            "seconds": 736.5333333333334
+          },
+          "successDelta": 1
+        },
+        {
+          "task": "lake-warming-attribution",
+          "with": {
+            "successes": 3,
+            "tokens": 1281689.6666666667,
+            "seconds": 402.76666666666665
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1541608.3333333333,
+            "seconds": 371.23333333333335
+          },
+          "successDelta": 1
+        },
+        {
+          "task": "llm-prefix-cache-replay",
+          "with": {
+            "successes": 3,
+            "tokens": 292136,
+            "seconds": 300.6666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3537274,
+            "seconds": 535.7666666666667
+          },
+          "successDelta": 1
+        },
+        {
+          "task": "manufacturing-codebook-normalization",
+          "with": {
+            "successes": 0,
+            "tokens": 5380810.333333333,
+            "seconds": 718.2999999999998
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3805682.3333333335,
+            "seconds": 650.3333333333334
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "manufacturing-equipment-maintenance",
+          "with": {
+            "successes": 2,
+            "tokens": 6994434.333333333,
+            "seconds": 838.5666666666666
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 13179882,
+            "seconds": 996.8333333333334
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "manufacturing-fjsp-optimization",
+          "with": {
+            "successes": 2,
+            "tokens": 2204984,
+            "seconds": 414.3666666666666
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1654408.3333333333,
+            "seconds": 364.26666666666665
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "mario-coin-counting",
+          "with": {
+            "successes": 0,
+            "tokens": 608595.3333333334,
+            "seconds": 198.69999999999996
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 940579.3333333334,
+            "seconds": 315.6
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "mars-clouds-clustering",
+          "with": {
+            "successes": 3,
+            "tokens": 1544523,
+            "seconds": 674.3333333333334
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 1189097.6666666667,
+            "seconds": 351.9666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "multilingual-video-dubbing",
+          "with": {
+            "successes": 2,
+            "tokens": 1707096,
+            "seconds": 671.8000000000001
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 2252534.6666666665,
+            "seconds": 605.9666666666667
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "offer-letter-generator",
+          "with": {
+            "successes": 3,
+            "tokens": 534603.3333333334,
+            "seconds": 334.53333333333336
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 638697.3333333334,
+            "seconds": 241.70000000000002
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "organize-messy-files",
+          "with": {
+            "successes": 0,
+            "tokens": 1565566.3333333333,
+            "seconds": 411.5333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2253812.3333333335,
+            "seconds": 547.0333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "paper-anonymizer",
+          "with": {
+            "successes": 1,
+            "tokens": 2204086.3333333335,
+            "seconds": 377.59999999999997
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 2248841.6666666665,
+            "seconds": 384
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "parallel-tfidf-search",
+          "with": {
+            "successes": 3,
+            "tokens": 1249976.6666666667,
+            "seconds": 401.6333333333334
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 1142541.3333333333,
+            "seconds": 311.23333333333335
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "pddl-airport-planning",
+          "with": {
+            "successes": 0,
+            "tokens": 968430,
+            "seconds": 275.1666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1935008,
+            "seconds": 237.10000000000002
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "pddl-tpp-planning",
+          "with": {
+            "successes": 3,
+            "tokens": 510341.6666666667,
+            "seconds": 145.36666666666667
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 631887.6666666666,
+            "seconds": 166.76666666666668
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "pdf-excel-diff",
+          "with": {
+            "successes": 3,
+            "tokens": 824582.3333333334,
+            "seconds": 496.9666666666667
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 565052.6666666666,
+            "seconds": 353.09999999999997
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "powerlifting-coef-calc",
+          "with": {
+            "successes": 3,
+            "tokens": 2318103.3333333335,
+            "seconds": 434.56666666666666
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 1964557,
+            "seconds": 345.1333333333334
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "pptx-reference-formatting",
+          "with": {
+            "successes": 3,
+            "tokens": 812029,
+            "seconds": 290.7
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 739287.3333333334,
+            "seconds": 250.13333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "protein-expression-analysis",
+          "with": {
+            "successes": 0,
+            "tokens": 1313267,
+            "seconds": 332.43333333333334
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1147129.3333333333,
+            "seconds": 288.53333333333336
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "python-scala-translation",
+          "with": {
+            "successes": 2,
+            "tokens": 1410752.6666666667,
+            "seconds": 612.6333333333333
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 1919596,
+            "seconds": 598.0333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "quantum-numerical-simulation",
+          "with": {
+            "successes": 0,
+            "tokens": 4515904.666666667,
+            "seconds": 1353.1666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 5213329.666666667,
+            "seconds": 1446.4333333333334
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "r2r-mpc-control",
+          "with": {
+            "successes": 1,
+            "tokens": 1926136.3333333333,
+            "seconds": 362.09999999999997
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 1575787,
+            "seconds": 529.3333333333334
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "radar-vital-signs",
+          "with": {
+            "successes": 2,
+            "tokens": 1203931.3333333333,
+            "seconds": 268.5
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2282262.3333333335,
+            "seconds": 531.0666666666667
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "sales-pivot-analysis",
+          "with": {
+            "successes": 1,
+            "tokens": 1176583,
+            "seconds": 449.4666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1246789.6666666667,
+            "seconds": 376.26666666666665
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "seismic-phase-picking",
+          "with": {
+            "successes": 2,
+            "tokens": 5067989.666666667,
+            "seconds": 859.9666666666666
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 5034102.333333333,
+            "seconds": 842.5
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "setup-fuzzing-py",
+          "with": {
+            "successes": 0,
+            "tokens": 5657991.666666667,
+            "seconds": 570.4333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 4969880.333333333,
+            "seconds": 685.1666666666666
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "shock-analysis-demand",
+          "with": {
+            "successes": 1,
+            "tokens": 6332462.333333333,
+            "seconds": 710.0333333333333
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 5899576,
+            "seconds": 722.5
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "shock-analysis-supply",
+          "with": {
+            "successes": 1,
+            "tokens": 6282183.333333333,
+            "seconds": 818.7999999999998
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 8437898.666666666,
+            "seconds": 945.9333333333334
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "simpo-code-reproduction",
+          "with": {
+            "successes": 0,
+            "tokens": 4142328,
+            "seconds": 350.1333333333334
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3050918.3333333335,
+            "seconds": 375.7
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "software-dependency-audit",
+          "with": {
+            "successes": 2,
+            "tokens": 558341.6666666666,
+            "seconds": 203.93333333333337
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 729486.6666666666,
+            "seconds": 201.36666666666665
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "spring-boot-jakarta-migration",
+          "with": {
+            "successes": 3,
+            "tokens": 2884138,
+            "seconds": 536.2666666666665
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 1705717,
+            "seconds": 346.4666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "suricata-custom-exfil",
+          "with": {
+            "successes": 0,
+            "tokens": 1896562.6666666667,
+            "seconds": 391.2
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1938221.3333333333,
+            "seconds": 361.8
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "syzkaller-ppdev-syzlang",
+          "with": {
+            "successes": 1,
+            "tokens": 6197262.666666667,
+            "seconds": 831.4666666666666
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 10423404.666666666,
+            "seconds": 1203.8666666666666
+          },
+          "successDelta": -0.6666666666666666
+        },
+        {
+          "task": "threejs-structure-parser",
+          "with": {
+            "successes": 2,
+            "tokens": 534966.3333333334,
+            "seconds": 383.73333333333335
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 816760.3333333334,
+            "seconds": 328.23333333333335
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "threejs-to-obj",
+          "with": {
+            "successes": 3,
+            "tokens": 549683.3333333334,
+            "seconds": 248.03333333333333
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 474878,
+            "seconds": 180.96666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "video-silence-remover",
+          "with": {
+            "successes": 0,
+            "tokens": 1781152.3333333333,
+            "seconds": 425.8
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 4117908,
+            "seconds": 864.6666666666666
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "weighted-gdp-calc",
+          "with": {
+            "successes": 2,
+            "tokens": 1143511,
+            "seconds": 305.6333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1129270.3333333333,
+            "seconds": 317.8666666666667
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "xlsx-recover-data",
+          "with": {
+            "successes": 0,
+            "tokens": 1128787,
+            "seconds": 279.90000000000003
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 503598,
+            "seconds": 217.13333333333335
+          },
+          "successDelta": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "task": "civ6-adjacency-optimizer",
+          "kept": {
+            "with": 0,
+            "without": 0
+          }
+        },
+        {
+          "task": "energy-unit-commitment",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "latex-formula-extraction",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "lean4-proof",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "paratransit-routing",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "react-performance-debugging",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "reserves-at-risk-calc",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "sec-financial-report",
+          "kept": {
+            "with": 0,
+            "without": 3
+          }
+        },
+        {
+          "task": "tictoc-unnecessary-abort-detection",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "travel-planning",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        }
+      ]
+    },
+    {
+      "config": "minimax-m3/openhands",
+      "coveredTasks": 86,
+      "completeTasks": 59,
+      "missingOrIncompleteTasks": 28,
+      "stat": {
+        "withoutSuccess": 0.299435,
+        "withSuccess": 0.548023,
+        "delta": 0.248588,
+        "improvedTasks": 26,
+        "regressedTasks": 4,
+        "tiedTasks": 29,
+        "tokenRatio": 1.173844,
+        "timeRatio": 0.931679
+      },
+      "complete": [
+        {
+          "task": "3d-scan-calc",
+          "with": {
+            "successes": 3,
+            "tokens": 161863.33333333334,
+            "seconds": 334.76666666666665
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 469338.3333333333,
+            "seconds": 646.2666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "azure-bgp-oscillation-route-leak",
+          "with": {
+            "successes": 0,
+            "tokens": 399465.3333333333,
+            "seconds": 1055.7666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 332160.3333333333,
+            "seconds": 803.5666666666666
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "bike-rebalance",
+          "with": {
+            "successes": 0,
+            "tokens": 1137508.3333333333,
+            "seconds": 1412.9666666666665
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2134684.6666666665,
+            "seconds": 2041.4000000000003
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "citation-check",
+          "with": {
+            "successes": 3,
+            "tokens": 1347540.3333333333,
+            "seconds": 689.3666666666667
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 399905.3333333333,
+            "seconds": 786.6999999999999
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "court-form-filling",
+          "with": {
+            "successes": 1,
+            "tokens": 4716511.333333333,
+            "seconds": 1321.8
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 972955.6666666666,
+            "seconds": 749.4333333333334
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "crystallographic-wyckoff-position-analysis",
+          "with": {
+            "successes": 1,
+            "tokens": 291944.6666666667,
+            "seconds": 532.0666666666666
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 279321.3333333333,
+            "seconds": 732.4666666666667
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "dapt-intrusion-detection",
+          "with": {
+            "successes": 2,
+            "tokens": 295068.6666666667,
+            "seconds": 385.3999999999999
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 425713,
+            "seconds": 530.6999999999999
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "data-to-d3",
+          "with": {
+            "successes": 1,
+            "tokens": 3948514.3333333335,
+            "seconds": 1148.4333333333332
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2287338.6666666665,
+            "seconds": 958.5
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "debug-trl-grpo",
+          "with": {
+            "successes": 0,
+            "tokens": 2739069.6666666665,
+            "seconds": 567.5666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1251324,
+            "seconds": 359.6333333333334
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "dialogue-parser",
+          "with": {
+            "successes": 2,
+            "tokens": 783333.6666666666,
+            "seconds": 767.4666666666666
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 509773.3333333333,
+            "seconds": 678.3000000000001
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "dynamic-object-aware-egomotion",
+          "with": {
+            "successes": 0,
+            "tokens": 2335377.3333333335,
+            "seconds": 994.5333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 5051912.666666667,
+            "seconds": 2933.6
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "earthquake-plate-calculation",
+          "with": {
+            "successes": 3,
+            "tokens": 336461.3333333333,
+            "seconds": 292.3
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 846794,
+            "seconds": 442.40000000000003
+          },
+          "successDelta": 1
+        },
+        {
+          "task": "econ-detrending-correlation",
+          "with": {
+            "successes": 3,
+            "tokens": 480950.6666666667,
+            "seconds": 351.6333333333334
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 560764.3333333334,
+            "seconds": 628.6333333333333
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "edit-pdf",
+          "with": {
+            "successes": 2,
+            "tokens": 1639902.6666666667,
+            "seconds": 818.6333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 738067.3333333334,
+            "seconds": 1092.5
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "exceltable-in-ppt",
+          "with": {
+            "successes": 3,
+            "tokens": 1258602.6666666667,
+            "seconds": 515.3333333333334
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 678952,
+            "seconds": 365.09999999999997
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "exoplanet-detection-period",
+          "with": {
+            "successes": 2,
+            "tokens": 1187702.3333333333,
+            "seconds": 3137.1999999999994
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 885284,
+            "seconds": 833.9
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "fix-druid-loophole-cve",
+          "with": {
+            "successes": 3,
+            "tokens": 7924642.666666667,
+            "seconds": 1206.5333333333335
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 11122319.333333334,
+            "seconds": 1623.1333333333332
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "fix-erlang-ssh-cve",
+          "with": {
+            "successes": 3,
+            "tokens": 4701703.333333333,
+            "seconds": 1563.5666666666666
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 4950848.666666667,
+            "seconds": 1922.0333333333335
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "fix-visual-stability",
+          "with": {
+            "successes": 3,
+            "tokens": 13019291,
+            "seconds": 2819.4
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 9130576,
+            "seconds": 2185.2333333333336
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "flink-query",
+          "with": {
+            "successes": 0,
+            "tokens": 17638430.666666668,
+            "seconds": 4258.366666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 9561106,
+            "seconds": 3098.066666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "flood-risk-analysis",
+          "with": {
+            "successes": 2,
+            "tokens": 273151.3333333333,
+            "seconds": 881.3666666666668
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2646328.3333333335,
+            "seconds": 871.0333333333333
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "glm-lake-mendota",
+          "with": {
+            "successes": 3,
+            "tokens": 773740.6666666666,
+            "seconds": 1005.3333333333334
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 11664625,
+            "seconds": 2930.1666666666665
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "gravitational-wave-detection",
+          "with": {
+            "successes": 3,
+            "tokens": 135129.33333333334,
+            "seconds": 835.3666666666667
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 673124.6666666666,
+            "seconds": 871.1
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "grid-dispatch-operator",
+          "with": {
+            "successes": 3,
+            "tokens": 1711702.6666666667,
+            "seconds": 783.6666666666666
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3848897.6666666665,
+            "seconds": 2366.4333333333334
+          },
+          "successDelta": 1
+        },
+        {
+          "task": "hvac-control",
+          "with": {
+            "successes": 1,
+            "tokens": 1070105.6666666667,
+            "seconds": 604.6
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 1814511,
+            "seconds": 932.4666666666667
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "invoice-fraud-detection",
+          "with": {
+            "successes": 1,
+            "tokens": 373494.3333333333,
+            "seconds": 257.3333333333333
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 333986,
+            "seconds": 321.6666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "jax-computing-basics",
+          "with": {
+            "successes": 3,
+            "tokens": 372814.6666666667,
+            "seconds": 261.26666666666665
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 446468.3333333333,
+            "seconds": 399.7333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "jpg-ocr-stat",
+          "with": {
+            "successes": 1,
+            "tokens": 7698925,
+            "seconds": 3928.8333333333335
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 10090847.666666666,
+            "seconds": 5084.1
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "lake-warming-attribution",
+          "with": {
+            "successes": 1,
+            "tokens": 213426,
+            "seconds": 418.76666666666665
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 176792.66666666666,
+            "seconds": 271.1333333333334
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "llm-prefix-cache-replay",
+          "with": {
+            "successes": 2,
+            "tokens": 195448.33333333334,
+            "seconds": 264.2
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 632511,
+            "seconds": 1330.5
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "manufacturing-codebook-normalization",
+          "with": {
+            "successes": 0,
+            "tokens": 12510026.333333334,
+            "seconds": 3865.6666666666665
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 11978308.666666666,
+            "seconds": 2863.1999999999994
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "manufacturing-equipment-maintenance",
+          "with": {
+            "successes": 0,
+            "tokens": 3961670.3333333335,
+            "seconds": 865.0666666666666
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3991177.3333333335,
+            "seconds": 905.7333333333332
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "manufacturing-fjsp-optimization",
+          "with": {
+            "successes": 2,
+            "tokens": 825422.3333333334,
+            "seconds": 875.3333333333334
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 884775.6666666666,
+            "seconds": 915.2666666666668
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "offer-letter-generator",
+          "with": {
+            "successes": 3,
+            "tokens": 408281.3333333333,
+            "seconds": 334.43333333333334
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 412741.6666666667,
+            "seconds": 394.9666666666667
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "parallel-tfidf-search",
+          "with": {
+            "successes": 3,
+            "tokens": 13350206.333333334,
+            "seconds": 3730.366666666667
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 3648800,
+            "seconds": 3151.033333333333
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "pddl-airport-planning",
+          "with": {
+            "successes": 2,
+            "tokens": 786322,
+            "seconds": 321.73333333333335
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 1865032.3333333333,
+            "seconds": 481.2
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "pddl-tpp-planning",
+          "with": {
+            "successes": 3,
+            "tokens": 1167199.3333333333,
+            "seconds": 375.09999999999997
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 932388.3333333334,
+            "seconds": 365
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "pdf-excel-diff",
+          "with": {
+            "successes": 3,
+            "tokens": 921091.3333333334,
+            "seconds": 622.1999999999999
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 1033384,
+            "seconds": 542.1333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "powerlifting-coef-calc",
+          "with": {
+            "successes": 3,
+            "tokens": 568732,
+            "seconds": 416.5666666666666
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 413750.6666666667,
+            "seconds": 299.2333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "pptx-reference-formatting",
+          "with": {
+            "successes": 3,
+            "tokens": 1427137.6666666667,
+            "seconds": 525.8000000000001
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 874180,
+            "seconds": 481.0333333333333
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "protein-expression-analysis",
+          "with": {
+            "successes": 3,
+            "tokens": 579008.3333333334,
+            "seconds": 338.7
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 640458.3333333334,
+            "seconds": 400.8
+          },
+          "successDelta": 1
+        },
+        {
+          "task": "python-scala-translation",
+          "with": {
+            "successes": 1,
+            "tokens": 2907770.6666666665,
+            "seconds": 1666.3999999999999
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3348106.3333333335,
+            "seconds": 2363.6
+          },
+          "successDelta": 0.3333333333333333
+        },
+        {
+          "task": "quantum-numerical-simulation",
+          "with": {
+            "successes": 0,
+            "tokens": 7552308,
+            "seconds": 3856.2999999999997
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3082955.3333333335,
+            "seconds": 3448.566666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "react-performance-debugging",
+          "with": {
+            "successes": 2,
+            "tokens": 4619986.333333333,
+            "seconds": 1186.6
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2285379,
+            "seconds": 927.8333333333334
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "reserves-at-risk-calc",
+          "with": {
+            "successes": 0,
+            "tokens": 4288994,
+            "seconds": 1773.5333333333335
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 4925723.666666667,
+            "seconds": 1894.8666666666668
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "sales-pivot-analysis",
+          "with": {
+            "successes": 2,
+            "tokens": 914199.3333333334,
+            "seconds": 476.7
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 945913,
+            "seconds": 521.6333333333333
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "sec-financial-report",
+          "with": {
+            "successes": 0,
+            "tokens": 817999.6666666666,
+            "seconds": 374.8333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 1010122.6666666666,
+            "seconds": 394.8333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "seismic-phase-picking",
+          "with": {
+            "successes": 2,
+            "tokens": 15710744.666666666,
+            "seconds": 3231.4
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 16753676.333333334,
+            "seconds": 3732.6
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "setup-fuzzing-py",
+          "with": {
+            "successes": 0,
+            "tokens": 8688957.666666666,
+            "seconds": 1615.3333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 8705455.333333334,
+            "seconds": 2861.9666666666667
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "shock-analysis-demand",
+          "with": {
+            "successes": 0,
+            "tokens": 28300731,
+            "seconds": 4449.466666666666
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 9733523.666666666,
+            "seconds": 4748.266666666666
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "shock-analysis-supply",
+          "with": {
+            "successes": 0,
+            "tokens": 26191740.666666668,
+            "seconds": 5217.8
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 17236166.666666668,
+            "seconds": 5374.599999999999
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "simpo-code-reproduction",
+          "with": {
+            "successes": 0,
+            "tokens": 3428412,
+            "seconds": 680.4666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3095359.6666666665,
+            "seconds": 726.0333333333333
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "software-dependency-audit",
+          "with": {
+            "successes": 3,
+            "tokens": 296669,
+            "seconds": 190.6
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 323827.3333333333,
+            "seconds": 231.5
+          },
+          "successDelta": 1
+        },
+        {
+          "task": "spring-boot-jakarta-migration",
+          "with": {
+            "successes": 3,
+            "tokens": 1461069.3333333333,
+            "seconds": 579.0666666666667
+          },
+          "without": {
+            "successes": 3,
+            "tokens": 971252,
+            "seconds": 532.7666666666668
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "suricata-custom-exfil",
+          "with": {
+            "successes": 0,
+            "tokens": 2586635.3333333335,
+            "seconds": 864.1333333333333
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 3518220,
+            "seconds": 1113.6333333333334
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "syzkaller-ppdev-syzlang",
+          "with": {
+            "successes": 1,
+            "tokens": 15515393.666666666,
+            "seconds": 3496.6666666666665
+          },
+          "without": {
+            "successes": 2,
+            "tokens": 17027561.666666668,
+            "seconds": 4345.733333333333
+          },
+          "successDelta": -0.3333333333333333
+        },
+        {
+          "task": "tictoc-unnecessary-abort-detection",
+          "with": {
+            "successes": 2,
+            "tokens": 3109321,
+            "seconds": 3083.8333333333335
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 728759.6666666666,
+            "seconds": 869.3666666666668
+          },
+          "successDelta": 0.6666666666666666
+        },
+        {
+          "task": "travel-planning",
+          "with": {
+            "successes": 1,
+            "tokens": 1019005.3333333334,
+            "seconds": 627.4
+          },
+          "without": {
+            "successes": 1,
+            "tokens": 1790545.3333333333,
+            "seconds": 1065.3
+          },
+          "successDelta": 0
+        },
+        {
+          "task": "xlsx-recover-data",
+          "with": {
+            "successes": 0,
+            "tokens": 355061.3333333333,
+            "seconds": 417.1666666666667
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 305335.6666666667,
+            "seconds": 557.7333333333332
+          },
+          "successDelta": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "task": "ada-bathroom-plan-repair",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "adaptive-cruise-control",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "civ6-adjacency-optimizer",
+          "kept": {
+            "with": 1,
+            "without": 1
+          }
+        },
+        {
+          "task": "drone-planning-control",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "earthquake-phase-association",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "energy-ac-optimal-power-flow",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "energy-market-pricing",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "energy-unit-commitment",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "enterprise-information-search",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "financial-modeling-qa",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "fix-build-agentops",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "fix-build-google-auto",
+          "kept": {
+            "with": 2,
+            "without": 2
+          }
+        },
+        {
+          "task": "lab-unit-harmonization",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "latex-formula-extraction",
+          "kept": {
+            "with": 1,
+            "without": 2
+          }
+        },
+        {
+          "task": "lean4-proof",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "mario-coin-counting",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "mars-clouds-clustering",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "multilingual-video-dubbing",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "organize-messy-files",
+          "kept": {
+            "with": 2,
+            "without": 2
+          }
+        },
+        {
+          "task": "paper-anonymizer",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "paratransit-routing",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "r2r-mpc-control",
+          "kept": {
+            "with": 2,
+            "without": 3
+          }
+        },
+        {
+          "task": "radar-vital-signs",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "threejs-structure-parser",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "threejs-to-obj",
+          "kept": {
+            "with": 3,
+            "without": 2
+          }
+        },
+        {
+          "task": "video-silence-remover",
+          "kept": {
+            "with": 2,
+            "without": 2
+          }
+        },
+        {
+          "task": "weighted-gdp-calc",
+          "kept": {
+            "with": 2,
+            "without": 2
+          }
+        }
+      ]
+    },
+    {
+      "config": "opus-4.8/openhands",
+      "coveredTasks": 48,
+      "completeTasks": 1,
+      "missingOrIncompleteTasks": 86,
+      "stat": {
+        "withoutSuccess": 0,
+        "withSuccess": 0,
+        "delta": 0,
+        "improvedTasks": 0,
+        "regressedTasks": 0,
+        "tiedTasks": 1,
+        "tokenRatio": 0.581163,
+        "timeRatio": 0.50165
+      },
+      "complete": [
+        {
+          "task": "quantum-numerical-simulation",
+          "with": {
+            "successes": 0,
+            "tokens": 1215151.6666666667,
+            "seconds": 2963.6666666666665
+          },
+          "without": {
+            "successes": 0,
+            "tokens": 2090898,
+            "seconds": 5907.833333333333
+          },
+          "successDelta": 0
+        }
+      ],
+      "incomplete": [
+        {
+          "task": "3d-scan-calc",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "ada-bathroom-plan-repair",
+          "kept": {
+            "with": 0,
+            "without": 0
+          }
+        },
+        {
+          "task": "adaptive-cruise-control",
+          "kept": {
+            "with": 0,
+            "without": 0
+          }
+        },
+        {
+          "task": "azure-bgp-oscillation-route-leak",
+          "kept": {
+            "with": 3,
+            "without": 1
+          }
+        },
+        {
+          "task": "citation-check",
+          "kept": {
+            "with": 3,
+            "without": 1
+          }
+        },
+        {
+          "task": "civ6-adjacency-optimizer",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "court-form-filling",
+          "kept": {
+            "with": 3,
+            "without": 1
+          }
+        },
+        {
+          "task": "crystallographic-wyckoff-position-analysis",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "dapt-intrusion-detection",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "dynamic-object-aware-egomotion",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "earthquake-phase-association",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "earthquake-plate-calculation",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "econ-detrending-correlation",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "edit-pdf",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "energy-ac-optimal-power-flow",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "energy-market-pricing",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "energy-unit-commitment",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "enterprise-information-search",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "exceltable-in-ppt",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "exoplanet-detection-period",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "financial-modeling-qa",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "fix-build-agentops",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "fix-build-google-auto",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "fix-erlang-ssh-cve",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "flood-risk-analysis",
+          "kept": {
+            "with": 3,
+            "without": 1
+          }
+        },
+        {
+          "task": "glm-lake-mendota",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "gravitational-wave-detection",
+          "kept": {
+            "with": 3,
+            "without": 1
+          }
+        },
+        {
+          "task": "grid-dispatch-operator",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "hvac-control",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "invoice-fraud-detection",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "jax-computing-basics",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "jpg-ocr-stat",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "lab-unit-harmonization",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "lake-warming-attribution",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "lean4-proof",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "llm-prefix-cache-replay",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "manufacturing-fjsp-optimization",
+          "kept": {
+            "with": 1,
+            "without": 0
+          }
+        },
+        {
+          "task": "mars-clouds-clustering",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "offer-letter-generator",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "pddl-airport-planning",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "pddl-tpp-planning",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "pdf-excel-diff",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "powerlifting-coef-calc",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "protein-expression-analysis",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "sec-financial-report",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        },
+        {
+          "task": "seismic-phase-picking",
+          "kept": {
+            "with": 2,
+            "without": 0
+          }
+        },
+        {
+          "task": "software-dependency-audit",
+          "kept": {
+            "with": 3,
+            "without": 0
+          }
+        }
+      ]
+    }
+  ]
+}

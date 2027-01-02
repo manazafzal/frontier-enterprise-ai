@@ -18,6 +18,13 @@ Run the comparison from the repository root with Node 22 or later. The script re
 node studies/alert-triage/review.mjs
 ```
 
+### Skill assurance: evaluate and govern skill combinations
+
+[Skill assurance extension and evidence](evidence/skill-assurance/README.md).
+A controlled scenario shows how two individually passing skills can fail together on a
+critical workflow, alongside a separate re-analysis of audited public SkillsBench results.
+The extension is offline and does not grant live deployment authority.
+
 ## Three featured systems in this repository
 
 [Run the tests](tests/experiments.test.mjs) · [Eight selected supporting studies](PORTFOLIO.md#eight-selected-supporting-studies)
