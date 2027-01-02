@@ -87,12 +87,16 @@ function skillsbench(text) {
 
 function nativeState(condition, valid) {
   if (condition?.execution_status === 'failed' ||
-      (Array.isArray(condition?.execution_errors) && condition.execution_errors.length > 0)) return ['EXECUTION_ERROR', 'condition_failed'];
+      (Array.isArray(condition?.execution_errors) && condition.execution_errors.length > 0)) {
+    return ['EXECUTION_ERROR', 'condition_failed'];
+  }
   if (condition?.execution_status === 'skipped' || condition?.execution_status === 'not_run') {
     return ['NOT_RUN', 'condition_not_run'];
   }
   if (condition?.execution_status !== 'succeeded' || !count(condition.expected_attempts) ||
-      condition.expected_attempts === 0 || condition.scored_attempts !== condition.expected_attempts || !valid) return ['UNKNOWN', 'unscored_or_incomplete'];
+      condition.expected_attempts === 0 || condition.scored_attempts !== condition.expected_attempts || !valid) {
+    return ['UNKNOWN', 'unscored_or_incomplete'];
+  }
   return ['OBSERVED', 'scored_attempt'];
 }
 
