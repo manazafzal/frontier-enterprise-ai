@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frontier evaluation evidence envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","source","scope","releaseAuthority","reason","coverage","summary","records","envelopeSha256"],
+  "properties": {
+    "schemaVersion":{"const":"frontier-eval-evidence-v1"},
+    "source":{
+      "type":"object","additionalProperties":false,
+      "required":["format","version","evaluatorVersion","sha256","bytes","matchedExpectedDigest","datasetDigest","scorePolicy","executionStatus"],
+      "properties":{
+        "format":{"enum":["nvidia-tier3","skillsbench-selected"]},
+        "version":{"type":"string"},
+        "evaluatorVersion":{"type":["string","null"]},
+        "sha256":{"$ref":"#/$defs/hash"},
+        "bytes":{"type":"integer","minimum":1,"maximum":8388608},
+        "matchedExpectedDigest":{"type":"boolean"},
+        "datasetDigest":{"type":["string","null"]},
+        "scorePolicy":{"type":["string","null"]},
+        "executionStatus":{"enum":["succeeded","failed","skipped","unknown",null]}
+      }
+    },
+    "scope":{"type":"string"},
+    "releaseAuthority":{"const":"HOLD"},
+    "reason":{"type":"string"},
+    "coverage":{
+      "type":["array","null"],"maxItems":128,
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["agent","runner","model","condition","expected","scored","retainedTrials","sourceStatus","complete"],
+        "properties":{
+          "agent":{"type":"string"},"runner":{"type":"string"},"model":{"type":["string","null"]},
+          "condition":{"enum":["with","without"]},
+          "expected":{"$ref":"#/$defs/nullableCount"},"scored":{"$ref":"#/$defs/nullableCount"},
+          "retainedTrials":{"type":"integer","minimum":0},
+          "sourceStatus":{"enum":["succeeded","failed","skipped","unknown","not_run"]},
+          "complete":{"type":"boolean"}
+        }
+      }
+    },
+    "summary":{
+      "type":"object","additionalProperties":false,
+      "required":["records","stateCounts","taskAgentModelCohorts","bothArmsObserved","completeEqualObservedArms","nativeCoverageComplete"],
+      "properties":{
+        "records":{"type":"integer","minimum":0,"maximum":10000},
+        "stateCounts":{
+          "type":"object","additionalProperties":false,"required":["OBSERVED","EXECUTION_ERROR","NOT_RUN","EXCLUDED","UNKNOWN"],
+          "properties":{
+            "OBSERVED":{"type":"integer","minimum":0},"EXECUTION_ERROR":{"type":"integer","minimum":0},
+            "NOT_RUN":{"type":"integer","minimum":0},"EXCLUDED":{"type":"integer","minimum":0},
+            "UNKNOWN":{"type":"integer","minimum":0}
+          }
+        },
+        "taskAgentModelCohorts":{"type":"integer","minimum":0},
+        "bothArmsObserved":{"type":"integer","minimum":0},
+        "completeEqualObservedArms":{"type":"integer","minimum":0},
+        "nativeCoverageComplete":{"type":["boolean","null"]}
+      }
+    },
+    "records":{
+      "type":"array","maxItems":10000,
+      "items":{
+        "type":"object","additionalProperties":false,
+        "required":["pointer","agent","runner","model","task","attempt","condition","state","reason","outcome","nativeScore","nativePass","resources"],
+        "properties":{
+          "pointer":{"type":"string"},"agent":{"type":"string"},"runner":{"type":"string"},
+          "model":{"type":["string","null"]},"task":{"type":"string"},"attempt":{"type":"string"},
+          "condition":{"enum":["with","without"]},
+          "state":{"enum":["OBSERVED","EXECUTION_ERROR","NOT_RUN","EXCLUDED","UNKNOWN"]},
+          "reason":{"type":"string"},
+          "outcome":{"enum":["PASS","FAIL",null]},
+          "nativeScore":{"type":["number","null"],"minimum":0,"maximum":1},
+          "nativePass":{"type":["boolean","null"]},
+          "resources":{
+            "type":"object","additionalProperties":false,
+            "required":["tokens","seconds","timeScope","tokenScope"],
+            "properties":{
+              "tokens":{"$ref":"#/$defs/nullableCount"},
+              "seconds":{"type":["number","null"],"minimum":0},
+              "timeScope":{"enum":["nvidia_agent_phase_seconds","skillsbench_timing_total_s"]},
+              "tokenScope":{"enum":["nvidia_prompt_plus_completion","skillsbench_published_tokens"]}
+            }
+          }
+        },
+        "if":{"properties":{"state":{"const":"OBSERVED"}}},
+        "then":{"properties":{"outcome":{"enum":["PASS","FAIL"]}}},
+        "else":{"properties":{"outcome":{"type":"null"}}}
+      }
+    },
+    "envelopeSha256":{"$ref":"#/$defs/hash"}
+  },
+  "$defs":{
+    "hash":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "nullableCount":{"type":["integer","null"],"minimum":0}
+  }
+}

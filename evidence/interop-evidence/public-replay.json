@@ -1,0 +1,30 @@
+{
+  "source": {
+    "format": "skillsbench-selected",
+    "version": "v1.1",
+    "evaluatorVersion": null,
+    "sha256": "54dbaff8fd8aae8a191dd734bcf8e9c8d088fb38d92e94088cc5453fd429205e",
+    "bytes": 1796505,
+    "matchedExpectedDigest": true,
+    "datasetDigest": null,
+    "scorePolicy": "skillsbench-selected-published-verdict",
+    "executionStatus": null
+  },
+  "coverage": null,
+  "summary": {
+    "records": 1138,
+    "stateCounts": {
+      "OBSERVED": 1094,
+      "EXECUTION_ERROR": 0,
+      "NOT_RUN": 0,
+      "EXCLUDED": 36,
+      "UNKNOWN": 8
+    },
+    "taskAgentModelCohorts": 221,
+    "bothArmsObserved": 174,
+    "completeEqualObservedArms": 138,
+    "nativeCoverageComplete": null
+  },
+  "envelopeSha256": "1fb62818e134d7a4c57be90a70dd5eed4af06fddc0673d02f8fe02822ecc9cb2",
+  "releaseAuthority": "HOLD"
+}

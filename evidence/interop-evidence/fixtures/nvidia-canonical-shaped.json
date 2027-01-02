@@ -1,0 +1,43 @@
+{
+  "schema_version": "2.0",
+  "evaluator_version": "fixture-not-a-live-run",
+  "dataset_digest": null,
+  "execution_status": "failed",
+  "agents": {
+    "example-agent": {
+      "model": "fixture-model",
+      "execution_status": "failed",
+      "conditions": {
+        "with_skill": {
+          "execution_status": "succeeded",
+          "expected_attempts": 2,
+          "scored_attempts": 2,
+          "execution_errors": []
+        },
+        "without_skill": {
+          "execution_status": "failed",
+          "expected_attempts": 2,
+          "scored_attempts": 0,
+          "execution_errors": ["Fixture: evaluator unavailable"]
+        }
+      },
+      "trials": [
+        {"entry_id":"invoice-A","trial_id":"a","overall":0,"attempt_verdict":{"passed":false},"agent_seconds":0,"tokens":{"prompt":80,"completion":30,"cached":10}},
+        {"entry_id":"lease-B","trial_id":"b","overall":0.8,"attempt_verdict":{"passed":true}}
+      ],
+      "trials_baseline": [
+        {"entry_id":"invoice-A","trial_id":"c","overall":null,"attempt_verdict":{"passed":false},"scored":false,"diagnostic_only":true}
+      ]
+    },
+    "skipped-agent": {
+      "model": "fixture-model",
+      "execution_status": "skipped",
+      "conditions": {
+        "with_skill":{"execution_status":"skipped","expected_attempts":0,"scored_attempts":0},
+        "without_skill":{"execution_status":"skipped","expected_attempts":0,"scored_attempts":0}
+      },
+      "trials":[],
+      "trials_baseline":[]
+    }
+  }
+}
